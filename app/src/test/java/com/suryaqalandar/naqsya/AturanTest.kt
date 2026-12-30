@@ -34,15 +34,11 @@ class AturanTest {
     @Test fun salahPinMakinLama() {
         assertEquals(0, Sandi.tunggu(4)); assertEquals(MENIT, Sandi.tunggu(5)); assertEquals(2 * MENIT, Sandi.tunggu(6)); assertEquals(60 * MENIT, Sandi.tunggu(99))
     }
-    @Test fun jilidSatuLengkap() {
-        val h = Jilid1.halaman
-        assertEquals(28, h.flatMap { it.baru }.map { it.teks }.distinct().size)
-        assertEquals((1..h.size).toList(), h.map { it.nomor })
-        val dikenal = mutableSetOf<String>()
-        h.forEach { x ->
-            dikenal += x.baru.map { it.teks }
-            assertEquals(12, x.latihan.size); assertTrue(dikenal.containsAll(x.latihan))
-            assertTrue("hal ${x.nomor}", x.baru.all { it.teks in x.latihan })
-        }
+    @Test fun yangTidakDiizinkanSelaluDicegat() {
+        val izin = setOf("game.a", Kunci.PLAY)
+        fun c(p: String?, main: Boolean = true, tel: Set<String> = emptySet()) = harusDicegat(p, "kita", izin, main, tel)
+        assertTrue(c("peluncur")); assertTrue(c("com.android.settings")); assertTrue("Play Store ditolak walau tercentang", c(Kunci.PLAY))
+        assertFalse(c("game.a")); assertTrue(c("game.a", main = false)); assertFalse(c("kita", main = false)); assertFalse(c(null))
+        assertTrue(c("telepon")); assertFalse(c("telepon", tel = setOf("telepon")))
     }
 }

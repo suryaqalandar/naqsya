@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -45,7 +46,8 @@ private fun keluarga(r: Int) = FontFamily(listOf(400, 500, 600).map {
 })
 val Baloo = keluarga(R.font.baloo)
 val Inter = keluarga(R.font.inter)
-val Amiri = FontFamily(Font(R.font.amiri))
+/** Naskh untuk belajar: huruf tidak ditumpuk, sehingga tiap huruf dan harakat mudah dikenali. */
+val Naskh = FontFamily(Font(R.font.syahrazad))
 
 @Composable
 fun Tulis(
@@ -88,6 +90,22 @@ fun Modifier.ketukLima(uraian: String, saatKetuk: (Int) -> Unit = {}, buka: () -
         n = if (kini - pada > 1500) 1 else n + 1
         pada = kini; saatKetuk(n)
         if (n >= 5) { n = 0; saatKetuk(0); buka() }
+    }
+}
+
+/** Tombol gerigi menuju PIN orang tua; selalu ada di layar anak. */
+@Composable
+fun TombolAtur(modifier: Modifier = Modifier, warna: Color = W.Tua, tekan: () -> Unit) = Box(
+    modifier.size(48.dp).clip(CircleShape).background(warna.copy(alpha = .12f)).clickable(role = Role.Button, onClick = tekan)
+        .semantics { contentDescription = "Menu orang tua" }, Alignment.Center,
+) {
+    Canvas(Modifier.size(26.dp)) {
+        val r = size.width / 2
+        repeat(8) { i ->
+            val a = Math.PI * i / 4; val x = kotlin.math.cos(a).toFloat(); val y = kotlin.math.sin(a).toFloat()
+            drawLine(warna, Offset(r + x * r * .6f, r + y * r * .6f), Offset(r + x * r * .92f, r + y * r * .92f), r * .34f, androidx.compose.ui.graphics.StrokeCap.Round)
+        }
+        drawCircle(warna, r * .52f, style = androidx.compose.ui.graphics.drawscope.Stroke(r * .34f))
     }
 }
 

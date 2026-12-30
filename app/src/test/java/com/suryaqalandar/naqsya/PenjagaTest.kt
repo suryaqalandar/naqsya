@@ -1,0 +1,60 @@
+package com.suryaqalandar.naqsya
+
+import android.app.AppOpsManager
+import android.app.Application
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
+import android.content.Context
+import android.os.Looper
+import android.os.Process
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowSettings
+import org.robolectric.shadows.ShadowUsageStatsManager.EventBuilder
+import java.time.Duration
+
+/** Penguncian tanpa reset HP: penjaga sungguhan dijalankan dengan catatan pemakaian buatan. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = NaqsyaApp::class)
+class PenjagaTest {
+    private val app = ApplicationProvider.getApplicationContext<Application>()
+
+    @Before fun siapkan() {
+        app.getSharedPreferences("naqsya", Context.MODE_PRIVATE).edit().clear().commit(); Naqsya.muat(app)
+        shadowOf(app.getSystemService(AppOpsManager::class.java)).setMode(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), app.packageName, AppOpsManager.MODE_ALLOWED)
+        ShadowSettings.setCanDrawOverlays(true)
+        Naqsya.simpanAtur(Pengaturan(izin = setOf("game.a"))); Naqsya.ubahModeAnak(true); Naqsya.setujuiBacaan()
+        Naqsya.diDepan = false; Naqsya.sedangMain = false; Naqsya.jedaSampai = 0; Naqsya.teleponSampai = 0
+        Robolectric.buildService(PenjagaWaktu::class.java).create().startCommand(0, 1)
+    }
+    // Jam uji berjalan nyata sedangkan detak penjaga semu, jadi kejadian dicatat sedikit lebih awal.
+    private fun tampil(paket: String) = shadowOf(app.getSystemService(UsageStatsManager::class.java)).addEvent(
+        EventBuilder.buildEvent().setPackage(paket).setTimeStamp(System.currentTimeMillis() - 100).setEventType(UsageEvents.Event.ACTIVITY_RESUMED).build())
+    private fun tunggu(detik: Long) = repeat((detik * 2).toInt()) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500)) }
+    private fun dibuka() = shadowOf(app).nextStartedActivity
+
+    @Test fun keluarKeLayarUtamaDikembalikan() {
+        assertTrue(Kunci(app).ringan); tampil("peluncur"); tunggu(1)
+        assertEquals(MainActivity::class.java.name, dibuka().component!!.className)
+    }
+    @Test fun playStoreMenampilkanPintuTerkunci() {
+        tampil(Kunci.PLAY); tunggu(1); assertTrue(dibuka().getBooleanExtra(MainActivity.PINTU, false))
+    }
+    @Test fun gameBolehDanWaktunyaBerjalanLaluHabis() {
+        tampil("game.a"); tunggu(120); assertNull(dibuka())
+        assertEquals(120.0, Naqsya.hari.terpakai / 1000.0, 2.0)
+        Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas - 1000)); tunggu(3)
+        assertFalse(Naqsya.bolehMain); assertNotNull(dibuka())
+    }
+    @Test fun waktuTidakBerjalanDiNaqsyaDanTidakMencegatSaatDitutup() {
+        Naqsya.diDepan = true; tunggu(60); assertEquals(0, Naqsya.hari.terpakai); assertNull(dibuka())
+        Naqsya.diDepan = false; Naqsya.ubahModeAnak(false); tampil("peluncur"); tunggu(5); assertNull(dibuka())
+    }
+}

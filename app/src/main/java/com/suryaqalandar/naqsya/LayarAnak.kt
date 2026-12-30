@@ -36,14 +36,23 @@ import kotlin.math.sin
 data class Mainan(val paket: String, val nama: String, val ikon: ImageBitmap)
 fun Drawable.gambar() = toBitmap(144, 144).asImageBitmap()
 
-/** Kartu huruf satu halaman, dibaca dari kanan. */
+/** Kartu satu halaman, dibaca dari kanan. Ukuran huruf mengikuti panjang kata supaya tidak terpotong. */
 @Composable
 fun KartuHalaman(hal: Halaman) = Column(
-    Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(W.Putih).padding(16.dp, 14.dp),
+    Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(W.Putih).padding(14.dp, 14.dp),
     verticalArrangement = Arrangement.spacedBy(6.dp),
 ) {
-    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-        Tulis("Jilid 1", 16, warna = W.Redup); Tulis("Halaman ${hal.nomor}", 16, warna = W.Redup)
+    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), Arrangement.SpaceBetween) {
+        Tulis("Jilid ${hal.jilid}", 16, warna = W.Redup); Tulis("Halaman ${hal.nomor}", 16, warna = W.Redup)
+    }
+    if (hal.jilid > 1) Tulis(hal.judul, 16, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.2)
+    val hurufTerpanjang = hal.latihan.maxOf { t -> t.count { it.isLetter() } }
+    val ukuran = when {
+        hal.kolom == 1 -> 29
+        hal.kolom == 2 -> if (hurufTerpanjang > 11) 25 else if (hurufTerpanjang > 8) 26 else 31
+        hurufTerpanjang <= 2 -> 36
+        hurufTerpanjang <= 5 -> 34
+        else -> 30
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         if (hal.baru.isNotEmpty()) Row(
@@ -51,14 +60,15 @@ fun KartuHalaman(hal: Halaman) = Column(
         ) {
             hal.baru.forEach {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Tulis(it.teks, 44, Modifier.padding(top = 8.dp), huruf = Amiri, baris = 1.45)
-                    Tulis(it.nama, 17, Modifier.padding(bottom = 8.dp), W.Redup)
+                    Tulis(it.first, if (hal.jilid == 1) 38 else 32, Modifier.padding(top = 8.dp), huruf = Naskh, baris = 1.45)
+                    Tulis(it.second, 16, Modifier.padding(bottom = 8.dp), W.Redup)
                 }
             }
         }
-        hal.latihan.chunked(3).forEach { baris ->
+        hal.latihan.chunked(hal.kolom).forEach { baris ->
             Row(Modifier.fillMaxWidth()) {
-                baris.forEach { Tulis(it, 41, Modifier.weight(1f), huruf = Amiri, rata = TextAlign.Center, baris = 1.45) }
+                baris.forEach { Tulis(it, ukuran, Modifier.weight(1f), huruf = Naskh, rata = TextAlign.Center, baris = if (hal.kolom == 1) 1.6 else 1.55) }
+                repeat(hal.kolom - baris.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -68,26 +78,29 @@ enum class Tahap { SIAP, MEREKAM, SELESAI }
 
 @Composable
 fun LayarBaca(hal: Halaman, tahap: Tahap, pesan: String?, rekam: () -> Unit, henti: () -> Unit, panggil: () -> Unit, ulang: () -> Unit, orangTua: () -> Unit) =
-    Layar(W.Langit, 12.dp) {
+    Column(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp, 16.dp, 20.dp, 8.dp),
+            Arrangement.spacedBy(12.dp),
+        ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            Ahmad(Modifier.width(62.dp)); Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Tulis("Ayo mengaji bersama Ahmad!", 27, tebal = 600, baris = 1.1)
-                Spacer(Modifier.height(6.dp))
-                Tulis("Setelah mengaji, kita boleh bermain.", 16)
+                Tulis("Ayo mengaji bersama Ahmad!", 24, tebal = 600, baris = 1.1)
+                Spacer(Modifier.height(4.dp))
+                Tulis("Sesudah itu boleh bermain.", 15)
             }
-            Ahmad(Modifier.width(68.dp).ketukLima("Menu orang tua", buka = orangTua))
+            TombolAtur(Modifier.align(Alignment.Top), tekan = orangTua)
         }
         KartuHalaman(hal)
-        Spacer(Modifier.weight(1f))
-        Column(Modifier.fillMaxWidth().heightIn(min = 132.dp), Arrangement.spacedBy(10.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+        }
+        // Tetap terlihat di bawah walau halamannya panjang dan digulir.
+        Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 8.dp, 20.dp, 14.dp).heightIn(min = 92.dp), Arrangement.spacedBy(6.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
             when (tahap) {
-                Tahap.SIAP -> {
-                    TombolRekam(false, rekam)
-                    Tulis(pesan ?: "Ketuk, lalu baca dengan suara", 19, tebal = 600, rata = TextAlign.Center)
-                }
-                Tahap.MEREKAM -> {
-                    TombolRekam(true, henti)
-                    Tulis("Ahmad mendengarkan. Ketuk bila selesai", 19, tebal = 600, rata = TextAlign.Center)
+                Tahap.SIAP, Tahap.MEREKAM -> Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+                    val m = tahap == Tahap.MEREKAM
+                    TombolRekam(m, if (m) henti else rekam)
+                    Tulis(if (m) "Ahmad mendengarkan. Ketuk bila selesai." else pesan ?: "Ketuk, lalu baca dengan suara.", 19, Modifier.widthIn(max = 200.dp), tebal = 600)
                 }
                 Tahap.SELESAI -> {
                     Tulis("Alhamdulillah, selesai!", 22, tebal = 600)
@@ -100,7 +113,7 @@ fun LayarBaca(hal: Halaman, tahap: Tahap, pesan: String?, rekam: () -> Unit, hen
 
 @Composable
 private fun TombolRekam(merekam: Boolean, tekan: () -> Unit) = Box(
-    Modifier.size(92.dp).clip(CircleShape).background(if (merekam) W.Merah else W.Matahari)
+    Modifier.size(84.dp).clip(CircleShape).background(if (merekam) W.Merah else W.Matahari)
         .clickable(role = Role.Button, onClick = tekan)
         .semantics { contentDescription = if (merekam) "Selesai merekam" else "Mulai merekam" },
     Alignment.Center,
@@ -139,9 +152,10 @@ fun LayarBeranda(
                     quadraticTo(w * .8f, b - 16.dp.toPx(), w, b - 58.dp.toPx()); lineTo(w, b + 1); lineTo(0f, b + 1); close()
                 }, W.Daun)
             }
-            Column(Modifier.align(Alignment.TopCenter).padding(top = 94.dp).ketukLima("Menu orang tua", buka = orangTua), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.align(Alignment.TopCenter).padding(top = 94.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Tulis("$menit", 58, tebal = 600, baris = 1.0); Tulis("menit lagi", 20)
             }
+            TombolAtur(Modifier.align(Alignment.TopEnd).padding(top = 12.dp, end = 16.dp), tekan = orangTua)
         }
         Column(
             Modifier.fillMaxWidth().weight(1f).background(W.Daun).padding(20.dp, 8.dp, 20.dp, 24.dp),
@@ -187,7 +201,8 @@ fun LayarBeranda(
 @Composable
 fun LayarHabis(ayah: Boolean, ibu: Boolean, mengaji: () -> Unit, telepon: (Boolean) -> Unit, orangTua: () -> Unit) = Layar(W.Malam) {
     var n by remember { mutableIntStateOf(0) }
-    Row(Modifier.fillMaxWidth().padding(top = 24.dp), Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)) {
+    TombolAtur(Modifier.align(Alignment.End), W.Putih, orangTua)
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)) {
         repeat(5) { i -> Canvas(Modifier.size(32.dp)) { bintang(i < n) } }
     }
     Canvas(Modifier.size(190.dp).align(Alignment.CenterHorizontally).ketukLima("Menu orang tua", { n = it }, orangTua)) {
@@ -220,20 +235,32 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.bintang(nyala: Bool
     if (nyala) drawPath(jalur, W.Matahari) else drawPath(jalur, Color(0xFF5F7C96), style = Stroke(2.dp.toPx(), join = StrokeJoin.Round))
 }
 
-/** Latihan bebas: anak boleh membuka lagi halaman yang sudah dicapai. */
+/** Latihan bebas: anak boleh membuka lagi jilid dan halaman yang sudah dicapai. */
 @Composable
-fun LayarMengaji(terbuka: Int, kembali: () -> Unit) {
+fun LayarMengaji(jilid: Int, terbuka: Int, kembali: () -> Unit) {
+    var j by remember { mutableIntStateOf(jilid) }
     var n by remember { mutableIntStateOf(terbuka) }
-    Layar(W.Daun, 16.dp) {
+    val akhir = if (j < jilid) Materi.jilid[j - 1].size else terbuka
+    Layar(W.Daun, 14.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Tulis("Mengaji", 34, tebal = 600, baris = 1.1); Tulis("Ulangi halaman yang kamu suka.", 17)
+                Tulis("Mengaji", 32, tebal = 600, baris = 1.1); Tulis("Ulangi halaman yang kamu suka.", 16)
             }
-            Ahmad(Modifier.width(72.dp), melambai = false)
+            Ahmad(Modifier.width(56.dp), melambai = false)
         }
-        KartuHalaman(Jilid1.halaman[n - 1])
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+            for (x in 1..Materi.jilid.size) {
+                val buka = x <= jilid
+                Box(
+                    Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(16.dp)).background(if (x == j) W.Tua else if (buka) W.Matahari else Color(0xFFA9D8B5))
+                        .clickable(enabled = buka, role = Role.Button) { j = x; n = if (x == jilid) terbuka else 1 }
+                        .semantics { contentDescription = "Jilid $x" + if (buka) "" else ", belum terbuka" }, Alignment.Center,
+                ) { Tulis("$x", 20, tebal = 600, warna = if (x == j) W.Putih else W.Tua) }
+            }
+        }
+        KartuHalaman(Materi.halaman(j, n))
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
-            val ada = n > 1; val lanjut = n < terbuka
+            val ada = n > 1; val lanjut = n < akhir
             Tombol("Sebelumnya", Modifier.weight(1f), if (ada) W.Matahari else Color(0xFFA9D8B5), W.Tua) { if (ada) n-- }
             Tombol("Berikutnya", Modifier.weight(1f), if (lanjut) W.Matahari else Color(0xFFA9D8B5), W.Tua) { if (lanjut) n++ }
         }

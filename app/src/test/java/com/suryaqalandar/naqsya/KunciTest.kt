@@ -54,6 +54,16 @@ class KunciTest {
         assertEquals(sebelum, Naqsya.hari); assertEquals(LocalDate.now().toString(), Naqsya.hari.tanggal)
         assertEquals(2, Naqsya.halaman); assertTrue(Naqsya.modeAnak); assertTrue(Naqsya.periksaPin("4821"))
     }
+    @Test fun enamJilidUrutSampaiTamat() {
+        assertEquals(6, Materi.jilid.size)
+        var h = Materi.halaman(1, 1); val dilalui = mutableListOf(h)
+        repeat(Materi.jilid.sumOf { it.size } - 1) { h = Materi.sesudah(h); dilalui += h }
+        assertEquals(Materi.jilid.flatten(), dilalui); assertEquals("Surat Al-Fatihah", Materi.sesudah(h).judul)
+        Materi.jilid.flatten().forEach { x -> assertTrue("${x.jilid}/${x.nomor}", x.latihan.size >= 4 && x.latihan.none { it.isBlank() }) }
+        val sebelum = mutableSetOf<String>()
+        Materi.jilid[0].forEach { x -> sebelum += x.baru.map { it.first }; assertTrue(sebelum.containsAll(x.latihan)) }
+        assertEquals(28, sebelum.size)
+    }
     @Test fun limaKaliSalahPinHarusMenunggu() {
         Naqsya.simpanPin("4821"); repeat(5) { assertFalse(Naqsya.periksaPin("0000")) }
         assertTrue(Naqsya.tungguPin() > 0); assertFalse("PIN benar pun ditolak selama menunggu", Naqsya.periksaPin("4821"))

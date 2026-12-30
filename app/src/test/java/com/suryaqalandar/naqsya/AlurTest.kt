@@ -14,7 +14,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = NaqsyaApp::class, qualifiers = "w360dp-h1600dp-xhdpi")
 class AlurTest {
     @get:Rule val r = createAndroidComposeRule<MainActivity>()
-    private fun tekan(t: String) { r.onNodeWithText(t).performScrollTo().performClick(); r.waitForIdle() }
+    private fun tekan(t: String) { val n = r.onNodeWithText(t); try { n.performScrollTo() } catch (e: AssertionError) { }; n.performClick(); r.waitForIdle() }
     private fun pin(p: String) = p.forEach { tekan(it.toString()) }
 
     @Test fun pasangLaluMengajiLaluBermainLaluHabis() {
@@ -22,7 +22,7 @@ class AlurTest {
         r.onNodeWithText("Ulangi PIN").assertExists(); pin("1111")
         r.onNodeWithText("PIN tadi tidak sama. Buat lagi dari awal.").assertExists()
         pin("4821"); pin("4821")
-        tekan("Sudah saya tulis"); r.onNodeWithText("Mode coba").assertExists()
+        tekan("Sudah saya tulis"); r.onNodeWithText("Aktifkan penguncian").assertExists(); tekan("Nanti saja"); r.onNodeWithText("HP belum terkunci").assertExists()
         tekan("Kunci untuk anak")
         r.onNodeWithText("Ayo mengaji bersama Ahmad!").assertExists(); assertFalse(Naqsya.bolehMain)
 
@@ -31,7 +31,14 @@ class AlurTest {
         pin("4821"); tekan("Setujui bacaan")
         r.onNodeWithText("menit lagi").assertExists(); assertTrue(Naqsya.bolehMain); assertEquals(2, Naqsya.halaman)
 
+        // Orang tua bisa masuk menu kapan saja, tanpa menunggu waktu habis.
+        r.onNodeWithContentDescription("Menu orang tua").performClick(); pin("4821")
+        r.onNodeWithText("Tutup Naqsya").assertExists(); tekan("Kembali ke layar anak")
+
         r.runOnUiThread { Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)) }
         r.onNodeWithText("Waktunya istirahat").assertExists(); assertFalse(Naqsya.bolehMain)
+
+        r.onNodeWithContentDescription("Menu orang tua").performClick(); pin("4821"); tekan("Tutup Naqsya")
+        assertFalse(Naqsya.modeAnak); assertTrue(r.activity.isFinishing)
     }
 }

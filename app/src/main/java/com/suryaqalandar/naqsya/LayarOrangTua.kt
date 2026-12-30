@@ -85,15 +85,15 @@ fun LayarKode(kode: String, lanjut: () -> Unit) = Layar(W.Kabut) {
 
 @Composable
 fun LayarMenu(
-    menunggu: Boolean, halaman: Int, adaRekaman: Boolean, bolehTambah: Boolean, putar: () -> Unit, setuju: () -> Unit, ulang: () -> Unit,
-    tambah: () -> Unit, atur: () -> Unit, tutup: () -> Unit,
+    menunggu: Boolean, halaman: String, adaRekaman: Boolean, bolehTambah: Boolean, putar: () -> Unit, setuju: () -> Unit, ulang: () -> Unit,
+    tambah: () -> Unit, atur: () -> Unit, tutup: () -> Unit, keluar: () -> Unit,
 ) = Layar(W.Kabut) {
     Tulis("Menu orang tua", 26, tebal = 600, huruf = Inter)
     if (menunggu) {
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Tulis("Bacaan hari ini", 17, tebal = 600, huruf = Inter)
-                Tulis("Jilid 1, halaman $halaman", 15, tebal = 400, huruf = Inter, warna = W.Redup)
+                Tulis(halaman, 15, tebal = 400, huruf = Inter, warna = W.Redup)
             }
             if (adaRekaman) Tombol("Putar", huruf = Inter, tekan = putar)
         }
@@ -103,6 +103,7 @@ fun LayarMenu(
     Spacer(Modifier.weight(1f))
     if (bolehTambah) Tombol("Tambah waktu 15 menit", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, tambah)
     Tombol("Pengaturan", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, atur)
+    Tombol("Tutup Naqsya", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, keluar)
     Tombol("Kembali ke layar anak", Modifier.fillMaxWidth(), huruf = Inter, tekan = tutup)
 }
 
@@ -145,14 +146,15 @@ fun lamaTeks(menit: Int): String = listOfNotNull(
 
 @Composable
 fun LayarPengaturan(
-    a: Pengaturan, semua: List<Mainan>, pengelola: Boolean, ubah: (Pengaturan) -> Unit, gantiPin: () -> Unit,
-    bukaHp: () -> Unit, lepas: () -> Unit, selesai: () -> Unit,
+    a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, bisaLepas: Boolean, pengelola: Boolean, bacaan: Halaman,
+    ubah: (Pengaturan) -> Unit, pindah: (Int, Int) -> Unit, izin: () -> Unit, gantiPin: () -> Unit, lepas: () -> Unit, selesai: () -> Unit,
 ) = Layar(W.Kabut, 26.dp) {
     var yakin by remember { mutableStateOf(false) }
     Tulis("Pengaturan", 28, tebal = 600, huruf = Inter)
-    if (!pengelola) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFE9AE)).padding(16.dp)) {
-        Tulis("Mode coba", 16, tebal = 600, huruf = Inter)
-        Tulis("Naqsya belum menjadi pengelola HP ini, jadi anak masih bisa keluar dari Naqsya dan membuka Play Store.", 15, tebal = 400, huruf = Inter, baris = 1.45)
+    if (!terkunci) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFE9AE)).padding(16.dp), Arrangement.spacedBy(10.dp)) {
+        Tulis("HP belum terkunci", 16, tebal = 600, huruf = Inter)
+        Tulis("Anak masih bisa keluar dari Naqsya. Berikan dua izin dulu supaya ia selalu dikembalikan ke sini.", 15, tebal = 400, huruf = Inter, baris = 1.45)
+        Tombol("Aktifkan penguncian", Modifier.fillMaxWidth(), huruf = Inter, tekan = izin)
     }
     Kotak("Waktu bermain per hari") {
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
@@ -165,6 +167,11 @@ fun LayarPengaturan(
         Saklar("Mengaji dulu", "Sebelum HP bisa dipakai bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }
         Saklar("Peringatan waktu", "10 dan 5 menit sebelum habis", a.ingatkan) { ubah(a.copy(ingatkan = it)) }
     }
+    Kotak("Bacaan anak sekarang") {
+        Tangga("Jilid ${bacaan.jilid}", "jilid", { pindah(bacaan.jilid - 1, 1) }, { pindah(bacaan.jilid + 1, 1) })
+        Tangga("Halaman ${bacaan.nomor}", "halaman", { pindah(bacaan.jilid, bacaan.nomor - 1) }, { pindah(bacaan.jilid, bacaan.nomor + 1) })
+        Tulis(bacaan.judul, 14, Modifier.fillMaxWidth().padding(bottom = 10.dp), W.Redup, 400, Inter, TextAlign.Center)
+    }
     Kotak("Nomor yang bisa ditelepon anak") {
         Nomor("Nomor Ayah", a.telponAyah) { ubah(a.copy(telponAyah = it)) }
         Nomor("Nomor Ibu", a.telponIbu) { ubah(a.copy(telponIbu = it)) }
@@ -175,13 +182,45 @@ fun LayarPengaturan(
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Tombol("Ganti PIN", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, gantiPin)
-        Tombol("Buka HP untuk orang tua", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, bukaHp)
-        if (pengelola) {
-            if (yakin) Tulis("Semua penguncian hilang dan Naqsya bisa dihapus. Memasangnya lagi perlu mereset HP.", 15, tebal = 400, huruf = Inter, baris = 1.45)
+        if (terkunci && !pengelola) Tombol("Izin penguncian", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, izin)
+        if (bisaLepas) {
+            if (yakin) Tulis(if (pengelola) "Semua penguncian hilang dan Naqsya bisa dihapus. Mengunci penuh lagi perlu mereset HP." else "Naqsya tidak lagi menjaga HP ini dan bisa dihapus.", 15, tebal = 400, huruf = Inter, baris = 1.45)
             Tombol(if (yakin) "Ya, lepaskan" else "Lepas Naqsya dari HP ini", Modifier.fillMaxWidth(), if (yakin) W.Merah else W.Putih, if (yakin) W.Putih else W.Merah, Inter) { if (yakin) lepas() else yakin = true }
         }
         Tombol("Kunci untuk anak", Modifier.fillMaxWidth(), huruf = Inter, tekan = selesai)
     }
+}
+
+@Composable
+private fun Tangga(teks: String, apa: String, kurang: () -> Unit, lebih: () -> Unit) =
+    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+        Bulat("−", "Kurangi $apa", kurang); Tulis(teks, 19, tebal = 600, huruf = Inter); Bulat("+", "Tambah $apa", lebih)
+    }
+
+@Composable
+private fun Langkah(nomor: Int, judul: String, ket: String, sudah: Boolean, beri: () -> Unit) = Column(
+    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(10.dp),
+) {
+    Tulis("$nomor. $judul", 17, tebal = 600, huruf = Inter)
+    Tulis(ket, 15, tebal = 400, huruf = Inter, warna = W.Redup, baris = 1.45)
+    if (sudah) Tulis("Sudah diizinkan", 16, warna = W.Hijau, tebal = 600, huruf = Inter)
+    else Tombol("Izinkan", Modifier.fillMaxWidth(), huruf = Inter, tekan = beri)
+}
+
+/** Izin untuk penguncian tanpa mereset HP. */
+@Composable
+fun LayarIzin(lihat: Boolean, atas: Boolean, layar: Boolean, beriLihat: () -> Unit, beriAtas: () -> Unit, beriLayar: () -> Unit, info: () -> Unit, lanjut: () -> Unit) = Layar(W.Kabut, 16.dp) {
+    Tulis("Aktifkan penguncian", 26, tebal = 600, huruf = Inter)
+    Tulis("Supaya anak tidak bisa meninggalkan Naqsya. Pilih Naqsya di daftar, lalu nyalakan izinnya.", 16, tebal = 400, huruf = Inter, baris = 1.45)
+    Langkah(1, "Akses penggunaan", "Untuk mengetahui aplikasi apa yang sedang dibuka anak.", lihat, beriLihat)
+    Langkah(2, "Tampil di atas aplikasi lain", "Untuk mengembalikan anak ke Naqsya saat ia keluar.", atas, beriAtas)
+    Langkah(3, "Mematikan layar (boleh dilewati)", "Untuk mematikan layar saat waktu bermain habis.", layar, beriLayar)
+    if (!(lihat && atas)) Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+        Tulis("Muncul tulisan \"Setelan terbatas\"? Buka Info aplikasi, ketuk titik tiga di kanan atas, pilih Izinkan setelan terbatas, lalu ulangi.", 15, tebal = 400, huruf = Inter, warna = W.Redup, baris = 1.45)
+        Tombol("Buka Info aplikasi", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, info)
+    }
+    Spacer(Modifier.weight(1f))
+    Tombol(if (lihat && atas) "Lanjut" else "Nanti saja", Modifier.fillMaxWidth(), huruf = Inter, tekan = lanjut)
 }
 
 @Composable
@@ -190,12 +229,13 @@ private fun Bulat(t: String, uraian: String, tekan: () -> Unit) = Box(
 ) { Tulis(t, 27, huruf = Inter, baris = 1.0) }
 
 @Composable
-fun LayarTerbuka(kunci: () -> Unit) = Layar(W.Kabut) {
+fun LayarTerbuka(kunci: () -> Unit, atur: () -> Unit) = Layar(W.Kabut) {
     Spacer(Modifier.weight(1f))
     Ahmad(Modifier.width(120.dp).align(Alignment.CenterHorizontally))
-    Tulis("HP sedang terbuka", 26, Modifier.fillMaxWidth(), tebal = 600, huruf = Inter, rata = TextAlign.Center)
+    Tulis("Naqsya sedang ditutup", 26, Modifier.fillMaxWidth(), tebal = 600, huruf = Inter, rata = TextAlign.Center)
     Tulis("Semua aplikasi bisa dipakai. Kunci lagi sebelum HP diberikan kepada anak.", 16, Modifier.fillMaxWidth(), tebal = 400, huruf = Inter, rata = TextAlign.Center, baris = 1.5)
     Spacer(Modifier.weight(1f))
+    Tombol("Pengaturan", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, atur)
     Tombol("Kunci untuk anak", Modifier.fillMaxWidth(), huruf = Inter, tekan = kunci)
 }
 

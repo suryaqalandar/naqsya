@@ -4,7 +4,6 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
-import kotlin.random.Random
 
 const val MENIT = 60_000L
 
@@ -53,38 +52,11 @@ object Sandi {
     private fun ByteArray.hex() = joinToString("") { "%02x".format(it) }
 }
 
-data class Huruf(val teks: String, val nama: String)
-data class Halaman(val nomor: Int, val baru: List<Huruf>, val latihan: List<String>)
-
-/**
- * Jilid 1: huruf berharakat fathah, dua huruf baru tiap halaman, lalu halaman ulangan.
- * Susunan ini buatan sendiri, bukan salinan buku Iqro'. Perlu diperiksa pengajar sebelum dipakai.
- */
-object Jilid1 {
-    private val huruf = listOf(
-        "ا" to "a", "ب" to "ba", "ت" to "ta", "ث" to "tsa", "ج" to "ja", "ح" to "ḥa", "خ" to "kha",
-        "د" to "da", "ذ" to "dza", "ر" to "ra", "ز" to "za", "س" to "sa", "ش" to "sya", "ص" to "ṣa",
-        "ض" to "ḍa", "ط" to "ṭa", "ظ" to "ẓa", "ع" to "'a", "غ" to "gha", "ف" to "fa", "ق" to "qa",
-        "ك" to "ka", "ل" to "la", "م" to "ma", "ن" to "na", "و" to "wa", "ه" to "ha", "ي" to "ya",
-    ).map { Huruf(it.first + "\u064E", it.second) }
-
-    val halaman: List<Halaman> = buildList {
-        huruf.chunked(2).forEachIndexed { i, baru ->
-            val dikenal = huruf.take((i + 1) * 2)
-            val dekat = dikenal.takeLast(6)
-            add(Halaman(size + 1, baru, susun(size + 1, baru + dekat)))
-            if ((i + 1) % 4 == 0 || i == 13) add(Halaman(size + 1, emptyList(), susun(size + 1, dikenal)))
-        }
-    }
-
-    private fun susun(benih: Int, kumpulan: List<Huruf>): List<String> {
-        val r = Random(benih * 7919)
-        val hasil = mutableListOf<String>()
-        while (hasil.size < 12) {
-            val calon = kumpulan[r.nextInt(kumpulan.size)].teks
-            if (hasil.lastOrNull() == calon || (hasil.size >= 3 && hasil[hasil.size - 3] == calon && kumpulan.distinct().size > 2)) continue
-            hasil += calon
-        }
-        return hasil
-    }
+/** Benar bila [paket] yang sedang tampil harus ditutup dan anak dikembalikan ke Naqsya. */
+fun harusDicegat(paket: String?, kita: String, izin: Set<String>, bolehMain: Boolean, telepon: Set<String>): Boolean = when (paket) {
+    null, kita, "android" -> false
+    in telepon -> false
+    Kunci.PLAY -> true
+    in izin -> !bolehMain
+    else -> true
 }

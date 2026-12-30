@@ -2,6 +2,7 @@ package com.suryaqalandar.naqsya
 
 import android.app.Activity
 import android.app.ActivityManager
+import android.app.AppOpsManager
 import android.app.admin.DeviceAdminReceiver
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
@@ -10,6 +11,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Process
+import android.provider.Settings
 import android.os.UserManager
 import android.telecom.TelecomManager
 import android.util.Log
@@ -22,6 +25,26 @@ class Kunci(private val c: Context) {
     private val admin = ComponentName(c, KunciAdmin::class.java)
     private val rumah = ComponentName(c, "${c.packageName}.Rumah")
     private val pintu = ComponentName(c, PintuTerkunciActivity::class.java)
+
+    // Penguncian ringan: tanpa reset HP, memakai izin yang diberikan orang tua di Setelan.
+    val lihatAplikasi: Boolean get() = c.getSystemService(AppOpsManager::class.java).let { a ->
+        @Suppress("DEPRECATION")
+        val m = if (Build.VERSION.SDK_INT >= 29) a.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), c.packageName)
+        else a.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), c.packageName)
+        m == AppOpsManager.MODE_ALLOWED
+    }
+    val tampilDiAtas: Boolean get() = Settings.canDrawOverlays(c)
+    val matikanLayarBoleh: Boolean get() = dpm.isAdminActive(admin)
+    val ringan: Boolean get() = !pengelola && lihatAplikasi && tampilDiAtas
+
+    fun niatMatikanLayar(): Intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
+        .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin)
+        .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Dipakai hanya untuk mematikan layar saat waktu bermain habis.")
+
+    val paketTelepon: Set<String> get() = setOfNotNull(
+        "com.android.server.telecom", "com.android.phone", "com.samsung.android.incallui",
+        c.getSystemService(TelecomManager::class.java)?.defaultDialerPackage,
+    )
 
     val pengelola: Boolean get() = dpm.isDeviceOwnerApp(c.packageName)
 
@@ -53,8 +76,7 @@ class Kunci(private val c: Context) {
         if (!pengelola) return
         val daftar = linkedSetOf(c.packageName)
         if (Naqsya.atur.telponAyah.isNotBlank() || Naqsya.atur.telponIbu.isNotBlank()) {
-            daftar += listOf("com.android.server.telecom", "com.android.phone")
-            c.getSystemService(TelecomManager::class.java)?.defaultDialerPackage?.let { daftar += it }
+            daftar += paketTelepon
         }
         if (Naqsya.bolehMain) daftar += Naqsya.atur.izin - PLAY
         coba("daftar") { dpm.setLockTaskPackages(admin, daftar.toTypedArray()) }
@@ -78,9 +100,12 @@ class Kunci(private val c: Context) {
 
     /** Melepas status pengelola agar Naqsya bisa dihapus tanpa mereset HP. */
     @Suppress("DEPRECATION")
-    fun lepas(a: Activity) { buka(a); coba("lepas") { dpm.clearDeviceOwnerApp(c.packageName) } }
+    fun lepas(a: Activity) {
+        if (pengelola) { buka(a); coba("lepas") { dpm.clearDeviceOwnerApp(c.packageName) } }
+        if (matikanLayarBoleh) coba("admin") { dpm.removeActiveAdmin(admin) }
+    }
 
-    fun matikanLayar() { if (pengelola) coba("layar") { dpm.lockNow() } }
+    fun matikanLayar() { if (pengelola || matikanLayarBoleh) coba("layar") { dpm.lockNow() } }
 
     private fun aktifkan(k: ComponentName, ya: Boolean) = c.packageManager.setComponentEnabledSetting(
         k, if (ya) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,

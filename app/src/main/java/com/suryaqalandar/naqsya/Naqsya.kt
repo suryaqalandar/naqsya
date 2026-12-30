@@ -30,10 +30,18 @@ object Naqsya {
     var modeAnak by mutableStateOf(false); private set
     var atur by mutableStateOf(Pengaturan()); private set
     var hari by mutableStateOf(Hari("")); private set
+    var jilid by mutableStateOf(1); private set
     var halaman by mutableStateOf(1); private set
+    val bacaan get() = Materi.halaman(jilid, halaman)
 
     /** Benar sejak anak membuka aplikasi lain sampai kembali ke Naqsya. */
     @Volatile var sedangMain = false
+    /** Benar selama layar Naqsya sendiri yang tampil. */
+    @Volatile var diDepan = false
+    /** Sampai kapan (elapsedRealtime) penjaga berhenti mencegat, saat orang tua membuka setelan dari Naqsya. */
+    @Volatile var jedaSampai = 0L
+    /** Sampai kapan layar telepon boleh tampil setelah tombol telepon ditekan. */
+    @Volatile var teleponSampai = 0L
 
     val batas get() = atur.batasMenit * MENIT
     val sisa get() = hari.sisa(batas)
@@ -43,7 +51,8 @@ object Naqsya {
         app = c.applicationContext
         siap = p.getBoolean("siap", false)
         modeAnak = p.getBoolean("modeAnak", false)
-        halaman = p.getInt("halaman", 1).coerceIn(1, Jilid1.halaman.size)
+        Materi.muat(app)
+        Materi.halaman(p.getInt("jilid", 1), p.getInt("halaman", 1)).let { jilid = it.jilid; halaman = it.nomor }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
             p.getStringSet("izin", emptySet())!!.toSet(), p.getString("ayah", "")!!, p.getString("ibu", "")!!,
@@ -73,10 +82,13 @@ object Naqsya {
     fun selesaiSiap() { siap = true; p.edit().putBoolean("siap", true).apply() }
 
     fun setujuiBacaan() {
-        val maju = (halaman % Jilid1.halaman.size) + 1
-        halaman = maju
-        p.edit().putInt("halaman", maju).apply()
+        Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
         simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI))
+    }
+
+    fun pindahBacaan(j: Int, n: Int) {
+        Materi.halaman(j, n).let { jilid = it.jilid; halaman = it.nomor }
+        p.edit().putInt("jilid", jilid).putInt("halaman", halaman).apply()
     }
 
     fun ulangBacaan() = simpanHari(hari.copy(bacaan = Bacaan.BELUM))
