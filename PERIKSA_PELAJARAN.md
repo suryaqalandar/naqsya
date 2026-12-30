@@ -1429,119 +1429,119 @@ Ra berharakat fathah atau dhammah dibaca tebal. Ra berharakat kasrah dibaca tipi
 
 ### Sebelum makan
 
-Baca bismillah, lalu doa ini. Sumber: NU Online, dari al-Adzkar Imam an-Nawawi
+Baca bismillah, lalu doa ini. Sumber: al-Adzkar Imam an-Nawawi
 
 - اللّٰهُمَّ بَارِكْ لَنَا فِيْمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ  
   Ya Allah, berkahilah rezeki yang Engkau berikan kepada kami, dan jagalah kami dari siksa neraka.
 
 ### Sesudah makan
 
-Bersyukur setelah kenyang. Sumber: NU Online, dari Maslakul Akhyar Sayid Utsman bin Yahya
+Bersyukur setelah kenyang. Sumber: Maslakul Akhyar Sayid Utsman bin Yahya
 
 - الْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ  
   Segala puji bagi Allah yang memberi kami makan dan minum, dan menjadikan kami termasuk orang muslim.
 
 ### Sebelum tidur
 
-Berwudhu dulu, lalu berbaring. Sumber: NU Online Jatim
+Berwudhu dulu, lalu berbaring. Sumber: Bacaan masyhur
 
 - بِاسْمِكَ اللّٰهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوْتُ  
   Dengan nama-Mu, ya Allah, aku hidup, dan dengan nama-Mu aku mati.
 
 ### Bangun tidur
 
-Begitu mata terbuka. Sumber: NU Online, dari HR al-Bukhari
+Begitu mata terbuka. Sumber: HR al-Bukhari
 
 - الْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ  
   Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami. Kepada-Nya kami dibangkitkan.
 
 ### Masuk kamar mandi
 
-Dibaca di luar, masuk dengan kaki kiri. Sumber: NU Online, dari HR al-Bukhari dan Muslim
+Dibaca di luar, masuk dengan kaki kiri. Sumber: HR al-Bukhari dan Muslim
 
 - بِسْمِ اللّٰهِ، اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ  
   Dengan nama Allah. Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.
 
 ### Keluar kamar mandi
 
-Keluar dengan kaki kanan. Sumber: NU Online, dari HR at-Tirmidzi dan Ibnu Majah
+Keluar dengan kaki kanan. Sumber: HR at-Tirmidzi dan Ibnu Majah
 
 - غُفْرَانَكَ، الْحَمْدُ لِلّٰهِ الَّذِيْ أَذْهَبَ عَنِّي الْأَذَى وَعَافَانِيْ  
   Aku memohon ampunan-Mu. Segala puji bagi Allah yang menghilangkan kotoran dariku dan menyehatkanku.
 
 ### Masuk rumah
 
-Lalu ucapkan salam. Sumber: NU Online, dari al-Adzkar Imam an-Nawawi
+Lalu ucapkan salam. Sumber: al-Adzkar Imam an-Nawawi
 
 - اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللّٰهِ وَلَجْنَا وَبِسْمِ اللّٰهِ خَرَجْنَا وَعَلَى اللّٰهِ رَبِّنَا تَوَكَّلْنَا  
   Ya Allah, aku meminta kepada-Mu tempat masuk yang baik dan tempat keluar yang baik. Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah, Tuhan kami, kami berserah diri.
 
 ### Keluar rumah
 
-Sebelum sekolah atau bermain. Sumber: NU Online
+Sebelum sekolah atau bermain. Sumber: Bacaan masyhur
 
 - بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ  
   Dengan nama Allah, aku berserah diri kepada Allah. Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah.
 
 ### Masuk masjid
 
-Masuk dengan kaki kanan. Sumber: NU Online, dari HR Muslim
+Masuk dengan kaki kanan. Sumber: HR Muslim
 
 - اللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ  
   Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.
 
 ### Keluar masjid
 
-Keluar dengan kaki kiri. Sumber: NU Online, dari HR Muslim
+Keluar dengan kaki kiri. Sumber: HR Muslim
 
 - اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ  
   Ya Allah, aku meminta kepada-Mu sebagian karunia-Mu.
 
 ### Sebelum belajar
 
-Meminta paham dan hafal. Sumber: NU Online, ijazah KH Ma'shum Lasem dan KH Abdullah Faqih Langitan
+Meminta paham dan hafal. Sumber: Ijazah KH Ma'shum Lasem dan KH Abdullah Faqih Langitan
 
 - اللّٰهُمَّ ارْزُقْنَا فَهْمَ النَّبِيِّيْنَ وَحِفْظَ الْمُرْسَلِيْنَ، وَإِلْهَامَ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ  
   Ya Allah, berilah kami pemahaman seperti para nabi, hafalan seperti para rasul, dan ilham seperti para malaikat yang dekat dengan-Mu, dengan rahmat-Mu, wahai Yang Maha Penyayang.
 
 ### Untuk Ayah dan Ibu
 
-Dibaca setiap selesai shalat. Sumber: NU Online
+Dibaca setiap selesai shalat. Sumber: Bacaan masyhur
 
 - رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا  
   Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka mendidikku waktu kecil.
 
 ### Doa sapu jagat
 
-Kebaikan dunia dan akhirat. Sumber: NU Online, dari QS Al-Baqarah (2): 201
+Kebaikan dunia dan akhirat. Sumber: QS Al-Baqarah (2): 201
 
 - رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ  
   Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan jagalah kami dari siksa neraka.
 
 ### Naik kendaraan
 
-Baca bismillah, lalu doa ini. Sumber: NU Online, dari QS Az-Zukhruf (43): 13-14
+Baca bismillah, lalu doa ini. Sumber: QS Az-Zukhruf (43): 13-14
 
 - سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهٗ مُقْرِنِيْنَ ﴿١٣﴾ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُوْنَ ﴿١٤﴾  
   Mahasuci Allah yang menundukkan kendaraan ini untuk kami, padahal kami tidak mampu menguasainya. Dan sungguh, kepada Tuhan kami, kami akan kembali.
 
 ### Memakai baju
 
-Mulai dari tangan kanan. Sumber: NU Online, dari al-Adzkar Imam an-Nawawi
+Mulai dari tangan kanan. Sumber: al-Adzkar Imam an-Nawawi
 
 - اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ خَيْرِهٖ وَخَيْرِ مَا هُوَ لَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّهٖ وَشَرِّ مَا هُوَ لَهُ  
   Ya Allah, aku meminta kepada-Mu kebaikan baju ini dan kebaikan kegunaannya. Aku berlindung kepada-Mu dari keburukan baju ini dan keburukan kegunaannya.
 
 ### Bercermin
 
-Meminta akhlak yang baik. Sumber: NU Online, dari Maslakul Akhyar Sayid Utsman bin Yahya
+Meminta akhlak yang baik. Sumber: Maslakul Akhyar Sayid Utsman bin Yahya
 
 - اللّٰهُمَّ كَمَا حَسَّنْتَ خَلْقِيْ فَحَسِّنْ خُلُقِيْ  
   Ya Allah, sebagaimana Engkau membaguskan rupaku, baguskanlah akhlakku.
 
 ### Bersin
 
-Saling mendoakan. Sumber: NU Online, dari HR al-Bukhari
+Saling mendoakan. Sumber: HR al-Bukhari
 
 - Yang bersin. الْحَمْدُ لِلّٰهِ  
   Segala puji bagi Allah.
@@ -1552,42 +1552,42 @@ Saling mendoakan. Sumber: NU Online, dari HR al-Bukhari
 
 ### Turun hujan
 
-Hujan adalah rahmat. Sumber: NU Online, dari HR al-Bukhari
+Hujan adalah rahmat. Sumber: HR al-Bukhari
 
 - اللّٰهُمَّ صَيِّبًا نَافِعًا  
   Ya Allah, turunkanlah hujan yang bermanfaat.
 
 ### Menjenguk orang sakit
 
-Mendoakan kesembuhan. Sumber: NU Online, dari HR at-Tirmidzi
+Mendoakan kesembuhan. Sumber: HR at-Tirmidzi
 
 - اللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ وَاشْفِ أَنْتَ الشَّافِيْ، لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا  
   Ya Allah, Tuhan manusia, hilangkanlah penyakit ini dan sembuhkanlah. Engkaulah Yang Maha Menyembuhkan. Tidak ada kesembuhan kecuali dari-Mu, kesembuhan yang tidak menyisakan sakit.
 
 ### Sesudah adzan
 
-Dibaca setelah bershalawat. Sumber: NU Online
+Dibaca setelah bershalawat. Sumber: Bacaan masyhur
 
 - اللّٰهُمَّ رَبَّ هَٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ سَيِّدَنَا مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالدَّرَجَةَ الرَّفِيْعَةَ، وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدْتَهٗ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ  
   Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan, berilah junjungan kami Nabi Muhammad wasilah, keutamaan, dan derajat yang tinggi, dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji.
 
 ### Berbuka puasa
 
-Dibaca sesudah berbuka. Sumber: NU Online, dari HR Abu Dawud
+Dibaca sesudah berbuka. Sumber: HR Abu Dawud
 
 - اللّٰهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ  
   Ya Allah, untuk-Mu aku berpuasa, dan dengan rezeki-Mu aku berbuka.
 
 ### Pagi dan sore
 
-Meminta perlindungan, dibaca 3 kali. Sumber: NU Online, dari HR Abu Dawud dan at-Tirmidzi
+Meminta perlindungan, dibaca 3 kali. Sumber: HR Abu Dawud dan at-Tirmidzi
 
 - بِسْمِ اللّٰهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهٖ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ  
   Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang membahayakan. Dialah Yang Maha Mendengar, Maha Mengetahui.
 
 ### Penutup majelis
 
-Selesai belajar atau berkumpul. Sumber: NU Online, dari HR at-Tirmidzi
+Selesai belajar atau berkumpul. Sumber: HR at-Tirmidzi
 
 - سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ  
   Mahasuci Engkau, ya Allah, dan segala puji bagi-Mu. Aku bersaksi tidak ada tuhan selain Engkau. Aku memohon ampun dan bertobat kepada-Mu.
@@ -1884,7 +1884,7 @@ Dibaca 3 kali. Sumber: HR Abu Dawud
 
 ### Duduk di antara dua sujud
 
-Duduk iftirasy. Sumber: Bersumber dari HR at-Tirmidzi; bacaan lengkap dari NU Online
+Duduk iftirasy. Sumber: Bersumber dari HR at-Tirmidzi; bacaan lengkap yang masyhur
 
 - رَبِّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاجْبُرْنِيْ وَارْفَعْنِيْ، وَارْزُقْنِيْ وَاهْدِنِيْ وَعَافِنِيْ وَاعْفُ عَنِّيْ  
   Ya Tuhanku, ampunilah aku, sayangilah aku, cukupkanlah kekuranganku, angkatlah derajatku, berilah aku rezeki, tunjukilah aku, sehatkanlah aku, dan maafkanlah aku.
@@ -1898,14 +1898,14 @@ Rakaat kedua. Sumber: HR Muslim dari Ibnu Abbas
 
 ### Tasyahud akhir
 
-Rakaat terakhir. Sumber: HR Muslim dari Ibnu Abbas; shalawat Ibrahimiyah dari NU Online
+Rakaat terakhir. Sumber: HR Muslim dari Ibnu Abbas; shalawat Ibrahimiyah yang masyhur
 
 - التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ، اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلَى آلِ سَيِّدِنَا إِبْرَاهِيْمَ، وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلَى آلِ سَيِّدِنَا إِبْرَاهِيْمَ، فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ  
   Segala penghormatan yang diberkahi, segala shalawat yang baik, adalah milik Allah. Semoga keselamatan, rahmat Allah, dan berkah-Nya tercurah kepadamu, wahai Nabi. Semoga keselamatan tercurah kepada kami dan hamba-hamba Allah yang saleh. Aku bersaksi tidak ada tuhan selain Allah, dan aku bersaksi Nabi Muhammad utusan Allah. Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad dan keluarganya, sebagaimana Engkau merahmati junjungan kami Nabi Ibrahim dan keluarganya. Limpahkanlah berkah kepada junjungan kami Nabi Muhammad dan keluarganya, sebagaimana Engkau memberkahi junjungan kami Nabi Ibrahim dan keluarganya. Di seluruh alam, sungguh Engkau Maha Terpuji lagi Mahamulia.
 
 ### Doa qunut
 
-I'tidal rakaat kedua shalat Subuh. Sumber: HR Abu Dawud dan at-Tirmidzi; bacaan lengkap dari NU Online
+I'tidal rakaat kedua shalat Subuh. Sumber: HR Abu Dawud dan at-Tirmidzi; bacaan lengkap yang masyhur
 
 - اللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ وَبَارِكْ لِيْ فِيْمَا أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ فَإِنَّكَ تَقْضِيْ وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهٗ لَا يَذِلُّ مَنْ وَالَيْتَ وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللّٰهُ عَلَى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهٖ وَصَحْبِهٖ وَبَارَكَ وَسَلَّمَ  
   Ya Allah, tunjukilah aku bersama orang yang Engkau tunjuki, sehatkanlah aku bersama orang yang Engkau sehatkan, lindungilah aku bersama orang yang Engkau lindungi, berkahilah apa yang Engkau berikan kepadaku, jagalah aku dari buruknya ketetapan-Mu. Engkaulah yang menetapkan, dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau tolong, dan tidak akan mulia orang yang Engkau musuhi. Mahaberkah Engkau, ya Tuhan kami, dan Mahatinggi. Segala puji bagi-Mu atas apa yang Engkau tetapkan. Aku memohon ampun dan bertobat kepada-Mu. Semoga Allah melimpahkan rahmat, berkah, dan keselamatan kepada junjungan kami Nabi Muhammad, Nabi yang ummi, keluarga, dan sahabatnya.
@@ -1966,7 +1966,7 @@ Arti la ilaha illallah: tidak ada yang berhak disembah kecuali Allah.
 
 ### Imam aqidah kita
 
-Ahlussunnah wal Jama'ah An-Nahdliyah. Sumber: NU Online
+Ahlussunnah wal Jama'ah An-Nahdliyah. Sumber: Rumusan masyhur
 
 Dalam aqidah, warga NU mengikuti dua imam ini.
 
@@ -1977,7 +1977,7 @@ Dalam aqidah, warga NU mengikuti dua imam ini.
 
 ### Empat madzhab fiqih
 
-Kita bermadzhab Syafi'i. Sumber: NU Online
+Kita bermadzhab Syafi'i. Sumber: Rumusan masyhur
 
 Dalam fiqih, warga NU mengikuti salah satu dari empat madzhab.
 
@@ -1992,7 +1992,7 @@ Dalam fiqih, warga NU mengikuti salah satu dari empat madzhab.
 
 ### Imam tasawuf
 
-Belajar membersihkan hati. Sumber: NU Online
+Belajar membersihkan hati. Sumber: Rumusan masyhur
 
 Dalam tasawuf, warga NU mengikuti dua imam ini.
 
@@ -2003,7 +2003,7 @@ Dalam tasawuf, warga NU mengikuti dua imam ini.
 
 ### Sikap Aswaja
 
-Empat. Sumber: NU Online
+Empat. Sumber: Rumusan masyhur
 
 - 1. التَّوَسُّطُ  
   Tengah-tengah, tidak berlebihan

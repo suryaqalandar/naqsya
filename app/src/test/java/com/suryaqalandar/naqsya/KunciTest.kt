@@ -91,9 +91,6 @@ class KunciTest {
         Naqsya.simpanAtur(Naqsya.atur.copy(matikanLayar = true, tolakIklan = false)); Naqsya.muat(app)
         assertTrue(Naqsya.atur.matikanLayar); assertFalse(Naqsya.atur.tolakIklan)
     }
-    @Test fun sumberTidakDitampilkanTetapiTercatat() {
-        assertTrue(Materi.pelajaran.drop(1).flatMap { it.isi }.none { b -> "NU Online" in b.judul + b.sub + b.isi || b.baris.any { "NU Online" in it.arti + it.label } })
-    }
     @Test fun lanjutkanMengingatPelajaranTerakhir() {
         assertNull(Naqsya.pelajaranAkhir); Naqsya.ingatButir("doa", 4); Naqsya.muat(app); assertEquals("doa", Naqsya.pelajaranAkhir)
         Naqsya.pindahBacaan(2, 3); assertEquals("jilid", Naqsya.pelajaranAkhir)
