@@ -105,7 +105,7 @@ fun lamaTeks(menit: Int): String = listOfNotNull(
 @Composable
 fun LayarPengaturan(
     a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, admin: Boolean, bolehTambah: Boolean,
-    ubah: (Pengaturan) -> Unit, iklan: Boolean, ubahIklan: (Boolean) -> Unit, sisa: Long, ubahSisa: (Int) -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, kunciCopot: (Boolean) -> Unit, ubahLayarMati: (Boolean) -> Unit, selesai: () -> Unit,
+    ubah: (Pengaturan) -> Unit, iklan: Boolean, ubahIklan: (Boolean) -> Unit, sisa: Long, ubahSisa: (Int) -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, kunciCopot: (Boolean) -> Unit, ubahLayarMati: (Boolean) -> Unit, pembaruan: @Composable () -> Unit = {}, selesai: () -> Unit,
 ) = Layar(W.Kabut, 26.dp) {
     Tulis("Pengaturan", 26, tebal = 600, huruf = Inter)
     if (terkunci) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -156,6 +156,7 @@ fun LayarPengaturan(
         Tombol("Ganti PIN", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, gantiPin)
         if (!terkunci) Tombol("Kunci untuk anak", Modifier.fillMaxWidth(), huruf = Inter, tekan = selesai)
     }
+    pembaruan()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Tombol("Copot Naqsya dari HP ini", Modifier.fillMaxWidth(), Color.Transparent, W.Merah, Inter, copot)
         Tulis("PIN diminta sekali lagi. PIN dan catatan belajar di Naqsya ikut terhapus; aplikasi lain tidak berubah.", 14, Modifier.fillMaxWidth(), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
@@ -183,6 +184,33 @@ fun LayarIzin(dicoba: Boolean, beri: () -> Unit, info: () -> Unit, lanjut: () ->
     Spacer(Modifier.weight(1f))
     Tombol("Beri izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = beri)
     Tombol("Nanti saja", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, lanjut)
+}
+
+/** Versi terpasang dan satu tombol yang mengikuti keadaannya: cek, unduh, lalu pasang. */
+@Composable
+fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, unduh: (Rilis) -> Unit, pasang: () -> Unit) = Kotak("Pembaruan") {
+    Column(Modifier.padding(vertical = 10.dp), Arrangement.spacedBy(10.dp)) {
+        Tulis("Versi $versi", 16, huruf = Inter)
+        val ket = when (s) {
+            StatusPembaruan.Diam -> "Internet hanya dipakai saat tombol ini ditekan."
+            StatusPembaruan.Memeriksa -> "Memeriksa…"
+            StatusPembaruan.Terbaru -> "Ini sudah versi terbaru."
+            is StatusPembaruan.Ada -> "Ada versi ${s.rilis.versi}." + s.rilis.catatan.let { if (it.isEmpty()) "" else "\n$it" }
+            is StatusPembaruan.Mengunduh -> "Mengunduh versi ${s.versi}: ${s.persen}%"
+            is StatusPembaruan.Siap -> "Versi ${s.versi} siap dipasang. PIN dan catatan belajar tetap ada."
+            is StatusPembaruan.Gagal -> s.pesan
+        }
+        Tulis(ket, 14, warna = if (s is StatusPembaruan.Gagal) W.Merah else W.Redup, tebal = 400, huruf = Inter, baris = 1.4, maks = 8)
+        if (s is StatusPembaruan.Mengunduh) Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(W.BiruMuda)) {
+            Box(Modifier.fillMaxWidth(s.persen / 100f).fillMaxHeight().background(W.Hijau))
+        }
+        when (s) {
+            is StatusPembaruan.Ada -> Tombol("Unduh" + if (s.rilis.ukuran > 0) " (${(s.rilis.ukuran + 999_999) / 1_000_000} MB)" else "", Modifier.fillMaxWidth(), huruf = Inter) { unduh(s.rilis) }
+            is StatusPembaruan.Siap -> Tombol("Pasang", Modifier.fillMaxWidth(), huruf = Inter, tekan = pasang)
+            StatusPembaruan.Memeriksa, is StatusPembaruan.Mengunduh -> Unit
+            else -> Tombol("Cek pembaruan", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, cek)
+        }
+    }
 }
 
 @Composable

@@ -182,6 +182,7 @@ class MainActivity : ComponentActivity() {
                 Naqsya.sisa, Naqsya::ubahWaktuHariIni, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false; Naqsya.simpanAtur(a.copy(matikanLayar = false)) } },
                 { if (it && !layar) { layarMatiNanti = true; setelan(kunci.niatMatikanLayar()) } else Naqsya.simpanAtur(a.copy(matikanLayar = it)) },
+                { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, null, dasar, orangTua, mintaKeluar)
             Tujuan.PINTU -> LayarPintu(mintaKeluar) { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
@@ -251,6 +252,9 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    /** Android bertanya sekali apakah Naqsya boleh memasang aplikasi, lalu bertanya lagi untuk pembaruannya. */
+    private fun pasangPembaruan() = setelan(if (Pembaruan.bolehMemasang(this)) Pembaruan.niatPasang(this) else Pembaruan.niatIzin(this))
 
     private fun setelan(i: Intent) {
         Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 2 * MENIT

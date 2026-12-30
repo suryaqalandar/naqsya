@@ -4,7 +4,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.17.0
+## Isi versi 0.18.0
 
 - Menu belajar: Jilid 1-6 (196 halaman), Juz 'Amma dan Al-Fatihah, surat pilihan, tajwid (20), doa harian (34), dzikir dan shalawat (10), wudhu dan shalat (14), aqidah Ahlussunnah wal Jama'ah An-Nahdliyah (26), hadits pendek (20), Asmaul Husna
 - Kartu Lanjutkan ke bacaan terakhir, dan bintang mengaji untuk tiap hari dalam sepekan
@@ -14,7 +14,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 - Batas waktu bermain setiap hari (awal: 1 jam), peringatan 10 dan 5 menit. Sisa waktu hari ini bisa ditambah atau dikurangi 15 menit tanpa mengubah jatah tetapnya
 - Tombol Home tidak membawa keluar. Orang tua keluar lewat tombol **Keluar** (atau pemberitahuan Naqsya) lalu PIN; salah PIN berapa kali pun tidak mengunci
 
-PIN, pengaturan, dan catatan belajar hanya disimpan di HP, dan hilang bila Naqsya dicopot. Aplikasi tidak meminta izin internet, mikrofon, atau telepon. Satu-satunya yang keluar dari HP adalah nama situs yang dibuka aplikasi anak, yang ditanyakan ke AdGuard DNS bila *Tolak iklan* menyala.
+PIN, pengaturan, dan catatan belajar hanya disimpan di HP, dan hilang bila Naqsya dicopot. Aplikasi tidak meminta izin mikrofon atau telepon. Internet dipakai Naqsya hanya saat orang tua menekan **Cek pembaruan**. Selain itu, nama situs yang dibuka aplikasi anak ditanyakan ke AdGuard DNS bila *Tolak iklan* menyala.
 
 Status: **versi uji**, belum rilis umum. Lihat [Sebelum rilis umum](#sebelum-rilis-umum).
 
@@ -27,6 +27,10 @@ Status: **versi uji**, belum rilis umum. Lihat [Sebelum rilis umum](#sebelum-ril
 5. Setujui pertanyaan Android: admin perangkat (supaya copot harus dengan PIN), sambungan VPN (penolak iklan), dan layar utama.
 
 Kode pemulihan hanya diminta bila HP tidak punya kunci layar. Bila punya, lupa PIN dibuka dengan kunci layar HP, jadi kunci layar itu jangan diketahui anak.
+
+## Memperbarui
+
+Gerigi, PIN, **Cek pembaruan**, **Unduh**, lalu **Pasang**. PIN dan catatan belajar tetap ada. Sumbernya repo umum `suryaqalandar/naqsya-rilis`, yang hanya berisi `versi.json` (`versi`, `catatan`, `berkas`, `ukuran`) dan APK-nya; kode program tetap di repo ini. Berkas yang bukan Naqsya, tidak lebih baru, atau berbeda tanda tangan ditolak.
 
 ## Mencopot
 
@@ -63,6 +67,7 @@ Logo "Nun Qalam" (`alat/logo.svg`): huruf nun dari kata *naqsy*, dengan titik be
 | `Kunci.kt` | Penguncian HP |
 | `PenjagaWaktu.kt` | Penghitung waktu dan penjaga di latar |
 | `SaringIklan.kt` | Penolak iklan |
+| `Pembaruan.kt` | Memeriksa, mengunduh, dan memasang versi baru |
 | `MainActivity.kt` | Perpindahan layar dan permintaan izin |
 | `LayarAnak.kt`, `LayarOrangTua.kt`, `Gaya.kt` | Tampilan |
 

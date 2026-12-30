@@ -145,9 +145,10 @@ class PenjagaWaktu : Service() {
     }
 }
 
-/** Setelah HP dinyalakan ulang, penjaga langsung bekerja lagi. */
+/** Setelah HP dinyalakan ulang atau Naqsya diperbarui, penjaga langsung bekerja lagi. */
 class SaatMenyala : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
-        if (i.action == Intent.ACTION_BOOT_COMPLETED && Naqsya.modeAnak) PenjagaWaktu.jalankan(c)
+        if (i.action == Intent.ACTION_MY_PACKAGE_REPLACED) Pembaruan.bersihkan(c)
+        if (i.action in listOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED) && Naqsya.modeAnak) PenjagaWaktu.jalankan(c)
     }
 }

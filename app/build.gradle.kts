@@ -11,8 +11,8 @@ android {
         applicationId = "com.suryaqalandar.naqsya"
         minSdk = 28
         targetSdk = 35
-        versionCode = 24
-        versionName = "0.17.0"
+        versionCode = 25
+        versionName = "0.18.0"
     }
     // Kunci tanda tangan UJI yang tetap, supaya APK baru bisa dipasang di atas yang lama. Bila berganti,
     // Naqsya lama harus dicopot dulu. Rilis umum wajib memakai kunci lain yang disimpan di luar repo.
