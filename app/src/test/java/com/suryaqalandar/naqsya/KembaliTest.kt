@@ -50,7 +50,7 @@ class KembaliTest {
     }
     /** HP yang menahan Naqsya tampil dari latar belakang ketahuan sendiri, tanpa daftar merek. */
     @Test fun hpYangMenahanKetahuan() {
-        val p = penjaga(); Naqsya.izinDitanya = true; lewat(50); umumkan("homekey"); lewat(Tirai.PALING_LAMA + 100); assertTrue(Naqsya.tertahan); assertFalse(Naqsya.izinDitanya)
+        val p = penjaga(); Naqsya.dilewati = setOf("TERTAHAN", "BATERAI"); lewat(50); umumkan("homekey"); lewat(Tirai.PALING_LAMA + 100); assertTrue(Naqsya.tertahan); assertEquals(setOf("BATERAI"), Naqsya.dilewati)
         p.tirai.segar(); p.tirai.tutup(); ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { assertFalse("sudah bisa kembali", Naqsya.tertahan) }
     }
     @Test fun izinDicabutDitampilkanApaAdanya() {

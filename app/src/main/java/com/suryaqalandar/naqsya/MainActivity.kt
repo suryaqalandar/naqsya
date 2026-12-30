@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, SIAP, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -35,7 +35,11 @@ class MainActivity : ComponentActivity() {
     private var semua by mutableStateOf<List<Mainan>>(emptyList())
     private var lihat by mutableStateOf(false)
     private var layar by mutableStateOf(false)
-    private var syarat by mutableStateOf<List<Syarat>>(emptyList())
+    /** Langkah pemasangan yang masih perlu, ditetapkan saat panduan dibuka supaya nomornya tidak berubah-ubah. */
+    private var panduan by mutableStateOf<List<Langkah>>(emptyList())
+    private var posisi by mutableIntStateOf(0)
+    /** Setelan langkah ini sudah pernah dibuka. */
+    private var dicoba by mutableStateOf(false)
     /** Android sudah mengizinkan Naqsya memasang penolak iklan. */
     private var iklan by mutableStateOf(false)
     private var kode by mutableStateOf("")
@@ -54,18 +58,11 @@ class MainActivity : ComponentActivity() {
         Naqsya.jedaSampai = 0
         if (it.resultCode == RESULT_OK) { PenjagaWaktu.hidup?.tundaMatikan(0); tujuan = Tujuan.PIN_BARU }
     }
-    private val izinAdmin = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        layar = kunci.matikanLayarBoleh
-        if (!layar) kabar("Naqsya masih bisa dicopot tanpa PIN. Bisa diubah di Pengaturan.")
-        kunciUntukAnak()
-    }
-    private var kunciSesudahIklan = false
+    private val izinAdmin = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { Naqsya.jedaSampai = 0; layar = kunci.matikanLayarBoleh }
     private val izinIklan = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        Naqsya.jedaSampai = 0
-        iklan = SaringIklan.siap(this)
-        Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = iklan))
-        if (!iklan) kabar("Iklan belum ditolak. Bisa dinyalakan lagi di Pengaturan.")
-        if (kunciSesudahIklan) { kunciSesudahIklan = false; periksaIzinLaluKunci() }
+        Naqsya.jedaSampai = 0; iklan = SaringIklan.siap(this)
+        if (iklan) Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = true))
+        else if (tujuan != Tujuan.IZIN) { Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = false)); kabar("Iklan belum ditolak. Bisa dinyalakan lagi di Pengaturan.") }
     }
 
     override fun onCreate(b: Bundle?) {
@@ -115,7 +112,7 @@ class MainActivity : ComponentActivity() {
         if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime() && tujuan != Tujuan.IZIN) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
         PenjagaWaktu.hidup?.tirai?.let { if (it.tampil) Naqsya.tertahan = false; it.buka(150) }
-        syarat = syaratKini(); lihat = kunci.terkunci; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
+        lihat = kunci.terkunci; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
         tungguIzin?.cancel(); tungguIzin = null
         Naqsya.segarkanHari()
         muatAplikasi()
@@ -125,6 +122,7 @@ class MainActivity : ComponentActivity() {
             if (kunci.terkunci) { PenjagaWaktu.jalankan(this); kunci.sembunyiDariTerakhir(true) }
             else { lepas(); kabar("Belum terkunci. Tekan Kunci untuk anak, lalu lengkapi izinnya.") }
         }
+        if (tujuan == Tujuan.IZIN) majuPanduan()
         if (kunciNanti) { kunciNanti = false; kunciUntukAnak() }
     }
 
@@ -139,6 +137,7 @@ class MainActivity : ComponentActivity() {
         tujuan = when (tujuan) {
             Tujuan.PULIH -> Tujuan.PIN
             Tujuan.IZIN -> if (laluKunci) Tujuan.DASAR else Tujuan.ATUR
+            Tujuan.SIAP -> Tujuan.ATUR
             Tujuan.COPOT -> Tujuan.ATUR
             Tujuan.KODE -> Tujuan.KODE
             Tujuan.PIN_BARU -> if (Naqsya.siap) Tujuan.ATUR else Tujuan.DASAR
@@ -190,14 +189,16 @@ class MainActivity : ComponentActivity() {
             }
             Tujuan.PIN_BARU -> PinBaru()
             Tujuan.KODE -> LayarKode(kode, ::sesudahPin)
-            Tujuan.IZIN -> LayarIzin(syarat, laluKunci, ::bukaSyarat, { setelan(infoAplikasi) }, ::mundur) {
-                if (kunci.terkunci) { Naqsya.izinDitanya = true; if (laluKunci) mulaiKunci() else tujuan = Tujuan.ATUR }
+            Tujuan.IZIN -> panduan.getOrNull(posisi)?.let { l -> LayarPanduan(posisi + 1, panduan.size, l, dicoba, { bukaLangkah(l) }, { setelan(infoAplikasi) }) { if (l.wajib && nyala(l) == false) mundur() else lewati(l) } }
+            Tujuan.SIAP -> LayarSiap {
+                if (Build.VERSION.SDK_INT >= 33) izin.launch(Manifest.permission.POST_NOTIFICATIONS)
+                tujuan = Tujuan.ATUR
             }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, layar,
                 { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) },
-                iklan, { if (it && !iklan) mintaIklan(false) else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
-                { laluKunci = false; tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
+                iklan, { if (it && !iklan) mintaIklan() else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
+                { mulaiPanduan(false) }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
                 { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
@@ -246,9 +247,7 @@ class MainActivity : ComponentActivity() {
     private fun sesudahPin() {
         PenjagaWaktu.hidup?.tundaMatikan(0)
         if (!kunci.hpBerkunci && !Naqsya.adaPemulihan) { kode = Naqsya.buatPemulihan(); tujuan = Tujuan.KODE; return }
-        if (!Naqsya.siap && Build.VERSION.SDK_INT >= 33) izin.launch(Manifest.permission.POST_NOTIFICATIONS)
-        laluKunci = false
-        tujuan = if (Naqsya.siap || kunci.terkunci) Tujuan.ATUR else Tujuan.IZIN
+        if (Naqsya.siap) tujuan = Tujuan.ATUR else mulaiPanduan(false)
     }
 
     private fun lupaPin() {
@@ -260,15 +259,59 @@ class MainActivity : ComponentActivity() {
 
     private val infoAplikasi get() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
 
+    /** Null: HP tidak memberi tahu, atau tidak punya izin ini. */
+    private fun nyala(l: Langkah): Boolean? = when (l) {
+        Langkah.PENGGUNAAN -> kunci.lihatAplikasi; Langkah.DI_ATAS -> kunci.tampilDiAtas; Langkah.MUNCUL -> kunci.munculDariBelakang; Langkah.TERTAHAN -> null
+        Langkah.BATERAI -> kunci.bebasBaterai; Langkah.MULAI -> kunci.mulaiOtomatis; Langkah.COPOT -> kunci.matikanLayarBoleh; Langkah.IKLAN -> SaringIklan.siap(this)
+    }
+
+    /** Yang belum menyala dan belum dilewati. Sama di semua HP; langkah tambahan hanya muncul di HP yang memang memilikinya. */
+    private fun langkahKurang() = Langkah.entries.filter { l ->
+        val ada = when (l) { Langkah.MUNCUL, Langkah.MULAI -> kunci.punyaIzinTambahan; Langkah.TERTAHAN -> Naqsya.tertahan && !kunci.punyaIzinTambahan; Langkah.IKLAN -> Naqsya.atur.tolakIklan; else -> true }
+        val n = nyala(l); ada && n != true && (l.wajib && n == false || l.name !in Naqsya.dilewati)
+    }
+
+    /** Dari pemasangan, dari Pengaturan, atau karena orang tua hendak mengunci. */
+    private fun mulaiPanduan(kunciSesudahnya: Boolean) {
+        laluKunci = kunciSesudahnya; panduan = langkahKurang(); posisi = 0; dicoba = false; tujuan = Tujuan.IZIN; majuPanduan()
+    }
+
+    /** Dipanggil setiap Naqsya tampil lagi: langkah yang sudah menyala dilewati sendiri. */
+    private fun majuPanduan() {
+        while (posisi < panduan.size) {
+            val l = panduan[posisi]; val n = nyala(l)
+            if (n == false || n == null && !dicoba) return
+            if (n == null) Naqsya.dilewati += l.name  // tidak bisa diperiksa; dianggap sudah dikerjakan orang tua
+            posisi++; dicoba = false
+        }
+        when { laluKunci && kunci.terkunci -> mulaiKunci(); laluKunci -> tujuan = Tujuan.DASAR; Naqsya.siap -> tujuan = Tujuan.ATUR; else -> tujuan = Tujuan.SIAP }
+    }
+
+    private fun lewati(l: Langkah) {
+        Naqsya.dilewati += l.name; if (l == Langkah.IKLAN) Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = false))
+        posisi++; dicoba = false; majuPanduan()
+    }
+
     /** Membuka setelannya, lalu kembali sendiri begitu izinnya menyala. */
-    private fun bukaSyarat(x: Syarat) {
-        setelan(x.setelan)
+    private fun bukaLangkah(l: Langkah) {
+        dicoba = true
+        when (l) {
+            Langkah.IKLAN -> { mintaIklan(); return }
+            Langkah.COPOT -> {
+                Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 2 * MENIT
+                try { izinAdmin.launch(kunci.niatMatikanLayar()) } catch (e: Exception) { Naqsya.jedaSampai = 0; kabar("HP ini tidak mendukung kunci pencopotan"); lewati(l) }
+                return
+            }
+            Langkah.PENGGUNAAN -> setelan(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName")))
+            Langkah.DI_ATAS -> setelan(Kunci.setelanTampil(packageName)); Langkah.MUNCUL -> setelan(Kunci.setelanMuncul(packageName)); Langkah.TERTAHAN -> setelan(infoAplikasi)
+            Langkah.BATERAI -> setelan(Kunci.setelanBaterai(packageName)); Langkah.MULAI -> setelan(Kunci.setelanOtomatis)
+        }
         tungguIzin?.cancel()
-        if (x.nyala == null) return  // HP tidak memberi tahu keadaannya, jadi tidak ada yang bisa ditunggu
+        if (nyala(l) == null) return  // HP tidak memberi tahu keadaannya, jadi tidak ada yang bisa ditunggu
         tungguIzin = lifecycleScope.launch {
             repeat(240) {
                 delay(500)
-                if (syaratKini().any { it.judul == x.judul && it.nyala == true }) {
+                if (nyala(l) == true) {
                     if (!Naqsya.diDepan) startActivity(Intent(this@MainActivity, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     return@launch
                 }
@@ -293,38 +336,16 @@ class MainActivity : ComponentActivity() {
 
     private fun kunciUntukAnak() {
         Naqsya.selesaiSiap()
-        if (!kunci.matikanLayarBoleh && !Naqsya.adminDitanya) {
-            Naqsya.adminDitanya = true
-            try { izinAdmin.launch(kunci.niatMatikanLayar()); return } catch (e: Exception) { kabar("HP ini tidak mendukung kunci pencopotan") }
-        }
-        if (Naqsya.atur.tolakIklan && Naqsya.atur.izin.isNotEmpty() && !SaringIklan.siap(this)) mintaIklan(true) else periksaIzinLaluKunci()
+        if (langkahKurang().isEmpty() && kunci.terkunci) mulaiKunci() else mulaiPanduan(true)
     }
 
     /** Pertanyaan resmi Android "Permintaan sambungan"; cukup disetujui sekali. */
-    private fun mintaIklan(laluKunci: Boolean) {
+    private fun mintaIklan() {
         val i = android.net.VpnService.prepare(this)
-        kunciSesudahIklan = laluKunci
         Naqsya.jedaSampai = SystemClock.elapsedRealtime() + MENIT
         try { if (i != null) { izinIklan.launch(i); return } } catch (e: Exception) { kabar("HP ini tidak mendukung penolak iklan") }
-        Naqsya.jedaSampai = 0; kunciSesudahIklan = false; iklan = i == null
-        Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = iklan))
-        if (laluKunci) periksaIzinLaluKunci()
-    }
-
-    /** Sama di semua HP. Dua izin tambahan hanya muncul di HP yang memang memilikinya. */
-    private fun syaratKini() = listOfNotNull(
-        Syarat("Akses penggunaan", "Supaya Naqsya tahu aplikasi apa yang sedang dibuka. Pilih Naqsya, lalu nyalakan.", kunci.lihatAplikasi, true, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName"))),
-        Syarat("Tampil di atas aplikasi lain", "Supaya Naqsya langsung kembali saat anak menekan Home. Pilih Naqsya, lalu nyalakan.", kunci.tampilDiAtas, true, Kunci.setelanTampil(packageName)),
-        if (kunci.punyaIzinTambahan) Syarat("Buka jendela baru dari latar belakang", "Cari tulisan ini di daftar izin, lalu pilih Selalu izinkan.", kunci.munculDariBelakang, true, Kunci.setelanMuncul(packageName))
-        else if (Naqsya.tertahan) Syarat("Muncul dari latar belakang", "HP ini tadi menahan Naqsya saat hendak tampil lagi. Buka setelan, cari Izin, lalu izinkan muncul dari latar belakang.", null, true, infoAplikasi) else null,
-        Syarat("Berjalan tanpa dibatasi baterai", "Supaya HP tidak menghentikan Naqsya saat anak bermain. Pilih Izinkan.", kunci.bebasBaterai, false, Kunci.setelanBaterai(packageName)),
-        if (kunci.punyaIzinTambahan) Syarat("Mulai otomatis", "Supaya tetap terkunci setelah HP dinyalakan ulang.", kunci.mulaiOtomatis, false, Kunci.setelanOtomatis) else null,
-    )
-
-    /** Daftar izin ditunjukkan bila belum lengkap, dan sekali saja bila tinggal yang disarankan. */
-    private fun periksaIzinLaluKunci() {
-        syarat = syaratKini()
-        if (kunci.terkunci && (Naqsya.izinDitanya || syarat.all { it.nyala == true })) mulaiKunci() else { laluKunci = true; tujuan = Tujuan.IZIN }
+        Naqsya.jedaSampai = 0; iklan = i == null; Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = iklan))
+        if (tujuan == Tujuan.IZIN) { if (iklan) majuPanduan() else lewati(Langkah.IKLAN) }
     }
 
     private fun mulaiKunci() {
@@ -348,7 +369,7 @@ class MainActivity : ComponentActivity() {
 
     /** Semua kunci dan izin admin dilepas dulu, sehingga Android tidak menolak pencopotan. */
     private fun copot() {
-        lepas(); kunci.lepasMatikanLayar(); Naqsya.adminDitanya = false
+        lepas(); kunci.lepasMatikanLayar(); Naqsya.dilewati -= "COPOT"
         lifecycleScope.launch {
             repeat(20) { if (kunci.matikanLayarBoleh) delay(100) }
             layar = kunci.matikanLayarBoleh

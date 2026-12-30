@@ -25,7 +25,7 @@ class AlurTest {
     private fun tekan(t: String) { val n = r.onNodeWithText(t); try { n.performScrollTo() } catch (e: AssertionError) { }; n.performClick(); r.waitForIdle() }
     private fun ketuk(uraian: String) { r.onNodeWithContentDescription(uraian).performClick(); r.waitForIdle() }
     private fun pin(p: String) = p.forEach { tekan(it.toString()) }
-    private fun ada(t: String) = r.onNodeWithText(t).assertExists()
+    private fun ada(t: String) = try { r.onNodeWithText(t).assertExists() } catch (e: AssertionError) { throw AssertionError("tidak ada: $t; yang tampil: " + r.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text)).fetchSemanticsNodes().map { it.config[androidx.compose.ui.semantics.SemanticsProperties.Text] }) }
     private fun izinkan() {
         shadowOf(app.getSystemService(android.app.AppOpsManager::class.java)).setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_ALLOWED)
         org.robolectric.shadows.ShadowSettings.setCanDrawOverlays(true)
@@ -39,11 +39,17 @@ class AlurTest {
             .setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_IGNORED)
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
             tekan("Mulai"); pin("4821"); ada("Ulangi PIN"); pin("1111"); ada("PIN tadi tidak sama. Buat lagi dari awal."); pin("4821"); pin("4821")
-            tekan("Sudah saya tulis"); ada("Izin untuk Naqsya"); r.onNodeWithText("Lanjut").assertDoesNotExist(); tekan("Nanti saja"); ada("Izin belum lengkap")
-            admin(); tekan("Kunci untuk anak"); assertFalse(Naqsya.modeAnak); ada("Izin untuk Naqsya"); r.onNodeWithText("Kunci untuk anak").assertDoesNotExist()
-            ketuk("Buka setelan Tampil di atas aplikasi lain"); assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.action == android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION })
-            izinkan(); s.moveToState(androidx.lifecycle.Lifecycle.State.STARTED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle()
-            tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak)
+            // Panduan: satu izin per layar. Yang wajib boleh ditunda, tetapi belum bisa mengunci.
+            fun kembali() { s.moveToState(androidx.lifecycle.Lifecycle.State.STARTED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle() }
+            fun dibuka(a: String) = assertTrue(a, generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.action == a })
+            tekan("Sudah saya tulis"); ada("Langkah 1 dari 5"); ada("Kenali aplikasi yang dibuka"); r.onNodeWithText("Lewati").assertDoesNotExist(); tekan("Nanti saja"); ada("Izin belum lengkap")
+            tekan("Kunci untuk anak"); assertFalse(Naqsya.modeAnak); ada("Langkah 1 dari 5")
+            r.onNodeWithText("Sakelarnya abu-abu?").assertDoesNotExist(); tekan("Buka sekarang"); dibuka(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS)
+            kembali(); ada("Langkah 1 dari 5"); ada("Sakelarnya abu-abu?")
+            shadowOf(app.getSystemService(android.app.AppOpsManager::class.java)).setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_ALLOWED)
+            kembali(); ada("Langkah 2 dari 5"); ada("Kembali saat Home ditekan"); r.onNodeWithText("Sakelarnya abu-abu?").assertDoesNotExist(); tekan("Buka sekarang"); dibuka(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
+            izinkan(); kembali(); ada("Tetap berjalan"); assertFalse(Naqsya.modeAnak); tekan("Lewati"); ada("Hanya Anda yang bisa mencopot"); admin(); kembali(); ada("Tolak iklan"); assertFalse(Naqsya.modeAnak); tekan("Lewati"); assertFalse(Naqsya.atur.tolakIklan)
+            assertTrue("semua beres: langsung mengunci", Naqsya.modeAnak); assertEquals(setOf("BATERAI", "IKLAN"), Naqsya.dilewati)
         }
 
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
@@ -103,12 +109,13 @@ class AlurTest {
     @Test fun hpBerkunciTanpaKodeLaluDicopot() {
         app.getSharedPreferences("naqsya", Context.MODE_PRIVATE).edit().clear().commit(); Naqsya.muat(app)
         shadowOf(app.getSystemService(android.app.KeyguardManager::class.java)).setIsDeviceSecure(true)
-        izinkan(); Naqsya.izinDitanya = true
-        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use {
-            tekan("Mulai"); pin("4821"); pin("4821"); ada("Pengaturan"); assertFalse(Naqsya.adaPemulihan)
-            tekan("Kunci untuk anak"); assertFalse("kunci pencopotan diminta dulu", Naqsya.modeAnak)
+        izinkan()
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
+            // Yang sudah menyala tidak ditanyakan lagi; pemasangan selesai sebelum mengunci.
+            tekan("Mulai"); pin("4821"); pin("4821"); ada("Langkah 1 dari 3"); ada("Tetap berjalan"); assertFalse(Naqsya.adaPemulihan); tekan("Lewati"); ada("Hanya Anda yang bisa mencopot"); tekan("Buka sekarang")
             assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.action == android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN }); admin()
-            tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak)
+            s.moveToState(androidx.lifecycle.Lifecycle.State.STARTED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle(); ada("Langkah 3 dari 3"); ada("Tolak iklan"); tekan("Lewati"); ada("Naqsya sudah siap"); tekan("Pilih aplikasi"); ada("Pengaturan")
+            tekan("Kunci untuk anak"); assertTrue("langsung mengunci", Naqsya.modeAnak)
         }
         assertTrue(Kunci(app).matikanLayarBoleh)
         generateSequence { shadowOf(app).nextStartedActivity }.toList()

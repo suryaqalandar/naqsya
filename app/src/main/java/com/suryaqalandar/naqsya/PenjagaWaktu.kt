@@ -36,7 +36,7 @@ class PenjagaWaktu : Service() {
         // Keluarnya anak harus cepat ketahuan; di dalam Naqsya sendiri tidak perlu.
         override fun run() { periksa(); h.postDelayed(this, if (Naqsya.diDepan) 500 else 200) }
     }
-    val tirai by lazy { Tirai(this, { if (Naqsya.modeAnak && !Naqsya.diDepan) { Naqsya.tertahan = true; Naqsya.izinDitanya = false } }) { kembali() } }
+    val tirai by lazy { Tirai(this, { if (Naqsya.modeAnak && !Naqsya.diDepan) { Naqsya.tertahan = true; Naqsya.dilewati -= setOf("MUNCUL", "TERTAHAN") } }) { kembali() } }
 
     /** Android mengumumkan tombol Home dan daftar aplikasi terakhir saat ditekan, sebelum layar HP sempat tampil. */
     private val tombolHome = object : BroadcastReceiver() {

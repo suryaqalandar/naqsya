@@ -24,8 +24,8 @@ Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md) dan [pel
 
 1. Unduh APK, ketuk, lalu **Instal**.
 2. Buka Naqsya, tekan **Mulai**, dan buat PIN.
-3. Nyalakan izin yang diminta: **Akses penggunaan** dan **Tampil di atas aplikasi lain**.
-4. Pilih aplikasi untuk anak, tekan **Kunci untuk anak**, dan setujui pertanyaan Android.
+3. Ikuti panduannya: satu izin per layar, lengkap dengan gambar tombol yang harus ditekan.
+4. Pilih aplikasi untuk anak, lalu tekan **Kunci untuk anak**.
 
 - **Memperbarui:** Pengaturan, **Cek pembaruan**. PIN dan catatan belajar tetap ada.
 - **Mencopot:** Pengaturan, **Copot Naqsya dari HP ini**.

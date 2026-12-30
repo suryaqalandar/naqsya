@@ -96,6 +96,13 @@ class GambarTest {
         KartuButir(Butir("", "", "", "", listOf(p.first { it.judul == "Yasin" }.baris[52], p.first { it.judul == "Al-Mulk" }.baris[13])))
     }
     @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun kasrahMim() = foto("76-fatihah", { Naqsya.ubahUkuran("surat", 4) }) { LayarBelajar(Tempat("surat", 0), {}, {}, {}, {}) }
+    @Test fun panduan1() = foto("80-panduan-1") { LayarPanduan(1, 5, Langkah.PENGGUNAAN, false, {}, {}, {}) }
+    @Test fun panduan3() = foto("80-panduan-3") { LayarPanduan(3, 7, Langkah.MUNCUL, true, {}, {}, {}) }
+    @Test fun panduan4() = foto("80-panduan-4") { LayarPanduan(3, 6, Langkah.TERTAHAN, true, {}, {}, {}) }
+    @Test fun panduan5() = foto("80-panduan-5") { LayarPanduan(6, 7, Langkah.COPOT, false, {}, {}, {}) }
+    @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun panduanKecil() = foto("80-panduan-8") { LayarPanduan(5, 7, Langkah.MULAI, false, {}, {}, {}) }
+    @Test fun panduanSiap() = foto("80-panduan-6") { LayarSiap {} }
+    @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun panduanBantuan() = foto("80-panduan-7") { LayarPanduan(1, 5, Langkah.PENGGUNAAN, true, {}, {}, {}) }
     @Test fun layarFatihah() = foto("56-layar-fatihah", { Naqsya.pindahBacaan(6, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarLatihan() = foto("57-layar-latihan", { Naqsya.pindahBacaan(5, 31) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarPembuka() = foto("58-layar-pembuka", { Naqsya.pindahBacaan(6, 19) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
@@ -140,16 +147,12 @@ class GambarTest {
         r.onRoot().captureRoboImage("build/gambar/48-beranda-penuh.png")
     }
     @Test fun habis() = foto("07-habis", ::ngajiPekanIni) { LayarHabis({}, {}) }
-    private fun syarat(vararg n: Boolean?) = listOf("Akses penggunaan" to "Supaya Naqsya tahu aplikasi apa yang sedang dibuka. Pilih Naqsya, lalu nyalakan.", "Tampil di atas aplikasi lain" to "Supaya Naqsya langsung kembali saat anak menekan Home. Pilih Naqsya, lalu nyalakan.",
-        "Berjalan tanpa dibatasi baterai" to "Supaya HP tidak menghentikan Naqsya saat anak bermain. Pilih Izinkan.").mapIndexed { i, (a, b) -> Syarat(a, b, n[i], i < 2, android.content.Intent()) }
-    @Test @Config(qualifiers = "w360dp-h1000dp-xhdpi") fun izinKunci() = foto("51-izin-kunci") { LayarIzin(syarat(true, true, false), true, {}, {}, {}) {} }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
     @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Ada(Rilis("0.19.0", "Bacaan baru dan perbaikan kecil.", "", 25_199_893)), {}, {}, {}) }) {} }
     @Test @Config(qualifiers = "w360dp-h1850dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {
         LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, {}, false, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Mengunduh("0.19.0", 62), {}, {}, {}) }) {} }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
-    @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(syarat(true, false, false), false, {}, {}, {}) {} }
     @Test @Config(qualifiers = "w360dp-h2600dp-xhdpi") fun semuaBentuk() = foto("14-bentuk") {
         androidx.compose.foundation.layout.Column { listOf(5 to 2, 5 to 16, 5 to 17, 2 to 9, 5 to 2, 6 to 11, 6 to 12, 6 to 13).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
     }

@@ -179,36 +179,6 @@ fun PeringatanAplikasi(m: Mainan, jangan: () -> Unit, izinkan: () -> Unit) = Col
     }
 }
 
-/** Satu izin yang dibutuhkan. [nyala] null berarti HP tidak memberi tahu keadaannya. */
-data class Syarat(val judul: String, val ket: String, val nyala: Boolean?, val wajib: Boolean, val setelan: android.content.Intent)
-
-/** Daftar izin, sama di semua HP. [lanjut] mengunci bila [laluKunci], selain itu meneruskan pemasangan. */
-@Composable
-fun LayarIzin(syarat: List<Syarat>, laluKunci: Boolean, buka: (Syarat) -> Unit, info: () -> Unit, batal: () -> Unit, lanjut: () -> Unit) = Layar(W.Kabut, 14.dp) {
-    Tulis("Izin untuk Naqsya", 26, tebal = 600, huruf = Inter)
-    Tulis("Cukup sekali. Dengan izin ini Naqsya bisa menolak aplikasi lain dan tombol Home, tanpa mengganti tampilan HP Anda.", 16, tebal = 400, huruf = Inter, baris = 1.5)
-    syarat.forEach { x ->
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Tulis(x.judul, 16, Modifier.weight(1f), tebal = 600, huruf = Inter)
-                Tulis(when { x.nyala == true -> "Menyala"; x.nyala == null -> "Periksa"; x.wajib -> "Belum"; else -> "Disarankan" }, 14, warna = if (x.nyala == true) W.Hijau else if (x.nyala == false && x.wajib) W.Merah else W.Redup, tebal = 600, huruf = Inter)
-            }
-            if (x.nyala != true) {
-                Tulis(x.ket, 14, warna = W.Redup, tebal = 400, huruf = Inter, baris = 1.4)
-                Tombol("Buka setelan", Modifier.fillMaxWidth().semantics { contentDescription = "Buka setelan ${x.judul}" }, W.BiruMuda, W.Tua, Inter) { buka(x) }
-            }
-        }
-    }
-    val lengkap = syarat.none { it.wajib && it.nyala == false }
-    if (!lengkap) {
-        Tulis("Kalau sakelarnya abu-abu: buka Info aplikasi, ketuk titik tiga di kanan atas, lalu pilih Izinkan setelan terbatas.", 14, warna = W.Redup, tebal = 400, huruf = Inter, baris = 1.4)
-        Tombol("Buka Info aplikasi", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, info)
-    }
-    Spacer(Modifier.height(4.dp))
-    if (lengkap) Tombol(if (laluKunci) "Kunci untuk anak" else "Lanjut", Modifier.fillMaxWidth(), huruf = Inter, tekan = lanjut)
-    if (!lengkap || laluKunci) Tombol("Nanti saja", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, batal)
-}
-
 /** Versi terpasang dan satu tombol yang mengikuti keadaannya: cek, unduh, lalu pasang. */
 @Composable
 fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, unduh: (Rilis) -> Unit, pasang: () -> Unit) = Kotak("Pembaruan") {
