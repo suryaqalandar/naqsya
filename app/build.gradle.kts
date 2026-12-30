@@ -13,8 +13,8 @@ android {
         applicationId = "com.suryaqalandar.naqsya"
         minSdk = 28
         targetSdk = 35
-        versionCode = 49
-        versionName = "1.4.8 uji"
+        versionCode = 50
+        versionName = "1.4.9 uji"
     }
     // Kunci tanda tangan disimpan di luar repo: gradle -PkunciNaqsya=/jalur/kunci.properties assembleRelease
     // Tanpa itu APK rilis tidak bertanda tangan. Kunci yang berganti berarti Naqsya lama harus dicopot dulu.

@@ -94,13 +94,22 @@ class KunciTest {
         val hamzah = "[\u0621\u0623\u0624\u0625\u0626]"
         semua.forEach { t ->
             assertFalse(t, 'آ' in t)
-            Regex("\u06E4(.{0,6})").findAll(t).forEach { assertTrue("$t", Regex("^$hamzah|^\u0627?[ \u00A0]+([\u06D6-\u06DB][ \u00A0]+)?($hamzah|\u0627\u0670)").containsMatchIn(it.groupValues[1])) }
+            Regex("\u06E4(.{0,6})").findAll(t).forEach { assertTrue("$t", Regex("^$hamzah|^[\u0627\u0649]?[ \u00A0]+([\u06D6-\u06DB][ \u00A0]+)?($hamzah|\u0627\u0670)").containsMatchIn(it.groupValues[1])) }
             Regex("\u0627\u0653(..)").findAll(t).forEach { assertEquals(t, '\u0651', it.groupValues[1][1]) }
         }
         surat.forEach { t -> assertFalse(t, Regex("\u064E\u0627(?=$hamzah)|\u0650\u064A\u0652(?=$hamzah)|\u064F\u0648\u0652(?=$hamzah)|\u0670(?=$hamzah)").containsMatchIn(t)) }
         val gabung = surat.joinToString(" "); listOf("الضَّا\u0653لِّيْنَ", "تَحَا\u0653ضُّوْنَ", "جَا\u06E4ءَ", "إِنَّا\u06E4 أَعْطَيْنَاكَ", "لَا\u06E4 أَعْبُدُ", "وَمَا\u06E4 أَدْرَاكَ").forEach { assertTrue(it, urut(it) in gabung) }
         // Tanda baru muncul di jilid setelah diajarkan.
         val awal = Materi.jilid.take(4).flatten().flatMap { it.latihan }; assertTrue(awal.none { '\u06E4' in it || '\u0653' in it })
+    }
+    /** Satu bunyi satu tanda: sebelum ya tanpa titik cukup fathah tegak, kecuali dibaca pendek karena bertemu hamzah wasal. */
+    @Test fun alifMaqshurahSatuTanda() {
+        val semua = Materi.jilid.flatten().flatMap { it.latihan + it.baru.map { b -> b.first } } + Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }
+        semua.forEach { t ->
+            assertFalse(t, Regex("\u0649\u0670|\u064E\u0670").containsMatchIn(t))
+            Regex("\u064E\u0649(?=[ \u00A0]|$)(.{0,4})").findAll(t).forEach { assertTrue(t, Regex("^[ \u00A0]+([\u06D6-\u06DB][ \u00A0]+)?\u0627[\u0621-\u064A]").containsMatchIn(it.groupValues[1])) }
+        }
+        val gabung = semua.joinToString(" "); listOf("أَغْنٰى عَنْهُ", "عَلٰى صِرَاطٍ", "ي\u0670س\u0653", "ط\u0670ه\u0670").forEach { assertTrue(it, it in gabung) }
     }
     /** Tanwin yang bertemu hamzah wasal selalu bernun kecil, dan nun kecil tidak muncul di tempat lain. */
     @Test fun nunKecilSetelahTanwin() {

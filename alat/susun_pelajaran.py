@@ -105,7 +105,7 @@ def susun_surat(no, nama, makna, isi):
     if no != 1:
         assert ay[0].startswith(BASMALAH + " "), no
         ay[0] = ay[0][len(BASMALAH) + 1:]
-    if no == 36: ay[0] = "يسٓ"  # huruf pembuka surat diberi tanda layar
+    if no == 36: ay[0] = "ي" + KA + "سٓ"  # ya dibaca panjang dua ketukan, sin enam ketukan
     b = ([] if no == 1 else [baris(BASMALAH)]) + [baris(t) for t in ay]
     for i, x in enumerate(b[0 if no == 1 else 1:], 1): x["arab"] += f"\u00A0﴿{ANGKA(i)}﴾"
     return dict(judul=nama, sub=f"{makna}, {len(ay)} ayat", isi=isi, sumber=f"QS {nama} ({no})", baris=b)

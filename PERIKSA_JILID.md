@@ -1231,36 +1231,36 @@ Petunjuk: Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.
 - هٰذَا (106:3)
 - وَهٰذَا (95:3)
 
-**Halaman 23. Alif berbentuk ya** (contoh: عَلَى)
+**Halaman 23. Alif berbentuk ya** (contoh: عَلٰى)
 
-Petunjuk: Ya tanpa titik di akhir kata dibaca seperti alif: panjang aa.
+Petunjuk: Fathah tegak dibaca panjang aa. Ya tanpa titik sesudahnya tidak dibunyikan.
 
-- عَلَى (104:7)
-- وَتَرَى (42:44)
-- فَأَبَى (17:99)
-- هَدَى (16:36)
-- يَتَامَى (4:127)
-- طَغَى (69:11)
-- قَضَى (33:36)
-- وَجَنَى (55:54)
-- عَسَى (60:7)
+- عَلٰى (104:7)
+- وَتَرٰى (42:44)
+- فَأَبٰى (17:99)
+- هَدٰى (16:36)
+- يَتَامٰى (4:127)
+- طَغٰى (69:11)
+- قَضٰى (33:36)
+- وَجَنٰى (55:54)
+- عَسٰى (60:7)
 
 **Halaman 24. Alif berbentuk ya**
 
-Petunjuk: Ya tanpa titik di akhir kata dibaca seperti alif: panjang aa.
+Petunjuk: Fathah tegak dibaca panjang aa. Ya tanpa titik sesudahnya tidak dibunyikan.
 
-- وَعَلَى (64:13)
-- فَتَرَى (69:7)
-- وَنَهَى (79:40)
-- تَرَاءَى (26:61)
-- فَسَيَرَى (9:105)
-- لَدَى (40:18)
-- أَتَى (51:52)
-- وَكَفَى (33:25)
-- لَهَدَى (13:31)
-- فَعَسَى (5:52)
-- رَأَى (33:22)
-- فَتَعَالَى (23:116)
+- وَعَلٰى (64:13)
+- فَتَرٰى (69:7)
+- وَنَهٰى (79:40)
+- تَرَاءٰى (26:61)
+- فَسَيَرٰى (9:105)
+- لَدٰى (40:18)
+- أَتٰى (51:52)
+- وَكَفٰى (33:25)
+- لَهَدٰى (13:31)
+- فَعَسٰى (5:52)
+- رَأٰى (33:22)
+- فَتَعَالٰى (23:116)
 
 **Halaman 25. Ulangan**
 
@@ -2697,11 +2697,11 @@ Petunjuk: Bunyi n jelas, tanpa dengung.
 - حَاسِدٍ إِذَا (113:5)
 - جَنَّةٍ عَالِيَةٍ (88:10)
 - يَوْمَئِذٍ خَاشِعَةٌ (88:2)
-- غُثَاۤءً أَحْوَىٰ (87:5)
+- غُثَاۤءً أَحْوٰى (87:5)
 - عَلِيْمًا حَكِيْمًا (76:30)
 - مَلَاۤئِكَةٌ غِلَاظٌ (66:6)
 - شَيْءٍ هَالِكٌ (28:88)
-- كَادِحٌ إِلَىٰ (84:6)
+- كَادِحٌ إِلٰى (84:6)
 - مُعْتَدٍ أَثِيْمٍ (83:12)
 - لِيَوْمٍ عَظِيْمٍ
 
@@ -2731,7 +2731,7 @@ Petunjuk: Bunyi n masuk ke huruf berikutnya sambil berdengung.
 - حِسَابًا يَسِيْرًا (84:8)
 - أَمْشَاجٍ نَبْتَلِيْهِ (76:2)
 - سُرُرٌ مَرْفُوْعَةٌ (88:13)
-- خَيْرٌ وَأَبْقَىٰ (87:17)
+- خَيْرٌ وَأَبْقٰى (87:17)
 
 **Halaman 21. Idgham dengan dengung**
 
@@ -2894,7 +2894,7 @@ Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu 
 
 - خَطْبُكُنَّ (12:51)
 - بَعْضٍ (68:30)
-- غُثَاۤءً أَحْوَىٰ (87:5)
+- غُثَاۤءً أَحْوٰى (87:5)
 - سَاۤئِحَاتٍ (66:5)
 - صَفْرَاۤءُ (2:69)
 - سُبْحَانَ اللّٰهِ (59:23)
@@ -2964,7 +2964,7 @@ Petunjuk: Bunyi n samar, berdengung dua ketukan.
 - يَوْمَئِذٍ تُحَدِّثُ (99:4)
 - كُتُبٌ قَيِّمَةٌ (98:3)
 - إِنْ كَانَ (96:11)
-- ضَآلًّا فَهَدَىٰ (93:7)
+- ضَآلًّا فَهَدٰى (93:7)
 - مَنْ زَكَّاهَا (91:9)
 
 **Halaman 4. Ikhfa: nun mati dibaca samar**
@@ -2974,7 +2974,7 @@ Petunjuk: Bunyi n samar, berdengung dua ketukan.
 - مِنْ سِجِّيْلٍ (105:4)
 - عَدْنٍ تَجْرِيْ (98:8)
 - نَاصِيَةٍ كَاذِبَةٍ (96:16)
-- عَاۤئِلًا فَأَغْنَىٰ (93:8)
+- عَاۤئِلًا فَأَغْنٰى (93:8)
 - مَنْ دَسَّاهَا (91:10)
 - حُبًّا جَمًّا (89:20)
 - صَفًّا صَفًّا (89:22)
@@ -2999,7 +2999,7 @@ Petunjuk: Bunyi n samar, berdengung dua ketukan.
 
 Petunjuk: Bunyi n samar, berdengung dua ketukan.
 
-- نِعْمَةٍ تُجْزَىٰ (92:19)
+- نِعْمَةٍ تُجْزٰى (92:19)
 - مِنْ ضَرِيْعٍ (88:6)
 - مَاۤءٍ دَافِقٍ (86:6)
 - كَدْحًا فَمُلَاقِيْهِ (84:6)
@@ -3048,7 +3048,7 @@ Petunjuk: Sama seperti ikhfa, tetapi di dalam satu kata.
 
 Petunjuk: Jelas, melebur, menjadi mim, atau samar? Dengarkan huruf sesudahnya.
 
-- مَنْ تَوَلَّىٰ (88:23)
+- مَنْ تَوَلّٰى (88:23)
 - مِنْ خَوْفٍ (106:4)
 - فَعَّالٌ لِمَا (85:16)
 - يَوْمَئِذٍ شَأْنٌ (80:37)
@@ -3096,7 +3096,7 @@ Petunjuk: Dua mim menjadi satu dengan dengung.
 - وَأَسْقَيْنَاكُمْ مَاۤءً (77:27)
 - سَعْيُكُمْ مَشْكُوْرًا (76:22)
 - قُلُوْبِهِمْ مَرَضٌ
-- مِنْكُمْ مَرْضَىٰ (73:20)
+- مِنْكُمْ مَرْضٰى (73:20)
 - عَلَيْكُمْ مِدْرَارًا (71:11)
 - خَلَقْنَاهُمْ مِمَّا (70:39)
 
@@ -3139,7 +3139,7 @@ Petunjuk: Bunyi m jelas, tanpa dengung.
 - فَلَهُمْ أَجْرٌ (95:6)
 - لَهُمْ رَسُوْلُ (91:13)
 - بِذَنْبِهِمْ فَسَوَّاهَا (91:14)
-- وَهُمْ عَلَىٰ (85:7)
+- وَهُمْ عَلٰى (85:7)
 - رَأَوْهُمْ قَالُوْا (83:32)
 - وُجُوْهِهِمْ نَضْرَةَ (83:24)
 
@@ -3156,7 +3156,7 @@ Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu 
 - أَنْ رَاٰهُ (96:7)
 - بَيْنَكُمْ بِمَعْرُوْفٍ
 - مِنْ تَحْتِهَا (98:8)
-- نِعْمَةٍ تُجْزَىٰ (92:19)
+- نِعْمَةٍ تُجْزٰى (92:19)
 
 **Halaman 17. Waqaf: pantulan lebih kuat** (contoh: الْفَلَقِ = bila lanjut, الْفَلَقْ = bila berhenti)
 
@@ -3187,26 +3187,26 @@ Petunjuk: Kanan yang tertulis, kiri cara membacanya. Huruf berlayar tebal ditari
 
 - الٓمٓ
 - أَلِفْ لَامْ مِيْمْ
-- الٓر
+- الٓرٰ
 - أَلِفْ لَامْ رَا
-- الٓمٓر
+- الٓمٓرٰ
 - أَلِفْ لَامْ مِيْمْ رَا
 - الٓمٓصٓ
 - أَلِفْ لَامْ مِيْمْ صَادْ
-- طه (20:1)
+- طٰهٰ
 - طَا هَا
-- يسٓ
+- يٰسٓ
 - يَا سِيْنْ
-- حمٓ
+- حٰمٓ
 - حَا مِيْمْ
 
 **Halaman 20. Huruf pembuka surat**
 
 Petunjuk: Kanan yang tertulis, kiri cara membacanya. Huruf berlayar tebal ditarik enam ketukan.
 
-- طسٓ
+- طٰسٓ
 - طَا سِيْنْ
-- طسٓمٓ
+- طٰسٓمٓ
 - طَا سِيْنْ مِيْمْ
 - صٓ
 - صَادْ
@@ -3216,7 +3216,7 @@ Petunjuk: Kanan yang tertulis, kiri cara membacanya. Huruf berlayar tebal ditari
 - نُوْنْ
 - عٓسٓقٓ
 - عَيْنْ سِيْنْ قَافْ
-- كٓهيعٓصٓ
+- كٓهٰيٰعٓصٓ
 - كَافْ هَا يَا عَيْنْ صَادْ
 
 **Halaman 21. Surat Al-Fatihah**
@@ -3305,8 +3305,8 @@ Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
 Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, lanjut membaca Al-Qur'an.
 
-- ضَآلًّا فَهَدَىٰ (93:7)
-- عَاۤئِلًا فَأَغْنَىٰ (93:8)
+- ضَآلًّا فَهَدٰى (93:7)
+- عَاۤئِلًا فَأَغْنٰى (93:8)
 - نَفْسٍ بِمَا (74:38)
 - وَأَلْسِنَتَهُمْ بِالسُّوْۤءِ
 - بِذَنْبِهِمْ فَسَوَّاهَا (91:14)

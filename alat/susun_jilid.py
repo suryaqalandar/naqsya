@@ -104,7 +104,7 @@ PETUNJUK = {
     "Hamzah dan ta marbuthah": "Semua bentuk hamzah berbunyi sama. Ta bulat berbunyi ta.",
     "Membaca kata": "Baca tiap huruf sama pendeknya, jangan ada yang ditarik.",
     "Bacaan panjang dengan alif": "Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.",
-    "Alif berbentuk ya": "Ya tanpa titik di akhir kata dibaca seperti alif: panjang aa.",
+    "Alif berbentuk ya": "Fathah tegak dibaca panjang aa. Ya tanpa titik sesudahnya tidak dibunyikan.",
     "Kasrah": "Garis di bawah huruf berbunyi i. Bacanya pendek.", "Kata dengan kasrah": "Bedakan bunyi a dan i dengan jelas.",
     "Dhammah": "Tanda di atas huruf ini berbunyi u. Bibir dimajukan.", "Kata dengan dhammah": "Bedakan bunyi a, i, dan u dengan jelas.",
     "Bacaan panjang dengan ya": "Ya sukun sesudah kasrah: bunyi i dipanjangkan dua ketukan.",
@@ -312,11 +312,11 @@ halaman_waqaf(6, "Waqaf: pantulan lebih kuat", ["الْفَلَقِ", "أَحَ�
 bertanda = {(v["chapter"], v["verse"]): rapi(" ".join(v["text"].split())) for v in mentah}
 TANDA = (("م", "harus berhenti"), ("قلى", "sebaiknya berhenti"), ("ج", "boleh berhenti"), ("صلى", "sebaiknya lanjut"), ("لا", "jangan berhenti"))
 tambah(6, "Tanda waqaf", [bertanda[k] for k in AYAT_WAQAF], TANDA, 1)
-PEMBUKA = (("الٓمٓ", 2, "أَلِفْ لَامْ مِيمْ"), ("الٓر", 10, "أَلِفْ لَامْ رَا"), ("الٓمٓر", 13, "أَلِفْ لَامْ مِيمْ رَا"), ("الٓمٓصٓ", 7, "أَلِفْ لَامْ مِيمْ صَادْ"),
-           ("طه", 20, "طَا هَا"), ("يسٓ", 36, "يَا سِينْ"), ("حمٓ", 40, "حَا مِيمْ"), ("طسٓ", 27, "طَا سِينْ"), ("طسٓمٓ", 26, "طَا سِينْ مِيمْ"),
-           ("صٓ", 38, "صَادْ"), ("قٓ", 50, "قَافْ"), ("نٓ", 68, "نُونْ"), ("عٓسٓقٓ", 42, "عَيْنْ سِينْ قَافْ"), ("كٓهيعٓصٓ", 19, "كَافْ هَا يَا عَيْنْ صَادْ"))
+PEMBUKA = (("الٓمٓ", 2, "أَلِفْ لَامْ مِيمْ"), ("الٓرٰ", 10, "أَلِفْ لَامْ رَا"), ("الٓمٓرٰ", 13, "أَلِفْ لَامْ مِيمْ رَا"), ("الٓمٓصٓ", 7, "أَلِفْ لَامْ مِيمْ صَادْ"),
+           ("طٰهٰ", 20, "طَا هَا"), ("يٰسٓ", 36, "يَا سِينْ"), ("حٰمٓ", 40, "حَا مِيمْ"), ("طٰسٓ", 27, "طَا سِينْ"), ("طٰسٓمٓ", 26, "طَا سِينْ مِيمْ"),
+           ("صٓ", 38, "صَادْ"), ("قٓ", 50, "قَافْ"), ("نٓ", 68, "نُونْ"), ("عٓسٓقٓ", 42, "عَيْنْ سِينْ قَافْ"), ("كٓهٰيٰعٓصٓ", 19, "كَافْ هَا يَا عَيْنْ صَادْ"))
 for i in (0, 7):
-    for tulisan, surat, _ in PEMBUKA[i:i + 7]: assert polos(ayat[surat, 2 if surat == 42 else 1]).split()[0] == tulisan.replace("\u0653", ""), tulisan
+    for tulisan, surat, _ in PEMBUKA[i:i + 7]: assert polos(ayat[surat, 2 if surat == 42 else 1]).split()[0] == polos(tulisan.replace("\u0653", "")), tulisan
     tambah(6, "Huruf pembuka surat", [x for t, _, b in PEMBUKA[i:i + 7] for x in (t, b)], kolom=2)
 for s, nama in ((1, "Al-Fatihah"), (114, "An-Nas"), (113, "Al-Falaq"), (112, "Al-Ikhlas"), (110, "An-Nashr"), (108, "Al-Kautsar"), (106, "Quraisy"), (103, "Al-'Ashr")):
     isi = [t for (x, _), t in sorted(ayat.items()) if x == s]

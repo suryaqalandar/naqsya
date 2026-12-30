@@ -151,12 +151,29 @@ for l in GPOS.LookupList.Lookup:
         ukur = ("uni0670",) if tegak else HARAKAT; kelas = tanda[ukur[0]][0]
         for g, r in zip(s.BaseCoverage.glyphs, s.BaseArray.BaseRecord):
             if g not in sasaran or r.BaseAnchor[kelas] is None: continue
-            if tegak and g.startswith(("uni0649", "uni064A")): continue  # fathah tegak pada alif maqshurah sudah pas di cekungannya
+            if tegak and g in ("uni0649", "uni0649.fina", "uni064A", "uni064A.fina"): continue  # di sini fathah tegak sudah pas di cekungannya
             b = bentuk(ukur[0]).bounds; geser = tanda[ukur[0]][1] - (b[0] + b[2]) / 2  # titik tempel tanda belum tentu di tengahnya
             x = sasaran[g] + geser; a = copy.copy(r.BaseAnchor[kelas])
             perlu = max(tinggi(g, m, tanda[m][1:], x, JARAK) for m in ukur)
             a.XCoordinate, a.YCoordinate = round(x), round(perlu if tegak else max(perlu, a.YCoordinate)); r.BaseAnchor[kelas] = a
             if len(sys.argv) > 3 and not tegak: print(g, round(x), a.YCoordinate)
+        # Ujung bawah fathah tegak runcing, jadi jaraknya diukur ke segala arah dan dibuat lebih lega: aghnaa, yakhsyaa, muusaa.
+        if tegak:
+            from shapely.affinity import translate
+            tk = bentuk("uni0670"); _, mx, my = tanda["uni0670"]
+            for g, r in zip(s.BaseCoverage.glyphs, s.BaseArray.BaseRecord):
+                a = r.BaseAnchor[kelas]
+                if a is None or g not in sasaran and g.split(".")[0] not in ("uni0623", "uni0645", "uni0647"): continue
+                if g in ("uni0649", "uni0649.fina", "uni064A", "uni064A.fina"): continue
+                h = bentuk(g); a = copy.copy(a)
+                while translate(tk, a.XCoordinate - mx, a.YCoordinate - my).distance(h) < 195: a.YCoordinate += 5
+                r.BaseAnchor[kelas] = a
+
+# Fathah tegak di atas tasydid (shallaa, hattaa) juga dilonggarkan.
+for l in GPOS.LookupList.Lookup:
+    for s in map(buka, l.SubTable):
+        if s.LookupType == 6 and "uni0670" in s.Mark1Coverage.glyphs and "uni0651" in s.Mark2Coverage.glyphs:
+            m = s.Mark1Array.MarkRecord[s.Mark1Coverage.glyphs.index("uni0670")]; m.MarkAnchor = copy.copy(m.MarkAnchor); m.MarkAnchor.YCoordinate -= 50
 
 # Alif bertanda layar (mad lazim) menjadi satu gambar: tandanya lebar dan tebal, tepat di tengah atas alif, dan alifnya diberi ruang
 # di kedua sisi supaya tanda itu tidak menyentuh harakat huruf sebelah. Panjangnya jadi terlihat, bukan hanya terdengar.
