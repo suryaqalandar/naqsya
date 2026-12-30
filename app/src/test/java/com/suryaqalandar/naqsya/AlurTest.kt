@@ -63,7 +63,7 @@ class AlurTest {
                 ada("menit lagi"); assertEquals(Naqsya.batas, Naqsya.sisa); assertTrue(Naqsya.bolehMain); assertEquals(3 to 19 + n, Naqsya.jilid to Naqsya.halaman)
                 Naqsya.simpanHari(Naqsya.hari.pakai(0).copy(terpakai = Naqsya.hari.terpakai + Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
             }
-            gerigi(); pin("4821"); ada("1 jam"); r.onNodeWithText("Sisa saat ini").assertDoesNotExist()
+            gerigi(); pin("4821"); ada("1 jam"); ketuk("Kurangi waktu"); ada("55 menit"); ketuk("Tambah waktu"); ada("1 jam"); r.onNodeWithText("Sisa saat ini").assertDoesNotExist()
             tekan("Kembali ke layar anak"); ada("Waktunya istirahat")
             gerigi(); pin("4821"); tekan("Keluar dari Naqsya")
             assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama)

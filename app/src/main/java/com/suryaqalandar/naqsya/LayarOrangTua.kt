@@ -120,16 +120,16 @@ fun LayarPengaturan(
     Kotak("Waktu bermain") {
         Tulis(if (a.wajibMengaji) "Jatah setiap selesai mengaji" else "Jatah setiap hari", 15, Modifier.fillMaxWidth().padding(top = 10.dp), W.Redup, 400, Inter, TextAlign.Center)
         Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Bulat(false, "Kurangi 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit - 15).coerceAtLeast(15))) }
+            Bulat(false, "Kurangi waktu") { ubah(a.copy(batasMenit = waktuSebelum(a.batasMenit))) }
             Tulis(lamaTeks(a.batasMenit), 26, tebal = 600, huruf = Inter)
-            Bulat(true, "Tambah 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit + 15).coerceAtMost(240))) }
+            Bulat(true, "Tambah waktu") { ubah(a.copy(batasMenit = waktuSesudah(a.batasMenit))) }
         }
         Tulis("Kalau habis, layar mati. Ingin bermain lagi, mengaji lagi.", 14, Modifier.fillMaxWidth().padding(bottom = 12.dp), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
     }
     Kotak("Aturan") {
         Saklar("Mengaji dulu", "Didampingi dan disetujui orang tua sebelum bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }
         Pemisah()
-        Saklar("Peringatan waktu", "10 dan 5 menit sebelum habis", a.ingatkan) { ubah(a.copy(ingatkan = it)) }
+        Saklar("Peringatan waktu", "10, 5, dan 1 menit sebelum habis", a.ingatkan) { ubah(a.copy(ingatkan = it)) }
         Pemisah()
         Saklar("Tolak iklan", "Iklan dan situs dewasa disaring selama HP dikunci untuk anak", a.tolakIklan && iklan, ganti = ubahIklan)
         Pemisah()

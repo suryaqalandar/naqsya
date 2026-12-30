@@ -31,6 +31,11 @@ class AturanTest {
     @Test fun peringatanMunculSekali() {
         assertEquals(10, peringatan(10 * MENIT + 500, 10 * MENIT - 500)); assertNull(peringatan(10 * MENIT - 500, 10 * MENIT - 1500))
         assertEquals(5, peringatan(5 * MENIT + 1, 5 * MENIT)); assertNull(peringatan(500, 0))
+        assertEquals(1, peringatan(MENIT + 1, MENIT)); assertNull("jatah 5 menit tidak langsung diperingatkan", peringatan(5 * MENIT, 5 * MENIT - 500))
+    }
+    @Test fun pilihanWaktuMulaiLimaMenit() {
+        assertEquals(listOf(5, 10, 15, 20), PILIHAN_WAKTU.take(4)); assertEquals(5, waktuSebelum(5)); assertEquals(5, waktuSebelum(10)); assertEquals(10, waktuSesudah(5))
+        assertEquals(75, waktuSesudah(60)); assertEquals(60, waktuSebelum(75)); assertEquals(55, waktuSebelum(60)); assertEquals(240, waktuSesudah(240))
     }
     @Test fun pinTidakDisimpanApaAdanya() {
         val g = Sandi.garam(); val s = Sandi.acak("1234", g)

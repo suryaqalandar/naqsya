@@ -34,9 +34,14 @@ data class Hari(
     }
 }
 
+/** Pilihan jatah bermain: tiap 5 menit sampai 1 jam, lalu tiap 15 menit sampai 4 jam. */
+val PILIHAN_WAKTU: List<Int> = (5..60 step 5) + (75..240 step 15)
+fun waktuSebelum(menit: Int) = PILIHAN_WAKTU.lastOrNull { it < menit } ?: PILIHAN_WAKTU.first()
+fun waktuSesudah(menit: Int) = PILIHAN_WAKTU.firstOrNull { it > menit } ?: PILIHAN_WAKTU.last()
+
 /** Peringatan yang baru saja terlewati, dalam menit, atau null. */
 fun peringatan(sebelum: Long, sesudah: Long): Int? =
-    listOf(5, 10).firstOrNull { sebelum > it * MENIT && sesudah <= it * MENIT && sesudah > 0 }
+    listOf(1, 5, 10).firstOrNull { sebelum > it * MENIT && sesudah <= it * MENIT && sesudah > 0 }
 
 /** Satu hari dalam pekan ini, dari Senin sampai Ahad. */
 data class HariPekan(val nama: String, val mengaji: Boolean, val hariIni: Boolean)
