@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, PINTU, COPOT }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, PINTU, COPOT, KELUAR }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -38,6 +38,8 @@ class MainActivity : ComponentActivity() {
     private var mainanTerakhir: Mainan? = null
     /** Benar selama orang tua memilih Naqsya di Setelan layar utama. */
     private var menungguRumah = false
+    /** Orang tua mengetuk pemberitahuan "Kunci lagi untuk anak". */
+    private var kunciNanti = false
     /** Pelajaran yang sedang dibuka, tetap diingat saat orang tua memasukkan PIN. */
     private var tempat by mutableStateOf(Tempat())
 
@@ -69,7 +71,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(b); enableEdgeToEdge()
         if (b == null) {
             bacaNiat(intent)
-            pembuka = Naqsya.siap && tujuan == Tujuan.DASAR
+            pembuka = Naqsya.siap && tujuan == Tujuan.DASAR && !kunciNanti
             if (pembuka) lifecycleScope.launch { delay(2200); pembuka = false }
         }
         setContent {
@@ -80,12 +82,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); bacaNiat(i) }
 
-    private fun bacaNiat(i: Intent) { if (i.getBooleanExtra(PINTU, false) && Naqsya.modeAnak) tujuan = Tujuan.PINTU }
+    private fun bacaNiat(i: Intent) {
+        if (i.getBooleanExtra(PINTU, false) && Naqsya.modeAnak) tujuan = Tujuan.PINTU
+        if (i.getBooleanExtra(KELUAR, false) && Naqsya.modeAnak) tujuan = Tujuan.KELUAR
+        if (i.getBooleanExtra(KUNCI, false) && Naqsya.siap && !Naqsya.modeAnak) kunciNanti = true
+    }
 
     override fun onPause() { super.onPause(); Naqsya.diDepan = false }
 
     override fun onResume() {
         super.onResume()
+        if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime()) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
         lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
         if (tujuan == Tujuan.IZIN && lihat) tujuan = Tujuan.ATUR
@@ -101,12 +108,13 @@ class MainActivity : ComponentActivity() {
             // Layar utama diganti dari luar: tampilkan apa adanya bahwa HP belum terkunci.
             if (kunci.layarUtama) PenjagaWaktu.jalankan(this) else Naqsya.ubahModeAnak(false)
         }
+        if (kunciNanti) { kunciNanti = false; kunciUntukAnak() }
     }
 
     override fun onStop() {
         super.onStop()
         // Pengaturan tidak boleh tertinggal terbuka saat layar mati atau berpindah aplikasi.
-        if (Naqsya.modeAnak && Naqsya.jedaSampai == 0L) tujuan = Tujuan.DASAR
+        if (Naqsya.siap && Naqsya.jedaSampai == 0L) tujuan = Tujuan.DASAR
     }
 
     private fun mundur() {
@@ -134,19 +142,23 @@ class MainActivity : ComponentActivity() {
     private fun Isi() {
         val orangTua = { tujuan = Tujuan.PIN }
         val dasar = { tujuan = Tujuan.DASAR }
+        val mintaKeluar = { tujuan = Tujuan.KELUAR }
         val mengaji = { tempat = Tempat(); tujuan = Tujuan.MENGAJI }
         val a = Naqsya.atur
         when (tujuan) {
-            Tujuan.PIN -> LayarPin("PIN orang tua", tunggu = Naqsya::tungguPin, lupa = ::lupaPin, batal = ::mundur) {
+            Tujuan.PIN -> LayarPin("PIN orang tua", lupa = ::lupaPin, batal = ::mundur) {
                 if (Naqsya.periksaPin(it)) { sesudahPin(); null } else "PIN salah"
             }
-            Tujuan.COPOT -> LayarPin("PIN untuk mencopot", ket = "Naqsya akan dihapus dari HP ini.", tunggu = Naqsya::tungguPin, batal = ::mundur) {
+            Tujuan.KELUAR -> LayarPin("PIN untuk keluar", ket = "Khusus Ayah dan Ibu. HP langsung kembali ke layar biasa.", lupa = ::lupaPin, batal = dasar) {
+                if (Naqsya.periksaPin(it)) { keluar(); null } else "PIN salah"
+            }
+            Tujuan.COPOT -> LayarPin("PIN untuk mencopot", ket = "Naqsya akan dihapus dari HP ini.", batal = ::mundur) {
                 if (Naqsya.periksaPin(it)) { copot(); null } else "PIN salah"
             }
-            Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN.", tunggu = Naqsya::tungguPin, batal = dasar) {
+            Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN.", batal = dasar) {
                 if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(tempat.id == Materi.JILID); tempat = Tempat(); dasar(); null } else "PIN salah"
             }
-            Tujuan.PULIH -> LayarPin("Kode pemulihan", 8, "Masukkan 8 angka yang Anda tulis saat memasang Naqsya.", Naqsya::tungguPin, batal = ::mundur) {
+            Tujuan.PULIH -> LayarPin("Kode pemulihan", 8, "Masukkan 8 angka yang Anda tulis saat memasang Naqsya.", batal = ::mundur) {
                 if (Naqsya.periksaPemulihan(it)) { tujuan = Tujuan.PIN_BARU; null } else "Kode salah"
             }
             Tujuan.PIN_BARU -> PinBaru()
@@ -163,14 +175,14 @@ class MainActivity : ComponentActivity() {
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
                 { Naqsya.simpanAtur(a.copy(matikanLayar = it)); if (it && !layar) setelan(kunci.niatMatikanLayar()) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
-            Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, null, dasar, orangTua)
-            Tujuan.PINTU -> LayarPintu { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
+            Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, null, dasar, orangTua, mintaKeluar)
+            Tujuan.PINTU -> LayarPintu(mintaKeluar) { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
             Tujuan.DASAR -> when {
                 !Naqsya.siap -> LayarSambutan { tujuan = Tujuan.PIN_BARU }
                 !Naqsya.modeAnak -> LayarTerbuka(::kunciUntukAnak, orangTua)
-                a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarBelajar(tempat, { tempat = it }, { tujuan = Tujuan.SETUJU }, dasar, orangTua)
-                Naqsya.sisa <= 0 -> LayarHabis(mengaji, orangTua)
-                else -> LayarBeranda(Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, ::main, mengaji, orangTua)
+                a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarBelajar(tempat, { tempat = it }, { tujuan = Tujuan.SETUJU }, dasar, orangTua, mintaKeluar)
+                Naqsya.sisa <= 0 -> LayarHabis(mengaji, orangTua, mintaKeluar)
+                else -> LayarBeranda(Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, ::main, mengaji, orangTua, mintaKeluar)
             }
         }
     }
@@ -271,15 +283,16 @@ class MainActivity : ComponentActivity() {
 
     private fun mulaiKunci() {
         Naqsya.ubahModeAnak(true); tujuan = Tujuan.DASAR
+        getSystemService(NotificationManager::class.java).cancel(PenjagaWaktu.DIBUKA)
         PenjagaWaktu.jalankan(this)
         // Pindah ke tugas layar utama, sehingga menekan Home tidak mengubah apa pun.
         startActivity(Kunci.niatRumah().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         if (intent?.hasCategory(Intent.CATEGORY_HOME) != true) finishAndRemoveTask()
     }
 
-    /** Satu-satunya jalan keluar: gerigi, PIN, lalu Keluar dari Naqsya. */
+    /** Jalan keluar: tombol Keluar lalu PIN, atau gerigi, PIN, lalu Keluar dari Naqsya. */
     private fun keluar() {
-        lepas()
+        lepas(); PenjagaWaktu.kabarDibuka(this)
         startActivity(Kunci.niatRumah().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         finishAndRemoveTask()
     }
@@ -301,5 +314,5 @@ class MainActivity : ComponentActivity() {
 
     private fun kabar(t: String) = Toast.makeText(this, t, Toast.LENGTH_LONG).show()
 
-    companion object { const val PINTU = "pintu" }
+    companion object { const val PINTU = "pintu"; const val KELUAR = "keluar"; const val KUNCI = "kunci" }
 }

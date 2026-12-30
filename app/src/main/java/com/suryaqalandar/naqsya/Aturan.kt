@@ -46,9 +46,6 @@ object Sandi {
 
     fun kodePemulihan(): String = SecureRandom().let { r -> (1..8).joinToString("") { r.nextInt(10).toString() } }
 
-    /** Lama tunggu setelah salah berkali-kali: 5 salah 1 menit, lalu berlipat, paling lama 1 jam. */
-    fun tunggu(salah: Int): Long = if (salah < 5) 0 else (MENIT shl (salah - 5).coerceAtMost(6)).coerceAtMost(60 * MENIT)
-
     private fun ByteArray.hex() = joinToString("") { "%02x".format(it) }
 }
 

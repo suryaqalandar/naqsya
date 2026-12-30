@@ -4,14 +4,14 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.11.0
+## Isi versi 0.12.0
 
 - Menu belajar: Jilid 1-6 (144 halaman), 23 surat pendek, 23 doa harian, wudhu dan shalat (14 bagian), Asmaul Husna
 - Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
 - Hanya aplikasi pilihan orang tua yang tampil; Play Store ditolak, juga dari dalam game
 - Iklan dan situs dewasa disaring lewat DNS keluarga AdGuard; internet tetap mengikuti HP
 - Batas waktu bermain per hari (awal: 1 jam), peringatan 10 dan 5 menit
-- Tombol Home tidak membawa keluar. Satu-satunya jalan keluar: gerigi, PIN, **Keluar dari Naqsya**
+- Tombol Home tidak membawa keluar. Orang tua keluar lewat tombol **Keluar** (atau pemberitahuan Naqsya) lalu PIN; salah PIN berapa kali pun tidak mengunci
 
 Semua data hanya disimpan di HP. Aplikasi tidak meminta izin internet, mikrofon, atau telepon.
 

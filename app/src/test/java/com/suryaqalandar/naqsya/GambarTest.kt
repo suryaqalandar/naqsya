@@ -83,7 +83,7 @@ class GambarTest {
 
     @Test fun bulanHarusDiketukLimaKali() {
         var buka = 0
-        r.setContent { LayarHabis({}) { buka++ } }
+        r.setContent { LayarHabis({}, { buka++ }) }
         val bulan = r.onNode(SemanticsMatcher("bulan") { n -> n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsActions.OnClick) { null }?.label == "Menu orang tua" })
         repeat(4) { bulan.performClick() }; assertEquals(0, buka)
         bulan.performClick(); assertEquals(1, buka)

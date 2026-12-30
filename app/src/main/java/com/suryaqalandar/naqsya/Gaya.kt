@@ -117,6 +117,12 @@ fun Tombol(
     contentAlignment = Alignment.Center,
 ) { Tulis(teks, if (huruf == Baloo) 20 else 17, warna = warna, tebal = 600, huruf = huruf, rata = TextAlign.Center) }
 
+/** Jalan cepat untuk orang tua: PIN, lalu langsung ke layar HP biasa. */
+@Composable
+fun TombolKeluar(modifier: Modifier = Modifier, latar: Color = W.Putih, warna: Color = W.Tua, tekan: () -> Unit) = Box(
+    modifier.height(48.dp).clip(CircleShape).background(latar).clickable(role = Role.Button, onClick = tekan).padding(horizontal = 20.dp), Alignment.Center,
+) { Tulis("Keluar", 17, warna = warna, tebal = 600, baris = 1.0) }
+
 /** Kerangka layar: lebar dibatasi agar rapi di tablet, dan bisa digulir bila layar pendek. */
 @Composable
 fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, isi: @Composable ColumnScope.() -> Unit) =

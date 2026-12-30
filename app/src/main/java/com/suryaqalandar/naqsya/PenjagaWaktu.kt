@@ -39,7 +39,8 @@ class PenjagaWaktu : Service() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel("waktu", "Penghitung waktu", NotificationManager.IMPORTANCE_LOW))
         nm.createNotificationChannel(NotificationChannel("habis", "Waktu habis", NotificationManager.IMPORTANCE_HIGH))
-        val n = pesan("waktu", "Naqsya menjaga waktu bermain")
+        val keluar = PendingIntent.getActivity(this, 1, Intent(this, MainActivity::class.java).putExtra(MainActivity.KELUAR, true), PendingIntent.FLAG_IMMUTABLE)
+        val n = pembuat("waktu", "Naqsya menjaga waktu bermain").addAction(Notification.Action.Builder(null, "Keluar (orang tua)", keluar).build()).build()
         if (Build.VERSION.SDK_INT >= 34) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         else startForeground(1, n)
         terakhir = SystemClock.elapsedRealtime()
@@ -111,15 +112,25 @@ class PenjagaWaktu : Service() {
         getSystemService(NotificationManager::class.java).notify(HABIS, pesan("habis", "Waktu bermain habis. Ketuk untuk kembali."))
     }
 
-    private fun pesan(saluran: String, isi: String): Notification = Notification.Builder(this, saluran)
+    private fun pesan(saluran: String, isi: String): Notification = pembuat(saluran, isi).build()
+    private fun pembuat(saluran: String, isi: String) = Notification.Builder(this, saluran)
         .setSmallIcon(R.drawable.ikon).setContentTitle("Naqsya").setContentText(isi)
         .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
-        .build()
 
     override fun onDestroy() { h.removeCallbacks(detak); super.onDestroy() }
 
     companion object {
         const val HABIS = 2
+        const val DIBUKA = 3
+        /** Setelah orang tua keluar: satu ketukan untuk mengunci lagi sebelum HP dikembalikan kepada anak. */
+        fun kabarDibuka(c: Context) {
+            val nm = c.getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(NotificationChannel("dibuka", "Naqsya sedang ditutup", NotificationManager.IMPORTANCE_LOW))
+            val i = Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(MainActivity.KUNCI, true)
+            nm.notify(DIBUKA, Notification.Builder(c, "dibuka").setSmallIcon(R.drawable.ikon).setContentTitle("Naqsya sedang ditutup")
+                .setContentText("Ketuk untuk mengunci lagi untuk anak").setAutoCancel(true)
+                .setContentIntent(PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_IMMUTABLE)).build())
+        }
         fun jalankan(c: Context) { c.startForegroundService(Intent(c, PenjagaWaktu::class.java)) }
         fun hentikan(c: Context) { c.stopService(Intent(c, PenjagaWaktu::class.java)) }
     }

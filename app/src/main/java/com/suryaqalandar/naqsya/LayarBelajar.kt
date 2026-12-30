@@ -28,12 +28,12 @@ data class Tempat(val id: String? = null, val butir: Int? = null)
 
 /** Menu belajar. [minta] null berarti belajar bebas yang tidak perlu persetujuan. */
 @Composable
-fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kembali: () -> Unit, orangTua: () -> Unit) {
+fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kembali: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {}) {
     BackHandler(t.id != null) { pindah(if (t.butir != null) Tempat(t.id) else Tempat()) }
     val p = Materi.pelajaran.firstOrNull { it.id == t.id }
     val naik = { pindah(Tempat()) }
     when {
-        p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Pilih satu, didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", null, orangTua,
+        p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Pilih satu, didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", null, orangTua, keluar,
             if (minta == null) ({ Tombol("Kembali", Modifier.fillMaxWidth(), tekan = kembali) }) else null) {
             Materi.pelajaran.forEachIndexed { i, x ->
                 val akhir = Naqsya.terakhir[x.id] ?: -1
@@ -42,12 +42,12 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
             }
             UntukPendamping(Materi.pelajaran[0].ulama)
         }
-        p.id == Materi.JILID -> Kerangka(t to Naqsya.bacaan, "Jilid ${Naqsya.jilid}", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih halaman sesukamu.", naik, orangTua,
+        p.id == Materi.JILID -> Kerangka(t to Naqsya.bacaan, "Jilid ${Naqsya.jilid}", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih halaman sesukamu.", naik, orangTua, keluar,
             { if (minta != null) Tombol("Sudah mengaji", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = minta) else Tombol("Kembali", Modifier.fillMaxWidth(), tekan = naik) }) {
             PilihBacaan(Naqsya.bacaan, W.Putih, Naqsya::pindahBacaan)
             KartuHalaman(Naqsya.bacaan)
         }
-        t.butir == null -> Kerangka(t, p.judul, p.ket, naik, orangTua, null) {
+        t.butir == null -> Kerangka(t, p.judul, p.ket, naik, orangTua, keluar, null) {
             p.isi.forEachIndexed { i, x ->
                 Kartu(x.judul, x.sub, { Angka("${i + 1}", if (Naqsya.terakhir[p.id] == i) W.Matahari else W.BiruMuda) }) { Naqsya.ingatButir(p.id, i); pindah(Tempat(p.id, i)) }
             }
@@ -57,7 +57,7 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
             val n = t.butir.coerceIn(p.isi.indices); val b = p.isi[n]
             val daftar = { pindah(Tempat(p.id)) }
             fun ke(x: Int) { if (x in p.isi.indices) { Naqsya.ingatButir(p.id, x); pindah(Tempat(p.id, x)) } }
-            Kerangka(t, b.judul, b.sub, daftar, orangTua,
+            Kerangka(t, b.judul, b.sub, daftar, orangTua, keluar,
                 { if (minta != null) Tombol("Sudah belajar", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = minta) else Tombol("Kembali", Modifier.fillMaxWidth(), tekan = daftar) }) {
                 KartuButir(b)
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
@@ -75,23 +75,27 @@ private val WARNA = listOf(W.Matahari, Color(0xFFA9DDB5), Color(0xFFF6B8A6), Col
 /** Judul di atas, isi yang bisa digulir, dan [bawah] yang tetap terlihat. Gulungan kembali ke atas tiap [kunci] berganti. */
 @Composable
 private fun Kerangka(
-    kunci: Any, judul: String, ket: String, naik: (() -> Unit)?, orangTua: () -> Unit, bawah: (@Composable () -> Unit)?, isi: @Composable ColumnScope.() -> Unit,
+    kunci: Any, judul: String, ket: String, naik: (() -> Unit)?, orangTua: () -> Unit, keluar: () -> Unit, bawah: (@Composable () -> Unit)?, isi: @Composable ColumnScope.() -> Unit,
 ) = Column(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
     val gulung = key(kunci) { rememberScrollState() }
+    // Baris ini tidak ikut tergulir, sehingga orang tua selalu bisa keluar.
+    Row(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 14.dp, 20.dp, 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+        if (naik != null) Box(Modifier.size(48.dp).clip(CircleShape).background(W.Putih).clickable(role = Role.Button, onClick = naik).semantics { contentDescription = "Ke daftar" }, Alignment.Center) { Panah(false) }
+        Spacer(Modifier.weight(1f))
+        TombolKeluar(tekan = keluar)
+        TombolAtur(tekan = orangTua)
+    }
     Column(
         Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().drawWithContent {
-            drawContent()  // tepi bawah memudar selama masih ada isi di bawahnya
+            drawContent()  // tepi memudar selama masih ada isi di baliknya
             if (gulung.canScrollForward) drawRect(Brush.verticalGradient(listOf(W.Langit.copy(alpha = 0f), W.Langit), size.height - 28.dp.toPx(), size.height))
-        }.verticalScroll(gulung).padding(20.dp, 14.dp, 20.dp, 14.dp),
+            if (gulung.canScrollBackward) drawRect(Brush.verticalGradient(listOf(W.Langit, W.Langit.copy(alpha = 0f)), 0f, 20.dp.toPx()))
+        }.verticalScroll(gulung).padding(20.dp, 4.dp, 20.dp, 14.dp),
         Arrangement.spacedBy(12.dp),
     ) {
-        Row(Modifier.padding(bottom = 4.dp)) {
+        Row(Modifier.padding(bottom = 4.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             if (naik == null) Ahmad(Modifier.width(52.dp))
-            else Box(Modifier.size(48.dp).clip(CircleShape).background(W.Putih).clickable(role = Role.Button, onClick = naik).semantics { contentDescription = "Ke daftar" }, Alignment.Center) { Panah(false) }
-            Column(Modifier.weight(1f).heightIn(min = if (naik == null) 75.dp else 48.dp).padding(horizontal = 14.dp), Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
-                Tulis(judul, 23, tebal = 600, baris = 1.12); Tulis(ket, 15, baris = 1.25)
-            }
-            TombolAtur(tekan = orangTua)
+            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis(judul, 23, tebal = 600, baris = 1.12); Tulis(ket, 15, baris = 1.25) }
         }
         isi()
     }

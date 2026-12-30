@@ -57,6 +57,17 @@ class AlurTest {
             gerigi(); pin("4821"); tekan("Keluar dari Naqsya")
             assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama)
         }
+        // Pemberitahuan "Kunci lagi untuk anak", lalu tombol Keluar yang langsung menutup.
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).putExtra(MainActivity.KUNCI, true)).use { r.waitForIdle(); assertTrue(Naqsya.modeAnak) }
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use {
+            tekan("Assalamu'alaikum!"); tekan("Keluar"); ada("PIN untuk keluar"); repeat(8) { pin("1234") }; assertTrue(Naqsya.modeAnak); pin("4821")
+            assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama)
+        }
+        // Pengaturan yang tertinggal terbuka tertutup sendiri saat aplikasi ditinggalkan.
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
+            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("Waktu bermain per hari")
+            s.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle(); ada("Naqsya sedang ditutup")
+        }
     }
 
     /** HP orang tua biasanya sudah punya kunci layar: kode pemulihan dilewati, lupa PIN dibuka dengan kunci HP. */

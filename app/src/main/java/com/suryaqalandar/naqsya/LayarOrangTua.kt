@@ -17,25 +17,21 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 
 /** Papan angka. [periksa] mengembalikan pesan kesalahan, atau null bila diterima. */
 @Composable
 fun LayarPin(
-    judul: String, panjang: Int = 4, ket: String? = null, tunggu: () -> Long = { 0 },
+    judul: String, panjang: Int = 4, ket: String? = null,
     lupa: (() -> Unit)? = null, batal: (() -> Unit)? = null, periksa: (String) -> String?,
 ) = Layar(W.Kabut) {
     var isi by remember(judul) { mutableStateOf("") }
     var salah by remember(judul) { mutableStateOf<String?>(null) }
-    var sisa by remember { mutableLongStateOf(tunggu()) }
-    LaunchedEffect(Unit) { while (true) { sisa = tunggu(); delay(500) } }
     Column(Modifier.fillMaxWidth().padding(top = 24.dp), Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally) {
         Tulis(judul, 25, tebal = 600, huruf = Inter, rata = TextAlign.Center)
         Row(Modifier.semantics { contentDescription = "${isi.length} dari $panjang angka terisi" }, Arrangement.spacedBy(if (panjang > 4) 12.dp else 20.dp)) {
             repeat(panjang) { Box(Modifier.size(18.dp).clip(CircleShape).background(if (it < isi.length) W.Tua else Color.Transparent).border(2.dp, W.Tua, CircleShape)) }
         }
-        val teks = if (sisa > 0) "Terlalu banyak salah. Coba lagi dalam ${(sisa + 999) / 1000} detik." else salah ?: ket ?: ""
-        Tulis(teks, 15, Modifier.heightIn(min = 40.dp), if (sisa > 0 || salah != null) W.Merah else W.Redup, 400, Inter, TextAlign.Center)
+        Tulis(salah ?: ket ?: "", 15, Modifier.heightIn(min = 40.dp), if (salah != null) W.Merah else W.Redup, 400, Inter, TextAlign.Center)
     }
     Spacer(Modifier.weight(1f))
     Column(Modifier.align(Alignment.CenterHorizontally), Arrangement.spacedBy(16.dp)) {
@@ -50,9 +46,9 @@ fun LayarPin(
                                 when (k) {
                                     '-' -> batal?.invoke()
                                     '<' -> isi = isi.dropLast(1)
-                                    else -> if (sisa <= 0 && isi.length < panjang) {
+                                    else -> if (isi.length < panjang) {
                                         isi += k; salah = null
-                                        if (isi.length == panjang) { val p = periksa(isi); isi = ""; salah = p; sisa = tunggu() }
+                                        if (isi.length == panjang) { val p = periksa(isi); isi = ""; salah = p }
                                     }
                                 }
                             },

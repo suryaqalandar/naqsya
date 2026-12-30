@@ -32,7 +32,6 @@ class AturanTest {
         assertEquals(8, Sandi.kodePemulihan().length)
     }
     @Test fun salahPinMakinLama() {
-        assertEquals(0, Sandi.tunggu(4)); assertEquals(MENIT, Sandi.tunggu(5)); assertEquals(2 * MENIT, Sandi.tunggu(6)); assertEquals(60 * MENIT, Sandi.tunggu(99))
     }
     @Test fun yangTidakDiizinkanSelaluDicegat() {
         val izin = setOf("game.a", Kunci.PLAY)

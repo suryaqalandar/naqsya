@@ -93,8 +93,8 @@ class KunciTest {
     @Test fun sumberTidakDitampilkanTetapiTercatat() {
         assertTrue(Materi.pelajaran.drop(1).flatMap { it.isi }.none { b -> "NU Online" in b.judul + b.sub + b.isi || b.baris.any { "NU Online" in it.arti + it.label } })
     }
-    @Test fun limaKaliSalahPinHarusMenunggu() {
-        Naqsya.simpanPin("4821"); repeat(5) { assertFalse(Naqsya.periksaPin("0000")) }
-        assertTrue(Naqsya.tungguPin() > 0); assertFalse("PIN benar pun ditolak selama menunggu", Naqsya.periksaPin("4821"))
+    @Test fun salahPinBerkaliKaliTidakMengunci() {
+        Naqsya.simpanPin("4821"); repeat(30) { assertFalse(Naqsya.periksaPin("0000")) }
+        assertTrue(Naqsya.periksaPin("4821"))
     }
 }

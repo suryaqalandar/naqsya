@@ -2,7 +2,6 @@ package com.suryaqalandar.naqsya
 
 import android.app.Application
 import android.content.Context
-import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -109,7 +108,7 @@ object Naqsya {
     // PIN
     fun simpanPin(pin: String) {
         val g = Sandi.garam()
-        p.edit().putString("garam", g).putString("pin", Sandi.acak(pin, g)).putInt("salah", 0).commit()
+        p.edit().putString("garam", g).putString("pin", Sandi.acak(pin, g)).commit()
     }
 
     val adaPemulihan get() = p.contains("pulih")
@@ -120,24 +119,10 @@ object Naqsya {
         return kode
     }
 
-    /** Sisa waktu tunggu akibat salah PIN, dalam milidetik. */
-    fun tungguPin(): Long {
-        val sejak = p.getLong("salahPada", 0); val jeda = Sandi.tunggu(p.getInt("salah", 0))
-        val kini = SystemClock.elapsedRealtime()
-        // Setelah HP dinyalakan ulang jam ini mulai dari nol; anggap tunggu penuh sejak menyala.
-        return if (jeda == 0L) 0 else if (kini < sejak) (jeda - kini).coerceAtLeast(0) else (sejak + jeda - kini).coerceAtLeast(0)
-    }
-
     fun periksaPin(pin: String) = periksa(pin, "garam", "pin")
     fun periksaPemulihan(kode: String) = periksa(kode, "garamPulih", "pulih")
 
-    private fun periksa(isi: String, kunciGaram: String, kunciSandi: String): Boolean {
-        if (tungguPin() > 0) return false
-        val benar = Sandi.cocok(isi, p.getString(kunciGaram, "")!!.ifEmpty { "-" }, p.getString(kunciSandi, "")!!)
-        val e = p.edit()
-        if (benar) e.putInt("salah", 0)
-        else e.putInt("salah", p.getInt("salah", 0) + 1).putLong("salahPada", SystemClock.elapsedRealtime())
-        e.commit()
-        return benar
-    }
+    /** Salah berapa kali pun tidak mengunci apa pun: anak sering menebak, dan orang tua harus tetap bisa masuk saat itu juga. */
+    private fun periksa(isi: String, kunciGaram: String, kunciSandi: String) =
+        Sandi.cocok(isi, p.getString(kunciGaram, "")!!.ifEmpty { "-" }, p.getString(kunciSandi, "")!!)
 }

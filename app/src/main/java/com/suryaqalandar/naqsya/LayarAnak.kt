@@ -65,7 +65,7 @@ fun LayarPembuka(lanjut: () -> Unit) = Box(Modifier.fillMaxSize().background(W.L
 
 @Composable
 fun LayarBeranda(
-    sisa: Long, batas: Long, mainan: List<Mainan>, buka: (Mainan) -> Unit, mengaji: () -> Unit, orangTua: () -> Unit,
+    sisa: Long, batas: Long, mainan: List<Mainan>, buka: (Mainan) -> Unit, mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {},
 ) = Box(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), Alignment.TopCenter) {
     val menit = ceil(sisa / MENIT.toDouble()).toInt()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -87,6 +87,7 @@ fun LayarBeranda(
             Column(Modifier.align(Alignment.TopCenter).padding(top = 116.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Tulis("$menit", 58, tebal = 600, baris = 1.0); Tulis("menit lagi", 20, baris = 1.2)
             }
+            TombolKeluar(Modifier.align(Alignment.TopStart).padding(top = 14.dp, start = 20.dp), tekan = keluar)
             TombolAtur(Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 20.dp), tekan = orangTua)
         }
         Column(
@@ -127,9 +128,9 @@ fun LayarBeranda(
 }
 
 @Composable
-fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit) = Layar(W.Malam, atas = 14.dp) {
+fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {}) = Layar(W.Malam, atas = 14.dp) {
     var n by remember { mutableIntStateOf(0) }
-    TombolAtur(Modifier.align(Alignment.End), W.Putih, orangTua)
+    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { TombolKeluar(latar = W.Putih.copy(alpha = .14f), warna = W.Putih, tekan = keluar); TombolAtur(warna = W.Putih, tekan = orangTua) }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)) {
         repeat(5) { i -> Canvas(Modifier.size(32.dp)) { bintang(i < n) } }
     }
@@ -160,7 +161,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.bintang(nyala: Bool
 }
 
 @Composable
-fun LayarPintu(kembali: () -> Unit) = Layar(W.Biru) {
+fun LayarPintu(keluar: () -> Unit = {}, kembali: () -> Unit) = Layar(W.Biru, atas = 14.dp) {
+    TombolKeluar(tekan = keluar)
     Spacer(Modifier.weight(1f))
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(20.dp, 24.dp), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
         Box(Modifier.size(170.dp).clip(CircleShape).background(W.Langit), Alignment.Center) { Ahmad(Modifier.width(96.dp), melambai = false) }
