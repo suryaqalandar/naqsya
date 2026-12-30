@@ -145,7 +145,7 @@ DOA = [
  doa("Untuk Ayah dan Ibu", "Dibaca setiap selesai shalat", "NU Online",
   ("رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "Rabbighfir lii wa liwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa", "Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka mendidikku waktu kecil."),
   nu="رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا"),
- doa("Kebaikan dunia akhirat", "Doa sapu jagat", "NU Online, dari QS Al-Baqarah (2): 201",
+ doa("Doa sapu jagat", "Kebaikan dunia dan akhirat", "NU Online, dari QS Al-Baqarah (2): 201",
   (qs(2, 201, "رَبَّنَا"), "Rabbanaa aatinaa fid dun-yaa hasanah, wa fil aakhirati hasanah, wa qinaa 'adzaaban naar", "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan jagalah kami dari siksa neraka."),
   nu="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"),
  doa("Naik kendaraan", "Baca bismillah, lalu doa ini", "NU Online, dari QS Az-Zukhruf (43): 13-14",

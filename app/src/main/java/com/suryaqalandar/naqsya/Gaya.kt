@@ -1,8 +1,10 @@
 package com.suryaqalandar.naqsya
 
+import android.app.Activity
 import android.graphics.Paint
 import android.graphics.Rect
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -17,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -26,8 +27,12 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -35,8 +40,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.content.res.ResourcesCompat
 import kotlin.math.roundToInt
-import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -95,6 +98,14 @@ fun Panah(kanan: Boolean, warna: Color = W.Tua) = Canvas(Modifier.size(20.dp)) {
         style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
 }
 
+/** Tanda bahwa tombol ini membuka atau menutup daftar di bawahnya. */
+@Composable
+fun PanahBawah(terbuka: Boolean, warna: Color = W.Tua) = Canvas(Modifier.size(14.dp)) {
+    val x = size.width; val a = if (terbuka) .66f else .34f; val b = 1f - a
+    drawPath(Path().apply { moveTo(x * .12f, x * a); lineTo(x * .5f, x * b); lineTo(x * .88f, x * a) }, warna,
+        style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+}
+
 /** Satu huruf Arab, diletakkan menurut bentuk goresannya sehingga tepat di tengah. */
 @Composable
 fun HurufTengah(huruf: String, ukuran: Int, modifier: Modifier = Modifier) {
@@ -125,7 +136,8 @@ fun TombolKeluar(modifier: Modifier = Modifier, latar: Color = W.Putih, warna: C
 
 /** Kerangka layar: lebar dibatasi agar rapi di tablet, dan bisa digulir bila layar pendek. */
 @Composable
-fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, isi: @Composable ColumnScope.() -> Unit) =
+fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, isi: @Composable ColumnScope.() -> Unit) {
+    IkonBilah(latar)
     BoxWithConstraints(Modifier.fillMaxSize().background(latar).systemBarsPadding().imePadding(), Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState())
@@ -133,6 +145,7 @@ fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, isi: @Composable Co
             verticalArrangement = Arrangement.spacedBy(jarak), content = isi,
         )
     }
+}
 
 /** Pintu orang tua: lima ketukan berurutan, masing-masing paling lama berjarak 1,5 detik. */
 fun Modifier.ketukLima(uraian: String, saatKetuk: (Int) -> Unit = {}, buka: () -> Unit): Modifier = composed {
@@ -162,43 +175,19 @@ fun TombolAtur(modifier: Modifier = Modifier, warna: Color = W.Tua, tekan: () ->
     }
 }
 
-/** Ahmad: anak laki-laki berpeci, sengaja tanpa wajah. */
+/** Wajah Ahmad dalam lingkaran; gambarnya sama dengan yang di layar pembuka. */
 @Composable
-fun Ahmad(modifier: Modifier = Modifier, melambai: Boolean = true) =
-    Canvas(modifier.aspectRatio(200f / 290f).semantics { contentDescription = "Ahmad" }) {
-        val kulit = Color(0xFFD9A074); val koko = Color.White; val garis = Color(0xFFC9D6DF)
-        scale(size.width / 200f, Offset.Zero) {
-            // kaki dan sandal
-            drawRoundRect(kulit, Offset(74f, 250f), Size(18f, 26f)); drawRoundRect(kulit, Offset(108f, 250f), Size(18f, 26f))
-            drawRoundRect(Color(0xFF7A4B2A), Offset(66f, 272f), Size(30f, 12f), CornerRadius(6f))
-            drawRoundRect(Color(0xFF7A4B2A), Offset(104f, 272f), Size(30f, 12f), CornerRadius(6f))
-            // sarung kotak
-            val sarung = Path().apply { moveTo(62f, 180f); lineTo(138f, 180f); lineTo(144f, 260f); lineTo(56f, 260f); close() }
-            drawPath(sarung, Color(0xFF2E7D5B))
-            clipPath(sarung) {
-                for (x in 64..140 step 19) drawLine(Color(0xFF9CD3B0), Offset(x.toFloat(), 178f), Offset(x.toFloat(), 262f), 3f)
-                for (y in 200..258 step 19) drawLine(Color(0xFF9CD3B0), Offset(50f, y.toFloat()), Offset(150f, y.toFloat()), 3f)
-            }
-            // lengan kiri turun, lengan kanan melambai
-            drawLine(koko, Offset(66f, 130f), Offset(48f, 176f), 22f, androidx.compose.ui.graphics.StrokeCap.Round)
-            drawCircle(kulit, 10f, Offset(44f, 190f))
-            val tangan = if (melambai) Offset(170f, 92f) else Offset(152f, 176f)
-            drawLine(koko, Offset(134f, 130f), tangan, 22f, androidx.compose.ui.graphics.StrokeCap.Round)
-            drawCircle(kulit, 10f, if (melambai) Offset(179f, 79f) else Offset(156f, 190f))
-            // baju koko
-            drawPath(Path().apply {
-                moveTo(76f, 112f); lineTo(124f, 112f); quadraticTo(144f, 114f, 144f, 134f)
-                lineTo(146f, 200f); lineTo(54f, 200f); lineTo(56f, 134f); quadraticTo(56f, 114f, 76f, 112f); close()
-            }, koko)
-            drawLine(garis, Offset(100f, 116f), Offset(100f, 160f), 3f)
-            for (y in listOf(128f, 142f, 156f)) drawCircle(W.Tua, 2.500f, Offset(100f, y))
-            // leher, telinga, kepala, peci
-            drawRoundRect(kulit, Offset(90f, 98f), Size(20f, 20f), CornerRadius(8f))
-            drawCircle(kulit, 8f, Offset(62f, 72f)); drawCircle(kulit, 8f, Offset(138f, 72f))
-            drawOval(kulit, Offset(62f, 30f), Size(76f, 78f))
-            drawPath(Path().apply {
-                moveTo(60f, 56f); lineTo(66f, 20f); quadraticTo(100f, 8f, 134f, 20f); lineTo(140f, 56f)
-                quadraticTo(100f, 44f, 60f, 56f); close()
-            }, Color(0xFF1B1F27))
-        }
+fun Ahmad(ukuran: Dp, modifier: Modifier = Modifier, latar: Color = W.BiruMuda) = Image(
+    painterResource(R.drawable.ahmad_wajah), "Ahmad", modifier.size(ukuran).clip(CircleShape).background(latar),
+)
+
+/** Warna jam, sinyal, dan baterai mengikuti latar layar, supaya tetap terbaca walaupun HP memakai mode gelap. */
+@Composable
+fun IkonBilah(latar: Color) {
+    val v = LocalView.current
+    SideEffect {
+        val w = (v.context as? Activity)?.window ?: return@SideEffect
+        val terang = latar.luminance() > .4f
+        WindowCompat.getInsetsController(w, v).run { isAppearanceLightStatusBars = terang; isAppearanceLightNavigationBars = terang }
     }
+}

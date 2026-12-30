@@ -45,6 +45,7 @@ fun AhmadPembuka(modifier: Modifier = Modifier) = Image(painterResource(R.drawab
 /** Tampil sebentar setiap Naqsya dibuka; ketuk untuk melewati. */
 @Composable
 fun LayarPembuka(lanjut: () -> Unit) = Box(Modifier.fillMaxSize().background(W.Langit).clickable(remember { MutableInteractionSource() }, null, onClickLabel = "Lewati", onClick = lanjut)) {
+    IkonBilah(W.Langit)
     val muncul = remember { Animatable(.9f) }
     LaunchedEffect(Unit) { muncul.animateTo(1f, spring(dampingRatio = .5f, stiffness = 260f)) }
     Canvas(Modifier.fillMaxSize()) {
@@ -67,6 +68,7 @@ fun LayarPembuka(lanjut: () -> Unit) = Box(Modifier.fillMaxSize().background(W.L
 fun LayarBeranda(
     sisa: Long, batas: Long, mainan: List<Mainan>, buka: (Mainan) -> Unit, mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {},
 ) = Box(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), Alignment.TopCenter) {
+    IkonBilah(W.Langit)
     val menit = ceil(sisa / MENIT.toDouble()).toInt()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(270.dp), Alignment.BottomCenter) {
@@ -99,7 +101,7 @@ fun LayarBeranda(
                     .clickable(role = Role.Button, onClick = mengaji).padding(16.dp, 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Ahmad(Modifier.width(48.dp)); Spacer(Modifier.width(16.dp))
+                Ahmad(58.dp); Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis("Belajar lagi", 21, tebal = 600, baris = 1.2); Tulis("Waktu bermain tetap utuh", 15, baris = 1.25) }
                 Panah(true)
             }
@@ -165,7 +167,7 @@ fun LayarPintu(keluar: () -> Unit = {}, kembali: () -> Unit) = Layar(W.Biru, ata
     TombolKeluar(tekan = keluar)
     Spacer(Modifier.weight(1f))
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(20.dp, 24.dp), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
-        Box(Modifier.size(170.dp).clip(CircleShape).background(W.Langit), Alignment.Center) { Ahmad(Modifier.width(96.dp), melambai = false) }
+        Ahmad(170.dp, latar = W.Langit)
         Tulis("Pintu ini terkunci", 31, tebal = 600, rata = TextAlign.Center, baris = 1.1)
         Tulis("Game ini ingin membuka Play Store. Kalau ingin aplikasi baru, bilang ke Ayah atau Ibu, ya.", 18, rata = TextAlign.Center)
         Tombol("Kembali bermain", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = kembali)

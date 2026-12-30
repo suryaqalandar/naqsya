@@ -459,9 +459,9 @@ Dibaca setiap selesai shalat. Sumber: NU Online
 - رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا  
   Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka mendidikku waktu kecil.
 
-### Kebaikan dunia akhirat
+### Doa sapu jagat
 
-Doa sapu jagat. Sumber: NU Online, dari QS Al-Baqarah (2): 201
+Kebaikan dunia dan akhirat. Sumber: NU Online, dari QS Al-Baqarah (2): 201
 
 - رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ  
   Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan jagalah kami dari siksa neraka.

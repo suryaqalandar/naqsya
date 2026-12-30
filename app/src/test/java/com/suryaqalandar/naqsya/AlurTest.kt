@@ -22,6 +22,7 @@ class AlurTest {
     @get:Rule val r = createEmptyComposeRule()
     private val app = ApplicationProvider.getApplicationContext<Application>()
     private fun tekan(t: String) { val n = r.onNodeWithText(t); try { n.performScrollTo() } catch (e: AssertionError) { }; n.performClick(); r.waitForIdle() }
+    private fun ketuk(uraian: String) { r.onNodeWithContentDescription(uraian).performClick(); r.waitForIdle() }
     private fun pin(p: String) = p.forEach { tekan(it.toString()) }
     private fun ada(t: String) = r.onNodeWithText(t).assertExists()
     private fun admin() = shadowOf(app.getSystemService(android.app.admin.DevicePolicyManager::class.java)).setActiveAdmin(android.content.ComponentName(app, KunciAdmin::class.java))
@@ -40,16 +41,15 @@ class AlurTest {
 
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use { s ->
             tekan("Assalamu'alaikum!"); ada("Ayo belajar bersama Ahmad!"); r.onNodeWithText("Sudah belajar").assertDoesNotExist()
-            tekan("Doa harian"); tekan("Sebelum tidur"); ada("Sudah belajar"); tekan("Berikutnya"); ada("Bangun tidur")
+            tekan("Doa harian"); tekan("Sebelum tidur"); ada("Sudah belajar"); ketuk("Berikutnya"); ada("Bangun tidur")
             s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Sebelum makan")
             s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Terakhir: Bangun tidur")
             tekan("Jilid 1-6")
-            r.onNodeWithContentDescription("Jilid 3").performClick(); r.waitForIdle(); ada("Halaman 1")
-            r.onNodeWithContentDescription("Pilih halaman").performClick(); r.waitForIdle()
-            r.onNodeWithContentDescription("Buka halaman 17").performClick(); r.waitForIdle(); ada("Halaman 17")
+            ketuk("Pilih halaman"); ketuk("Jilid 3"); ada("Jilid 3, halaman 1")
+            ketuk("Buka halaman 17"); ada("Jilid 3, halaman 17")
             tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertFalse(Naqsya.bolehMain)
             pin("4821"); ada("menit lagi"); assertTrue(Naqsya.bolehMain); assertEquals(3 to 18, Naqsya.jilid to Naqsya.halaman)
-            tekan("Belajar lagi"); tekan("Surat pendek"); tekan("Al-Ikhlas"); ada("Berikutnya"); tekan("Kembali"); r.onNodeWithContentDescription("Ke daftar").performClick(); r.waitForIdle(); tekan("Kembali"); ada("menit lagi")
+            tekan("Belajar lagi"); tekan("Surat pendek"); tekan("Al-Ikhlas"); ketuk("Kembali"); ketuk("Kembali"); ketuk("Kembali"); ada("menit lagi")
 
             s.onActivity { it.onBackPressedDispatcher.onBackPressed(); assertFalse("tombol kembali tidak menutup Naqsya", it.isFinishing) }
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")

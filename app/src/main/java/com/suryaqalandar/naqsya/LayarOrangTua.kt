@@ -186,7 +186,7 @@ private fun Bulat(t: String, uraian: String, tekan: () -> Unit) = Box(
 @Composable
 fun LayarTerbuka(kunci: () -> Unit, atur: () -> Unit) = Layar(W.Kabut) {
     Spacer(Modifier.weight(1f))
-    Ahmad(Modifier.width(120.dp).align(Alignment.CenterHorizontally))
+    Ahmad(150.dp, Modifier.align(Alignment.CenterHorizontally), W.BiruMuda)
     Tulis("Naqsya sedang ditutup", 26, Modifier.fillMaxWidth(), tebal = 600, huruf = Inter, rata = TextAlign.Center)
     Tulis("Semua aplikasi bisa dipakai. Kunci lagi sebelum HP diberikan kepada anak.", 16, Modifier.fillMaxWidth(), tebal = 400, huruf = Inter, rata = TextAlign.Center, baris = 1.5)
     Spacer(Modifier.weight(1f))

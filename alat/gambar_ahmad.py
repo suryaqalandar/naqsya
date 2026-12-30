@@ -1,16 +1,15 @@
-"""Menggambar Ahmad untuk layar pembuka: gamis putih, peci hitam, ransel biru-merah.
+"""Menggambar Ahmad: seluruh badan dan kepala saja: gamis putih, peci hitam, ransel biru-merah.
 
-python3 gambar_ahmad.py pratinjau.svg ../app/src/main/res/drawable/ahmad_pembuka.xml
+python3 gambar_ahmad.py pratinjau.svg ../app/src/main/res/drawable/ahmad_pembuka.xml ../app/src/main/res/drawable/ahmad_wajah.xml
 Satu daftar bentuk menghasilkan SVG (untuk dilihat) dan VectorDrawable (untuk aplikasi).
 """
-import sys
+import re, sys
 L, T = 400, 640
 bentuk = []  # (path, isi, garis, tebal)
 def isi(d, warna): bentuk.append((d, warna, None, 0))
 def garis(d, warna, tebal): bentuk.append((d, None, warna, tebal))
 def bulat(x, y, rx, ry=None): ry = ry or rx; return f"M{x-rx} {y}A{rx} {ry} 0 1 1 {x+rx} {y}A{rx} {ry} 0 1 1 {x-rx} {y}Z"
 def cermin(d):  # dicerminkan terhadap sumbu tengah x = 200; hanya M L C Q Z mutlak
-    import re
     n = 0; h = []
     for t in re.findall(r"[MLCQZ]|-?[\d.]+", d):
         if t.isalpha(): h.append(t); n = 0
@@ -18,7 +17,7 @@ def cermin(d):  # dicerminkan terhadap sumbu tengah x = 200; hanya M L C Q Z mut
     return " ".join(h)
 
 KULIT, KULIT2, KULIT3 = "#F0C6A0", "#DDA57C", "#F8D9BC"
-PUTIH, TEDUH, LIPAT = "#FFFFFF", "#E6EDF2", "#D3DEE6"
+PUTIH, TEDUH, LIPAT = "#FFFFFF", "#EEF3F7", "#D8E2EA"
 PECI, PECI2 = "#1B1F27", "#2E3440"
 BIRU, BIRU2, MERAH, MERAH2 = "#22315C", "#33467C", "#D9405A", "#B52C46"
 EMAS, TINTA = "#B98A4A", "#3A3F55"
@@ -34,8 +33,8 @@ for m in (lambda d: d, cermin):
 
 # lengan di belakang badan, lalu tangan
 for m in (lambda d: d, cermin):
-    isi(m("M70 420 L104 424 C108 444 104 462 92 470 C80 474 68 464 67 448 Z"), KULIT)
-    garis(m("M82 452 C84 458 84 464 82 468"), KULIT2, 2.5); garis(m("M92 452 C94 458 94 462 92 467"), KULIT2, 2.5)
+    isi(m("M72 420 L102 424 C105 436 105 450 101 461 C98 470 89 475 80 472 C70 469 66 458 67 446 Z"), KULIT); isi(m("M97 432 C107 437 112 448 110 458 C108 464 101 463 100 457 C99 450 97 446 94 443 Z"), KULIT)
+    garis(m("M78 456 C79 461 79 465 78 469"), KULIT2, 2); garis(m("M88 456 C89 462 89 466 88 471"), KULIT2, 2); garis(m("M99 445 C101 450 101 454 100 458"), KULIT2, 2)
     isi(m("M132 280 C112 288 104 306 98 330 L56 424 C72 434 92 438 112 436 L140 350 Z"), PUTIH)
     isi(m("M120 372 L140 330 L140 350 L112 436 L100 436 Z"), TEDUH)
     garis(m("M60 414 C76 424 94 427 114 426"), LIPAT, 2)
@@ -60,7 +59,7 @@ isi("M222 340 L252 340 L252 372 C246 379 238 382 230 382 L222 374 Z", PUTIH); ga
 isi("M221 334 L253 334 L253 346 L221 346 Z", "#F3E9D8"); garis("M221 334 L253 334 M221 346 L253 346", TINTA, 1.6); garis("M225 340 C229 335 233 345 237 340 C241 335 245 345 249 340", EMAS, 2)
 
 # leher, kerah, dan bordir depan
-isi("M178 226 L222 226 L224 262 C216 270 184 270 176 262 Z", KULIT2)
+isi("M180 222 L220 222 L223 262 C215 270 185 270 177 262 Z", KULIT); isi("M180 222 L220 222 L221 246 C210 255 190 255 179 246 Z", KULIT2)
 isi("M166 250 C178 266 222 266 234 250 L238 268 C222 284 178 284 162 268 Z", "#F3E9D8")
 garis("M166 250 C178 266 222 266 234 250", TINTA, 2); garis("M162 268 C178 284 222 284 238 268", TINTA, 1.6)
 garis("M168 262 C172 257 176 270 181 268 C185 262 188 276 192 273", EMAS, 2.2); garis("M232 262 C228 257 224 270 219 268 C215 262 212 276 208 273", EMAS, 2.2)
@@ -70,10 +69,10 @@ for y in (286, 317, 343, 369): isi(bulat(200, y, 3.6), "#8A6A3C"); isi(bulat(200
 
 # telinga, wajah
 for m in (lambda d: d, cermin):
-    isi(m("M130 142 C116 132 104 142 106 158 C108 176 120 188 134 182 Z"), KULIT); garis(m("M127 150 C117 148 113 158 118 168 C120 172 124 174 128 173"), KULIT2, 3)
+    isi(m("M130 146 C118 136 107 144 108 160 C109 177 121 190 135 184 Z"), KULIT); garis(m("M126 154 C118 152 114 161 118 170 C120 174 124 176 128 175"), KULIT2, 3)
 isi("M124 78 L276 78 C284 142 280 184 256 212 C240 230 220 240 200 240 C180 240 160 230 144 212 C120 184 116 142 124 78 Z", KULIT)
-isi("M122 80 L278 80 L279 130 C256 110 230 104 200 104 C170 104 144 110 121 130 Z", KULIT2)
-for m in (lambda d: d, cermin): isi(m("M121 100 L131 100 L127 140 C122 132 120 118 121 100 Z"), "#3B2A22")  # rambut di sisi peci
+isi("M122 80 L278 80 L279 146 C264 121 236 109 200 109 C164 109 136 121 121 146 Z", KULIT2)
+for m in (lambda d: d, cermin): isi(m("M121 110 L138 110 C133 122 131 138 129 156 C123 150 120 134 121 110 Z"), "#3B2A22")  # rambut di sisi peci
 for m in (lambda d: d, cermin):
     garis(m("M150 138 C157 130 170 129 180 134"), "#3B2A22", 5)
     isi(bulat(166, 161, 14.5, 12) if m("M0 0")=="M0 0" else bulat(234, 161, 14.5, 12), PUTIH)
@@ -84,18 +83,23 @@ for m in (lambda d: d, cermin):
 garis("M192 186 C194 192 206 192 208 186", KULIT2, 3.6)
 garis("M184 207 C190 215 210 215 216 207", "#B25A4C", 4); garis("M196 222 C199 224 202 224 205 222", KULIT2, 2.4)
 
-# peci: sisi hampir tegak, atasnya sedikit cembung, tepi depan melengkung
-isi("M114 128 C112 98 116 66 126 38 C146 20 172 14 200 14 C228 14 254 20 274 38 C284 66 288 98 286 128 C262 104 232 96 200 96 C168 96 138 104 114 128 Z", PECI)
-isi("M126 38 C146 20 172 14 200 14 C228 14 254 20 274 38 C254 29 228 25 200 25 C172 25 146 29 126 38 Z", PECI2)
-isi("M136 48 C146 43 156 40 166 38 C160 56 157 74 157 92 C148 95 139 99 131 104 C130 84 131 66 136 48 Z", "#262B36")
-garis("M118 113 C142 94 170 87 200 87 C230 87 258 94 282 113", PECI2, 2.5)
+# peci: menyempit ke atas, pas di lebar kepala, sisi bawahnya turun sampai tepat di atas telinga
+isi("M117 139 C114 110 119 74 133 42 C137 33 144 28 153 24 C167 18 183 15 200 15 C217 15 233 18 247 24 C256 28 263 33 267 42 C281 74 286 110 283 139 C282 143 278 143 276 139 C266 116 238 101 200 101 C162 101 134 116 124 139 C122 143 118 143 117 139 Z", PECI)
+isi("M146 38 C152 33 160 31 168 29 C154 52 146 78 143 107 C137 110 132 114 128 119 C127 90 133 62 146 38 Z", "#252B36")
+garis("M137 45 C152 34 176 29 200 29 C224 29 248 34 263 45", PECI2, 2.2)
+garis("M122 129 C136 106 164 93 200 93 C236 93 264 106 278 129", PECI2, 2.4)
 
 with open(sys.argv[1], "w") as f:
     f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {T}">')
     for d, i, g, t in bentuk: f.write(f'<path d="{d}" fill="{i or "none"}"' + (f' stroke="{g}" stroke-width="{t}" stroke-linecap="round" stroke-linejoin="round"' if g else "") + "/>")
     f.write("</svg>")
-with open(sys.argv[2], "w") as f:
-    f.write(f'<!-- Dibuat oleh alat/gambar_ahmad.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{L}dp" android:height="{T}dp" android:viewportWidth="{L}" android:viewportHeight="{T}">\n')
-    for d, i, g, t in bentuk:
-        f.write(f'    <path android:pathData="{d}"' + (f' android:fillColor="{i}"' if i else "") + (f' android:strokeColor="{g}" android:strokeWidth="{t}" android:strokeLineCap="round" android:strokeLineJoin="round"' if g else "") + "/>\n")
-    f.write("</vector>\n")
+def tulis(berkas, lebar, tinggi, geser=None, batas=None):
+    with open(berkas, "w") as f:
+        f.write(f'<!-- Dibuat oleh alat/gambar_ahmad.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{lebar}dp" android:height="{tinggi}dp" android:viewportWidth="{lebar}" android:viewportHeight="{tinggi}">\n')
+        if geser: f.write(f'  <group android:translateX="{geser[0]}" android:translateY="{geser[1]}">\n')
+        for d, i, g, t in bentuk:
+            if batas and min(float(y) for y in re.findall(r"[-\d.]+ ([-\d.]+)", d)) > batas: continue
+            f.write(f'    <path android:pathData="{d}"' + (f' android:fillColor="{i}"' if i else "") + (f' android:strokeColor="{g}" android:strokeWidth="{t}" android:strokeLineCap="round" android:strokeLineJoin="round"' if g else "") + "/>\n")
+        f.write("  </group>\n" if geser else ""); f.write("</vector>\n")
+tulis(sys.argv[2], L, T)
+tulis(sys.argv[3], 320, 320, (-40, 14), 335)  # kepala dan bahu
