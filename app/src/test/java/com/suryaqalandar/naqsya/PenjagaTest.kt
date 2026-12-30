@@ -66,4 +66,29 @@ class PenjagaTest {
         Naqsya.sedangMain = true; tunggu(2)
         assertNotNull("tanpa izin lihat pun anak dikembalikan", dibuka()); assertNull(nm.getNotification(PenjagaWaktu.HABIS))
     }
+
+    private fun habiskan() = generateSequence { dibuka() }.count()
+    private fun habiskanWaktu() { tampil("game.a"); tunggu(1); Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas - 400)); tunggu(1); assertFalse(Naqsya.bolehMain) }
+    private fun siarkan(a: String) { app.sendBroadcast(android.content.Intent(a)); shadowOf(Looper.getMainLooper()).idle() }
+
+    /** Laporan pengguna: layar mati karena waktu habis, dinyalakan lagi, permainannya malah berlanjut. */
+    @Test fun layarDinyalakanLagiSetelahHabisTidakMeneruskanPermainan() {
+        habiskanWaktu(); assertTrue("dicoba berkali-kali, tidak sekali saja", habiskan() >= 1); tunggu(4); assertTrue(habiskan() >= 2)
+        siarkan(android.content.Intent.ACTION_SCREEN_OFF); assertEquals(1, habiskan())
+        tampil("game.a"); siarkan(android.content.Intent.ACTION_SCREEN_ON); siarkan(android.content.Intent.ACTION_USER_PRESENT); assertTrue(habiskan() >= 1)
+        repeat(5) { tunggu(3); assertTrue("terus dicoba selama permainan masih di depan", habiskan() >= 1) }
+        Naqsya.diDepan = true; tunggu(1); habiskan(); tunggu(10); assertEquals("berhenti begitu Naqsya tampil", 0, habiskan())
+        siarkan(android.content.Intent.ACTION_SCREEN_OFF); siarkan(android.content.Intent.ACTION_USER_PRESENT); assertEquals(0, habiskan())
+    }
+    @Test fun tanpaIzinPunTetapDijagaSetelahHabis() {
+        shadowOf(app.getSystemService(AppOpsManager::class.java)).setMode(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), app.packageName, AppOpsManager.MODE_IGNORED)
+        Naqsya.sedangMain = true; Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas - 400)); tunggu(1); assertFalse(Naqsya.bolehMain); habiskan()
+        repeat(4) { tunggu(4); assertTrue(habiskan() >= 1) }
+        siarkan(android.content.Intent.ACTION_USER_PRESENT); assertTrue(habiskan() >= 1)
+        Naqsya.jedaSampai = android.os.SystemClock.elapsedRealtime() + MENIT; tunggu(1); habiskan(); tunggu(5); assertEquals("orang tua di setelan", 0, habiskan())
+    }
+    @Test fun masihAdaWaktuTidakDigangguSaatLayarMenyala() {
+        tampil("game.a"); tunggu(1); habiskan()
+        siarkan(android.content.Intent.ACTION_SCREEN_OFF); siarkan(android.content.Intent.ACTION_SCREEN_ON); siarkan(android.content.Intent.ACTION_USER_PRESENT); tunggu(3); assertEquals(0, habiskan())
+    }
 }

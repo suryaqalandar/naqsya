@@ -52,6 +52,9 @@ class Tirai(private val c: Context, private val ketuk: () -> Unit) {
     /** [nanti] memberi waktu layar di baliknya selesai digambar, supaya tidak berkedip. */
     fun buka(nanti: Long = 0) { if (terpasang) { h.removeCallbacks(lepas); if (nanti > 0) h.postDelayed(lepas, nanti) else copot() } }
 
+    /** Layar baru dinyalakan: mulai dari awal, tidak menunggu istirahatnya selesai. */
+    fun segar() { copot(); istirahatSampai = 0 }
+
     private fun copot() {
         h.removeCallbacks(lepas); h.removeCallbacks(menyerah); if (!terpasang) return
         terpasang = false

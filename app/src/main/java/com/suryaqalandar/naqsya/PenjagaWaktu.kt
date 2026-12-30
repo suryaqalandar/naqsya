@@ -1,5 +1,6 @@
 package com.suryaqalandar.naqsya
 
+import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -47,15 +48,37 @@ class PenjagaWaktu : Service() {
 
     /** Anak meninggalkan Naqsya atau permainannya: tirai dulu, lalu Naqsya dimunculkan, diulang sampai benar-benar tampil. */
     fun ditinggal() {
-        if (kunci.pakaiRumah || !Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) return
+        if (!kunci.pakaiRumah) paksaKembali()
+    }
+
+    /** Berlaku di semua HP. Tirainya hanya muncul bila izinnya ada; memunculkan Naqsya tetap dicoba berulang. */
+    private fun paksaKembali() {
+        if (!Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) return
         tirai.tutup(); Naqsya.sedangMain = false
         h.removeCallbacks(ulangi); percobaan = 0; h.post(ulangi)
+    }
+
+    /**
+     * Layar mati lalu dinyalakan lagi setelah waktunya habis: yang tampil harus layar istirahat, bukan permainan yang tadi.
+     * Naqsya sudah ditaruh di depan sejak layar mati, dipastikan lagi saat menyala dan saat kunci layarnya dibuka.
+     */
+    private val layarHp = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            if (Naqsya.modeAnak) Naqsya.segarkanHari()
+            if (!Naqsya.modeAnak || Naqsya.bolehMain || Naqsya.diDepan) return
+            when (i.action) {
+                Intent.ACTION_USER_PRESENT -> { tirai.segar(); paksaKembali() }
+                Intent.ACTION_SCREEN_ON -> if (getSystemService(KeyguardManager::class.java).isKeyguardLocked) coba() else { tirai.segar(); paksaKembali() }
+                Intent.ACTION_SCREEN_OFF -> coba()
+            }
+        }
+        private fun coba() { if (SystemClock.elapsedRealtime() >= Naqsya.jedaSampai && !sedangMenelepon()) kembali() }
     }
     private var percobaan = 0
     private val ulangi = object : Runnable {
         override fun run() {
             // Percobaan pertama bisa kalah cepat dari layar HP, jadi yang berikutnya tetap dijalankan walau Naqsya tampak di depan.
-            if (percobaan > 0 && Naqsya.diDepan || !Naqsya.modeAnak || sedangMenelepon()) return
+            if (percobaan > 0 && Naqsya.diDepan || !Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) return
             kembali()
             if (++percobaan < JEDA_ULANG.size) h.postDelayed(this, JEDA_ULANG[percobaan])
         }
@@ -67,6 +90,7 @@ class PenjagaWaktu : Service() {
         super.onCreate(); hidup = this
         val saring = IntentFilter(@Suppress("DEPRECATION") Intent.ACTION_CLOSE_SYSTEM_DIALOGS)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(tombolHome, saring, RECEIVER_EXPORTED) else registerReceiver(tombolHome, saring)
+        registerReceiver(layarHp, IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_USER_PRESENT) })
     }
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -101,8 +125,24 @@ class PenjagaWaktu : Service() {
             else if (!lihat) { Naqsya.sedangMain = false; kembali() }
         }
         if (bermain) jagaIklan(kini)
-        if (lihat) cegat(kini, menelepon)
+        if (lihat) cegat(kini, menelepon) else jagaTanpaIzin(kini, menelepon)
+        matikanBilaMemaksa(kini, menelepon)
     }
+
+    /** Tanpa izin akses penggunaan pun, selama anak belum boleh bermain hanya Naqsya yang boleh tampil. */
+    private fun jagaTanpaIzin(kini: Long, menelepon: Boolean) {
+        if (Naqsya.bolehMain || Naqsya.diDepan || menelepon || kini < Naqsya.jedaSampai || kini - dicegatPada < 1500) return
+        dicegatPada = kini; paksaKembali()
+    }
+
+    /** Pertahanan terakhir: permainan tetap di depan padahal waktunya habis, berarti HP menolak memunculkan Naqsya. Layarnya dimatikan lagi. */
+    private fun matikanBilaMemaksa(kini: Long, menelepon: Boolean) {
+        val memaksa = !Naqsya.bolehMain && !Naqsya.diDepan && !menelepon && kini >= Naqsya.jedaSampai && depan in Naqsya.atur.izin
+        if (!memaksa) { memaksaSejak = 0; return }
+        if (memaksaSejak == 0L) memaksaSejak = kini
+        if (kini - memaksaSejak >= 8000 && kunci.matikanLayarBoleh) { memaksaSejak = 0; kunci.matikanLayar() }
+    }
+    private var memaksaSejak = 0L
 
     /** Memasang lagi penolak iklan bila terputus, misalnya setelah HP dinyalakan ulang. */
     private fun jagaIklan(kini: Long) {
@@ -137,7 +177,7 @@ class PenjagaWaktu : Service() {
         val telepon = if (menelepon) kunci.paketTelepon else emptySet()
         if (!harusDicegat(depan, packageName, Naqsya.atur.izin, Naqsya.bolehMain, telepon)) return
         dicegatPada = kini
-        if (!kunci.pakaiRumah) tirai.tutup()
+        tirai.tutup()
         kembali(depan == Kunci.PLAY && Naqsya.bolehMain)
     }
 
@@ -147,8 +187,7 @@ class PenjagaWaktu : Service() {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION).putExtra(MainActivity.PINTU, pintu))
 
     private fun habis() {
-        Naqsya.sedangMain = false
-        kembali()
+        paksaKembali()
         // Beri waktu membaca pesannya, lalu layar mati. Hanya sekali: setelah dinyalakan lagi, layar istirahat tetap bisa dipakai untuk mengaji.
         if (kunci.matikanLayarBoleh) h.postDelayed({ if (!Naqsya.bolehMain) kunci.matikanLayar() }, 4000)
         getSystemService(NotificationManager::class.java).notify(HABIS, pesan("habis", "Waktu bermain habis. Ketuk untuk kembali."))
@@ -163,7 +202,7 @@ class PenjagaWaktu : Service() {
     override fun onTaskRemoved(i: Intent?) { super.onTaskRemoved(i); if (Naqsya.modeAnak && !kunci.pakaiRumah) ditinggal() }
 
     override fun onDestroy() {
-        hidup = null; h.removeCallbacksAndMessages(null); tirai.buka(); unregisterReceiver(tombolHome); super.onDestroy()
+        hidup = null; h.removeCallbacksAndMessages(null); tirai.buka(); unregisterReceiver(tombolHome); unregisterReceiver(layarHp); super.onDestroy()
     }
 
     companion object {
