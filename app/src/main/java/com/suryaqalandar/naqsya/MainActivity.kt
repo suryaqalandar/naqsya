@@ -16,6 +16,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -51,7 +52,7 @@ class MainActivity : ComponentActivity() {
     private val izin = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
     private val kunciHp = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         Naqsya.jedaSampai = 0
-        if (it.resultCode == RESULT_OK) tujuan = Tujuan.PIN_BARU
+        if (it.resultCode == RESULT_OK) { PenjagaWaktu.hidup?.tundaMatikan(0); tujuan = Tujuan.PIN_BARU }
     }
     private val izinAdmin = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         layar = kunci.matikanLayarBoleh
@@ -95,6 +96,18 @@ class MainActivity : ComponentActivity() {
         if (Naqsya.modeAnak && !Naqsya.sedangMain && Naqsya.jedaSampai == 0L) PenjagaWaktu.hidup?.ditinggal()
     }
 
+    /** Terakhir kali layar disentuh, dibulatkan supaya layar tidak digambar ulang di setiap sentuhan. */
+    private var sentuhan by mutableLongStateOf(0)
+    override fun onUserInteraction() { super.onUserInteraction(); SystemClock.elapsedRealtime().let { if (it - sentuhan > 3000) sentuhan = it } }
+
+    /** Anak mengeja pelan tanpa menyentuh layar: layar ditahan menyala, lalu mengikuti setelan HP lagi bila lama ditinggal. */
+    @Composable
+    private fun TetapMenyala() {
+        val v = LocalView.current
+        LaunchedEffect(sentuhan) { v.keepScreenOn = true; delay(5 * MENIT); v.keepScreenOn = false }
+        DisposableEffect(v) { onDispose { v.keepScreenOn = false } }
+    }
+
     override fun onPause() { super.onPause(); Naqsya.diDepan = false }
 
     override fun onResume() {
@@ -118,7 +131,8 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         // Pengaturan tidak boleh tertinggal terbuka saat layar mati atau berpindah aplikasi.
-        if (Naqsya.siap && Naqsya.jedaSampai == 0L) tujuan = Tujuan.DASAR
+        // Mengaji yang sudah dibuka orang tua tetap terbuka: isinya hanya bacaan, dan persetujuannya tetap meminta PIN.
+        if (Naqsya.siap && Naqsya.jedaSampai == 0L) tujuan = when (tujuan) { Tujuan.MENGAJI -> Tujuan.MENGAJI; Tujuan.SETUJU -> dariSetuju(); else -> Tujuan.DASAR }
     }
 
     private fun mundur() {
@@ -157,7 +171,7 @@ class MainActivity : ComponentActivity() {
         val a = Naqsya.atur
         when (tujuan) {
             Tujuan.PIN -> LayarPin("PIN orang tua", lupa = ::lupaPin, batal = ::mundur) {
-                if (Naqsya.periksaPin(it)) { PenjagaWaktu.hidup?.tundaMatikan(0); sesudahPin(); null } else "PIN salah"
+                if (Naqsya.periksaPin(it)) { sesudahPin(); null } else "PIN salah"
             }
             Tujuan.KELUAR -> LayarPin("PIN untuk keluar", ket = "Khusus Ayah dan Ibu. HP langsung kembali ke layar biasa.", lupa = ::lupaPin, batal = dasar) {
                 if (Naqsya.periksaPin(it)) { keluar(); null } else "PIN salah"
@@ -172,7 +186,7 @@ class MainActivity : ComponentActivity() {
                 if (Naqsya.periksaPin(it)) { PenjagaWaktu.hidup?.tundaMatikan(0); mengaji(); null } else "PIN salah"
             }
             Tujuan.PULIH -> LayarPin("Kode pemulihan", 8, "Masukkan 8 angka yang Anda tulis saat memasang Naqsya.", batal = ::mundur) {
-                if (Naqsya.periksaPemulihan(it)) { tujuan = Tujuan.PIN_BARU; null } else "Kode salah"
+                if (Naqsya.periksaPemulihan(it)) { PenjagaWaktu.hidup?.tundaMatikan(0); tujuan = Tujuan.PIN_BARU; null } else "Kode salah"
             }
             Tujuan.PIN_BARU -> PinBaru()
             Tujuan.KODE -> LayarKode(kode, ::sesudahPin)
@@ -187,12 +201,12 @@ class MainActivity : ComponentActivity() {
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
                 { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
-            Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, if (Naqsya.perluDisetujui) ({ tujuan = Tujuan.SETUJU }) else null, dasar, orangTua, mintaKeluar, bisaKembali = true)
+            Tujuan.MENGAJI -> { TetapMenyala(); LayarBelajar(tempat, { tempat = it }, if (Naqsya.perluDisetujui) ({ tujuan = Tujuan.SETUJU }) else null, dasar, orangTua, mintaKeluar, bisaKembali = true) }
             Tujuan.PINTU -> LayarPintu(mintaKeluar) { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
             Tujuan.DASAR -> when {
                 !Naqsya.siap -> LayarSambutan { tujuan = Tujuan.PIN_BARU }
                 !Naqsya.modeAnak -> LayarTerbuka(::kunciUntukAnak, orangTua)
-                a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarBelajar(tempat, { tempat = it }, { tujuan = Tujuan.SETUJU }, dasar, orangTua, mintaKeluar)
+                a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> { TetapMenyala(); LayarBelajar(tempat, { tempat = it }, { tujuan = Tujuan.SETUJU }, dasar, orangTua, mintaKeluar) }
                 Naqsya.sisa <= 0 -> {
                     // Selama papan PIN terbuka layar tetap menyala semenit; tanpa PIN yang benar, layar tetap mati.
                     fun lewatPin(t: Tujuan) { PenjagaWaktu.hidup?.tundaMatikan(MENIT); tujuan = t }
@@ -230,6 +244,7 @@ class MainActivity : ComponentActivity() {
 
     /** Kode pemulihan hanya perlu bila HP tidak punya kunci layar. Yang lain langsung ke langkah berikutnya. */
     private fun sesudahPin() {
+        PenjagaWaktu.hidup?.tundaMatikan(0)
         if (!kunci.hpBerkunci && !Naqsya.adaPemulihan) { kode = Naqsya.buatPemulihan(); tujuan = Tujuan.KODE; return }
         if (!Naqsya.siap && Build.VERSION.SDK_INT >= 33) izin.launch(Manifest.permission.POST_NOTIFICATIONS)
         laluKunci = false
@@ -249,6 +264,7 @@ class MainActivity : ComponentActivity() {
     private fun bukaSyarat(x: Syarat) {
         setelan(x.setelan)
         tungguIzin?.cancel()
+        if (x.nyala == null) return  // HP tidak memberi tahu keadaannya, jadi tidak ada yang bisa ditunggu
         tungguIzin = lifecycleScope.launch {
             repeat(240) {
                 delay(500)
@@ -268,7 +284,10 @@ class MainActivity : ComponentActivity() {
     private fun setelan(i: Intent) {
         Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 2 * MENIT
         // Sebagian HP tidak punya halaman setelan yang diminta; dibuka yang terdekat, terakhir Info aplikasi.
-        val pilihan = listOfNotNull(i, Intent(i.action).takeIf { i.action == Settings.ACTION_USAGE_ACCESS_SETTINGS }, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")).takeIf { i.action != Intent.ACTION_VIEW })
+        val pilihan = listOfNotNull(
+            i, Intent(i.action).takeIf { i.action in setOf(Settings.ACTION_USAGE_ACCESS_SETTINGS, Settings.ACTION_MANAGE_OVERLAY_PERMISSION) },
+            infoAplikasi.takeIf { i.action !in setOf(Intent.ACTION_VIEW, android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN) },
+        )
         if (pilihan.none { p -> try { startActivity(p); true } catch (e: Exception) { false } }) { Naqsya.jedaSampai = 0; kabar("Setelan ini tidak ada di HP ini") }
     }
 

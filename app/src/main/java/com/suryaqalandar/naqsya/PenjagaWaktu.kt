@@ -187,14 +187,19 @@ class PenjagaWaktu : Service() {
         Intent(this, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION).putExtra(MainActivity.PINTU, pintu))
 
-    private val matikanNanti = Runnable { if (Naqsya.modeAnak && !Naqsya.bolehMain && kunci.matikanLayarBoleh) kunci.matikanLayar() }
+    /** Layar sedang dijadwalkan mati karena waktu baru saja habis. Sesudah itu tombol di layar istirahat tidak menjadwalkannya lagi. */
+    private var akanMati = false
+    private val matikanNanti = Runnable { akanMati = false; if (Naqsya.modeAnak && !Naqsya.bolehMain && kunci.matikanLayarBoleh) kunci.matikanLayar() }
     /** Orang tua sedang memasukkan PIN: ditunda. Nol berarti batal, karena PIN-nya sudah benar. */
-    fun tundaMatikan(lama: Long) { h.removeCallbacks(matikanNanti); if (lama > 0) h.postDelayed(matikanNanti, lama) }
+    fun tundaMatikan(lama: Long) {
+        h.removeCallbacks(matikanNanti)
+        if (lama <= 0) akanMati = false else if (akanMati) h.postDelayed(matikanNanti, lama)
+    }
 
     private fun habis() {
         paksaKembali()
         // Beri waktu membaca pesannya, lalu layar mati. Hanya sekali: setelah dinyalakan lagi, layar istirahat tetap bisa dipakai untuk mengaji.
-        h.removeCallbacks(matikanNanti); h.postDelayed(matikanNanti, 4000)
+        akanMati = true; tundaMatikan(4000)
         getSystemService(NotificationManager::class.java).notify(HABIS, pesan("habis", "Waktu bermain habis. Ketuk untuk kembali."))
     }
 

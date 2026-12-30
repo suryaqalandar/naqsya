@@ -98,4 +98,14 @@ class PenjagaTest {
         val daya = shadowOf(app.getSystemService(android.os.PowerManager::class.java))
         daya.turnScreenOn(false); tunggu(60); assertEquals(0L, sejak()); daya.turnScreenOn(true); tunggu(1); assertTrue(android.os.SystemClock.elapsedRealtime() - sejak() < 2000)
     }
+
+    /** Tombol di layar istirahat menunda matinya layar, tetapi tidak pernah menjadwalkan yang baru. */
+    @Test fun layarMatiHanyaSekaliSesudahHabis() {
+        val p = PenjagaWaktu.hidup!!
+        fun akanMati() = org.robolectric.util.ReflectionHelpers.getField<Boolean>(p, "akanMati")
+        habiskanWaktu(); Naqsya.diDepan = true; assertTrue(akanMati())
+        p.tundaMatikan(MENIT); tunggu(10); assertTrue("ditunda selama PIN dimasukkan", akanMati()); tunggu(55); assertFalse("tanpa PIN, tetap mati", akanMati())
+        p.tundaMatikan(MENIT); assertFalse("sudah lama habis: menekan tombol lalu Batal tidak mematikan layar", akanMati())
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod<Unit>(p, "habis"); assertTrue(akanMati()); p.tundaMatikan(0); assertFalse("PIN benar", akanMati())
+    }
 }

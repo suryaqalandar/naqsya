@@ -52,6 +52,7 @@ class AturanTest {
     @Test fun aplikasiBerisikoDikenali() {
         val b = setOf("com.android.chrome", "com.mi.globalbrowser")
         assertEquals(Bahaya.VIDEO, bahaya("com.ss.android.ugc.trill", b)); assertEquals(Bahaya.VIDEO, bahaya("com.google.android.youtube", b)); assertEquals(Bahaya.MEDSOS, bahaya("com.instagram.android", b))
-        assertEquals(Bahaya.BROWSER, bahaya("com.mi.globalbrowser", b)); assertNull("YouTube Kids aman", bahaya("com.google.android.apps.youtube.kids", b)); assertNull(bahaya("com.mewarnai", b))
+        assertEquals(Bahaya.BROWSER, bahaya("com.mi.globalbrowser", b)); assertNull("YouTube Kids aman", bahaya("com.google.android.apps.youtube.kids", b)); assertNull(bahaya("com.mewarnai", b)); assertEquals("bisa membuka situs walau bukan browser", Bahaya.BROWSER, bahaya("com.google.android.googlequicksearchbox", b))
+        assertEquals(listOf("2,5 MB", "20 MB", "3 MB", "0,1 MB"), listOf(2_458_350L, 19_939_270L, 3_000_000L, 90_000L).map(::ukuranTeks))
     }
 }

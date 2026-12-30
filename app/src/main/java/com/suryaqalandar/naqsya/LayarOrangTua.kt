@@ -228,7 +228,7 @@ fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, unduh: (R
             Box(Modifier.fillMaxWidth(s.persen / 100f).fillMaxHeight().background(W.Hijau))
         }
         when (s) {
-            is StatusPembaruan.Ada -> Tombol("Unduh" + if (s.rilis.ukuran > 0) " (${(s.rilis.ukuran + 999_999) / 1_000_000} MB)" else "", Modifier.fillMaxWidth(), huruf = Inter) { unduh(s.rilis) }
+            is StatusPembaruan.Ada -> Tombol("Unduh" + if (s.rilis.ukuran > 0) " (${ukuranTeks(s.rilis.ukuran)})" else "", Modifier.fillMaxWidth(), huruf = Inter) { unduh(s.rilis) }
             is StatusPembaruan.Siap -> Tombol("Pasang", Modifier.fillMaxWidth(), huruf = Inter, tekan = pasang)
             StatusPembaruan.Memeriksa, is StatusPembaruan.Mengunduh -> Unit
             else -> Tombol("Cek pembaruan", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, cek)

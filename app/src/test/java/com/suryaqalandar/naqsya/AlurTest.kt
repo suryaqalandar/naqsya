@@ -65,7 +65,11 @@ class AlurTest {
             repeat(2) { n ->
                 tekan("Mengaji lagi"); ada("PIN untuk mengaji lagi"); pin("0000"); ada("PIN salah"); r.onNodeWithText("Jilid 1-6").assertDoesNotExist(); tekan("Batal"); ada("Waktunya istirahat")
                 tekan("Mengaji lagi"); pin("4821"); ketuk("Kembali"); ada("Waktunya istirahat"); tekan("Mengaji lagi"); ada("PIN untuk mengaji lagi"); pin("4821"); assertFalse(Naqsya.bolehMain)
-                tekan("Jilid 1-6"); tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertEquals(0L, Naqsya.sisa)
+                tekan("Jilid 1-6")
+                // Layar redup di tengah bacaan, juga saat papan PIN persetujuan terbuka: halamannya tetap, tanpa PIN lagi.
+                fun redup() { s.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle() }
+                redup(); ada("Sudah mengaji"); tekan("Sudah mengaji"); ada("Persetujuan orang tua"); redup(); ada("Sudah mengaji"); assertEquals(0L, Naqsya.sisa)
+                tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertEquals(0L, Naqsya.sisa)
                 s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); tekan("Sudah mengaji"); pin("4821")
                 ada("menit lagi"); assertEquals(Naqsya.batas, Naqsya.sisa); assertTrue(Naqsya.bolehMain); assertEquals(3 to 19 + n, Naqsya.jilid to Naqsya.halaman)
                 Naqsya.simpanHari(Naqsya.hari.pakai(0).copy(terpakai = Naqsya.hari.terpakai + Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
