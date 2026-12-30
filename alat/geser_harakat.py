@@ -87,14 +87,14 @@ def ruang(nama, kiri, kanan=0):
 
 # Alif, ra, zai, dan wawu tidak bersambung ke kiri: diberi ruang supaya harakat dan ekornya tidak menyentuh huruf berikutnya.
 ruang("uni0627", 120); ruang("uni0627.fina", 120); ruang("uni0631", 110, 70); ruang("uni0631.fina", 130); ruang("uni0648", 50, 30); ruang("uni0648.fina", 60)
-ruang("uni0644", 0, 90)  # kasrah lam berdiri sendiri tidak menyentuh ekor wawu sebelumnya: rasuulin
+ruang("uni0645", 0, 150); ruang("uni0644", 0, 90)  # kasrah lam berdiri sendiri tidak menyentuh ekor wawu sebelumnya: rasuulin
 t["hmtx"]["uni0629"] = (t["hmtx"]["uni0629"][0] + 50, t["hmtx"]["uni0629"][1])  # quwwatin
 
 # Alif pada lam-alif tidak bergambar (lihat pisah_lam_alif.py); ruangnya ditambah lewat lebarnya.
 for n in ("lamalif.alif", "lamalif.alif.fina"): t["hmtx"][n] = (t["hmtx"][n][0] + 100, 0); geser_titik(n, 100)
 # Huruf bersambung yang sempit dipanjangkan sambungannya (kiri, kanan), supaya tiap harakat punya ruang sendiri: an-niyyatu, rabbi, yara.
 LEBAR = {"uni066E.init": (260, 0), "uni066E.medi": (170, 170), "uni06A1.init": (200, 0), "uni06A1.medi": (80, 80), "uni0644.init": (260, 0),
-         "uni0644.medi": (140, 140), "uni0639.medi": (60, 60), "uni0645.init": (80, 0), "uni0631.fina": (0, 220), "uni0648.fina": (0, 200),
+         "uni0644.medi": (140, 140), "uni0639.medi": (60, 60), "uni0645.init": (80, 0), "uni0645.fina": (0, 150), "uni0631.fina": (0, 220), "uni0648.fina": (0, 200),
          "uni06D5.fina": (0, 170), "uni0627.fina": (0, 80), "uni062F.fina": (0, 60)}
 UJUNG = [(239, 91), (239, 57), (225, 0), (181, 0), (0, 0), (-43, 0), (-58, 57), (-58, 91), (-58, 125), (-43, 181), (0, 181), (181, 181), (225, 181), (239, 125)]
 def panjangkan(nama, kiri, kanan):
@@ -209,6 +209,9 @@ for l in GPOS.LookupList.Lookup:
                 pokok, akhir = g.split(".")[0], g.split(".")[-1] in (g, "fina")
                 if r.BaseAnchor[kb] is None or g not in bawah and not (pokok in ("uni0625", "uni0645", "uni062C", "uni062D", "uni062E") and akhir): continue
                 a = copy.copy(r.BaseAnchor[kb]); lama = a.YCoordinate
+                if pokok == "uni0645":  # mim: di bawah kepalanya, di sebelah kanan ekornya
+                    h = rupa(g); ekor = h.intersection(Polygon([(-999, -2000), (3000, -2000), (3000, -150), (-999, -150)])).bounds[2]
+                    a.XCoordinate = round(ekor + RENGGANG + (b[2] - b[0]) / 2 + geser); a.YCoordinate = lama = lama + 900
                 if g in bawah: a.XCoordinate = round(bawah[g] + geser + (70 if pokok in ("uni0633", "uni0634") and akhir else 0))  # sin: menjauh dari lengkungnya
                 # Pada shad dan sin, harakatnya naik mendekati kepala, di samping lengkungnya.
                 a.YCoordinate = lama + 700 if pokok in ("uni0633", "uni0634", "uni0635", "uni0636") and akhir else lama

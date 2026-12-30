@@ -111,6 +111,9 @@ class KunciTest {
         }
         val gabung = semua.joinToString(" "); listOf("أَغْنٰى عَنْهُ", "عَلٰى صِرَاطٍ", "ي\u0670س\u0653", "ط\u0670ه\u0670").forEach { assertTrue(it, it in gabung) }
     }
+    /** Tanda waqaf menempel pada kata sebelumnya, tidak pernah jatuh ke awal baris berikutnya. */
+    @Test fun tandaWaqafTidakTerpisah() = (Materi.jilid.flatten().flatMap { it.latihan } + Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab })
+        .forEach { assertFalse(it, Regex(" [\u06D6-\u06DC]").containsMatchIn(it)) }
     /** Tanwin yang bertemu hamzah wasal selalu bernun kecil, dan nun kecil tidak muncul di tempat lain. */
     @Test fun nunKecilSetelahTanwin() {
         val semua = Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }

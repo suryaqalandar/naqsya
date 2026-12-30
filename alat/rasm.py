@@ -20,12 +20,18 @@ def sukunkan(t):
     return " ".join(hasil)
 panjang_ha = lambda w: w[:-1] + ("\u0656" if w[-1] == K else "\u0657")
 
+def waqaf(s):
+    """Tanda waqaf tidak pernah terpisah ke baris berikutnya, dan diberi ruang bila bersebelahan dengan tanda lain."""
+    s = re.sub("[ \u00A0]+(?=[\u06D6-\u06DC])", "\u00A0", s)
+    s = re.sub("(\u06E4\u00A0)(?=[\u06D6-\u06DC])", "\\1\u00A0", s)
+    return re.sub("([\u06D6-\u06DC]\u00A0)([\u06D6-\u06DC])", "\\1\u00A0\\2\u00A0", s)
+
 def lafaz(s, tipis=True):
     """Lam pada lafaz Allah (juga lillah, billah, Allahumma) diberi fathah tegak karena dibaca panjang. Kata seperti al-lahab tidak ikut."""
     s = re.sub(f"(ل[{K}]?ل{SY}){F}(ه[{F}{K}{D}{SU}])(?![ء-ي]|{SY})|(ل[{K}]?ل{SY}){F}(ه{D}م{SY})", lambda m: (m[1] or m[3]) + KA + (m[2] or m[4]), s)
     # Fathah tegak menggantikan fathah, tidak ditulis bersama: satu tanda untuk satu bunyi, seperti mushaf Indonesia.
     s = alif_maqshurah(s.replace(F + KA, KA))
-    return layar(nun_kecil(s) if tipis else s, tipis)
+    return waqaf(layar(nun_kecil(s) if tipis else s, tipis))
 
 def alif_maqshurah(s):
     """Aghnaa, 'alaa, muusaa: cukup satu tanda, fathah tegak di atas hurufnya, dan ya tanpa titiknya polos.
