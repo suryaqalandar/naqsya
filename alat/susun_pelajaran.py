@@ -114,9 +114,8 @@ DOA = [
  doa("Sesudah makan", "Bersyukur setelah kenyang", "NU Online, dari Maslakul Akhyar Sayid Utsman bin Yahya",
   ("الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ", "Alhamdu lillaahil ladzii ath'amanaa wa saqaanaa wa ja'alanaa minal muslimiin", "Segala puji bagi Allah yang memberi kami makan dan minum, dan menjadikan kami termasuk orang muslim."),
   nu="اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَــــانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ"),
- doa("Sebelum tidur", "Berwudhu dulu, lalu berbaring", "NU Online",
-  # NU Online menulis "بسمك"; di sini memakai alif, karena alif "ism" hanya dibuang pada basmalah lengkap. Bacaannya sama.
-  ("اللَّهُمَّ بِاسْمِكَ أَحْيَا وَبِاسْمِكَ أَمُوتُ", "Allahumma bismika ahyaa wa bismika amuut", "Ya Allah, dengan nama-Mu aku hidup, dan dengan nama-Mu aku mati."), nu="اَللّٰهُمَّ بِسْمِكَ أَحْيَا وَبِسْمِكَ أَمُوْتُ"),
+ doa("Sebelum tidur", "Berwudhu dulu, lalu berbaring", "NU Online Jatim",
+  ("بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ", "Bismikallaahumma ahyaa wa bismika amuut", "Dengan nama-Mu, ya Allah, aku hidup, dan dengan nama-Mu aku mati."), nu="بِاسْمِكَ اللّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ"),
  doa("Bangun tidur", "Begitu mata terbuka", "NU Online, dari HR al-Bukhari",
   ("الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "Alhamdu lillaahil ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur", "Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami. Kepada-Nya kami dibangkitkan."),
   cek=[("bukhari", 6312)], nu="اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ"),
