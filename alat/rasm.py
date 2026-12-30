@@ -20,19 +20,31 @@ def sukunkan(t):
     return " ".join(hasil)
 panjang_ha = lambda w: w[:-1] + ("\u0656" if w[-1] == K else "\u0657")
 
-def lafaz(s):
+def lafaz(s, tipis=True):
     """Lam pada lafaz Allah (juga lillah, billah, Allahumma) diberi fathah tegak karena dibaca panjang. Kata seperti al-lahab tidak ikut."""
     s = re.sub(f"(ل[{K}]?ل{SY}){F}(ه[{F}{K}{D}{SU}])(?![ء-ي]|{SY})|(ل[{K}]?ل{SY}){F}(ه{D}م{SY})", lambda m: (m[1] or m[3]) + KA + (m[2] or m[4]), s)
     # Fathah tegak menggantikan fathah, tidak ditulis bersama: satu tanda untuk satu bunyi, seperti mushaf Indonesia.
-    return layar(s.replace(F + KA, KA))
+    return layar(s.replace(F + KA, KA), tipis)
 
-LAYAR = "\u06E4"
-def layar(s):
-    """Mad lazim, yang ditarik enam ketukan, diberi tanda layar di atas alifnya: alif panjang yang bertemu tasydid dalam satu kata.
-    Hamzah panjang (aamana) ditulis alif berfathah tegak seperti mushaf Indonesia, supaya tanda layar hanya berarti satu hal."""
-    def kata(m):
+# Dua tanda panjang, supaya anak langsung tahu lamanya: layar tebal enam ketukan, layar tipis empat atau lima ketukan.
+TEBAL, TIPIS = "\u0653", "\u06E4"
+HAMZAH = "ءأإؤئآ"
+# Huruf panjang: alif, ya mati, wawu mati, fathah tegak, alif maqshurah, dan ha kata ganti yang dibaca panjang.
+MAD = f"(?:{F}ا|ا{KA}|{F}ى{KA}?|ى{KA}|(?<=[ء-ي{SY}]){KA}|{K}ي{SU}|{D}و{SU}|ه[\u0656\u0657])"
+def layar(s, tipis=True):
+    """Memberi tanda pada bacaan yang lebih panjang dari dua ketukan.
+    Tebal: mad lazim, alif panjang yang bertemu tasydid dalam satu kata.
+    Tipis: mad wajib (bertemu hamzah dalam satu kata) dan mad jaiz (bertemu hamzah di awal kata berikutnya).
+    Hamzah panjang (aamana) ditulis alif berfathah tegak seperti mushaf Indonesia, supaya tidak mirip tanda layar."""
+    def lazim(m):
         w = m[0]
         # Alif sesudah wa, fa, ka, atau la di awal kata adalah hamzah wasal (walladzina, wattaqa), bukan bacaan panjang.
         if re.match(f"(أ{F})?[وفكل]{F}ا[لتدطزذ]{SY}", w): return w
-        return re.sub(f"({F}ا|آ)(?=[ء-ي]{SY})", rf"\1{LAYAR}", w)
-    return re.sub("[ء-\u0652\u0670]+", kata, s).replace("آ", "ا" + KA)
+        return re.sub(f"({F}ا|آ)(?=[ء-ي]{SY})", rf"\1{TEBAL}", w)
+    s = re.sub("[ء-\u0652\u0670]+", lazim, s).replace("آ", "ا" + KA)
+    if not tipis: return s
+    s = re.sub(f"({MAD})(?=[{HAMZAH}])", rf"\1{TIPIS}", s)
+    # Alif pada "ana" tidak dibaca panjang. Alif sesudah wawu jamak tidak dibaca, jadi tandanya di wawu.
+    jeda = "[ \u00A0]+(?:[\u06D6-\u06DB][ \u00A0]+)?"
+    ana = f"(?<![ء-\u0652\u0670])[وف]?{F}?أ{F}ن"
+    return re.sub(f"({ana})?({MAD})(ا?)(?={jeda}(?:[{HAMZAH}]|ا{KA}))", lambda m: m[0] if m[1] and m[2] == F + "ا" or m[3] and "و" not in m[2] else (m[1] or "") + m[2] + TIPIS + m[3], s)

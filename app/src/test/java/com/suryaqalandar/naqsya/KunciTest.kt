@@ -86,14 +86,21 @@ class KunciTest {
         assertTrue("lafaz Allah berfathah tegak", semua.any { "\u0644\u0651\u0670\u0647\u064F" in it })
         assertTrue(Materi.jilid.flatten().all { it.petunjuk.isNotBlank() })
     }
-    /** Mad lazim (enam ketukan) selalu bertanda layar, dan tanda itu tidak dipakai untuk bacaan lain. */
-    @Test fun madLazimBertandaLayar() {
-        val kata = (Materi.jilid.flatten().flatMap { it.latihan + it.baru.map { b -> b.first } } + Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }).flatMap { it.split(' ', '\u00A0') }
+    /** Layar tebal hanya untuk mad lazim, layar tipis hanya untuk mad wajib dan jaiz, dan tidak ada yang terlewat di surat. */
+    @Test fun tandaLayarSesuaiHukumnya() {
         fun urut(t: String) = t.replace(Regex("([\u064B-\u0650])\u0651"), "\u0651$1")
-        val bertanda = kata.filter { '\u06E4' in it }
-        assertTrue(bertanda.all { Regex("\u064E\u0627\u06E4[\u0621-\u064A]\u0651").containsMatchIn(it) })
-        listOf("الضَّاۤلِّيْنَ", "الْحَاۤقَّةُ", "الطَّاۤمَّةُ", "الصَّاۤخَّةُ", "تَحَاۤضُّوْنَ", "صَاۤفَّاتٍ", "لَضَاۤلُّوْنَ").forEach { assertTrue(it, urut(it) in bertanda) }
-        assertTrue(kata.none { 'آ' in it || Regex("^[\u0648\u0641]\u064E\u0627\u06E4").containsMatchIn(it) })
+        val surat = Materi.pelajaran.filter { it.id in listOf("surat", "pilihan") }.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }
+        val semua = Materi.jilid.flatten().flatMap { it.latihan + it.baru.map { b -> b.first } } + Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }
+        val hamzah = "[\u0621\u0623\u0624\u0625\u0626]"
+        semua.forEach { t ->
+            assertFalse(t, 'آ' in t)
+            Regex("\u06E4(.{0,6})").findAll(t).forEach { assertTrue("$t", Regex("^$hamzah|^\u0627?[ \u00A0]+([\u06D6-\u06DB][ \u00A0]+)?($hamzah|\u0627\u0670)").containsMatchIn(it.groupValues[1])) }
+            Regex("\u0627\u0653(..)").findAll(t).forEach { assertEquals(t, '\u0651', it.groupValues[1][1]) }
+        }
+        surat.forEach { t -> assertFalse(t, Regex("\u064E\u0627(?=$hamzah)|\u0650\u064A\u0652(?=$hamzah)|\u064F\u0648\u0652(?=$hamzah)|\u0670(?=$hamzah)").containsMatchIn(t)) }
+        val gabung = surat.joinToString(" "); listOf("الضَّا\u0653لِّيْنَ", "تَحَا\u0653ضُّوْنَ", "جَا\u06E4ءَ", "إِنَّا\u06E4 أَعْطَيْنَاكَ", "لَا\u06E4 أَعْبُدُ", "وَمَا\u06E4 أَدْرَاكَ").forEach { assertTrue(it, urut(it) in gabung) }
+        // Tanda baru muncul di jilid setelah diajarkan.
+        val awal = Materi.jilid.take(4).flatten().flatMap { it.latihan }; assertTrue(awal.none { '\u06E4' in it || '\u0653' in it })
     }
     @Test fun tanpaLatin() {
         assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") || it.second.endsWith(" berhenti") || it.second.endsWith(" lanjut") })

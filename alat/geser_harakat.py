@@ -176,11 +176,32 @@ def alif_bertanda(asal, baru, bersambung, tanda, LX, LY, KIRI, KANAN):
     glyf[baru] = pena.glyph(); glyf[baru].flags[0] |= 0x40; glyf[baru].recalcBounds(glyf)
     t["hmtx"][baru] = (t["hmtx"][baru][0] + kiri, glyf[baru].xMin); t["GDEF"].table.GlyphClassDef.classDefs[baru] = 1
 alif_bertanda("uni0627.fina", "alif.layar.fina", True, "_madda", LX, LY, KIRI, KANAN); alif_bertanda("uni0627", "alif.layar", False, "_madda", LX, LY, KIRI, KANAN)
+# Layar tipis: lebih kecil dan ramping daripada layar tebal, supaya bedanya langsung terlihat.
+p = TTGlyphPen(None); lama = glyf["uni06E4"]; m = glyf["_madda"]; m.recalcBounds(glyf); TX, TY = .72, .8
+glyf["_madda"].draw(TransformPen(p, (TX, 0, 0, TY, (lama.xMin + lama.xMax) / 2 - (m.xMin + m.xMax) / 2 * TX, lama.yMin + 75 - m.yMin * TY)), glyf)
+glyf["uni06E4"] = p.glyph(); glyf["uni06E4"].recalcBounds(glyf); t["hmtx"]["uni06E4"] = (0, glyf["uni06E4"].xMin)
+alif_bertanda("uni0627.fina", "alif.tipis.fina", True, "uni06E4", 1, 1, 150, 90); alif_bertanda("uni0627", "alif.tipis", False, "uni06E4", 1, 1, 150, 90)
 # Fathah tegak pada alif (aamana, qur'aan) berdiri lurus di atas alifnya, tidak di sampingnya.
 alif_bertanda("uni0627.fina", "alif.tegak.fina", True, "uni0670", 1, .85, 0, 0); alif_bertanda("uni0627", "alif.tegak", False, "uni0670", 1, .85, 0, 0)
 t.setGlyphOrder(glyf.glyphOrder); t.getReverseGlyphMap(rebuild=True)
+# Alif-madda bawaan font (hasil gabungan alif dan layar tebal) memakai gambar yang sama.
+for a, b in (("uni0622", "alif.layar"), ("uni0622.fina", "alif.layar.fina")): glyf[a] = copy.deepcopy(glyf[b]); t["hmtx"][a] = t["hmtx"][b]
+# Lam-alif berlayar tipis diberi ruang di kiri, supaya layarnya tidak menimpa hamzah sesudahnya (malaa'ikah).
+from fontTools.ttLib.tables import otBase
+urut = t.getReverseGlyphMap(rebuild=True); LA = ["lamalif.alif", "lamalif.alif.fina"]
+v = otBase.ValueRecord(); v.XPlacement = v.XAdvance = 170
+satu = ot.Lookup(); satu.LookupType, satu.LookupFlag, satu.SubTable, satu.SubTableCount = 1, 0, B.buildSinglePos({g: v for g in LA}, urut), 1
+satu.SubTableCount = len(satu.SubTable); GPOS.LookupList.Lookup.append(satu)
+c = ot.ChainContextPos(); c.Format = 3; c.BacktrackCoverage, c.InputCoverage, c.LookAheadCoverage = [], [B.buildCoverage(LA, urut)], [B.buildCoverage(["uni06E4"], urut)]
+c.BacktrackGlyphCount, c.InputGlyphCount, c.LookAheadGlyphCount = 0, 1, 1
+r = ot.PosLookupRecord(); r.SequenceIndex, r.LookupListIndex = 0, len(GPOS.LookupList.Lookup) - 1; c.PosLookupRecord, c.PosCount = [r], 1
+k = ot.Lookup(); k.LookupType, k.LookupFlag, k.SubTable, k.SubTableCount = 8, 0, [c], 1; GPOS.LookupList.Lookup.append(k); GPOS.LookupList.LookupCount = len(GPOS.LookupList.Lookup)
+for f in GPOS.FeatureList.FeatureRecord:
+    if f.FeatureTag == "mark": f.Feature.LookupListIndex.append(GPOS.LookupList.LookupCount - 1); f.Feature.LookupCount += 1
 GSUB = t["GSUB"].table; l = ot.Lookup(); l.LookupType, l.LookupFlag = 4, 0
-l.SubTable = [B.buildLigatureSubstSubtable({("uni0627.fina", "uni06E4"): "alif.layar.fina", ("uni0627", "uni06E4"): "alif.layar",
+l.SubTable = [B.buildLigatureSubstSubtable({("uni0627.fina", "uni0653"): "alif.layar.fina", ("uni0627", "uni0653"): "alif.layar",
+                                                 ("uni0627.fina", "uni0653.small"): "alif.layar.fina", ("uni0627", "uni0653.small"): "alif.layar",  # font mengecilkannya di atas alif
+                                                 ("uni0627.fina", "uni06E4"): "alif.tipis.fina", ("uni0627", "uni06E4"): "alif.tipis",
                                                  ("uni0627.fina", "uni0670"): "alif.tegak.fina", ("uni0627", "uni0670"): "alif.tegak"})]; l.SubTableCount = 1
 GSUB.LookupList.Lookup.append(l); GSUB.LookupList.LookupCount += 1
 for r in GSUB.FeatureList.FeatureRecord:  # sesudah aturan lam-alif, supaya lam-alif tetap utuh

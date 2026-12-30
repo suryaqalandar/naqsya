@@ -210,13 +210,24 @@ private fun muat(teks: List<String>, mau: Int, lebar: Dp): Int {
     }
 }
 
-private val LAYAR = Regex("[\u06E4\u0653]")
+private const val LAYAR_TEBAL = '\u0653'
+private const val LAYAR_TIPIS = '\u06E4'
 
-/** Arti tanda layar, hanya di halaman yang memakainya. */
+/** Arti tanda layar, hanya untuk tanda yang memang ada di halaman ini. */
 @Composable
-private fun KeteranganLayar() = Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFFFF1C9)).padding(14.dp, 6.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-    Tulis("ا\u06E4", 30, huruf = Naskh, baris = 1.8)
-    Tulis("Tanda layar: tarik enam ketukan.", 15, Modifier.weight(1f), baris = 1.35)
+private fun KeteranganLayar(teks: List<String>, petunjuk: String = "") {
+    val ada = remember(teks) {
+        listOf(LAYAR_TIPIS to "Layar tipis: tarik empat atau lima ketukan.", LAYAR_TEBAL to "Layar tebal: tarik enam ketukan.").filter { (t, _) -> teks.any { t in it } }
+    }.filterNot { (_, k) -> k.substringBefore(':').lowercase() in petunjuk.lowercase().replace("berlayar", "layar") }
+    if (ada.isNotEmpty()) CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFFFF1C9)).padding(14.dp, 4.dp)) {
+            ada.forEach { (t, k) ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tulis("ا$t", 28, Modifier.width(34.dp), huruf = Naskh, rata = TextAlign.Center, baris = 1.7); Tulis(k, 15, Modifier.weight(1f), baris = 1.35)
+                }
+            }
+        }
+    }
 }
 
 /** Surat, doa, atau bacaan shalat. Rukun dan Asmaul Husna yang bernomor ditulis ringkas satu baris. */
@@ -226,7 +237,7 @@ fun KartuButir(b: Butir) = Column(
 ) {
     UbahUkuran { Tulis("Ukuran tulisan", 15, warna = W.Redup, baris = 1.0) }
     if (b.isi.isNotEmpty()) Tulis(b.isi, 16, Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(14.dp, 12.dp), baris = 1.4)
-    if (b.baris.any { LAYAR.containsMatchIn(it.arab) }) KeteranganLayar()
+    KeteranganLayar(b.baris.map { it.arab })
     b.baris.forEachIndexed { i, x ->
         // Ayat dibaca bersambung, jadi tanpa garis; doa dan rukun dipisah garis tipis.
         if (i > 0 && x.arti.isNotEmpty()) Garis()
@@ -265,7 +276,7 @@ fun KartuHalaman(hal: Halaman) = Column(
         UbahUkuran { Tulis(hal.judul, 18, tebal = 600, rata = TextAlign.Center, baris = 1.2) }
         if (hal.petunjuk.isNotEmpty()) Tulis(hal.petunjuk, 14, Modifier.fillMaxWidth(), W.Redup, rata = TextAlign.Center, baris = 1.35)
     }
-    if ("tanda layar" !in hal.petunjuk.lowercase() && hal.latihan.any(LAYAR::containsMatchIn)) KeteranganLayar()
+    KeteranganLayar(hal.latihan, hal.petunjuk)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         if (hal.baru.isNotEmpty()) BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(vertical = 8.dp)) {
             val besar = muat(hal.baru.map { it.first }, ((if (hal.jilid == 1) 38 else 32) * skala).toInt(), maxWidth / hal.baru.size - 14.dp)

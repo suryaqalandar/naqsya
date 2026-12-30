@@ -92,11 +92,11 @@ PETUNJUK = {
     "Bunyi mirip": "Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.",
     "Dari huruf ke kata": "Kanan dibaca satu-satu, kiri dibaca bersambung.",
     "Fathah tegak": "Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.",
-    "Dibaca sangat panjang": "Tanda layar di atas alif: tarik enam ketukan, lalu masuk ke tasydid.",
+    "Dibaca sangat panjang": "Layar tebal di atas alif: tarik enam ketukan, lalu masuk ke tasydid.",
     "Nun mati: campuran": "Jelas, melebur, menjadi mim, atau samar? Dengarkan huruf sesudahnya.",
     "Waqaf: pantulan lebih kuat": "Huruf qalqalah di akhir dipantulkan lebih jelas saat berhenti.",
     "Tanda waqaf": "Tunjuk tandanya, lalu berhenti atau lanjut sesuai artinya.",
-    "Huruf pembuka surat": "Kanan yang tertulis, kiri cara membacanya. Huruf bertanda layar ditarik enam ketukan.",
+    "Huruf pembuka surat": "Kanan yang tertulis, kiri cara membacanya. Huruf berlayar tebal ditarik enam ketukan.",
     "Huruf baru": "Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.",
     "Ulangan": "Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.",
     "Bentuk huruf saat disambung": "Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.",
@@ -119,7 +119,7 @@ PETUNJUK = {
     "Tasydid: huruf dobel": "Tahan sebentar pada huruf bertasydid.", "Nun dan mim bertasydid: dengung": "Dengungkan sekitar dua ketukan.",
     "Alif lam dibaca jelas (qamariyah)": "Bunyi l terdengar jelas.", "Alif lam melebur (syamsiyah)": "Bunyi l hilang, masuk ke huruf bertasydid sesudahnya.",
     "Lafaz Allah dibaca tebal": "Sesudah fathah atau dhammah, lam dibaca tebal dan panjang dua ketukan.", "Lafaz Allah dibaca tipis": "Sesudah kasrah, lam dibaca tipis dan panjang dua ketukan.",
-    "Alif kecil di atas dibaca panjang": "Fathah tegak dibaca panjang aa.", "Dibaca lebih panjang: bertemu hamzah": "Bacaan panjang yang diikuti hamzah ditarik lebih lama.",
+    "Alif kecil di atas dibaca panjang": "Fathah tegak dibaca panjang aa.", "Dibaca lebih panjang: bertemu hamzah": "Layar tipis, karena bertemu hamzah: tarik empat atau lima ketukan.",
     "Waqaf: huruf terakhir dibaca mati": "Kanan bila dilanjutkan, kiri bila berhenti.", "Waqaf: ta marbuthah dibaca ha": "Saat berhenti, ta bulat berbunyi h.", "Waqaf: tanwin fathah dibaca panjang": "Saat berhenti, an menjadi aa.",
     "Izhar: nun mati dibaca jelas": "Bunyi n jelas, tanpa dengung.", "Idgham dengan dengung": "Bunyi n masuk ke huruf berikutnya sambil berdengung.", "Idgham tanpa dengung": "Bunyi n hilang ke lam atau ra, tanpa dengung.",
     "Iqlab: nun mati menjadi mim": "Bunyi n menjadi m yang berdengung.", "Ikhfa: nun mati dibaca samar": "Bunyi n samar, berdengung dua ketukan.", "Ikhfa di tengah kata": "Sama seperti ikhfa, tetapi di dalam satu kata.",
@@ -327,7 +327,11 @@ for h in jilid[5]:  # tanda waqaf menempel pada kata sebelumnya, tidak terpisah 
     if h["judul"] == "Tanda waqaf": h["latihan"] = [re.sub(" ([ۘۗۚۖۙ])", "\u00a0\\1", x) for x in h["latihan"]]
 for h in (h for hal in jilid for h in hal):  # latin tidak ditampilkan; yang disimpan hanya keterangan cara membaca
     h["baru"] = [(a, b if b.startswith("bila ") or b.endswith((" berhenti", " lanjut")) else "") for a, b in h["baru"]]
-open(sys.argv[2], "w").write(lafaz(json.dumps(jilid, ensure_ascii=False, separators=(",", ":"))))
+# Layar tipis baru dipakai mulai halaman yang mengajarkannya; sebelum itu anak belum mengenal tandanya.
+MULAI = next((j, n) for j, hal in enumerate(jilid) for n, h in enumerate(hal) if h["judul"].startswith("Dibaca lebih panjang"))
+hias = lambda o, tipis: [[a if isinstance(a, int) else hias(a, tipis) for a in o] if isinstance(o, (list, tuple)) else {k: hias(v, tipis) for k, v in o.items()} if isinstance(o, dict) else lafaz(o, tipis) if isinstance(o, str) else o][0]
+tampil = [[hias(h, (j, n) >= MULAI) for n, h in enumerate(hal)] for j, hal in enumerate(jilid)]
+open(sys.argv[2], "w").write(json.dumps(tampil, ensure_ascii=False, separators=(",", ":")))
 with open(sys.argv[3], "w") as f:
     f.write("# Daftar periksa Jilid 1-6\n\nKata Jilid 2-6 diambil dari teks Al-Qur'an; angka di belakangnya adalah surat:ayat contoh tempat kata itu ada.\n")
     for j, hal in enumerate(jilid, 1):
@@ -339,5 +343,5 @@ with open(sys.argv[3], "w") as f:
                 x0 = asli.get(x, x); k = frasa.get(x0) if " " in x else asal.get(x0) or asal.get(x)
                 f.write(f"- {x}" + (f" ({k[0]}:{k[1]})" if k and not h["judul"].startswith("Surat") and j > 1 else "") + "\n")
 print([len(h) for h in jilid], sum(map(len, jilid)))
-daftar = open(sys.argv[3]).read(); open(sys.argv[3], "w").write(lafaz(daftar))
+daftar = open(sys.argv[3]).read(); batas = daftar.index("**Halaman", daftar.index("Dibaca lebih panjang") - 14); open(sys.argv[3], "w").write(lafaz(daftar[:batas], False) + lafaz(daftar[batas:]))
 print("tanpa halaman tambahan:", catatan)

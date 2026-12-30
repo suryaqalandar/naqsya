@@ -75,6 +75,9 @@ class GambarTest {
         tekan("TikTok"); assertEquals(emptySet<String>(), a.izin); tekan("Jangan izinkan"); assertEquals(emptySet<String>(), a.izin)
         tekan("TikTok"); tekan("Tetap izinkan"); assertEquals(setOf("tt"), a.izin); tekan("Mewarnai"); assertEquals(setOf("tt", "Mewarnai"), a.izin); tekan("TikTok"); assertEquals(setOf("Mewarnai"), a.izin)
     }
+    @Test fun layarTipis() = foto("59-layar-tipis", { Naqsya.pindahBacaan(5, 8) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun layarKafirun() = foto("60-layar-kafirun") { LayarBelajar(Tempat("surat", 6), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun layarBayyinah() = foto("61-layar-bayyinah") { LayarBelajar(Tempat("surat", 17), {}, {}, {}, {}) }
     @Test fun layarFatihah() = foto("56-layar-fatihah", { Naqsya.pindahBacaan(6, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarLatihan() = foto("57-layar-latihan", { Naqsya.pindahBacaan(5, 31) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarPembuka() = foto("58-layar-pembuka", { Naqsya.pindahBacaan(6, 19) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
