@@ -11,17 +11,18 @@ android {
         applicationId = "com.suryaqalandar.naqsya"
         minSdk = 28
         targetSdk = 35
-        versionCode = 25
-        versionName = "0.18.0"
+        versionCode = 26
+        versionName = "1.0.0"
     }
-    // Kunci tanda tangan UJI yang tetap, supaya APK baru bisa dipasang di atas yang lama. Bila berganti,
-    // Naqsya lama harus dicopot dulu. Rilis umum wajib memakai kunci lain yang disimpan di luar repo.
+    // Satu kunci tetap untuk semua APK, supaya versi baru selalu bisa dipasang di atas yang lama. Bila berganti
+    // atau hilang, Naqsya lama harus dicopot dulu. Kunci ini aman selama repo ini tetap PRIVAT.
     signingConfigs {
         getByName("debug") {
             storeFile = file("uji.keystore"); storePassword = "naqsya-uji"
             keyAlias = "uji"; keyPassword = "naqsya-uji"
         }
     }
+    buildTypes { release { signingConfig = signingConfigs.getByName("debug"); isMinifyEnabled = false } }
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }

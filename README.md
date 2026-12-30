@@ -4,7 +4,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.18.0
+## Isi versi 1.0.0
 
 - Menu belajar: Jilid 1-6 (196 halaman), Juz 'Amma dan Al-Fatihah, surat pilihan, tajwid (20), doa harian (34), dzikir dan shalawat (10), wudhu dan shalat (14), aqidah Ahlussunnah wal Jama'ah An-Nahdliyah (26), hadits pendek (20), Asmaul Husna
 - Kartu Lanjutkan ke bacaan terakhir, dan bintang mengaji untuk tiap hari dalam sepekan
@@ -16,7 +16,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 PIN, pengaturan, dan catatan belajar hanya disimpan di HP, dan hilang bila Naqsya dicopot. Aplikasi tidak meminta izin mikrofon atau telepon. Internet dipakai Naqsya hanya saat orang tua menekan **Cek pembaruan**. Selain itu, nama situs yang dibuka aplikasi anak ditanyakan ke AdGuard DNS bila *Tolak iklan* menyala.
 
-Status: **versi uji**, belum rilis umum. Lihat [Sebelum rilis umum](#sebelum-rilis-umum).
+Status: **rilis 1.0.0** untuk keluarga sendiri. Sebelum dibagikan luas, lihat [Sebelum dibagikan luas](#sebelum-dibagikan-luas).
 
 ## Memasang
 
@@ -73,10 +73,14 @@ Logo "Nun Qalam" (`alat/logo.svg`): huruf nun dari kata *naqsy*, dengan titik be
 
 Uji: `gradle testDebugUnitTest` (gambar tiap layar ada di `app/build/gambar`).
 
-## Sebelum rilis umum
+## Tanda tangan
+
+Semua APK memakai satu kunci, `app/uji.keystore`, supaya versi baru selalu bisa dipasang di atas yang lama. Jangan ganti atau hapus kunci itu, dan jangan jadikan repo ini umum.
+
+Merakit APK rilis: `gradle assembleRelease`.
+
+## Sebelum dibagikan luas
 
 - [ ] Dicoba di HP dan tablet sungguhan: kunci Home, pencegatan, waktu habis, penolak iklan, telepon masuk, dan copot
 - [ ] `PERIKSA_JILID.md` dan `PERIKSA_PELAJARAN.md` diperiksa guru ngaji
-- [ ] Kunci tanda tangan rilis baru, disimpan di luar repo. `app/uji.keystore` hanya untuk APK uji. Mengganti kunci berarti Naqsya lama harus dicopot dulu, jadi lakukan sebelum dibagikan
-- [ ] APK rilis (sekarang masih jenis *debug*)
 - [ ] Kebijakan privasi, dan pernyataan izin bila masuk Play Store (VPN, data penggunaan, admin perangkat, aplikasi anak)
