@@ -1,0 +1,20 @@
+name: Terbitkan rilis
+# Tiap versi.json berubah di cabang ini, APK-nya ikut tampil di halaman Releases.
+on:
+  push:
+    branches: [rilis]
+permissions:
+  contents: write
+jobs:
+  terbitkan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(jq -r .versi versi.json); f=$(jq -r .berkas versi.json)
+          jq -r .catatan versi.json > /tmp/catatan.txt
+          if gh release view "v$v" >/dev/null 2>&1; then echo "v$v sudah terbit"; exit 0; fi
+          gh release create "v$v" "$f" --target main --title "Naqsya $v" --notes-file /tmp/catatan.txt --latest
