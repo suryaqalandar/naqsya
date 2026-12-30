@@ -24,9 +24,10 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], application = Application::class, qualifiers = "w360dp-h760dp-xhdpi")
 class GambarTest {
-    init { Materi.muat(ApplicationProvider.getApplicationContext()) }
+    init { Naqsya.muat(ApplicationProvider.getApplicationContext()) }
     @get:Rule val r = createAndroidComposeRule<ComponentActivity>()
-    private fun foto(nama: String, isi: @Composable () -> Unit) {
+    private fun foto(nama: String, dulu: () -> Unit = {}, isi: @Composable () -> Unit) {
+        dulu()
         r.setContent(isi); r.onRoot().captureRoboImage("build/gambar/$nama.png")
     }
     private fun ikon(w: Color) = ImageBitmap(144, 144).also { Canvas(it).drawRect(0f, 0f, 144f, 144f, Paint().apply { color = w }) }
@@ -35,27 +36,31 @@ class GambarTest {
     @Test fun sambutan() = foto("01-sambutan") { LayarSambutan {} }
     @Test fun pin() = foto("02-pin") { LayarPin("PIN orang tua", lupa = {}, batal = {}) { null } }
     @Test fun kode() = foto("03-kode") { LayarKode("48210937") {} }
-    @Test fun baca() = foto("04-baca") { LayarMengaji(Materi.halaman(1, 2), { _, _ -> }, {}, {}, {}) }
-    @Test fun bacaTajwid() = foto("05-tajwid") { LayarMengaji(Materi.halaman(6, 2), { _, _ -> }, {}, {}, {}) }
-    /** Hanya berjalan di komputer yang menyimpan berkas bukunya. */
-    @Test fun buku() {
-        val f = java.io.File("/home/claude/Buku-Iqro-Naqsya.zip"); org.junit.Assume.assumeTrue(f.exists())
-        val c = ApplicationProvider.getApplicationContext<Application>()
-        try {
-            assertEquals(83, Materi.pasang(c, f.inputStream()))
-            r.setContent { LayarMengaji(Materi.halaman(2, 14), { _, _ -> }, {}, {}, {}) }
-            r.waitUntil(10_000) { r.onAllNodes(hasContentDescription("Jilid 2 halaman 16")).fetchSemanticsNodes().isNotEmpty() }
-            r.onRoot().captureRoboImage("build/gambar/16-buku.png")
-        } finally { java.io.File(c.filesDir, "buku").deleteRecursively(); Materi.muat(c) }
+    @Test fun baca() = foto("04-baca", { Naqsya.pindahBacaan(1, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    private fun belajar(nama: String, t: Tempat, wajib: Boolean = true) = foto(nama) { LayarBelajar(t, {}, if (wajib) ({}) else null, {}, {}) }
+    @Test fun menu() = belajar("16-menu", Tempat())
+    @Test fun daftarSurat() = belajar("17-daftar", Tempat("surat"))
+    @Test fun surat() = belajar("18-surat", Tempat("surat", 3))
+    @Test fun doa() = belajar("19-doa", Tempat("doa", 0))
+    @Test fun rukun() = belajar("20-rukun", Tempat("shalat", 1))
+    @Test fun asma() = belajar("21-asma", Tempat("asma", 0), false)
+    private fun panjang(nama: String, id: String, n: List<Int>) = foto(nama) {
+        val p = Materi.pelajaran.first { it.id == id }
+        androidx.compose.foundation.layout.Column { n.forEach { KartuButir(p.isi[it]) } }
     }
+    @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun suratPanjang() = panjang("22-surat-panjang", "surat", listOf(17, 0, 20))
+    @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun shalatPanjang() = panjang("23-shalat-panjang", "shalat", listOf(11, 12))
+    @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun shalatLain() = panjang("24-shalat-lain", "shalat", listOf(3, 4, 5))
+    @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun asmaPanjang() = panjang("25-asma-panjang", "asma", listOf(8, 9, 10))
     @Test fun pilihHalaman() {
-        r.setContent { LayarMengaji(Materi.halaman(6, 20), { _, _ -> }, null, {}, {}) }
+        Naqsya.pindahBacaan(6, 20); r.setContent { LayarBelajar(Tempat("jilid"), {}, null, {}, {}) }
         r.onNode(hasContentDescription("Pilih halaman")).performClick(); r.waitForIdle(); r.onRoot().captureRoboImage("build/gambar/15-pilih.png")
     }
     @Test fun beranda() = foto("06-beranda") { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
     @Test fun habis() = foto("07-habis") { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
-    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai")), mainan, true, false, true, "Buku terpasang: Jilid 1 hal. 5-36; Jilid 2 hal. 3-32; Jilid 3 hal. 3-23.", true, {}, {}, {}, {}, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai")), mainan, true, false, true, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
     @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(false, false, {}, {}, {}, {}) }

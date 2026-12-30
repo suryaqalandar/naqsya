@@ -105,7 +105,7 @@ fun lamaTeks(menit: Int): String = listOfNotNull(
 
 @Composable
 fun LayarPengaturan(
-    a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, bolehTambah: Boolean, buku: String, sumber: Boolean?, pilihSumber: (Boolean) -> Unit, pasangBuku: () -> Unit,
+    a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, bolehTambah: Boolean,
     ubah: (Pengaturan) -> Unit, tambah: () -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, selesai: () -> Unit,
 ) = Layar(W.Kabut, 26.dp) {
     Tulis("Pengaturan", 28, tebal = 600, huruf = Inter)
@@ -129,14 +129,6 @@ fun LayarPengaturan(
     Kotak("Aturan") {
         Saklar("Mengaji dulu", "Didampingi dan disetujui orang tua sebelum bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }
         Saklar("Peringatan waktu", "10 dan 5 menit sebelum habis", a.ingatkan) { ubah(a.copy(ingatkan = it)) }
-    }
-    Kotak("Bacaan mengaji") {
-        Tulis(buku, 15, Modifier.padding(vertical = 8.dp), tebal = 400, huruf = Inter, baris = 1.45)
-        if (sumber != null) Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), Arrangement.spacedBy(10.dp)) {
-            Tombol("Bawaan", Modifier.weight(1f), if (!sumber) W.Tua else W.BiruMuda, if (!sumber) W.Putih else W.Tua, Inter) { pilihSumber(false) }
-            Tombol("Buku saya", Modifier.weight(1f), if (sumber) W.Tua else W.BiruMuda, if (sumber) W.Putih else W.Tua, Inter) { pilihSumber(true) }
-        }
-        Tombol(if (sumber == null) "Pasang buku" else "Tambah halaman buku", Modifier.fillMaxWidth().padding(bottom = 8.dp), W.BiruMuda, W.Tua, Inter, pasangBuku)
     }
     Kotak("Aplikasi yang diizinkan") {
         semua.forEach { m -> Saklar(m.nama, "", m.paket in a.izin, m) { ya -> ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }

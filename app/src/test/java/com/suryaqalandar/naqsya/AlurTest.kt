@@ -38,12 +38,17 @@ class AlurTest {
         assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.hasCategory(Intent.CATEGORY_HOME) })
 
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use { s ->
-            ada("Ayo mengaji bersama Ahmad!")
+            ada("Ayo belajar bersama Ahmad!"); r.onNodeWithText("Sudah belajar").assertDoesNotExist()
+            tekan("Doa harian"); tekan("Sebelum tidur"); ada("Sudah belajar"); tekan("Berikutnya"); ada("Bangun tidur")
+            s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Sebelum makan")
+            s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Terakhir: Bangun tidur")
+            tekan("Jilid 1-6")
             r.onNodeWithContentDescription("Jilid 3").performClick(); r.waitForIdle(); ada("Halaman 1")
             r.onNodeWithContentDescription("Pilih halaman").performClick(); r.waitForIdle()
             r.onNodeWithContentDescription("Buka halaman 17").performClick(); r.waitForIdle(); ada("Halaman 17")
             tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertFalse(Naqsya.bolehMain)
             pin("4821"); ada("menit lagi"); assertTrue(Naqsya.bolehMain); assertEquals(3 to 18, Naqsya.jilid to Naqsya.halaman)
+            tekan("Belajar lagi"); tekan("Surat pendek"); tekan("Al-Ikhlas"); ada("Berikutnya"); tekan("Kembali"); r.onNodeWithContentDescription("Ke daftar").performClick(); r.waitForIdle(); tekan("Kembali"); ada("menit lagi")
 
             s.onActivity { it.onBackPressedDispatcher.onBackPressed(); assertFalse("tombol kembali tidak menutup Naqsya", it.isFinishing) }
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")

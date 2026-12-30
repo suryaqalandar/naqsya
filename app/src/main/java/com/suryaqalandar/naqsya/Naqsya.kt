@@ -30,6 +30,8 @@ object Naqsya {
     var hari by mutableStateOf(Hari("")); private set
     var jilid by mutableStateOf(1); private set
     var halaman by mutableStateOf(1); private set
+    /** Nomor butir yang terakhir dibuka di tiap pelajaran; -1 bila belum pernah. */
+    var terakhir by mutableStateOf(emptyMap<String, Int>()); private set
     val bacaan get() = Materi.halaman(jilid, halaman)
 
     /** Benar sejak anak membuka aplikasi lain sampai kembali ke Naqsya. */
@@ -47,7 +49,10 @@ object Naqsya {
         app = c.applicationContext
         siap = p.getBoolean("siap", false)
         modeAnak = p.getBoolean("modeAnak", false)
-        Materi.muat(app, p.getBoolean("pakaiBuku", true)); muatPosisi()
+        Materi.muat(app)
+        java.io.File(app.filesDir, "buku").deleteRecursively()  // sisa fitur buku versi 0.4-0.5
+        Materi.halaman(p.getInt("jilidBawaan", p.getInt("jilid", 1)), p.getInt("halamanBawaan", p.getInt("halaman", 1))).let { jilid = it.jilid; halaman = it.nomor }
+        terakhir = Materi.pelajaran.associate { it.id to p.getInt("terakhir-${it.id}", -1) }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
             p.getStringSet("izin", emptySet())!!.toSet(),
@@ -76,29 +81,20 @@ object Naqsya {
     fun ubahModeAnak(aktif: Boolean) { modeAnak = aktif; p.edit().putBoolean("modeAnak", aktif).apply() }
     fun selesaiSiap() { siap = true; p.edit().putBoolean("siap", true).apply() }
 
-    /** Orang tua mendampingi lalu menyetujui; bacaan berikutnya maju satu halaman. */
-    fun setujuiBacaan() {
-        Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
+    /** Orang tua mendampingi lalu menyetujui. Halaman jilid hanya maju bila tadi memang membaca jilid. */
+    fun setujuiBacaan(dariJilid: Boolean = true) {
+        if (dariJilid) Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
         simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI))
     }
 
-    /** Buku dan bacaan bawaan mengingat halamannya sendiri-sendiri. */
-    private val kunciBacaan get() = if (Materi.dariBuku) "" else "Bawaan"
-    private fun muatPosisi() {
-        val j = p.getInt("jilid$kunciBacaan", p.getInt("jilid", 1)); val n = p.getInt("halaman$kunciBacaan", p.getInt("halaman", 1))
-        Materi.halaman(j, n).let { jilid = it.jilid; halaman = it.nomor }
-    }
-
-    fun pilihSumber(buku: Boolean) { p.edit().putBoolean("pakaiBuku", buku).apply(); Materi.muat(app, buku); muatPosisi() }
-
     fun pindahBacaan(j: Int, n: Int) {
         Materi.halaman(j, n).let { jilid = it.jilid; halaman = it.nomor }
-        p.edit().putInt("jilid$kunciBacaan", jilid).putInt("halaman$kunciBacaan", halaman).apply()
+        p.edit().putInt("jilidBawaan", jilid).putInt("halamanBawaan", halaman).apply()
     }
 
-    fun tambahWaktu(menit: Int) = simpanHari(hari.tambah(menit * MENIT, batas))
+    fun ingatButir(id: String, n: Int) { terakhir = terakhir + (id to n); p.edit().putInt("terakhir-$id", n).apply() }
 
-    fun pasangBuku(masuk: java.io.InputStream): Int = Materi.pasang(app, masuk).also { if (it > 0) p.edit().putBoolean("pakaiBuku", true).apply() else Materi.muat(app, p.getBoolean("pakaiBuku", true)) }
+    fun tambahWaktu(menit: Int) = simpanHari(hari.tambah(menit * MENIT, batas))
 
     // PIN
     fun simpanPin(pin: String) {

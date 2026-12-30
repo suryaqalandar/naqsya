@@ -4,6 +4,7 @@ local.properties
 .idea/
 *.iml
 .kotlin/
+__pycache__/
 
 # Buku berhak cipta tidak disimpan di sini
 *.zip

@@ -7,14 +7,14 @@ Pakai: susun_jilid.py <ara-quransimple.json> <jilid.json> <daftar-periksa.md>
 """
 import json, random, re, sys
 from collections import defaultdict
+from rasm import *
+from rasm import HAA
 
-F, D, K, FT, DT, KT, SY, SU, KA = "\u064E", "\u064F", "\u0650", "\u064B", "\u064C", "\u064D", "\u0651", "\u0652", "\u0670"
 HURUF = "ابتثجحخدذرزسشصضطظعغفقكلمنوهي"
 LATIN = "a ba ta tsa ja ḥa kha da dza ra za sa sya ṣa ḍa ṭa ẓa 'a gha fa qa ka la ma na wa ha ya".split()
 C = "[ءأؤإئبةتثجحخدذرزسشصضطظعغفقكلمنهوي]"
 BASMALAH = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
 
-rapi = lambda s: re.sub("([\u064B-\u0650])\u0651", "\u0651\\1", s)  # tasydid selalu ditulis sebelum harakat
 mentah = json.load(open(sys.argv[1]))["quran"]
 ayat = {}
 BASMALAH = rapi(BASMALAH)
@@ -26,7 +26,7 @@ assert len(ayat) == 6236
 
 # Kata yang maknanya kurang pas berdiri sendiri untuk anak.
 HINDARI = re.compile("|".join("كفر عذب عذاب قتل لعن جهنم زني زان فرج حيض نكح خنزير خمر شيط نار سقر موت مات هلك غضب ملعون خبيث ذبح دم حمي قبر فسق نفق رجس شرك جحيم ضرب سعير حريق نجس طلق شهو بغي ظلم حرب عدو يهود نصار سحر خبث سخط نزغ جاثم مجنون مجرم كذب مائة لصالو حاضري الله".split()))
-polos = lambda s: re.sub("[\u064B-\u0652\u0670]", "", s)
+
 
 sering, asal = defaultdict(int), {}
 for (s, a), t in ayat.items():
@@ -47,7 +47,6 @@ for (s, a), t in ayat.items():
             if f not in frasa or s > frasa[f][0]: frasa[f] = (s, a)
 
 dipakai = set()
-HAA = f"[{F}{K}{D}]ه[{K}{D}]$"   # ha kata ganti sesudah vokal pendek: panjangnya diajarkan tersendiri
 def pilih(pola, n, wajib=None, maks=6, sasaran=None, haa=False):
     """Pilih n kata yang seluruhnya cocok [pola]; utamakan juz 30 dan huruf yang belum terwakili."""
     p, q = re.compile(pola + r"\Z"), re.compile(wajib or "")
@@ -112,19 +111,6 @@ PETUNJUK = {
     "Iqlab: nun mati menjadi mim": "Bunyi n menjadi m yang berdengung.", "Ikhfa: nun mati dibaca samar": "Bunyi n samar, berdengung dua ketukan.", "Ikhfa di tengah kata": "Sama seperti ikhfa, tetapi di dalam satu kata.",
     "Mim mati bertemu ba: samar": "Bibir hampir rapat sambil berdengung.", "Mim mati bertemu mim: melebur": "Dua mim menjadi satu dengan dengung.", "Mim mati bertemu huruf lain: jelas": "Bunyi m jelas, tanpa dengung.",
 }
-def sukunkan(t):
-    """Ya dan wawu mati pada bacaan panjang diberi sukun, seperti kebiasaan mushaf Indonesia."""
-    ks = t.split(" "); hasil = []
-    for i, w in enumerate(ks):
-        wasal = i + 1 < len(ks) and ks[i + 1].startswith("ا")       # sebelum hamzah wasal bacaannya tidak panjang
-        x = re.sub(f"(?<={K})ي(?![{FT}-{SU}{KA}])", "ي" + SU, w)
-        if not re.match(f"[وفكبل]?[{F}{K}]?أ{D}ول", w): x = re.sub(f"(?<={D})و(?![{FT}-{SU}{KA}])", "و" + SU, x)   # wawu ulaaika tidak dibaca
-        if wasal: x = re.sub(f"([يو]){SU}(ا?)$", r"\1\2", x) if x != w else x
-        elif i + 1 < len(ks) and re.search(HAA, x) and not re.search("(الله|لله|إله)$", polos(x)):  # ha pada lafaz Allah bukan kata ganti
-            x = panjang_ha(x)
-        hasil.append(x)
-    return " ".join(hasil)
-panjang_ha = lambda w: w[:-1] + ("\u0656" if w[-1] == K else "\u0657")
 def tambah(j, judul, latihan, baru=(), kolom=3):
     jilid[j - 1].append(dict(judul=judul, baru=[[sukunkan(rapi(b[0])), b[1]] for b in baru], latihan=[sukunkan(rapi(x)) for x in latihan], kolom=kolom, petunjuk="Baca pelan, satu ayat satu napas bila mampu." if judul.startswith("Surat") else PETUNJUK[judul]))
     asli.update({sukunkan(rapi(x)): rapi(x) for x in latihan})

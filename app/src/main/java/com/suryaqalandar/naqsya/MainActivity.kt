@@ -33,17 +33,10 @@ class MainActivity : ComponentActivity() {
     private var mainanTerakhir: Mainan? = null
     /** Benar selama orang tua memilih Naqsya di Setelan layar utama. */
     private var menungguRumah = false
-    private var buku by mutableStateOf("")
-    private var sumber by mutableStateOf<Boolean?>(null)
+    /** Pelajaran yang sedang dibuka, tetap diingat saat orang tua memasukkan PIN. */
+    private var tempat by mutableStateOf(Tempat())
 
     private val izin = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    private val pilihBuku = registerForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
-        if (u != null) lifecycleScope.launch {
-            val n = withContext(Dispatchers.IO) { try { contentResolver.openInputStream(u)?.use(Naqsya::pasangBuku) ?: 0 } catch (e: java.io.IOException) { 0 } }
-            if (n > 0) { Naqsya.pindahBacaan(1, 1); keteranganBuku(); kabar("Buku terpasang: $n halaman") }
-            else kabar("Berkas ini bukan buku untuk Naqsya")
-        }
-    }
     private val jadiRumah = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (kunci.layarUtama) mulaiKunci() else bukaSetelanRumah()
     }
@@ -67,7 +60,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
         lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh
-        Naqsya.segarkanHari(); keteranganBuku()
+        Naqsya.segarkanHari()
         muatAplikasi()
         getSystemService(NotificationManager::class.java).cancel(PenjagaWaktu.HABIS)
         if (menungguRumah) {
@@ -98,12 +91,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun keteranganBuku() {
-        sumber = if (Materi.adaBuku) Materi.dariBuku else null
-        buku = if (!Materi.dariBuku) "Memakai Jilid 1-6 bawaan Naqsya, lengkap dengan petunjuk untuk pendamping."
-        else "Buku terpasang: " + Materi.jilid.filter { it.isNotEmpty() }.joinToString("; ") { "Jilid ${it[0].jilid} hal. ${it.first().cetak}-${it.last().cetak}" } + "."
-    }
-
     private fun muatAplikasi() = lifecycleScope.launch {
         semua = withContext(Dispatchers.IO) {
             packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
@@ -118,13 +105,14 @@ class MainActivity : ComponentActivity() {
     private fun Isi() {
         val orangTua = { tujuan = Tujuan.PIN }
         val dasar = { tujuan = Tujuan.DASAR }
+        val mengaji = { tempat = Tempat(); tujuan = Tujuan.MENGAJI }
         val a = Naqsya.atur
         when (tujuan) {
             Tujuan.PIN -> LayarPin("PIN orang tua", tunggu = Naqsya::tungguPin, lupa = { tujuan = Tujuan.PULIH }, batal = ::mundur) {
                 if (Naqsya.periksaPin(it)) { tujuan = Tujuan.ATUR; null } else "PIN salah"
             }
-            Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi bacaannya, lalu memasukkan PIN.", tunggu = Naqsya::tungguPin, batal = dasar) {
-                if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(); dasar(); null } else "PIN salah"
+            Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN.", tunggu = Naqsya::tungguPin, batal = dasar) {
+                if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(tempat.id == Materi.JILID); tempat = Tempat(); dasar(); null } else "PIN salah"
             }
             Tujuan.PULIH -> LayarPin("Kode pemulihan", 8, "Masukkan 8 angka yang Anda tulis saat memasang Naqsya.", Naqsya::tungguPin, batal = ::mundur) {
                 if (Naqsya.periksaPemulihan(it)) { tujuan = Tujuan.PIN_BARU; null } else "Kode salah"
@@ -140,17 +128,17 @@ class MainActivity : ComponentActivity() {
             ) { tujuan = Tujuan.ATUR }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI),
-                buku, sumber, { Naqsya.pilihSumber(it); keteranganBuku() }, { Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 5 * MENIT; pilihBuku.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, Naqsya::simpanAtur,
+                Naqsya::simpanAtur,
                 { Naqsya.tambahWaktu(15); dasar() }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar,
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
-            Tujuan.MENGAJI -> LayarMengaji(Naqsya.bacaan, Naqsya::pindahBacaan, null, dasar, orangTua)
+            Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, null, dasar, orangTua)
             Tujuan.PINTU -> LayarPintu { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
             Tujuan.DASAR -> when {
                 !Naqsya.siap -> LayarSambutan { tujuan = Tujuan.PIN_BARU }
                 !Naqsya.modeAnak -> LayarTerbuka(::kunciUntukAnak, orangTua)
-                a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarMengaji(Naqsya.bacaan, Naqsya::pindahBacaan, { tujuan = Tujuan.SETUJU }, dasar, orangTua)
-                Naqsya.sisa <= 0 -> LayarHabis({ tujuan = Tujuan.MENGAJI }, orangTua)
-                else -> LayarBeranda(Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, ::main, { tujuan = Tujuan.MENGAJI }, orangTua)
+                a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarBelajar(tempat, { tempat = it }, { tujuan = Tujuan.SETUJU }, dasar, orangTua)
+                Naqsya.sisa <= 0 -> LayarHabis(mengaji, orangTua)
+                else -> LayarBeranda(Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, ::main, mengaji, orangTua)
             }
         }
     }

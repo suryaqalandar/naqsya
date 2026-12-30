@@ -4,9 +4,10 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.5.0
+## Isi versi 0.6.0
 
-- Mengaji Jilid 1-6 (129 halaman); jilid dan halaman bebas dipilih. Didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
+- Menu belajar: Jilid 1-6 (129 halaman), 23 surat pendek, 23 doa harian, wudhu dan shalat (14 bagian), Asmaul Husna
+- Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
 - Hanya aplikasi pilihan orang tua yang tampil; Play Store ditolak, juga dari dalam game
 - Batas waktu bermain per hari (awal: 1 jam), peringatan 10 dan 5 menit
 - Tombol Home tidak membawa keluar. Satu-satunya jalan keluar: gerigi, PIN, **Keluar dari Naqsya**
@@ -21,18 +22,19 @@ Semua data hanya disimpan di HP. Aplikasi tidak meminta izin internet, mikrofon,
 
 Celah yang diketahui: bilah notifikasi masih bisa ditarik, dan mode aman mematikan penjaga.
 
-## Bahan mengaji
+## Bahan belajar
 
-**Buku TPQ**: Pengaturan > Buku mengaji > Pasang buku, lalu pilih berkas zip berisi `jilid/halaman.webp` (mis. `1/05.webp`). Buku hanya disimpan di HP; jangan dimasukkan ke repositori atau APK karena hak ciptanya milik penyusunnya. Sumber bacaan bisa ditukar kapan saja: Bawaan atau Buku saya.
+**Jilid 1-6**: ya dan wawu mati pada bacaan panjang diberi sukun, ha panjang diberi kasrah tegak atau dhammah terbalik, dan tiap halaman berisi petunjuk untuk pendamping. Disusun `alat/susun_jilid.py` menjadi `app/src/main/assets/jilid.json`. Susunannya buatan sendiri, bukan salinan buku Iqro'. Kata Jilid 2-6 diambil dari teks Al-Qur'an edisi *quran-simple* (api.alquran.cloud, lewat fawazahmed0/quran-api). Daftar lengkap untuk diperiksa pengajar: [PERIKSA_JILID.md](PERIKSA_JILID.md).
 
-**Bawaan**: ya dan wawu mati pada bacaan panjang diberi sukun, ha panjang diberi kasrah tegak atau dhammah terbalik, dan tiap halaman berisi petunjuk untuk pendamping. Disusun `alat/susun_jilid.py` menjadi `app/src/main/assets/jilid.json`. Susunannya buatan sendiri, bukan salinan buku Iqro'. Kata Jilid 2-6 diambil dari teks Al-Qur'an edisi *quran-simple* (api.alquran.cloud, lewat fawazahmed0/quran-api). Daftar lengkap untuk diperiksa pengajar: [PERIKSA_JILID.md](PERIKSA_JILID.md).
+**Pelajaran lain**: disusun `alat/susun_pelajaran.py` menjadi `app/src/main/assets/pelajaran.json`. Ayat diambil dari teks Al-Qur'an yang sama. Doa dari hadis dicocokkan huruf dan harakatnya dengan kitab sumbernya (fawazahmed0/hadith-api); perkataan ulama dan rukun dicocokkan dengan naskah digital *al-Adzkar*, *at-Tibyan*, *Ihya'*, dan *Safinatun Najah* (OpenITI). Niat, shalawat Ibrahimiyah, dan penutup qunut mengikuti bacaan di NU Online dan tidak dicocokkan otomatis. Arti, latin, dan isi surat ditulis sendiri. Daftar untuk diperiksa: [PERIKSA_PELAJARAN.md](PERIKSA_PELAJARAN.md).
 
 ## Peta kode
 
 | Berkas | Isi |
 |---|---|
 | `Aturan.kt` | Hitungan waktu, PIN, aturan pencegatan |
-| `Materi.kt` | Jilid 1-6 |
+| `Materi.kt` | Bahan belajar |
+| `LayarBelajar.kt` | Menu dan layar belajar |
 | `Naqsya.kt` | Keadaan aplikasi dan penyimpanan |
 | `Kunci.kt` | Penguncian HP |
 | `PenjagaWaktu.kt` | Penghitung waktu dan penjaga di latar |
