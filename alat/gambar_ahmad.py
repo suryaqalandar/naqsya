@@ -1,13 +1,14 @@
 """Menggambar Ahmad: seluruh badan dan kepala saja: gamis putih, peci hitam, ransel biru-merah.
 
-python3 gambar_ahmad.py pratinjau.svg ../app/src/main/res/drawable/ahmad_pembuka.xml ../app/src/main/res/drawable/ahmad_wajah.xml
+python3 gambar_ahmad.py pratinjau.svg ../app/src/main/res/drawable
 Satu daftar bentuk menghasilkan SVG (untuk dilihat) dan VectorDrawable (untuk aplikasi).
 """
 import re, sys
 L, T = 400, 640
 bentuk = []  # (path, isi, garis, tebal)
-def isi(d, warna): bentuk.append((d, warna, None, 0))
-def garis(d, warna, tebal): bentuk.append((d, None, warna, tebal))
+bagian = "tubuh"  # "turun": lengan yang menjuntai; "atas" dan "lambai": lengan yang menyapa
+def isi(d, warna): bentuk.append((d, warna, None, 0, bagian))
+def garis(d, warna, tebal): bentuk.append((d, None, warna, tebal, bagian))
 def bulat(x, y, rx, ry=None): ry = ry or rx; return f"M{x-rx} {y}A{rx} {ry} 0 1 1 {x+rx} {y}A{rx} {ry} 0 1 1 {x-rx} {y}Z"
 def cermin(d):  # dicerminkan terhadap sumbu tengah x = 200; hanya M L C Q Z mutlak
     n = 0; h = []
@@ -33,11 +34,27 @@ for m in (lambda d: d, cermin):
 
 # lengan di belakang badan, lalu tangan
 for m in (lambda d: d, cermin):
+    bagian = "turun" if m is cermin else "tubuh"
     isi(m("M72 420 L102 424 C105 436 105 450 101 461 C98 470 89 475 80 472 C70 469 66 458 67 446 Z"), KULIT); isi(m("M97 432 C107 437 112 448 110 458 C108 464 101 463 100 457 C99 450 97 446 94 443 Z"), KULIT)
     garis(m("M78 456 C79 461 79 465 78 469"), KULIT2, 2); garis(m("M88 456 C89 462 89 466 88 471"), KULIT2, 2); garis(m("M99 445 C101 450 101 454 100 458"), KULIT2, 2)
     isi(m("M132 280 C112 288 104 306 98 330 L56 424 C72 434 92 438 112 436 L140 350 Z"), PUTIH)
     isi(m("M120 372 L140 330 L140 350 L112 436 L100 436 Z"), TEDUH)
     garis(m("M60 414 C76 424 94 427 114 426"), LIPAT, 2)
+
+# lengan menyapa: pangkalnya diam, lengan bawah berputar pada siku (330, 322)
+bagian = "lambai"
+isi("M343 232 L369 236 L366 262 L341 258 Z", KULIT2)
+isi("M340 214 C338 200 346 192 358 193 C371 194 378 202 375 217 C373 232 366 242 354 241 C344 240 341 228 340 214 Z", KULIT)
+for x1, y1, x2, y2, t in ((345, 203, 339, 176, 10), (354, 197, 352, 168, 10.5), (363, 198, 366, 171, 10), (371, 206, 379, 183, 9)): garis(f"M{x1} {y1} L{x2} {y2}", KULIT, t)
+garis("M344 226 C335 222 329 215 326 207", KULIT, 10)
+garis("M349 220 C354 224 361 225 367 222", KULIT2, 2)
+isi("M309 312 C317 290 326 266 331 246 L380 254 C378 282 368 312 352 332 C338 346 304 338 309 312 Z", PUTIH)
+isi("M331 246 C346 238 368 242 380 254 C366 258 346 256 331 246 Z", LIPAT)
+garis("M328 256 C344 266 364 268 379 263", LIPAT, 2)
+bagian = "atas"
+isi("M262 274 C286 272 306 288 330 300 C348 310 352 330 338 340 C322 350 300 344 284 336 L262 326 Z", PUTIH)
+garis("M286 337 C302 344 322 349 338 340", LIPAT, 2.5)
+bagian = "tubuh"
 
 # gamis
 isi("M150 266 C134 270 124 280 122 296 L118 400 L92 540 C120 556 160 560 200 560 C240 560 280 556 308 540 L282 400 L278 296 C276 280 266 270 250 266 Z", PUTIH)
@@ -91,15 +108,18 @@ garis("M122 129 C136 106 164 93 200 93 C236 93 264 106 278 129", PECI2, 2.4)
 
 with open(sys.argv[1], "w") as f:
     f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {T}">')
-    for d, i, g, t in bentuk: f.write(f'<path d="{d}" fill="{i or "none"}"' + (f' stroke="{g}" stroke-width="{t}" stroke-linecap="round" stroke-linejoin="round"' if g else "") + "/>")
+    for d, i, g, t, b in sorted((x for x in bentuk if x[4] != "turun"), key=lambda x: x[4] != "lambai"): f.write(f'<path d="{d}" fill="{i or "none"}"' + (f' stroke="{g}" stroke-width="{t}" stroke-linecap="round" stroke-linejoin="round"' if g else "") + "/>")
     f.write("</svg>")
-def tulis(berkas, lebar, tinggi, geser=None, batas=None):
+def tulis(berkas, lebar, tinggi, pakai, geser=None, batas=None):
     with open(berkas, "w") as f:
         f.write(f'<!-- Dibuat oleh alat/gambar_ahmad.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{lebar}dp" android:height="{tinggi}dp" android:viewportWidth="{lebar}" android:viewportHeight="{tinggi}">\n')
         if geser: f.write(f'  <group android:translateX="{geser[0]}" android:translateY="{geser[1]}">\n')
-        for d, i, g, t in bentuk:
+        for d, i, g, t, b in bentuk:
+            if b not in pakai: continue
             if batas and min(float(y) for y in re.findall(r"[-\d.]+ ([-\d.]+)", d)) > batas: continue
             f.write(f'    <path android:pathData="{d}"' + (f' android:fillColor="{i}"' if i else "") + (f' android:strokeColor="{g}" android:strokeWidth="{t}" android:strokeLineCap="round" android:strokeLineJoin="round"' if g else "") + "/>\n")
         f.write("  </group>\n" if geser else ""); f.write("</vector>\n")
-tulis(sys.argv[2], L, T)
-tulis(sys.argv[3], 320, 320, (-40, 14), 335)  # kepala dan bahu
+folder = sys.argv[2]
+tulis(f"{folder}/ahmad_badan.xml", L, T, ("tubuh", "atas"))
+tulis(f"{folder}/ahmad_lambai.xml", L, T, ("lambai",))
+tulis(f"{folder}/ahmad_wajah.xml", 320, 320, ("tubuh", "turun"), (-40, 14), 335)  # kepala dan bahu

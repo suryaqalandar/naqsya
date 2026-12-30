@@ -1,0 +1,14 @@
+<!-- Dibuat oleh alat/gambar_ahmad.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="400dp" android:height="640dp" android:viewportWidth="400" android:viewportHeight="640">
+    <path android:pathData="M343 232 L369 236 L366 262 L341 258 Z" android:fillColor="#DDA57C"/>
+    <path android:pathData="M340 214 C338 200 346 192 358 193 C371 194 378 202 375 217 C373 232 366 242 354 241 C344 240 341 228 340 214 Z" android:fillColor="#F0C6A0"/>
+    <path android:pathData="M345 203 L339 176" android:strokeColor="#F0C6A0" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M354 197 L352 168" android:strokeColor="#F0C6A0" android:strokeWidth="10.5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M363 198 L366 171" android:strokeColor="#F0C6A0" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M371 206 L379 183" android:strokeColor="#F0C6A0" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M344 226 C335 222 329 215 326 207" android:strokeColor="#F0C6A0" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M349 220 C354 224 361 225 367 222" android:strokeColor="#DDA57C" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M309 312 C317 290 326 266 331 246 L380 254 C378 282 368 312 352 332 C338 346 304 338 309 312 Z" android:fillColor="#FFFFFF"/>
+    <path android:pathData="M331 246 C346 238 368 242 380 254 C366 258 346 256 331 246 Z" android:fillColor="#D8E2EA"/>
+    <path android:pathData="M328 256 C344 266 364 268 379 263" android:strokeColor="#D8E2EA" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

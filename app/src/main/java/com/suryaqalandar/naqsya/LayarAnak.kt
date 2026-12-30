@@ -1,8 +1,7 @@
 package com.suryaqalandar.naqsya
 
 import android.graphics.drawable.Drawable
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -38,9 +37,15 @@ import kotlin.math.sin
 data class Mainan(val paket: String, val nama: String, val ikon: ImageBitmap)
 fun Drawable.gambar() = toBitmap(144, 144).asImageBitmap()
 
-/** Ahmad bergamis dan beransel, digambar oleh alat/gambar_ahmad.py. */
+/** Ahmad melambai menyapa. Lengan bawahnya lapisan sendiri yang berputar pada siku; digambar oleh alat/gambar_ahmad.py. */
 @Composable
-fun AhmadPembuka(modifier: Modifier = Modifier) = Image(painterResource(R.drawable.ahmad_pembuka), "Ahmad", modifier.aspectRatio(400f / 640f))
+fun AhmadPembuka(modifier: Modifier = Modifier) = Box(modifier.aspectRatio(400f / 640f)) {
+    val ayun by rememberInfiniteTransition(label = "salam").animateFloat(
+        -15f, 9f, infiniteRepeatable(tween(360, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "tangan",
+    )
+    Image(painterResource(R.drawable.ahmad_lambai), null, Modifier.fillMaxSize().graphicsLayer { transformOrigin = TransformOrigin(330f / 400f, 322f / 640f); rotationZ = ayun })
+    Image(painterResource(R.drawable.ahmad_badan), "Ahmad melambai", Modifier.fillMaxSize())
+}
 
 /** Tampil sebentar setiap Naqsya dibuka; ketuk untuk melewati. */
 @Composable

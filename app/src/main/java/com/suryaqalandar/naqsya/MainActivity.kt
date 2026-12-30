@@ -72,7 +72,7 @@ class MainActivity : ComponentActivity() {
         if (b == null) {
             bacaNiat(intent)
             pembuka = Naqsya.siap && tujuan == Tujuan.DASAR && !kunciNanti
-            if (pembuka) lifecycleScope.launch { delay(2200); pembuka = false }
+            if (pembuka) lifecycleScope.launch { delay(2800); pembuka = false }
         }
         setContent {
             BackHandler { if (pembuka) pembuka = false else mundur() }

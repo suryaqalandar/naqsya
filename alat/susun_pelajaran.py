@@ -82,24 +82,52 @@ SURAT = {
  96: ("Al-'Alaq", "Segumpal darah", "Bacalah dengan nama Tuhanmu. Allah mengajari manusia apa yang belum diketahuinya. Ayat terakhirnya ayat sajdah."),
  95: ("At-Tin", "Buah tin", "Allah menciptakan manusia dalam bentuk yang paling baik. Balasan untuk iman dan amal saleh tidak putus."),
  94: ("Al-Insyirah", "Kelapangan", "Bersama kesulitan ada kemudahan. Kalau satu pekerjaan selesai, kerjakan yang lain, dan berharaplah kepada Allah."),
+ 92: ("Al-Lail", "Malam", "Orang yang suka memberi dan bertakwa dimudahkan jalannya. Orang kikir akan menyesal."),
+ 91: ("Asy-Syams", "Matahari", "Beruntung orang yang membersihkan jiwanya, dan rugi orang yang mengotorinya."),
+ 90: ("Al-Balad", "Negeri", "Jalan yang mendaki adalah menolong: memerdekakan budak, memberi makan anak yatim dan orang miskin."),
+ 89: ("Al-Fajr", "Fajar", "Muliakan anak yatim dan jangan terlalu cinta harta. Jiwa yang tenang dipanggil masuk surga."),
+ 88: ("Al-Ghasyiyah", "Hari yang menyelimuti", "Perhatikan unta, langit, gunung, dan bumi. Semuanya tanda kekuasaan Allah."),
+ 87: ("Al-A'la", "Yang Mahatinggi", "Sucikan nama Tuhanmu Yang Mahatinggi. Akhirat lebih baik dan lebih kekal."),
+ 86: ("Ath-Thariq", "Yang datang malam hari", "Setiap orang ada malaikat yang menjaganya. Al-Qur'an adalah firman yang memisahkan benar dan salah."),
+ 85: ("Al-Buruj", "Gugusan bintang", "Allah menolong orang beriman yang disakiti. Al-Qur'an terjaga di Lauh Mahfuzh."),
+ 84: ("Al-Insyiqaq", "Terbelah", "Pada hari Kiamat, orang yang menerima catatan dengan tangan kanan akan gembira. Ayat 21 ayat sajdah."),
+ 83: ("Al-Muthaffifin", "Orang yang curang", "Jangan curang saat menakar dan menimbang. Semua perbuatan dicatat."),
+ 82: ("Al-Infithar", "Terbelah", "Ada malaikat mulia yang mencatat dan mengetahui semua yang kita kerjakan."),
+ 81: ("At-Takwir", "Menggulung", "Pada hari Kiamat matahari digulung, dan setiap orang tahu apa yang telah dikerjakannya."),
+ 80: ("'Abasa", "Bermuka masam", "Hargai setiap orang yang ingin belajar. Perhatikan makananmu, semuanya dari Allah."),
+ 79: ("An-Nazi'at", "Yang mencabut", "Kisah Nabi Musa menghadapi Fir'aun. Orang yang menahan hawa nafsu tempatnya di surga."),
+ 78: ("An-Naba'", "Berita besar", "Hari Kiamat pasti datang. Bumi, gunung, tidur, siang, dan malam adalah nikmat dari Allah."),
  93: ("Ad-Dhuha", "Waktu dhuha", "Allah tidak meninggalkan Nabi. Sayangi anak yatim, jangan bentak orang yang meminta, dan syukuri nikmat."),
 }
 ANGKA = lambda n: "".join(chr(0x660 + int(c)) for c in str(n))
-surat = []
-for no, (nama, makna, isi) in SURAT.items():
+def susun_surat(no, nama, makna, isi):
     ay = [ayat[no, i] for i in range(1, 300) if (no, i) in ayat]
     if no != 1:
         assert ay[0].startswith(BASMALAH + " "), no
         ay[0] = ay[0][len(BASMALAH) + 1:]
+    if no == 36: ay[0] = "يسٓ"  # huruf pembuka surat diberi tanda layar
     b = ([] if no == 1 else [baris(BASMALAH)]) + [baris(t) for t in ay]
     for i, x in enumerate(b[0 if no == 1 else 1:], 1): x["arab"] += f"\u00A0﴿{ANGKA(i)}﴾"
-    surat.append(dict(judul=nama, sub=f"{makna}, {len(ay)} ayat", isi=isi, sumber=f"QS {nama} ({no})", baris=b))
+    return dict(judul=nama, sub=f"{makna}, {len(ay)} ayat", isi=isi, sumber=f"QS {nama} ({no})", baris=b)
+surat = [susun_surat(no, *SURAT[no]) for no in (1, *range(114, 77, -1))]
 
 def qs(s, a, awal=None, akhir=None):
     t = rapi(ayat[s, a]); awal = awal and rapi(awal); akhir = akhir and rapi(akhir)
     if awal: t = t[t.index(awal):]
     if akhir: t = t[:t.index(akhir) + len(akhir)]
     return t
+
+def potongan(judul, sub, isi, no, daftar):
+    b = [baris(ayat[no, a]) for a in daftar]
+    for x, a in zip(b, daftar): x["arab"] += f"\u00A0﴿{ANGKA(a)}﴾"
+    return dict(judul=judul, sub=sub, isi=isi, sumber=f"QS ({no}): {daftar[0]}-{daftar[-1]}", baris=b)
+PILIHAN = [
+ potongan("Ayat Kursi", "Al-Baqarah ayat 255", "Ayat paling agung dalam Al-Qur'an. Dibaca sesudah shalat dan sebelum tidur.", 2, [255]),
+ potongan("Akhir Al-Baqarah", "Al-Baqarah ayat 285-286", "Dua ayat yang dianjurkan dibaca setiap malam. Allah tidak membebani kita melebihi kemampuan.", 2, [285, 286]),
+ susun_surat(36, "Yasin", "Huruf pembuka", "Tentang kebangkitan, tanda kekuasaan Allah, dan balasan bagi orang yang mengikuti para rasul."),
+ susun_surat(67, "Al-Mulk", "Kerajaan", "Allah menciptakan langit tanpa cacat. Dianjurkan dibaca setiap malam."),
+ susun_surat(56, "Al-Waqi'ah", "Hari Kiamat", "Pada hari Kiamat manusia dibagi tiga golongan. Allah yang menumbuhkan tanaman dan menurunkan air."),
+]
 
 # ---------- Doa harian ----------
 def doa(judul, sub, sumber, *brs, cek=(), isi="", nu=None):
@@ -181,6 +209,23 @@ DOA = [
  doa("Penutup majelis", "Selesai belajar atau berkumpul", "NU Online, dari HR at-Tirmidzi",
   ("سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ", "Subhaanakallaahumma wa bihamdika asyhadu allaa ilaaha illaa anta, astaghfiruka wa atuubu ilaik", "Mahasuci Engkau, ya Allah, dan segala puji bagi-Mu. Aku bersaksi tidak ada tuhan selain Engkau. Aku memohon ampun dan bertobat kepada-Mu."),
   cek=[("tirmidhi", 3433)], nu="سُبْحانَكَ اللَّهُمَّ وبِحَمْدِكَ أشْهَدُ أنْ لا إِلهَ إِلاَّ أنْتَ أسْتَغْفِرُكَ وأتُوبُ إِلَيْكَ"),
+]
+ALQ = "Doa dari Al-Qur'an"
+DOA += [
+ doa("Minta tambahan ilmu", ALQ, "QS Thaha (20): 114", (qs(20, 114, "رَبِّ زِدْنِي"), "", "Ya Tuhanku, tambahkanlah ilmu kepadaku.")),
+ doa("Supaya lancar berbicara", "Doa Nabi Musa", "QS Thaha (20): 25-28",
+  (qs(20, 25, "رَبِّ"), "", "Ya Tuhanku, lapangkanlah dadaku,"), (qs(20, 26), "", "mudahkanlah urusanku,"),
+  (qs(20, 27), "", "dan lepaskanlah kekakuan lidahku,"), (qs(20, 28), "", "supaya mereka mengerti perkataanku.")),
+ doa("Sayang kepada orang tua", ALQ, "QS Al-Isra' (17): 24", (qs(17, 24, "رَبِّ ارْحَمْهُمَا"), "", "Ya Tuhanku, sayangilah keduanya sebagaimana mereka mendidikku waktu kecil.")),
+ doa("Memohon ampun", "Doa Nabi Adam", "QS Al-A'raf (7): 23", (qs(7, 23, "رَبَّنَا"), "", "Ya Tuhan kami, kami telah menzalimi diri sendiri. Jika Engkau tidak mengampuni dan menyayangi kami, pasti kami termasuk orang yang rugi.")),
+ doa("Saat susah", "Doa Nabi Yunus", "QS Al-Anbiya' (21): 87", (qs(21, 87, "لَا إِلَٰهَ", "الظَّالِمِينَ"), "", "Tidak ada tuhan selain Engkau. Mahasuci Engkau. Sungguh, aku termasuk orang yang zalim.")),
+ doa("Supaya rajin shalat", "Doa Nabi Ibrahim", "QS Ibrahim (14): 40", (qs(14, 40), "", "Ya Tuhanku, jadikanlah aku dan anak cucuku orang yang tetap mendirikan shalat. Ya Tuhan kami, kabulkanlah doaku.")),
+ doa("Supaya hati tetap lurus", ALQ, "QS Ali Imran (3): 8", (qs(3, 8), "", "Ya Tuhan kami, jangan Engkau condongkan hati kami sesudah Engkau beri petunjuk, dan karuniakanlah rahmat kepada kami. Sungguh, Engkau Maha Pemberi.")),
+ doa("Untuk keluarga", ALQ, "QS Al-Furqan (25): 74", (qs(25, 74, "رَبَّنَا"), "", "Ya Tuhan kami, karuniakanlah kepada kami pasangan dan keturunan yang menyejukkan hati, dan jadikanlah kami teladan bagi orang yang bertakwa.")),
+ doa("Saat takut", "Berserah kepada Allah", "QS Ali Imran (3): 173", (qs(3, 173, "حَسْبُنَا"), "", "Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung.")),
+ doa("Saat kehilangan", "Juga saat mendengar orang meninggal", "QS Al-Baqarah (2): 156", (qs(2, 156, "إِنَّا لِلَّهِ"), "", "Sungguh, kami milik Allah, dan kepada-Nya kami kembali.")),
+ doa("Supaya tidak malas", "Berlindung dari sifat lemah", "HR al-Bukhari", ("اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ", "", "Ya Allah, aku berlindung kepada-Mu dari sifat lemah dan malas."), cek=[("bukhari", 2823)]),
+ doa("Saat marah", "Lalu diam dan duduk", "HR al-Bukhari dan Muslim", ("أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", "", "Aku berlindung kepada Allah dari setan yang terkutuk."), cek=[("bukhari", 6115)]),
 ]
 for d in DOA:
     if "Adzkar" in d["sumber"]:
@@ -354,20 +399,141 @@ assert len(nama) == len(ARTI) == 99, (len(nama), len(ARTI))
 asma = [baris(n.replace("حْمَنُ", "حْمَٰنُ").replace(rapi("الْحَىُّ"), rapi("الْحَيُّ")).replace("ءُوف", "ءُوْف"), *a.split("|"), str(i)) for i, (n, a) in enumerate(zip(nama, ARTI), 1)]
 ASMA = [dict(judul=f"Nama {i + 1} sampai {i + 9}", sub="9 nama Allah", isi="", sumber="HR at-Tirmidzi", baris=asma[i:i + 9]) for i in range(0, 99, 9)]
 
+ULAMA_PILIHAN = ("وَيَنْبَغِي أَنْ يُحَافِظَ عَلَى قِرَاءَةِ يس وَالْوَاقِعَةِ وَتَبَارَكَ الْمُلْكُ", "Hendaklah menjaga bacaan surat Yasin, Al-Waqi'ah, dan Tabarak (Al-Mulk).", "Imam an-Nawawi, at-Tibyan fi Adab Hamalat al-Qur'an")
+ULAMA_DZIKIR = ("كُلُّ عَامِلٍ لِلَّهِ تَعَالَى بِطَاعَةٍ فَهُوَ ذَاكِرٌ لِلَّهِ تَعَالَى", "Setiap orang yang beramal taat karena Allah, ia sedang berdzikir kepada Allah.", "Imam an-Nawawi, al-Adzkar")
+ULAMA_HADITS = ("وَيَنْبَغِي لِكُلِّ رَاغِبٍ فِي الْآخِرَةِ أَنْ يَعْرِفَ هَذِهِ الْأَحَادِيثَ", "Setiap orang yang menginginkan akhirat hendaknya mengenal hadits-hadits ini.", "Imam an-Nawawi, al-Arba'in an-Nawawiyyah")
+
 # ---------- Untuk pendamping: perkataan ulama, dicocokkan dengan naskah kitabnya ----------
 def ulama(kunci, arab, arti, sumber):
     # Naskah digital Ihya' (3/72) tertulis "والصبيان أمانة"; kata gantinya tunggal, dan cetakan lain menulis "والصبي".
     assert dasar(arab) in isi_kitab(kunci).replace("الصبيان امانه", "الصبي امانه"), arab
     return dict(arab=rapi(arab), arti=arti, sumber=sumber)
+
+# ---------- Dzikir dan shalawat ----------
+DZIKIR = [
+ doa("Istighfar", "Sesudah shalat, 3 kali", "HR at-Tirmidzi", ("أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَىَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ", "", "Aku memohon ampun kepada Allah Yang Mahaagung, yang tidak ada tuhan selain Dia, Yang Mahahidup lagi Maha Berdiri Sendiri, dan aku bertobat kepada-Nya."), cek=[("tirmidhi", 3397)]),
+ doa("Memohon keselamatan", "Sesudah istighfar", "HR Muslim", ("اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ", "", "Ya Allah, Engkau Mahasejahtera dan dari-Mu kesejahteraan. Mahasuci Engkau, Pemilik keagungan dan kemuliaan."), cek=[("muslim", 1335)]),
+ doa("Tasbih, tahmid, takbir", "Masing-masing 33 kali", "HR Muslim",
+  ("سُبْحَانَ اللَّهِ", "", "Mahasuci Allah.", "33 kali"), ("الْحَمْدُ لِلَّهِ", "", "Segala puji bagi Allah.", "33 kali"), ("اللَّهُ أَكْبَرُ", "", "Allah Mahabesar.", "33 kali")),
+ doa("Penutup tasbih", "Menggenapkan seratus", "HR Muslim", ("لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ", "", "Tidak ada tuhan selain Allah Yang Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji. Dia Mahakuasa atas segala sesuatu."), cek=[("muslim", 1352)]),
+ doa("Supaya pandai berdzikir", "Sesudah shalat", "HR Abu Dawud", ("اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", "", "Ya Allah, tolonglah aku untuk mengingat-Mu, bersyukur kepada-Mu, dan beribadah dengan baik kepada-Mu."), cek=[("abudawud", 1522)]),
+ doa("Kalimat thayyibah", "Diucapkan sehari-hari", "Amalan sehari-hari",
+  ("بِسْمِ اللَّهِ", "", "Dengan nama Allah.", "Memulai pekerjaan"), ("الْحَمْدُ لِلَّهِ", "", "Segala puji bagi Allah.", "Mendapat nikmat"),
+  ("سُبْحَانَ اللَّهِ", "", "Mahasuci Allah.", "Saat kagum"), (qs(18, 39, "مَا شَاءَ اللَّهُ", "إِلَّا بِاللَّهِ"), "", "Inilah kehendak Allah. Tidak ada kekuatan kecuali dengan pertolongan Allah.", "Melihat yang indah"),
+  ("أَسْتَغْفِرُ اللَّهَ", "", "Aku memohon ampun kepada Allah.", "Berbuat salah"), ("إِنْ شَاءَ اللَّهُ", "", "Jika Allah menghendaki.", "Berjanji")),
+ doa("Dua kalimat ringan", "Ringan di lisan, berat di timbangan", "HR al-Bukhari dan Muslim", ("سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ", "", "Mahasuci Allah dan segala puji bagi-Nya. Mahasuci Allah Yang Mahaagung."), cek=[("muslim", 6846)]),
+ doa("Shalawat", "Dibaca sebanyak-banyaknya", "Amalan sehari-hari", SHALAWAT[0]),
+ doa("Dzikir pagi", "Dibaca sesudah Subuh", "HR at-Tirmidzi", ("اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ", "", "Ya Allah, dengan-Mu kami memasuki pagi dan sore, dengan-Mu kami hidup, dan dengan-Mu kami mati."), cek=[("tirmidhi", 3391)]),
+ doa("Sayyidul istighfar", "Istighfar paling utama", "HR al-Bukhari",
+  ("اللَّهُمَّ أَنْتَ رَبِّي لاَ إِلَهَ إِلاَّ أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ", "", "Ya Allah, Engkau Tuhanku. Tidak ada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu."),
+  ("وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ", "", "Aku memegang janji kepada-Mu semampuku."),
+  ("أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ", "", "Aku berlindung kepada-Mu dari keburukan perbuatanku."),
+  ("أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي", "", "Aku mengakui nikmat-Mu kepadaku, dan aku mengakui dosaku."),
+  ("فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ", "", "Maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau."), cek=[("bukhari", 6306)] * 5),
+]
+
+# ---------- Tajwid: contoh diambil dari Al-Qur'an ----------
+SEMUA_AYAT = " | ".join(rapi(re.sub(" +", " ", re.sub("[\u06D6-\u06ED]", "", t))) for t in ayat.values())
+def tajwid(judul, sub, isi, huruf, *contoh):
+    for c in contoh: assert re.search(f"(?:^|[ |]){re.escape(rapi(c[0]))}(?:$|[ |])", SEMUA_AYAT), (judul, c[0])
+    return dict(judul=judul, sub=sub, isi=isi, sumber="Tuhfatul Athfal", baris=([baris(huruf, label="Huruf")] if huruf else []) + [baris(c[0], arti=c[1]) for c in contoh])
+TAJWID = [
+ tajwid("Izhar", "Nun mati dibaca jelas", "Nun mati atau tanwin bertemu salah satu dari enam huruf ini dibaca jelas, tanpa dengung.", "ء ه ع ح غ خ",
+  ("مَنْ آمَنَ", "Nun mati bertemu hamzah"), ("مِنْ خَوْفٍ", "Nun mati bertemu kha"), ("نَارٌ حَامِيَةٌ", "Tanwin bertemu ha")),
+ tajwid("Idgham bighunnah", "Melebur dengan dengung", "Nun mati atau tanwin masuk ke huruf berikutnya sambil berdengung dua ketukan.", "ي ن م و",
+  ("مَنْ يَقُولُ", "Bertemu ya"), ("مِنْ نِعْمَةٍ", "Bertemu nun"), ("مِنْ مَسَدٍ", "Bertemu mim"), ("لَهَبٍ وَتَبَّ", "Bertemu wawu")),
+ tajwid("Idgham bilaghunnah", "Melebur tanpa dengung", "Nun mati atau tanwin masuk ke huruf lam atau ra, tanpa dengung.", "ل ر", ("مِنْ رَبِّهِمْ", "Bertemu ra"), ("وَيْلٌ لِكُلِّ", "Bertemu lam"), ("هُمَزَةٍ لُمَزَةٍ", "Bertemu lam")),
+ tajwid("Iqlab", "Nun mati menjadi mim", "Nun mati atau tanwin bertemu ba berubah menjadi bunyi mim yang berdengung.", "ب", ("مِنْ بَعْدِ", "Dibaca seperti mim"), ("سَمِيعًا بَصِيرًا", "Tanwin bertemu ba")),
+ tajwid("Ikhfa", "Nun mati dibaca samar", "Nun mati atau tanwin bertemu lima belas huruf ini dibaca samar sambil berdengung dua ketukan.", "ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك",
+  ("مِنْ قَبْلِ", "Bertemu qaf"), ("مِنْ شَرِّ", "Bertemu syin"), ("أَنْتَ", "Dalam satu kata"), ("حُبًّا جَمًّا", "Tanwin bertemu jim")),
+ tajwid("Ghunnah", "Nun dan mim bertasydid", "Nun atau mim yang bertasydid didengungkan dua ketukan.", "نّ مّ", ("إِنَّ", "Nun bertasydid"), ("ثُمَّ", "Mim bertasydid"), ("النَّاسِ", "Nun bertasydid")),
+ tajwid("Ikhfa syafawi", "Mim mati bertemu ba", "Bibir hampir rapat, dibaca samar sambil berdengung.", "ب", ("تَرْمِيهِمْ بِحِجَارَةٍ", "Mim mati bertemu ba"), ("هُمْ بِالسَّاهِرَةِ", "Mim mati bertemu ba")),
+ tajwid("Idgham mimi", "Mim mati bertemu mim", "Dua mim menjadi satu dengan dengung.", "م", ("عَلَيْهِمْ مُؤْصَدَةٌ", "Mim bertemu mim"), ("لَهُمْ مَا", "Mim bertemu mim")),
+ tajwid("Izhar syafawi", "Mim mati dibaca jelas", "Mim mati bertemu huruf selain mim dan ba dibaca jelas. Hati-hati saat bertemu wawu dan fa.", "", ("لَكُمْ دِينُكُمْ", "Bertemu dal"), ("هُمْ فِيهَا", "Bertemu fa"), ("أَلَمْ تَرَ", "Bertemu ta")),
+ tajwid("Alif lam qamariyah", "Bunyi l terdengar", "Alif lam bertemu empat belas huruf ini dibaca jelas.", "ا ب غ ح ج ك و خ ف ع ق ي م ه", ("الْقَمَرَ", "Al-qamar"), ("الْفَلَقِ", "Al-falaq"), ("الْكَوْثَرَ", "Al-kautsar")),
+ tajwid("Alif lam syamsiyah", "Bunyi l melebur", "Alif lam bertemu empat belas huruf ini masuk ke huruf sesudahnya.", "ط ث ص ر ت ض ذ ن د س ظ ز ش ل", ("الشَّمْسُ", "Asy-syams"), ("النَّاسِ", "An-nas"), ("الصَّمَدُ", "Ash-shamad")),
+ tajwid("Qalqalah", "Huruf yang memantul", "Lima huruf ini dipantulkan saat mati. Pantulannya lebih kuat bila di akhir bacaan.", "ب ج د ط ق", ("يَجْعَلْ", "Di tengah: pantulan ringan"), ("أَطْعَمَهُمْ", "Di tengah: pantulan ringan"), ("الْفَلَقِ", "Saat berhenti: pantulan kuat"), ("أَحَدٌ", "Saat berhenti: pantulan kuat")),
+ tajwid("Mad thabi'i", "Panjang dua ketukan", "Fathah diikuti alif, kasrah diikuti ya mati, dan dhammah diikuti wawu mati.", "ا ي و", ("قَالَ", "Panjang aa"), ("قِيلَ", "Panjang ii"), ("يَقُولُ", "Panjang uu")),
+ tajwid("Mad wajib muttashil", "Bertemu hamzah dalam satu kata", "Ditarik empat atau lima ketukan.", "", ("جَاءَ", "Hamzah di kata yang sama"), ("السَّمَاءِ", "Hamzah di kata yang sama"), ("سِيءَ", "Hamzah di kata yang sama")),
+ tajwid("Mad jaiz munfashil", "Bertemu hamzah di kata berikutnya", "Boleh ditarik dua, empat, atau lima ketukan, asalkan sama dari awal sampai akhir.", "", ("إِنَّا أَعْطَيْنَاكَ", "Hamzah di kata sesudahnya"), ("يَا أَيُّهَا", "Hamzah di kata sesudahnya"), ("وَمَا أَدْرَاكَ", "Hamzah di kata sesudahnya")),
+ tajwid("Mad 'aridh lissukun", "Berhenti di akhir ayat", "Bacaan panjang yang hurufnya menjadi mati karena berhenti. Boleh dua, empat, atau enam ketukan.", "", ("الْعَالَمِينَ", "Saat berhenti"), ("نَسْتَعِينُ", "Saat berhenti"), ("الْمُفْلِحُونَ", "Saat berhenti")),
+ tajwid("Mad lazim", "Panjang enam ketukan", "Bacaan panjang bertemu huruf mati atau bertasydid dalam satu kata.", "", ("الضَّالِّينَ", "Bertemu tasydid"), ("الْحَاقَّةُ", "Bertemu tasydid"), ("الطَّامَّةُ", "Bertemu tasydid")),
+ tajwid("Mad 'iwadh", "Tanwin fathah saat berhenti", "Bunyi an berubah menjadi aa dua ketukan. Ta marbuthah tidak termasuk.", "", ("أَفْوَاجًا", "Berhenti: afwaajaa"), ("تَوَّابًا", "Berhenti: tawwaabaa")),
+ tajwid("Lafaz Allah", "Tebal atau tipis", "Tebal sesudah fathah atau dhammah, tipis sesudah kasrah.", "", ("هُوَ اللَّهُ", "Tebal"), ("نَصْرُ اللَّهِ", "Tebal"), ("بِسْمِ اللَّهِ", "Tipis")),
+ tajwid("Huruf ra", "Tebal atau tipis", "Ra berharakat fathah atau dhammah dibaca tebal. Ra berharakat kasrah dibaca tipis.", "ر", ("رَبِّ", "Tebal"), ("رُدُّوا", "Tebal"), ("رِجَالٌ", "Tipis")),
+]
+
+# ---------- Aqidah ----------
+rapat = lambda t: dasar(t).replace(" ", "")
+def aqidah(judul, sub, kunci, *brs, isi="", nomor=1, sumber="Matan Sanusiyyah"):
+    for b in brs:
+        if kunci: assert rapat(b[0]) in rapat(isi_kitab(kunci)) or len(b) > 2, (judul, b[0])
+    return dict(judul=judul, sub=sub, isi=isi, sumber=sumber, baris=[baris(b[0], arti=b[1], label=str(i)) for i, b in enumerate(brs, nomor)])
+NABI = """آدَمُ Adam|إِدْرِيسُ Idris|نُوحٌ Nuh|هُودٌ Hud|صَالِحٌ Shalih|إِبْرَاهِيمُ Ibrahim|لُوطٌ Luth|إِسْمَاعِيلُ Ismail|إِسْحَاقُ Ishaq|يَعْقُوبُ Ya'qub|يُوسُفُ Yusuf|أَيُّوبُ Ayyub|شُعَيْبٌ Syu'aib|مُوسَىٰ Musa|هَارُونُ Harun|ذُو_الْكِفْلِ Dzulkifli|دَاوُودُ Dawud|سُلَيْمَانُ Sulaiman|إِلْيَاسُ Ilyas|الْيَسَعُ Ilyasa'|يُونُسُ Yunus|زَكَرِيَّا Zakariya|يَحْيَىٰ Yahya|عِيسَىٰ Isa|مُحَمَّدٌ Muhammad""".split("|")
+nabi = [(a.replace("_", " "), "Nabi " + b) for a, b in (x.split(" ") for x in NABI)]; assert len(nabi) == 25
+teks_quran = " ".join(dasar(t) for t in ayat.values())
+for a, b in nabi: assert dasar(a).replace("ذو ", "") in teks_quran, b
+X = True  # nama yang memang tidak ada di matan rujukannya
+AQIDAH = [
+ aqidah("Rukun Islam", "Lima", "safinah", ("شَهَادَةُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ", "Mengucapkan dua kalimat syahadat", X), ("إِقَامُ الصَّلَاةِ", "Mendirikan shalat"), ("إِيتَاءُ الزَّكَاةِ", "Menunaikan zakat"), ("صَوْمُ رَمَضَانَ", "Berpuasa Ramadhan"), ("حَجُّ الْبَيْتِ", "Berhaji ke Baitullah bagi yang mampu"), sumber="Safinatun Najah"),
+ aqidah("Rukun iman", "Enam", None, ("الْإِيمَانُ بِاللَّهِ", "Beriman kepada Allah"), ("وَمَلَائِكَتِهِ", "Beriman kepada malaikat-Nya"), ("وَكُتُبِهِ", "Beriman kepada kitab-kitab-Nya"), ("وَرُسُلِهِ", "Beriman kepada rasul-rasul-Nya"), ("وَالْيَوْمِ الْآخِرِ", "Beriman kepada hari akhir"), ("وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ", "Beriman kepada takdir baik dan buruk"), sumber="Safinatun Najah; HR Muslim"),
+ doa("Dua kalimat syahadat", "Pintu masuk Islam", "Safinatun Najah", TAHIYAT[3], isi="Arti la ilaha illallah: tidak ada yang berhak disembah kecuali Allah."),
+ aqidah("Sifat wajib Allah (1)", "Nomor 1 sampai 6", "sanusiyya", ("الْوُجُودُ", "Allah ada"), ("الْقِدَمُ", "Tidak ada permulaannya"), ("الْبَقَاءُ", "Kekal, tidak akan berakhir"), ("الْمُخَالَفَةُ لِلْحَوَادِثِ", "Berbeda dengan semua makhluk", X), ("الْقِيَامُ بِالنَّفْسِ", "Berdiri sendiri, tidak butuh siapa pun", X), ("الْوَحْدَانِيَّةُ", "Esa")),
+ aqidah("Sifat wajib Allah (2)", "Nomor 7 sampai 13", "sanusiyya", ("الْقُدْرَةُ", "Berkuasa"), ("الْإِرَادَةُ", "Berkehendak"), ("الْعِلْمُ", "Mengetahui"), ("الْحَيَاةُ", "Hidup"), ("السَّمْعُ", "Mendengar"), ("الْبَصَرُ", "Melihat"), ("الْكَلَامُ", "Berfirman"), nomor=7),
+ aqidah("Sifat wajib Allah (3)", "Nomor 14 sampai 20", "sanusiyya", ("كَوْنُهُ قَادِرًا", "Allah Mahakuasa", X), ("كَوْنُهُ مُرِيدًا", "Allah Maha Berkehendak", X), ("كَوْنُهُ عَالِمًا", "Allah Maha Mengetahui", X), ("كَوْنُهُ حَيًّا", "Allah Mahahidup", X), ("كَوْنُهُ سَمِيعًا", "Allah Maha Mendengar", X), ("كَوْنُهُ بَصِيرًا", "Allah Maha Melihat", X), ("كَوْنُهُ مُتَكَلِّمًا", "Allah Maha Berfirman", X), nomor=14),
+ aqidah("Sifat jaiz Allah", "Satu", "sanusiyya", ("فِعْلُ كُلِّ مُمْكِنٍ أَوْ تَرْكُهُ", "Allah bebas berbuat atau tidak berbuat sesuatu yang mungkin")),
+ aqidah("Sifat wajib rasul", "Empat", None, ("الصِّدْقُ", "Jujur"), ("الْأَمَانَةُ", "Dapat dipercaya"), ("التَّبْلِيغُ", "Menyampaikan wahyu"), ("الْفَطَانَةُ", "Cerdas")),
+ aqidah("Sepuluh malaikat", "Nama dan tugasnya", None, ("جِبْرِيلُ", "Menyampaikan wahyu"), ("مِيكَائِيلُ", "Mengatur hujan dan rezeki"), ("إِسْرَافِيلُ", "Meniup sangkakala"), ("عِزْرَائِيلُ", "Mencabut nyawa"), ("مُنْكَرٌ", "Bertanya di alam kubur"), ("نَكِيرٌ", "Bertanya di alam kubur"), ("رَقِيبٌ", "Mencatat amal baik"), ("عَتِيدٌ", "Mencatat amal buruk"), ("مَالِكٌ", "Menjaga neraka"), ("رِضْوَانُ", "Menjaga surga"), sumber="Pelajaran aqidah"),
+ aqidah("Empat kitab", "Kitab dan rasulnya", None, ("التَّوْرَاةُ", "Taurat, Nabi Musa"), ("الزَّبُورُ", "Zabur, Nabi Dawud"), ("الْإِنْجِيلُ", "Injil, Nabi Isa"), ("الْقُرْآنُ", "Al-Qur'an, Nabi Muhammad"), sumber="Pelajaran aqidah"),
+ aqidah("Nabi dan rasul (1)", "Nomor 1 sampai 13", None, *nabi[:13], sumber="Nama-nama dalam Al-Qur'an"), aqidah("Nabi dan rasul (2)", "Nomor 14 sampai 25", None, *nabi[13:], nomor=14, sumber="Nama-nama dalam Al-Qur'an"),
+ aqidah("Rasul ulul azmi", "Lima rasul yang sangat sabar", None, ("نُوحٌ", "Nabi Nuh"), ("إِبْرَاهِيمُ", "Nabi Ibrahim"), ("مُوسَىٰ", "Nabi Musa"), ("عِيسَىٰ", "Nabi Isa"), ("مُحَمَّدٌ", "Nabi Muhammad"), sumber="Pelajaran aqidah"),
+ aqidah("Keluarga Nabi", "Mengenal Nabi Muhammad", None, ("عَبْدُ اللَّهِ", "Ayah beliau"), ("آمِنَةُ", "Ibu beliau"), ("حَلِيمَةُ السَّعْدِيَّةُ", "Ibu susuan beliau"), ("عَبْدُ الْمُطَّلِبِ", "Kakek beliau"), ("أَبُو طَالِبٍ", "Paman yang mengasuh beliau"), ("خَدِيجَةُ", "Istri pertama beliau"), sumber="Sirah Nabi"),
+ aqidah("Putra-putri Nabi", "Tujuh", None, ("الْقَاسِمُ", "Qasim"), ("زَيْنَبُ", "Zainab"), ("رُقَيَّةُ", "Ruqayyah"), ("أُمُّ كُلْثُومٍ", "Ummu Kultsum"), ("فَاطِمَةُ", "Fathimah"), ("عَبْدُ اللَّهِ", "Abdullah"), ("إِبْرَاهِيمُ", "Ibrahim"), sumber="Sirah Nabi"),
+ aqidah("Khulafaur Rasyidin", "Empat sahabat pengganti Nabi", None, ("أَبُو بَكْرٍ الصِّدِّيقُ", "Abu Bakar ash-Shiddiq"), ("عُمَرُ بْنُ الْخَطَّابِ", "Umar bin Khattab"), ("عُثْمَانُ بْنُ عَفَّانَ", "Utsman bin Affan"), ("عَلِيُّ بْنُ أَبِي طَالِبٍ", "Ali bin Abi Thalib"), sumber="Sirah Nabi"),
+]
+for b in "قادرا مريدا عالما حيا سميعا بصيرا متكلما".split(): assert b in isi_kitab("sanusiyya"), b
+
+# ---------- Hadits pendek ----------
+hadits = lambda judul, perawi, k, no, arab, arti, isi: doa(judul, f"HR {perawi}", f"HR {perawi} (nomor {no})", (arab, "", arti), cek=[(k, no)], isi=isi)
+HADITS = [
+ hadits("Niat", "al-Bukhari dan Muslim", "bukhari", 1, "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", "Sesungguhnya amal itu tergantung niatnya.", "Sebelum berbuat baik, niatkan karena Allah."),
+ hadits("Belajar Al-Qur'an", "al-Bukhari", "bukhari", 5027, "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", "Sebaik-baik kalian adalah yang belajar Al-Qur'an dan mengajarkannya.", "Mengaji setiap hari, lalu ajarkan kepada adik."),
+ hadits("Mencari ilmu", "Muslim", "muslim", 6853, "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", "Siapa menempuh jalan untuk mencari ilmu, Allah memudahkan baginya jalan ke surga.", "Berangkat sekolah dan mengaji termasuk jalan ke surga."),
+ hadits("Kebersihan", "Muslim", "muslim", 534, "الطُّهُورُ شَطْرُ الإِيمَانِ", "Bersuci itu separuh dari iman.", "Jaga badan, baju, dan tempatmu tetap bersih."),
+ hadits("Sayang teman", "al-Bukhari dan Muslim", "bukhari", 13, "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", "Belum sempurna iman seseorang sampai ia menyukai untuk saudaranya apa yang ia sukai untuk dirinya.", "Berbagilah, dan jangan pelit kepada teman."),
+ hadits("Menjaga lisan dan tangan", "al-Bukhari dan Muslim", "bukhari", 10, "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", "Orang muslim adalah yang orang muslim lainnya selamat dari lisan dan tangannya.", "Jangan mengejek dan jangan memukul."),
+ hadits("Berkata baik", "al-Bukhari dan Muslim", "bukhari", 6018, "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", "Siapa beriman kepada Allah dan hari akhir, hendaklah berkata baik atau diam.", "Pikirkan dulu sebelum berbicara."),
+ hadits("Jangan marah", "al-Bukhari", "bukhari", 6116, "لاَ تَغْضَبْ", "Jangan marah.", "Kalau marah, baca ta'awudz lalu duduk tenang."),
+ hadits("Senyum", "at-Tirmidzi", "tirmidhi", 1956, "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", "Senyummu kepada saudaramu adalah sedekah bagimu.", "Tersenyumlah saat bertemu teman."),
+ hadits("Hormat dan sayang", "at-Tirmidzi", "tirmidhi", 1920, "لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا وَيَعْرِفْ شَرَفَ كَبِيرِنَا", "Bukan golongan kami orang yang tidak menyayangi yang kecil dan tidak menghormati yang besar.", "Sayangi adik, dan hormati kakak serta orang tua."),
+ hadits("Kasih sayang", "al-Bukhari dan Muslim", "bukhari", 6013, "مَنْ لاَ يَرْحَمُ لاَ يُرْحَمُ", "Siapa tidak menyayangi, tidak akan disayangi.", "Sayangi juga hewan dan tumbuhan."),
+ hadits("Ucapan yang baik", "al-Bukhari dan Muslim", "bukhari", 2989, "وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ", "Ucapan yang baik adalah sedekah.", "Biasakan bilang tolong, maaf, dan terima kasih."),
+ hadits("Adab makan", "al-Bukhari dan Muslim", "bukhari", 5376, "يَا غُلاَمُ سَمِّ اللَّهَ وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ", "Wahai anak, bacalah bismillah, makanlah dengan tangan kananmu, dan makanlah yang dekat denganmu.", "Nabi sendiri yang mengajarkan ini kepada seorang anak."),
+ hadits("Memudahkan", "al-Bukhari dan Muslim", "bukhari", 69, "يَسِّرُوا وَلاَ تُعَسِّرُوا", "Mudahkanlah, dan jangan mempersulit.", "Bantu teman yang sedang kesulitan."),
+ hadits("Setiap kebaikan", "al-Bukhari dan Muslim", "bukhari", 6021, "كُلُّ مَعْرُوفٍ صَدَقَةٌ", "Setiap kebaikan adalah sedekah.", "Kebaikan kecil pun ada pahalanya."),
+ hadits("Rasa malu", "al-Bukhari dan Muslim", "bukhari", 24, "الْحَيَاءَ مِنَ الإِيمَانِ", "Malu itu sebagian dari iman.", "Malulah berbuat buruk, karena Allah melihat."),
+ hadits("Allah suka keindahan", "Muslim", "muslim", 265, "إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ", "Sesungguhnya Allah itu indah dan menyukai keindahan.", "Rapikan rambut, baju, dan kamarmu."),
+ hadits("Menyebarkan salam", "Muslim", "muslim", 194, "أَفْشُوا السَّلاَمَ بَيْنَكُمْ", "Sebarkanlah salam di antara kalian.", "Ucapkan salam saat bertemu dan saat masuk rumah."),
+ hadits("Shalawat", "Muslim", "muslim", 912, "مَنْ صَلَّى عَلَىَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا", "Siapa bershalawat kepadaku sekali, Allah merahmatinya sepuluh kali.", "Perbanyak shalawat kepada Nabi."),
+ hadits("Dekat saat sujud", "Muslim", "muslim", 1083, "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ", "Saat paling dekat seorang hamba dengan Tuhannya adalah ketika ia sujud.", "Sujudlah dengan tenang, dan berdoalah."),
+]
+
 P = [
  dict(id="jilid", judul="Jilid 1-6", ket="Belajar membaca Al-Qur'an", isi=[], ulama=ulama("ihya",
   "الصَّبِيُّ أَمَانَةٌ عِنْدَ وَالِدَيْهِ وَقَلْبُهُ الطَّاهِرُ جَوْهَرَةٌ نَفِيسَةٌ", "Anak adalah amanah bagi kedua orang tuanya, dan hatinya yang bersih adalah permata yang berharga.", "Imam al-Ghazali, Ihya' Ulumiddin")),
- dict(id="surat", judul="Surat pendek", ket=f"{len(surat)} surat", isi=surat, ulama=ulama("tibyan",
+ dict(id="surat", judul="Juz 'Amma", ket="Al-Fatihah dan 37 surat", isi=surat, ulama=ulama("tibyan",
   "وَأَمَّا تَعْلِيمُ الصِّبْيَانِ مِنْ آخِرِ الْمُصْحَفِ إِلَى أَوَّلِهِ فَحَسَنٌ", "Mengajari anak-anak dari akhir mushaf ke awalnya itu baik.", "Imam an-Nawawi, at-Tibyan fi Adab Hamalat al-Qur'an")),
+ dict(id="pilihan", judul="Surat pilihan", ket="Ayat Kursi, Yasin, dan lainnya", isi=PILIHAN, ulama=ulama("tibyan", *ULAMA_PILIHAN)),
+ dict(id="tajwid", judul="Tajwid", ket=f"{len(TAJWID)} hukum bacaan", isi=TAJWID, ulama=ulama("tuhfah",
+  "لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي", "Nun mati dan tanwin punya empat hukum, maka ambillah penjelasanku.", "Syekh Sulaiman al-Jamzuri, Tuhfatul Athfal")),
  dict(id="doa", judul="Doa harian", ket=f"{len(DOA)} doa sehari-hari", isi=DOA, ulama=ulama("adzkar",
   "لَا يُحْسَبُ شَيْءٌ مِنْهَا وَلَا يُعْتَدُّ بِهِ حَتَّى يَتَلَفَّظَ بِهِ بِحَيْثُ يُسْمِعُ نَفْسَهُ", "Dzikir belum terhitung sampai dilafalkan dengan suara yang terdengar oleh dirinya sendiri.", "Imam an-Nawawi, al-Adzkar")),
+ dict(id="dzikir", judul="Dzikir dan shalawat", ket=f"{len(DZIKIR)} bacaan", isi=DZIKIR, ulama=ulama("adzkar", *ULAMA_DZIKIR)),
  dict(id="shalat", judul="Wudhu dan shalat", ket="Dari niat sampai salam", isi=SHALAT, ulama=ulama("safinah",
   "النِّيَّةُ قَصْدُ الشَّيْءِ مُقْتَرِنًا بِفِعْلِهِ وَمَحَلُّهَا الْقَلْبُ وَالتَّلَفُّظُ بِهَا سُنَّةٌ", "Niat adalah menyengaja sesuatu bersamaan dengan mengerjakannya. Tempatnya di hati, dan melafalkannya sunnah.", "Syekh Salim bin Sumair al-Hadhrami, Safinatun Najah")),
+ dict(id="aqidah", judul="Aqidah", ket="Rukun iman dan sifat Allah", isi=AQIDAH, ulama=ulama("sanusiyya",
+  "وَيَجِبُ عَلَى كُلِّ مُكَلَّفٍ شَرْعًا أَنْ يَعْرِفَ مَا يَجِبُ فِي حَقِّ مَوْلَانَا جَلَّ وَعَزَّ وَمَا يَسْتَحِيلُ وَمَا يَجُوزُ", "Setiap mukalaf wajib menurut syariat mengetahui apa yang wajib, mustahil, dan boleh bagi Allah.", "Imam as-Sanusi, Matan Sanusiyyah")),
+ dict(id="hadits", judul="Hadits pendek", ket=f"{len(HADITS)} hadits akhlak", isi=HADITS, ulama=ulama("arbain", *ULAMA_HADITS)),
  dict(id="asma", judul="Asmaul Husna", ket="99 nama Allah", isi=ASMA, ulama=ulama("adzkar",
   "وَمَعْنَى أَحْصَاهَا حَفِظَهَا هَكَذَا فَسَّرَهُ الْبُخَارِيُّ وَالْأَكْثَرُونَ", "Arti \"menghitungnya\" adalah menghafalnya. Begitulah al-Bukhari dan kebanyakan ulama menafsirkannya.", "Imam an-Nawawi, al-Adzkar")),
 ]

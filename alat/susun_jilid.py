@@ -27,7 +27,7 @@ for v in mentah:
 assert len(ayat) == 6236
 
 # Kata yang maknanya kurang pas berdiri sendiri untuk anak.
-HINDARI = re.compile("|".join("كفر عذب عذاب قتل لعن جهنم زني زان فرج حيض نكح خنزير خمر شيط نار سقر موت مات هلك غضب ملعون خبيث ذبح دم حمي قبر فسق نفق رجس شرك جحيم ضرب سعير حريق نجس طلق شهو بغي ظلم حرب عدو يهود نصار سحر خبث سخط نزغ جاثم مجنون مجرم كذب مائة لصالو حاضري الله".split()))
+HINDARI = re.compile("|".join("كفر قطعن عذب عذاب قتل لعن جهنم زني زان فرج حيض نكح خنزير خمر شيط نار سقر موت مات هلك غضب ملعون خبيث ذبح دم حمي قبر فسق نفق رجس شرك جحيم ضرب سعير حريق نجس طلق شهو بغي ظلم حرب عدو يهود نصار سحر خبث سخط نزغ جاثم مجنون مجرم كذب مائة لصالو حاضري الله".split()))
 
 
 sering, asal = defaultdict(int), {}
@@ -49,6 +49,7 @@ for (s, a), t in ayat.items():
             if f not in frasa or s > frasa[f][0]: frasa[f] = (s, a)
 
 dipakai = set()
+riwayat = {}  # halaman mana memakai pilihan yang mana, supaya bisa dibuatkan latihan tambahan
 def pilih(pola, n, wajib=None, maks=6, sasaran=None, haa=False):
     """Pilih n kata yang seluruhnya cocok [pola]; utamakan juz 30 dan huruf yang belum terwakili."""
     p, q = re.compile(pola + r"\Z"), re.compile(wajib or "")
@@ -64,6 +65,7 @@ def pilih(pola, n, wajib=None, maks=6, sasaran=None, haa=False):
         akar.add(a); hasil.append(w); dipakai.add(kunci(w))
         for h in (sasaran(w) if sasaran else set(polos(w))): huruf[h] += 1
     assert len(hasil) == n, (pola, wajib, len(hasil), hasil)
+    riwayat[id(hasil)] = (hasil, lambda m: pilih(pola, m, wajib, maks + 1, sasaran, haa))
     return hasil
 
 def pilih_frasa(syarat, n, sasaran, maks=15):
@@ -81,6 +83,7 @@ def pilih_frasa(syarat, n, sasaran, maks=15):
         calon.remove(f); f = f[0]; hasil.append(f); dipakai.add(f); pakai[sasaran(f)] += 1
         for w in f.split(): kt[w] += 1
     assert len(hasil) == n, hasil
+    riwayat[id(hasil)] = (hasil, lambda m: pilih_frasa(syarat, m, sasaran, maks + 1))
     return hasil
 
 AYAT_WAQAF = ((36, 76), (37, 138), (51, 21), (37, 24), (39, 33))  # satu ayat pendek untuk tiap tanda
@@ -122,9 +125,18 @@ PETUNJUK = {
     "Iqlab: nun mati menjadi mim": "Bunyi n menjadi m yang berdengung.", "Ikhfa: nun mati dibaca samar": "Bunyi n samar, berdengung dua ketukan.", "Ikhfa di tengah kata": "Sama seperti ikhfa, tetapi di dalam satu kata.",
     "Mim mati bertemu ba: samar": "Bibir hampir rapat sambil berdengung.", "Mim mati bertemu mim: melebur": "Dua mim menjadi satu dengan dengung.", "Mim mati bertemu huruf lain: jelas": "Bunyi m jelas, tanpa dengung.",
 }
+catatan, tanpa_tambahan = [], {"Bentuk huruf saat disambung"}
 def tambah(j, judul, latihan, baru=(), kolom=3):
     jilid[j - 1].append(dict(judul=judul, baru=[[sukunkan(rapi(b[0])), b[1]] for b in baru], latihan=[sukunkan(rapi(x)) for x in latihan], kolom=kolom, petunjuk="Baca pelan, satu ayat satu napas bila mampu." if judul.startswith("Surat") else "Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya." if judul.startswith("EBTA") else PETUNJUK[judul]))
     asli.update({sukunkan(rapi(x)): rapi(x) for x in latihan})
+    lagi = riwayat.pop(id(latihan), None)
+    if lagi and judul not in tanpa_tambahan:
+        for m in ((12, 9) if kolom == 3 else (10, 8, 6)):
+            sebelum = set(dipakai)
+            try: kata2 = lagi[1](m)
+            except AssertionError: dipakai.clear(); dipakai.update(sebelum); continue
+            riwayat.pop(id(kata2), None); tambah(j, judul, kata2, kolom=kolom); break
+        else: catatan.append(f"{j}: {judul}")
 def ulangan(j, n=12, kolom=3):
     r = random.Random(j * 100 + len(jilid[j - 1]))
     sudah = [w for h in jilid[j - 1] if h["judul"] != "Ulangan" and not h["judul"].startswith("Waqaf") and h["kolom"] >= kolom for w in h["latihan"]]
@@ -161,6 +173,7 @@ for i in range(2, 28):
     if i in MIRIP:
         p = [h + F for h in MIRIP[i]]
         tambah(1, "Bunyi mirip", acak(200 + i, p, p, 12), [(x, "") for x in p])
+    if i in (9, 15, 21, 25): tambah(1, "Ulangan", acak(400 + i, h1[max(0, i - 4):i + 1], h1[:i + 1], 18))
     if i in (6, 12, 18, 23): tambah(1, "Ulangan", acak(100 + i, h1[max(0, i - 5):i + 1], h1[:i + 1], 15))
 tambah(1, "EBTA Jilid 1", random.Random(1).sample(h1, 28) + [h1[5], h1[17]])
 
@@ -327,3 +340,4 @@ with open(sys.argv[3], "w") as f:
                 f.write(f"- {x}" + (f" ({k[0]}:{k[1]})" if k and not h["judul"].startswith("Surat") and j > 1 else "") + "\n")
 print([len(h) for h in jilid], sum(map(len, jilid)))
 daftar = open(sys.argv[3]).read(); open(sys.argv[3], "w").write(lafaz(daftar))
+print("tanpa halaman tambahan:", catatan)

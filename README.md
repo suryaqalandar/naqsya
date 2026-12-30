@@ -4,9 +4,9 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.13.0
+## Isi versi 0.14.0
 
-- Menu belajar: Jilid 1-6 (144 halaman), 23 surat pendek, 23 doa harian, wudhu dan shalat (14 bagian), Asmaul Husna
+- Menu belajar: Jilid 1-6 (196 halaman), Juz 'Amma dan Al-Fatihah, surat pilihan, tajwid (20), doa harian (35), dzikir dan shalawat (10), wudhu dan shalat (14), aqidah (16), hadits pendek (20), Asmaul Husna
 - Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
 - Hanya aplikasi pilihan orang tua yang tampil; Play Store ditolak, juga dari dalam game
 - Iklan dan situs dewasa disaring lewat DNS keluarga AdGuard; internet tetap mengikuti HP
@@ -42,7 +42,7 @@ Celah yang diketahui: bilah notifikasi masih bisa ditarik, dan mode aman mematik
 
 **Jilid 1-6**: ya dan wawu mati pada bacaan panjang diberi sukun, ha panjang diberi kasrah tegak atau dhammah terbalik, dan tiap halaman berisi petunjuk untuk pendamping. Disusun `alat/susun_jilid.py` menjadi `app/src/main/assets/jilid.json`. Urutan pokok bahasan dan cara mengajarnya mengikuti metode Iqro' (langsung dibaca, bertahap, pendamping hanya menyimak, EBTA di akhir jilid); isi halamannya disusun sendiri, bukan salinan buku Iqro'. Tambahannya: halaman bunyi mirip, dari huruf ke kata, campuran hukum nun mati, ulangan yang memuat pelajaran jilid sebelumnya. Kata Jilid 2-6 diambil dari teks Al-Qur'an edisi *quran-simple* (api.alquran.cloud, lewat fawazahmed0/quran-api). Daftar lengkap untuk diperiksa pengajar: [PERIKSA_JILID.md](PERIKSA_JILID.md).
 
-**Pelajaran lain**: disusun `alat/susun_pelajaran.py` menjadi `app/src/main/assets/pelajaran.json`. Ayat diambil dari teks Al-Qur'an yang sama. Doa harian mengikuti bacaan di NU Online; yang juga ada di kitab hadis dibandingkan ke sana (fawazahmed0/hadith-api); perkataan ulama dan rukun dicocokkan dengan naskah digital *al-Adzkar*, *at-Tibyan*, *Ihya'*, dan *Safinatun Najah* (OpenITI). Niat, shalawat Ibrahimiyah, dan penutup qunut mengikuti bacaan di NU Online dan tidak dicocokkan otomatis. Arti dan isi surat ditulis sendiri. Aplikasi tidak menampilkan latin. Daftar untuk diperiksa: [PERIKSA_PELAJARAN.md](PERIKSA_PELAJARAN.md).
+**Pelajaran lain**: disusun `alat/susun_pelajaran.py` menjadi `app/src/main/assets/pelajaran.json`. Ayat diambil dari teks Al-Qur'an yang sama. Doa harian mengikuti bacaan di NU Online; yang juga ada di kitab hadis dibandingkan ke sana (fawazahmed0/hadith-api); perkataan ulama dan rukun dicocokkan dengan naskah digital *al-Adzkar*, *at-Tibyan*, *Ihya'*, *Safinatun Najah*, *Matan Sanusiyyah*, *Tuhfatul Athfal*, dan *al-Arba'in an-Nawawiyyah* (OpenITI). Niat, shalawat Ibrahimiyah, dan penutup qunut mengikuti bacaan di NU Online dan tidak dicocokkan otomatis. Arti dan isi surat ditulis sendiri. Aplikasi tidak menampilkan latin. Daftar untuk diperiksa: [PERIKSA_PELAJARAN.md](PERIKSA_PELAJARAN.md).
 
 Font Arab adalah Scheherazade New (SIL, lisensi OFL) yang lam-alifnya dipecah dengan `alat/pisah_lam_alif.py`, supaya harakatnya tidak menumpuk di sebagian HP.
 

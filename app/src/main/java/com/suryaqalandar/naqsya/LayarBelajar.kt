@@ -37,7 +37,7 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
             Materi.pelajaran.forEachIndexed { i, x ->
                 val akhir = Naqsya.terakhir[x.id] ?: -1
                 val ket = if (x.id == Materi.JILID) "Jilid ${Naqsya.jilid}, halaman ${Naqsya.halaman}" else x.isi.getOrNull(akhir)?.let { "Terakhir: ${it.judul}" } ?: x.ket
-                Kartu(x.judul, ket, { Lambang(WARNA[i], 56) { HurufTengah("جسدصا"[i].toString(), 27, Modifier.fillMaxSize()) } }) { pindah(Tempat(x.id)) }
+                Kartu(x.judul, ket, { Lambang(WARNA[i], 56) { HurufTengah("جسيتدذصعحا"[i].toString(), 27, Modifier.fillMaxSize()) } }) { pindah(Tempat(x.id)) }
             }
             UntukPendamping(Materi.pelajaran[0].ulama)
         }
@@ -78,7 +78,7 @@ private fun TombolPanah(uraian: String, kanan: Boolean, bisa: Boolean, tekan: ()
         .clickable(bisa, role = Role.Button, onClick = tekan).semantics { contentDescription = uraian }, Alignment.Center,
 ) { Panah(kanan, if (bisa) W.Tua else W.Pudar) }
 
-private val WARNA = listOf(W.Matahari, Color(0xFFA9DDB5), Color(0xFFF6B8A6), Color(0xFFB9CDF5), Color(0xFFD9C4EE))
+private val WARNA = listOf(W.Matahari, Color(0xFFA9DDB5), Color(0xFF9FD8D8), Color(0xFFF9CDA0), Color(0xFFF6B8A6), Color(0xFFF3BBD0), Color(0xFFB9CDF5), Color(0xFFCBD98F), Color(0xFFE3CFA4), Color(0xFFD9C4EE))
 
 /** Judul di atas, isi yang bisa digulir, dan [bawah] yang tetap terlihat. Gulungan kembali ke atas tiap [kunci] berganti. */
 @Composable
@@ -147,13 +147,15 @@ fun KartuButir(b: Butir) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(14.dp),
 ) {
     if (b.isi.isNotEmpty()) Tulis(b.isi, 16, Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(14.dp, 12.dp), baris = 1.4)
+    // Kolom Arab dilebarkan hanya bila isinya panjang, supaya artinya tidak terpotong di tengah kata.
+    val lebarArab = if (b.baris.maxOf { x -> x.arab.count { it.isLetter() } } > 12) 1.15f else .8f
     b.baris.forEachIndexed { i, x ->
         // Ayat dibaca bersambung, jadi tanpa garis; doa dan rukun dipisah garis tipis.
         if (i > 0 && x.arti.isNotEmpty()) Garis()
         if (x.label.toIntOrNull() != null) Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             Angka(x.label)
             Tulis(x.arti, 16, Modifier.weight(1f), baris = 1.3)
-            Tulis(x.arab, 25, Modifier.weight(1.15f), huruf = Naskh, rata = TextAlign.End, baris = 1.7)
+            Tulis(x.arab, 25, Modifier.weight(lebarArab), huruf = Naskh, rata = TextAlign.End, baris = 1.7)
         } else Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
             if (x.label.isNotEmpty()) Tulis(x.label, 15, Modifier.clip(CircleShape).background(W.BiruMuda).padding(14.dp, 4.dp), tebal = 600)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {

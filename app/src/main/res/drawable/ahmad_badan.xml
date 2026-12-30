@@ -28,14 +28,8 @@
     <path android:pathData="M132 280 C112 288 104 306 98 330 L56 424 C72 434 92 438 112 436 L140 350 Z" android:fillColor="#FFFFFF"/>
     <path android:pathData="M120 372 L140 330 L140 350 L112 436 L100 436 Z" android:fillColor="#EEF3F7"/>
     <path android:pathData="M60 414 C76 424 94 427 114 426" android:strokeColor="#D8E2EA" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
-    <path android:pathData="M 328 420 L 298 424 C 295 436 295 450 299 461 C 302 470 311 475 320 472 C 330 469 334 458 333 446 Z" android:fillColor="#F0C6A0"/>
-    <path android:pathData="M 303 432 C 293 437 288 448 290 458 C 292 464 299 463 300 457 C 301 450 303 446 306 443 Z" android:fillColor="#F0C6A0"/>
-    <path android:pathData="M 322 456 C 321 461 321 465 322 469" android:strokeColor="#DDA57C" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
-    <path android:pathData="M 312 456 C 311 462 311 466 312 471" android:strokeColor="#DDA57C" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
-    <path android:pathData="M 301 445 C 299 450 299 454 300 458" android:strokeColor="#DDA57C" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
-    <path android:pathData="M 268 280 C 288 288 296 306 302 330 L 344 424 C 328 434 308 438 288 436 L 260 350 Z" android:fillColor="#FFFFFF"/>
-    <path android:pathData="M 280 372 L 260 330 L 260 350 L 288 436 L 300 436 Z" android:fillColor="#EEF3F7"/>
-    <path android:pathData="M 340 414 C 324 424 306 427 286 426" android:strokeColor="#D8E2EA" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M262 274 C286 272 306 288 330 300 C348 310 352 330 338 340 C322 350 300 344 284 336 L262 326 Z" android:fillColor="#FFFFFF"/>
+    <path android:pathData="M286 337 C302 344 322 349 338 340" android:strokeColor="#D8E2EA" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
     <path android:pathData="M150 266 C134 270 124 280 122 296 L118 400 L92 540 C120 556 160 560 200 560 C240 560 280 556 308 540 L282 400 L278 296 C276 280 266 270 250 266 Z" android:fillColor="#FFFFFF"/>
     <path android:pathData="M282 400 L308 540 C296 547 282 551 268 554 L262 420 L268 330 L279 320 Z" android:fillColor="#EEF3F7"/>
     <path android:pathData="M118 400 L92 540 C98 544 106 547 114 549 L132 410 L130 340 L121 330 Z" android:fillColor="#EEF3F7"/>

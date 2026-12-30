@@ -49,7 +49,7 @@ class AlurTest {
             ketuk("Buka halaman 17"); ada("Jilid 3, halaman 17")
             tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertFalse(Naqsya.bolehMain)
             pin("4821"); ada("menit lagi"); assertTrue(Naqsya.bolehMain); assertEquals(3 to 18, Naqsya.jilid to Naqsya.halaman)
-            tekan("Belajar lagi"); tekan("Surat pendek"); tekan("Al-Ikhlas"); ketuk("Kembali"); ketuk("Kembali"); ketuk("Kembali"); ada("menit lagi")
+            tekan("Belajar lagi"); tekan("Juz 'Amma"); tekan("Al-Ikhlas"); ketuk("Kembali"); ketuk("Kembali"); ketuk("Kembali"); ada("menit lagi")
 
             s.onActivity { it.onBackPressedDispatcher.onBackPressed(); assertFalse("tombol kembali tidak menutup Naqsya", it.isFinishing) }
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")

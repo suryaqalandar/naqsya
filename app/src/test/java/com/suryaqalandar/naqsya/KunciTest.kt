@@ -63,13 +63,14 @@ class KunciTest {
         Naqsya.ingatButir("doa", 4); Naqsya.muat(app); assertEquals(4, Naqsya.terakhir["doa"])
     }
     @Test fun pelajaranLengkap() {
-        assertEquals(listOf("jilid", "surat", "doa", "shalat", "asma"), Materi.pelajaran.map { it.id })
+        assertEquals(listOf("jilid", "surat", "pilihan", "tajwid", "doa", "dzikir", "shalat", "aqidah", "hadits", "asma"), Materi.pelajaran.map { it.id })
         val p = Materi.pelajaran.associateBy { it.id }
-        assertEquals(23, p["surat"]!!.isi.size); assertEquals(99, p["asma"]!!.isi.sumOf { it.baris.size })
-        // Jumlah ayat Al-Fatihah, lalu An-Nas mundur sampai Ad-Dhuha; basmalah selain Al-Fatihah tidak bernomor.
-        val ayat = listOf(7, 6, 5, 4, 5, 3, 6, 3, 7, 4, 5, 9, 3, 8, 11, 11, 8, 8, 5, 19, 8, 8, 11)
+        assertEquals(38, p["surat"]!!.isi.size); assertEquals(99, p["asma"]!!.isi.sumOf { it.baris.size })
+        // Jumlah ayat Al-Fatihah, lalu An-Nas mundur sampai An-Naba'; basmalah selain Al-Fatihah tidak bernomor.
+        val ayat = listOf(7, 6, 5, 4, 5, 3, 6, 3, 7, 4, 5, 9, 3, 8, 11, 11, 8, 8, 5, 19, 8, 8, 11, 21, 15, 20, 30, 26, 19, 17, 22, 25, 36, 19, 29, 42, 46, 40)
+        assertEquals(listOf(1, 2, 83, 30, 96), p["pilihan"]!!.isi.map { s -> s.baris.count { "\uFD3F" in it.arab } })
         assertEquals(ayat, p["surat"]!!.isi.map { s -> s.baris.count { "\uFD3F" in it.arab } })
-        Materi.pelajaran.drop(1).forEach { x -> assertTrue(x.isi.all { b -> b.sumber.isNotBlank() && b.baris.all { it.arab.isNotBlank() && (x.id == "surat" || it.arti.isNotBlank()) } }) }
+        Materi.pelajaran.drop(1).forEach { x -> assertTrue(x.isi.all { b -> b.sumber.isNotBlank() && b.baris.all { it.arab.isNotBlank() && (x.id in listOf("surat", "pilihan", "tajwid") || it.arti.isNotBlank()) } }) }
         assertTrue(Materi.pelajaran.all { it.ulama.arab.isNotBlank() && it.ulama.sumber.isNotBlank() })
     }
     @Test fun yaDanWawuMatiSelaluBersukun() {
@@ -77,7 +78,7 @@ class KunciTest {
         // Ya mati hanya boleh tanpa sukun bila sesudahnya hamzah wasal, karena di situ tidak dibaca panjang.
         semua.forEach { t -> t.split(" ").zip(t.split(" ").drop(1) + "").forEach { (w, lanjut) ->
             if (Regex("\u0650\u064A(?![\u064B-\u0652\u0670])").containsMatchIn(w)) assertTrue("$t: $w", lanjut.startsWith("\u0627")) } }
-        assertTrue(semua.none { Regex("\u0644\u0651\u064E\u0647[\u064E-\u0650\u0656\u0657]").containsMatchIn(it.replace("\u0644\u0651\u064E\u0647\u064E\u0628", "")) })
+        assertTrue(semua.none { Regex("\u0644\u0650?\u0644\u0651\u064E\u0647[\u064E-\u0650\u0656\u0657]").containsMatchIn(it.replace("\u0644\u0651\u064E\u0647\u064E\u0628", "")) })
         assertTrue("lafaz Allah berfathah tegak", semua.any { "\u0644\u0651\u0670\u0647\u064F" in it })
         assertTrue(Materi.jilid.flatten().all { it.petunjuk.isNotBlank() })
     }
