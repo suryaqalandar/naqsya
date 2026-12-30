@@ -104,8 +104,8 @@ fun lamaTeks(menit: Int): String = listOfNotNull(
 
 @Composable
 fun LayarPengaturan(
-    a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, admin: Boolean, bolehTambah: Boolean,
-    ubah: (Pengaturan) -> Unit, iklan: Boolean, ubahIklan: (Boolean) -> Unit, sisa: Long, ubahSisa: (Int) -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, kunciCopot: (Boolean) -> Unit, ubahLayarMati: (Boolean) -> Unit, pembaruan: @Composable () -> Unit = {}, selesai: () -> Unit,
+    a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, admin: Boolean,
+    ubah: (Pengaturan) -> Unit, iklan: Boolean, ubahIklan: (Boolean) -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, kunciCopot: (Boolean) -> Unit, pembaruan: @Composable () -> Unit = {}, selesai: () -> Unit,
 ) = Layar(W.Kabut, 26.dp) {
     Tulis("Pengaturan", 26, tebal = 600, huruf = Inter)
     if (terkunci) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -124,18 +124,7 @@ fun LayarPengaturan(
             Tulis(lamaTeks(a.batasMenit), 26, tebal = 600, huruf = Inter)
             Bulat("+", "Tambah 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit + 15).coerceAtMost(240))) }
         }
-        // Yang sedang berjalan sengaja dibuat berbeda bentuk dari jatah tetapnya.
-        if (terkunci && bolehTambah) {
-            Pemisah()
-            val menit = ((sisa + MENIT - 1) / MENIT).toInt()
-            Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                Tulis("Sisa saat ini", 16, huruf = Inter); Tulis(if (menit > 0) lamaTeks(menit) else "Habis", 16, tebal = 600, huruf = Inter)
-            }
-            Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), Arrangement.spacedBy(10.dp)) {
-                Pil("Kurangi 15 menit", "Kurangi sisa saat ini 15 menit", Modifier.weight(1f)) { ubahSisa(-15) }
-                Pil("Tambah 15 menit", "Tambah sisa saat ini 15 menit", Modifier.weight(1f)) { ubahSisa(15) }
-            }
-        }
+        Tulis("Kalau habis, layar mati. Ingin bermain lagi, mengaji lagi.", 14, Modifier.fillMaxWidth().padding(bottom = 12.dp), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
     }
     Kotak("Aturan") {
         Saklar("Mengaji dulu", "Didampingi dan disetujui orang tua sebelum bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }
@@ -144,9 +133,7 @@ fun LayarPengaturan(
         Pemisah()
         Saklar("Tolak iklan", "Iklan dan situs dewasa disaring selama HP dikunci untuk anak", a.tolakIklan && iklan, ganti = ubahIklan)
         Pemisah()
-        Saklar("Copot harus dengan PIN", "Memakai izin admin perangkat", admin, ganti = kunciCopot)
-        Pemisah()
-        Saklar("Matikan layar saat waktu habis", "Memakai izin admin perangkat", a.matikanLayar && admin, ganti = ubahLayarMati)
+        Saklar("Copot harus dengan PIN", "Izin ini juga dipakai untuk mematikan layar saat waktu habis", admin, ganti = kunciCopot)
     }
     Kotak("Aplikasi yang diizinkan") {
         // HP orang tua bisa berisi ratusan aplikasi; daftar dipendekkan supaya tombol di bawahnya mudah dicapai.
@@ -217,12 +204,6 @@ fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, unduh: (R
         }
     }
 }
-
-@Composable
-private fun Pil(t: String, uraian: String, m: Modifier, tekan: () -> Unit) = Box(
-    m.heightIn(min = 48.dp).clip(CircleShape).background(W.BiruMuda).clickable(role = Role.Button, onClick = tekan).semantics { contentDescription = uraian }.padding(8.dp),
-    Alignment.Center,
-) { Tulis(t, 14, tebal = 600, huruf = Inter, rata = TextAlign.Center) }
 
 @Composable
 private fun Bulat(t: String, uraian: String, tekan: () -> Unit) = Box(

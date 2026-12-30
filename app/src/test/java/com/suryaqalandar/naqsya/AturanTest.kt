@@ -21,9 +21,6 @@ class AturanTest {
         // batas diperkecil setelah waktu terpakai lebih banyak
         assertEquals(15 * MENIT, Hari("a", terpakai = jam).tambah(15 * MENIT, 30 * MENIT).sisa(30 * MENIT))
         assertEquals(25 * MENIT, Hari("a", terpakai = 50 * MENIT).tambah(15 * MENIT, jam).sisa(jam))
-        val h = Hari("a", terpakai = 10 * MENIT)
-        assertEquals("tambah lalu kurang kembali seperti semula", h, h.tambah(15 * MENIT, jam).kurangi(15 * MENIT, jam))
-        assertEquals(0, Hari("a", terpakai = 55 * MENIT).kurangi(15 * MENIT, jam).sisa(jam)); assertEquals(jam, h.kurangi(15 * MENIT, jam).untuk("b").sisa(jam))
     }
     @Test fun mengajiLagiMengisiHanyaBilaHabis() {
         val awal = Hari("a").setujui(jam); assertEquals(jam, awal.sisa(jam)); assertEquals(Bacaan.DISETUJUI, awal.bacaan)

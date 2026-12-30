@@ -90,9 +90,9 @@ class GambarTest {
     }
     @Test fun habis() = foto("07-habis", ::ngajiPekanIni) { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
-    @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, true, {}, true, {}, 75 * MENIT, {}, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Ada(Rilis("0.19.0", "Bacaan baru dan perbaikan kecil.", "", 25_199_893)), {}, {}, {}) }) {} }
+    @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Ada(Rilis("0.19.0", "Bacaan baru dan perbaikan kecil.", "", 25_199_893)), {}, {}, {}) }) {} }
     @Test @Config(qualifiers = "w360dp-h1850dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {
-        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, false, {}, false, {}, 0, {}, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Mengunduh("0.19.0", 62), {}, {}, {}) }) {} }
+        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, {}, false, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Mengunduh("0.19.0", 62), {}, {}, {}) }) {} }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
     @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(true, {}, {}, {}) }

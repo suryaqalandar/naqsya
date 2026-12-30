@@ -17,8 +17,6 @@ data class Pengaturan(
     val ingatkan: Boolean = true,
     val izin: Set<String> = emptySet(),
     val tolakIklan: Boolean = true,
-    /** Hanya berjalan bila izin admin perangkat diberikan. */
-    val matikanLayar: Boolean = false,
 )
 
 /** Satu-satunya tempat keadaan aplikasi. Semua layar membaca dari sini. */
@@ -65,10 +63,7 @@ object Naqsya {
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
             p.getStringSet("izin", emptySet())!!.toSet(), p.getBoolean("tolakIklan", true),
-            // Sebelum 0.11 izin admin hanya dipakai untuk mematikan layar, jadi izinnya sama dengan pilihannya.
-            p.getBoolean("matikanLayar", siap && Kunci(app).matikanLayarBoleh),
         )
-        p.edit().putBoolean("matikanLayar", atur.matikanLayar).apply()  // dicatat sekarang, supaya izin admin yang diberikan nanti tidak ikut menyalakannya
         hari = Hari(
             p.getString("tanggal", "")!!, p.getLong("terpakai", 0), p.getLong("tambahan", 0),
             if (p.getString("bacaan", "") == Bacaan.DISETUJUI.name) Bacaan.DISETUJUI else Bacaan.BELUM,
@@ -92,8 +87,8 @@ object Naqsya {
         atur = a
         p.edit().putInt("batas", a.batasMenit).putBoolean("wajib", a.wajibMengaji).putBoolean("ingat", a.ingatkan)
             .putStringSet("izin", a.izin)
-            .putBoolean("tolakIklan", a.tolakIklan).putBoolean("matikanLayar", a.matikanLayar)
-            .remove("internet").remove("tanda").remove("ulang").apply()
+            .putBoolean("tolakIklan", a.tolakIklan)
+            .remove("internet").remove("tanda").remove("ulang").remove("matikanLayar").apply()
     }
 
     fun ubahModeAnak(aktif: Boolean) { modeAnak = aktif; p.edit().putBoolean("modeAnak", aktif).apply() }
@@ -122,9 +117,6 @@ object Naqsya {
     }
 
     fun ingatButir(id: String, n: Int) { terakhir = terakhir + (id to n); p.edit().putInt("terakhir-$id", n).apply(); ingatPelajaran(id) }
-
-    /** Hanya untuk hari ini; [menit] negatif berarti dikurangi. */
-    fun ubahWaktuHariIni(menit: Int) = simpanHari(if (menit > 0) hari.tambah(menit * MENIT, batas) else hari.kurangi(-menit * MENIT, batas))
 
     // PIN
     fun simpanPin(pin: String) {

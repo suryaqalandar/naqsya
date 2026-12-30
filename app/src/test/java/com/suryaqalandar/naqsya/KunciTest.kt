@@ -86,10 +86,8 @@ class KunciTest {
         assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") || it.second.endsWith(" berhenti") || it.second.endsWith(" lanjut") })
         assertFalse(app.assets.open("pelajaran.json").bufferedReader().use { it.readText() }.contains("latin"))
     }
-    @Test fun pilihanLayarMatiTersimpan() {
-        assertFalse(Naqsya.atur.matikanLayar); assertTrue(Naqsya.atur.tolakIklan)
-        Naqsya.simpanAtur(Naqsya.atur.copy(matikanLayar = true, tolakIklan = false)); Naqsya.muat(app)
-        assertTrue(Naqsya.atur.matikanLayar); assertFalse(Naqsya.atur.tolakIklan)
+    @Test fun pilihanTolakIklanTersimpan() {
+        assertTrue(Naqsya.atur.tolakIklan); Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = false)); Naqsya.muat(app); assertFalse(Naqsya.atur.tolakIklan)
     }
     @Test fun lanjutkanMengingatPelajaranTerakhir() {
         assertNull(Naqsya.pelajaranAkhir); Naqsya.ingatButir("doa", 4); Naqsya.muat(app); assertEquals("doa", Naqsya.pelajaranAkhir)

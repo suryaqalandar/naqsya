@@ -43,8 +43,6 @@ class MainActivity : ComponentActivity() {
     private var kunciNanti = false
     /** Menunggu orang tua menyalakan izin di Setelan; berhenti begitu Naqsya tampil lagi. */
     private var tungguIzin: Job? = null
-    /** Sakelar matikan layar ditekan, tetapi izin adminnya belum tentu diberikan. */
-    private var layarMatiNanti = false
     /** Pelajaran yang sedang dibuka, tetap diingat saat orang tua memasukkan PIN. */
     private var tempat by mutableStateOf(Tempat())
 
@@ -102,7 +100,6 @@ class MainActivity : ComponentActivity() {
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
         lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
         tungguIzin?.cancel(); tungguIzin = null
-        if (layarMatiNanti) { layarMatiNanti = false; if (layar) Naqsya.simpanAtur(Naqsya.atur.copy(matikanLayar = true)) }
         if (tujuan == Tujuan.IZIN && lihat) tujuan = Tujuan.ATUR
         Naqsya.segarkanHari()
         muatAplikasi()
@@ -180,12 +177,11 @@ class MainActivity : ComponentActivity() {
                 { setelan(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) },
             ) { tujuan = Tujuan.ATUR }
             Tujuan.ATUR -> LayarPengaturan(
-                a, semua, Naqsya.modeAnak, lihat, layar, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI),
+                a, semua, Naqsya.modeAnak, lihat, layar,
                 { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) },
                 iklan, { if (it && !iklan) mintaIklan(false) else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
-                Naqsya.sisa, Naqsya::ubahWaktuHariIni, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
-                { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false; Naqsya.simpanAtur(a.copy(matikanLayar = false)) } },
-                { if (it && !layar) { layarMatiNanti = true; setelan(kunci.niatMatikanLayar()) } else Naqsya.simpanAtur(a.copy(matikanLayar = it)) },
+                { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
+                { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
                 { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, if (Naqsya.perluDisetujui) ({ tujuan = Tujuan.SETUJU }) else null, dasar, orangTua, mintaKeluar, bisaKembali = true)

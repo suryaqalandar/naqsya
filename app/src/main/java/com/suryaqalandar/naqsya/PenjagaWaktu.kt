@@ -114,7 +114,8 @@ class PenjagaWaktu : Service() {
     private fun habis() {
         Naqsya.sedangMain = false
         kembali()
-        if (Naqsya.atur.matikanLayar && kunci.matikanLayarBoleh) h.postDelayed({ if (!Naqsya.bolehMain) kunci.matikanLayar() }, 4000)
+        // Beri waktu membaca pesannya, lalu layar mati. Hanya sekali: setelah dinyalakan lagi, layar istirahat tetap bisa dipakai untuk mengaji.
+        if (kunci.matikanLayarBoleh) h.postDelayed({ if (!Naqsya.bolehMain) kunci.matikanLayar() }, 4000)
         getSystemService(NotificationManager::class.java).notify(HABIS, pesan("habis", "Waktu bermain habis. Ketuk untuk kembali."))
     }
 

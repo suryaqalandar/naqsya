@@ -24,9 +24,6 @@ data class Hari(
 
     fun pakai(lama: Long) = copy(terpakai = terpakai + lama.coerceIn(0, 5 * MENIT))
 
-    /** Mengembalikan tambahan, atau memendekkan waktu hari ini. Sisa waktu tidak pernah kurang dari nol. */
-    fun kurangi(lama: Long, batas: Long) = copy(tambahan = tambahan - lama.coerceAtMost(sisa(batas)))
-
     /** Mengaji lagi setelah waktu habis memberi satu jatah penuh lagi, sehari boleh berkali-kali. */
     fun setujui(batas: Long) = (if (sisa(batas) <= 0) tambah(batas, batas) else this).copy(bacaan = Bacaan.DISETUJUI)
 
