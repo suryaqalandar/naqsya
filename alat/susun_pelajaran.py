@@ -479,14 +479,14 @@ for a, b in nabi: assert dasar(a).replace("ذو ", "") in teks_quran, b
 X = True  # nama yang memang tidak ada di matan rujukannya
 GHAZALI = "تَعَالَى عَنْ أَنْ يَحْوِيَهُ مَكَانٌ كَمَا تَقَدَّسَ عَنْ أَنْ يَحُدَّهُ زَمَانٌ بَلْ كَانَ قَبْلَ أَنْ خَلَقَ الزَّمَانَ وَالْمَكَانَ وَهُوَ الْآنَ عَلَى مَا عَلَيْهِ كَانَ"
 assert dasar(GHAZALI) in isi_kitab("ihya")
-# Aqidah Ahlussunnah wal Jama'ah An-Nahdliyah: Asy'ariyah dan Maturidiyah, lewat Aqaid Lima Puluh.
+# Aqidah Ahlussunnah wal Jama'ah: Asy'ariyah dan Maturidiyah, lewat Aqaid Lima Puluh.
 AQIDAH = [
  aqidah("Rukun Islam", "Lima", "safinah", ("شَهَادَةُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ", "Mengucapkan dua kalimat syahadat", X), ("إِقَامُ الصَّلَاةِ", "Mendirikan shalat"), ("إِيتَاءُ الزَّكَاةِ", "Menunaikan zakat"), ("صَوْمُ رَمَضَانَ", "Berpuasa Ramadhan"), ("حَجُّ الْبَيْتِ", "Berhaji ke Baitullah bagi yang mampu"), sumber="Safinatun Najah"),
  aqidah("Rukun iman", "Enam", None, ("الْإِيمَانُ بِاللَّهِ", "Beriman kepada Allah"), ("وَمَلَائِكَتِهِ", "Beriman kepada malaikat-Nya"), ("وَكُتُبِهِ", "Beriman kepada kitab-kitab-Nya"), ("وَرُسُلِهِ", "Beriman kepada rasul-rasul-Nya"), ("وَالْيَوْمِ الْآخِرِ", "Beriman kepada hari akhir"), ("وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ", "Beriman kepada takdir baik dan buruk"), sumber="Safinatun Najah; HR Muslim"),
  doa("Dua kalimat syahadat", "Pintu masuk Islam", "Safinatun Najah", TAHIYAT[3], isi="Arti la ilaha illallah: tidak ada yang berhak disembah kecuali Allah."),
- aqidah("Imam aqidah kita", "Ahlussunnah wal Jama'ah An-Nahdliyah", None, ("الْإِمَامُ أَبُو الْحَسَنِ الْأَشْعَرِيُّ", "Imam Abul Hasan al-Asy'ari"), ("الْإِمَامُ أَبُو مَنْصُورٍ الْمَاتُرِيدِيُّ", "Imam Abu Manshur al-Maturidi"), isi="Dalam aqidah, warga NU mengikuti dua imam ini.", sumber="Rumusan masyhur"),
- aqidah("Empat madzhab fiqih", "Kita bermadzhab Syafi'i", None, ("الْإِمَامُ أَبُو حَنِيفَةَ", "Imam Abu Hanifah"), ("الْإِمَامُ مَالِكٌ", "Imam Malik"), ("الْإِمَامُ الشَّافِعِيُّ", "Imam asy-Syafi'i"), ("الْإِمَامُ أَحْمَدُ بْنُ حَنْبَلٍ", "Imam Ahmad bin Hanbal"), isi="Dalam fiqih, warga NU mengikuti salah satu dari empat madzhab.", sumber="Rumusan masyhur"),
- aqidah("Imam tasawuf", "Belajar membersihkan hati", None, ("الْإِمَامُ الْجُنَيْدُ الْبَغْدَادِيُّ", "Imam al-Junaid al-Baghdadi"), ("الْإِمَامُ الْغَزَالِيُّ", "Imam al-Ghazali"), isi="Dalam tasawuf, warga NU mengikuti dua imam ini.", sumber="Rumusan masyhur"),
+ aqidah("Imam aqidah kita", "Ahlussunnah wal Jama'ah", None, ("الْإِمَامُ أَبُو الْحَسَنِ الْأَشْعَرِيُّ", "Imam Abul Hasan al-Asy'ari"), ("الْإِمَامُ أَبُو مَنْصُورٍ الْمَاتُرِيدِيُّ", "Imam Abu Manshur al-Maturidi"), isi="Dalam aqidah, kita mengikuti dua imam ini.", sumber="Rumusan masyhur"),
+ aqidah("Empat madzhab fiqih", "Kita bermadzhab Syafi'i", None, ("الْإِمَامُ أَبُو حَنِيفَةَ", "Imam Abu Hanifah"), ("الْإِمَامُ مَالِكٌ", "Imam Malik"), ("الْإِمَامُ الشَّافِعِيُّ", "Imam asy-Syafi'i"), ("الْإِمَامُ أَحْمَدُ بْنُ حَنْبَلٍ", "Imam Ahmad bin Hanbal"), isi="Dalam fiqih, kita mengikuti salah satu dari empat madzhab.", sumber="Rumusan masyhur"),
+ aqidah("Imam tasawuf", "Belajar membersihkan hati", None, ("الْإِمَامُ الْجُنَيْدُ الْبَغْدَادِيُّ", "Imam al-Junaid al-Baghdadi"), ("الْإِمَامُ الْغَزَالِيُّ", "Imam al-Ghazali"), isi="Dalam tasawuf, kita mengikuti dua imam ini.", sumber="Rumusan masyhur"),
  aqidah("Sikap Aswaja", "Empat", None, ("التَّوَسُّطُ", "Tengah-tengah, tidak berlebihan"), ("الِاعْتِدَالُ", "Tegak lurus dan adil"), ("التَّسَامُحُ", "Menghargai perbedaan"), ("التَّوَازُنُ", "Seimbang"), sumber="Rumusan masyhur"),
 *[aqidah(f"Sifat wajib Allah ({n})", f"Nomor {a} sampai {b}", "sanusiyya", *isi, nomor=a) for n, a, b, isi in (
   (1, 1, 6, [("الْوُجُودُ", "Ada, tanpa tempat dan tanpa arah"), ("الْقِدَمُ", "Tidak ada permulaannya"), ("الْبَقَاءُ", "Kekal, tidak akan berakhir"), ("الْمُخَالَفَةُ لِلْحَوَادِثِ", "Tidak serupa dengan makhluk", X), ("الْقِيَامُ بِالنَّفْسِ", "Berdiri sendiri, tidak butuh siapa pun", X), ("الْوَحْدَانِيَّةُ", "Esa")]),
@@ -550,7 +550,7 @@ P = [
  dict(id="dzikir", judul="Dzikir dan shalawat", ket=f"{len(DZIKIR)} bacaan", isi=DZIKIR, ulama=ulama("adzkar", *ULAMA_DZIKIR)),
  dict(id="shalat", judul="Wudhu dan shalat", ket="Dari niat sampai salam", isi=SHALAT, ulama=ulama("safinah",
   "النِّيَّةُ قَصْدُ الشَّيْءِ مُقْتَرِنًا بِفِعْلِهِ وَمَحَلُّهَا الْقَلْبُ وَالتَّلَفُّظُ بِهَا سُنَّةٌ", "Niat adalah menyengaja sesuatu bersamaan dengan mengerjakannya. Tempatnya di hati, dan melafalkannya sunnah.", "Syekh Salim bin Sumair al-Hadhrami, Safinatun Najah")),
- dict(id="aqidah", judul="Aqidah", ket="Aswaja An-Nahdliyah", isi=AQIDAH, ulama=ulama("sanusiyya",
+ dict(id="aqidah", judul="Aqidah", ket="Ahlussunnah wal Jama'ah", isi=AQIDAH, ulama=ulama("sanusiyya",
   "وَيَجِبُ عَلَى كُلِّ مُكَلَّفٍ شَرْعًا أَنْ يَعْرِفَ مَا يَجِبُ فِي حَقِّ مَوْلَانَا جَلَّ وَعَزَّ وَمَا يَسْتَحِيلُ وَمَا يَجُوزُ", "Setiap mukalaf wajib menurut syariat mengetahui apa yang wajib, mustahil, dan boleh bagi Allah.", "Imam as-Sanusi, Matan Sanusiyyah")),
  dict(id="hadits", judul="Hadits pendek", ket=f"{len(HADITS)} hadits akhlak", isi=HADITS, ulama=ulama("arbain", *ULAMA_HADITS)),
  dict(id="asma", judul="Asmaul Husna", ket="99 nama Allah", isi=ASMA, ulama=ulama("adzkar",

@@ -1966,9 +1966,9 @@ Arti la ilaha illallah: tidak ada yang berhak disembah kecuali Allah.
 
 ### Imam aqidah kita
 
-Ahlussunnah wal Jama'ah An-Nahdliyah. Sumber: Rumusan masyhur
+Ahlussunnah wal Jama'ah. Sumber: Rumusan masyhur
 
-Dalam aqidah, warga NU mengikuti dua imam ini.
+Dalam aqidah, kita mengikuti dua imam ini.
 
 - 1. الْإِمَامُ أَبُو الْحَسَنِ الْأَشْعَرِيُّ  
   Imam Abul Hasan al-Asy'ari
@@ -1979,7 +1979,7 @@ Dalam aqidah, warga NU mengikuti dua imam ini.
 
 Kita bermadzhab Syafi'i. Sumber: Rumusan masyhur
 
-Dalam fiqih, warga NU mengikuti salah satu dari empat madzhab.
+Dalam fiqih, kita mengikuti salah satu dari empat madzhab.
 
 - 1. الْإِمَامُ أَبُوْ حَنِيْفَةَ  
   Imam Abu Hanifah
@@ -1994,7 +1994,7 @@ Dalam fiqih, warga NU mengikuti salah satu dari empat madzhab.
 
 Belajar membersihkan hati. Sumber: Rumusan masyhur
 
-Dalam tasawuf, warga NU mengikuti dua imam ini.
+Dalam tasawuf, kita mengikuti dua imam ini.
 
 - 1. الْإِمَامُ الْجُنَيْدُ الْبَغْدَادِيُّ  
   Imam al-Junaid al-Baghdadi
