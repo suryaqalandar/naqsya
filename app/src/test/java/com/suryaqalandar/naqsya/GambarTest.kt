@@ -79,9 +79,9 @@ class GambarTest {
     @Test fun beranda() = foto("06-beranda") { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
     @Test fun habis() = foto("07-habis") { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
-    @Test @Config(qualifiers = "w360dp-h1900dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, true, {}, true, {}, {}, {}, {}, {}, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1900dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, true, {}, true, {}, 75 * MENIT, {}, {}, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {
-        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, false, {}, false, {}, {}, {}, {}, {}, {}, {}, {}, {}) }
+        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, false, {}, false, {}, 0, {}, {}, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
     @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(true, {}, {}, {}) }

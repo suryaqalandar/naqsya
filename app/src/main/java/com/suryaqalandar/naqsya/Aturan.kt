@@ -23,6 +23,9 @@ data class Hari(
 
     fun pakai(lama: Long) = copy(terpakai = terpakai + lama.coerceIn(0, 5 * MENIT))
 
+    /** Mengembalikan tambahan, atau memendekkan waktu hari ini. Sisa waktu tidak pernah kurang dari nol. */
+    fun kurangi(lama: Long, batas: Long) = copy(tambahan = tambahan - lama.coerceAtMost(sisa(batas)))
+
     /** Tambahan dihitung dari sekarang, juga bila batas sudah terlewat. */
     fun tambah(lama: Long, batas: Long): Hari {
         val lewat = (terpakai - batas - tambahan).coerceAtLeast(0)

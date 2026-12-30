@@ -105,12 +105,11 @@ fun lamaTeks(menit: Int): String = listOfNotNull(
 @Composable
 fun LayarPengaturan(
     a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, admin: Boolean, bolehTambah: Boolean,
-    ubah: (Pengaturan) -> Unit, iklan: Boolean, ubahIklan: (Boolean) -> Unit, tambah: () -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, kunciCopot: (Boolean) -> Unit, ubahLayarMati: (Boolean) -> Unit, selesai: () -> Unit,
+    ubah: (Pengaturan) -> Unit, iklan: Boolean, ubahIklan: (Boolean) -> Unit, sisa: Long, ubahSisa: (Int) -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, kunciCopot: (Boolean) -> Unit, ubahLayarMati: (Boolean) -> Unit, selesai: () -> Unit,
 ) = Layar(W.Kabut, 26.dp) {
     Tulis("Pengaturan", 26, tebal = 600, huruf = Inter)
     if (terkunci) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Tombol("Kembali ke layar anak", Modifier.fillMaxWidth(), huruf = Inter, tekan = selesai)
-        if (bolehTambah) Tombol("Tambah waktu 15 menit", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, tambah)
         Tombol("Keluar dari Naqsya", Modifier.fillMaxWidth(), W.BiruMuda, W.Merah, Inter, keluar)
     }
     if (!menjaga) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFE9AE)).padding(16.dp), Arrangement.spacedBy(10.dp)) {
@@ -118,7 +117,15 @@ fun LayarPengaturan(
         Tulis("Berikan satu izin supaya Naqsya tahu saat anak membuka aplikasi yang tidak diizinkan.", 15, tebal = 400, huruf = Inter, baris = 1.45)
         Tombol("Beri izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = izin)
     }
-    Kotak("Waktu bermain per hari") {
+    if (terkunci && bolehTambah) Kotak("Sisa waktu hari ini") {
+        val menit = ((sisa + MENIT - 1) / MENIT).toInt()
+        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            Bulat("−", "Kurangi sisa hari ini 15 menit") { ubahSisa(-15) }
+            Tulis(if (menit > 0) lamaTeks(menit) else "Habis", 22, tebal = 600, huruf = Inter)
+            Bulat("+", "Tambah sisa hari ini 15 menit") { ubahSisa(15) }
+        }
+    }
+    Kotak("Waktu bermain setiap hari") {
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Bulat("−", "Kurangi 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit - 15).coerceAtLeast(15))) }
             Tulis(lamaTeks(a.batasMenit), 22, tebal = 600, huruf = Inter)

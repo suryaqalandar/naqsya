@@ -103,7 +103,8 @@ object Naqsya {
 
     fun ingatButir(id: String, n: Int) { terakhir = terakhir + (id to n); p.edit().putInt("terakhir-$id", n).apply() }
 
-    fun tambahWaktu(menit: Int) = simpanHari(hari.tambah(menit * MENIT, batas))
+    /** Hanya untuk hari ini; [menit] negatif berarti dikurangi. */
+    fun ubahWaktuHariIni(menit: Int) = simpanHari(if (menit > 0) hari.tambah(menit * MENIT, batas) else hari.kurangi(-menit * MENIT, batas))
 
     // PIN
     fun simpanPin(pin: String) {

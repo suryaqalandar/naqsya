@@ -4,7 +4,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.16.0
+## Isi versi 0.16.1
 
 - Menu belajar: Jilid 1-6 (196 halaman), Juz 'Amma dan Al-Fatihah, surat pilihan, tajwid (20), doa harian (34), dzikir dan shalawat (10), wudhu dan shalat (14), aqidah Ahlussunnah wal Jama'ah An-Nahdliyah (26), hadits pendek (20), Asmaul Husna
 - Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.

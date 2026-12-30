@@ -53,7 +53,9 @@ class AlurTest {
 
             s.onActivity { it.onBackPressedDispatcher.onBackPressed(); assertFalse("tombol kembali tidak menutup Naqsya", it.isFinishing) }
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
-            gerigi(); pin("4821"); tekan("Tambah waktu 15 menit"); ada("menit lagi")
+            gerigi(); pin("4821"); ada("Habis"); ketuk("Tambah sisa hari ini 15 menit"); ada("15 menit")
+            ketuk("Tambah sisa hari ini 15 menit"); ada("30 menit"); ketuk("Kurangi sisa hari ini 15 menit"); ada("15 menit"); assertEquals(15 * MENIT, Naqsya.sisa)
+            tekan("Kembali ke layar anak"); ada("menit lagi")
             gerigi(); pin("4821"); tekan("Keluar dari Naqsya")
             assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama)
         }
@@ -65,7 +67,7 @@ class AlurTest {
         }
         // Pengaturan yang tertinggal terbuka tertutup sendiri saat aplikasi ditinggalkan.
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
-            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("Waktu bermain per hari")
+            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("Waktu bermain setiap hari")
             s.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle(); ada("Naqsya sedang ditutup")
         }
     }

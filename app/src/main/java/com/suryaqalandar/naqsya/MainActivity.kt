@@ -171,7 +171,7 @@ class MainActivity : ComponentActivity() {
                 a, semua, Naqsya.modeAnak, lihat, layar, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI),
                 { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) },
                 iklan, { if (it && !iklan) mintaIklan(false) else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
-                { Naqsya.tambahWaktu(15); dasar() }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
+                Naqsya.sisa, Naqsya::ubahWaktuHariIni, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
                 { Naqsya.simpanAtur(a.copy(matikanLayar = it)); if (it && !layar) setelan(kunci.niatMatikanLayar()) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
