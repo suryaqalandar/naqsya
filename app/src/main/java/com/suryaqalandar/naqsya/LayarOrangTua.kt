@@ -190,7 +190,7 @@ fun LayarIzinXiaomi(syarat: List<Syarat>, buka: (android.content.Intent) -> Unit
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Tulis(x.judul, 16, Modifier.weight(1f), tebal = 600, huruf = Inter)
-                Tulis(when { x.nyala == true -> "Menyala"; x.nyala == null -> "Periksa"; x.wajib -> "Belum"; else -> "Disarankan" }, 14, warna = if (x.nyala == true) W.Hijau else W.Merah, tebal = 600, huruf = Inter)
+                Tulis(when { x.nyala == true -> "Menyala"; x.nyala == null -> "Periksa"; x.wajib -> "Belum"; else -> "Disarankan" }, 14, warna = if (x.nyala == true) W.Hijau else if (x.nyala == false && x.wajib) W.Merah else W.Redup, tebal = 600, huruf = Inter)
             }
             if (x.nyala != true) {
                 Tulis(x.ket, 14, warna = W.Redup, tebal = 400, huruf = Inter, baris = 1.4)

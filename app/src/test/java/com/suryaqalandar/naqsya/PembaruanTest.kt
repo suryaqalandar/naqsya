@@ -47,4 +47,8 @@ class PembaruanTest {
         runBlocking { Pembaruan.unduh(app, Rilis("99.0.0", "", "http://contoh/Naqsya.apk", 1)) }
         assertTrue((Pembaruan.status as StatusPembaruan.Gagal).pesan.contains("bukan Naqsya")); assertFalse(File(app.cacheDir, "pembaruan/naqsya.apk").exists())
     }
+    @Test fun berkasYangHilangDitawarkanUnduhLagi() {
+        assertFalse(Pembaruan.masihAda(app)); assertTrue((Pembaruan.status as StatusPembaruan.Gagal).pesan.contains("unduh lagi"))
+        assertTrue("dari versi uji ke rilis", lebihBaru("1.4.0", "1.3.14 uji"))
+    }
 }

@@ -36,7 +36,7 @@ class Kunci(private val c: Context) {
      * kerusakannya tertinggal walau Naqsya sudah ditutup atau dicopot. Di sana Naqsya tidak pernah menjadi layar utama;
      * penjaga yang mengembalikan anak.
      */
-    val pakaiRumah: Boolean get() = Build.MANUFACTURER.lowercase() !in setOf("xiaomi", "redmi", "poco")
+    val pakaiRumah: Boolean get() = listOf(Build.MANUFACTURER, Build.BRAND).none { it.lowercase() in setOf("xiaomi", "redmi", "poco") }
 
     /** Syarat supaya HP benar-benar terkunci sudah lengkap. */
     val terkunci: Boolean get() = if (pakaiRumah) layarUtama else lihatAplikasi && tampilDiAtas && munculDariBelakang != false

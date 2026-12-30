@@ -78,7 +78,7 @@ object Pembaruan {
             if (!r.alamat.startsWith("https://")) return@withContext false
             val k = buka(r.alamat)
             try {
-                sukses(k); val total = k.contentLengthLong.takeIf { it > 0 } ?: r.ukuran
+                sukses(k); val pasti = k.contentLengthLong; val total = if (pasti > 0) pasti else r.ukuran
                 k.inputStream.use { masuk -> f.outputStream().use { keluar ->
                     val b = ByteArray(64 * 1024); var n = 0L; var persen = 0
                     while (true) {
@@ -87,7 +87,7 @@ object Pembaruan {
                         val p = if (total > 0) (n * 100 / total).toInt().coerceAtMost(100) else 0
                         if (p != persen) { persen = p; status = StatusPembaruan.Mengunduh(r.versi, p) }
                     }
-                    if (total > 0 && n != total) throw IOException("berkas tidak lengkap: $n dari $total")
+                    if (pasti > 0 && n != pasti) throw IOException("berkas tidak lengkap: $n dari $pasti")  // selebihnya dijamin tanda tangan APK
                 } }
             } finally { k.disconnect() }
             sah(c, f).also { if (!it) f.delete() }
@@ -105,6 +105,9 @@ object Pembaruan {
 
     /** Berkas unduhan tidak perlu lagi setelah terpasang. */
     fun bersihkan(c: Context) { berkas(c).delete() }
+
+    /** Android boleh mengosongkan cache kapan saja; bila berkasnya hilang, tawarkan mengunduh lagi. */
+    fun masihAda(c: Context) = berkas(c).exists().also { if (!it) status = StatusPembaruan.Gagal("Berkas unduhannya sudah tidak ada. Cek dan unduh lagi.") }
 
     fun bolehMemasang(c: Context) = c.packageManager.canRequestPackageInstalls()
     fun niatIzin(c: Context) = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${c.packageName}"))

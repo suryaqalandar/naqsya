@@ -103,7 +103,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime()) tujuan = Tujuan.DASAR
+        if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime() && tujuan != Tujuan.IZIN_XIAOMI) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
         PenjagaWaktu.hidup?.tirai?.buka(150)
         if (!kunci.pakaiRumah) { kunci.tawarkanRumah(false); syarat = syaratXiaomi() }
@@ -202,7 +202,7 @@ class MainActivity : ComponentActivity() {
                 !Naqsya.siap -> LayarSambutan { tujuan = Tujuan.PIN_BARU }
                 !Naqsya.modeAnak -> LayarTerbuka(::kunciUntukAnak, orangTua)
                 a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarBelajar(tempat, { tempat = it }, { tujuan = Tujuan.SETUJU }, dasar, orangTua, mintaKeluar)
-                Naqsya.sisa <= 0 -> LayarHabis(mengaji, orangTua, mintaKeluar)
+                Naqsya.sisa <= 0 -> { val tetap = { PenjagaWaktu.hidup?.batalMatikan() }; LayarHabis({ tetap(); mengaji() }, { tetap(); orangTua() }, { tetap(); mintaKeluar() }) }
                 else -> LayarBeranda(Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, ::main, mengaji, orangTua, mintaKeluar)
             }
         }
@@ -266,11 +266,15 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Android bertanya sekali apakah Naqsya boleh memasang aplikasi, lalu bertanya lagi untuk pembaruannya. */
-    private fun pasangPembaruan() = setelan(if (Pembaruan.bolehMemasang(this)) Pembaruan.niatPasang(this) else Pembaruan.niatIzin(this))
+    private fun pasangPembaruan() {
+        if (Pembaruan.masihAda(this)) setelan(if (Pembaruan.bolehMemasang(this)) Pembaruan.niatPasang(this) else Pembaruan.niatIzin(this))
+    }
 
     private fun setelan(i: Intent) {
         Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 2 * MENIT
-        try { startActivity(i) } catch (e: Exception) { Naqsya.jedaSampai = 0; kabar("Setelan ini tidak ada di HP ini") }
+        // Sebagian HP tidak punya halaman setelan yang diminta; dibuka yang terdekat, terakhir Info aplikasi.
+        val pilihan = listOfNotNull(i, Intent(i.action).takeIf { i.action == Settings.ACTION_USAGE_ACCESS_SETTINGS }, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")).takeIf { i.action != Intent.ACTION_VIEW })
+        if (pilihan.none { p -> try { startActivity(p); true } catch (e: Exception) { false } }) { Naqsya.jedaSampai = 0; kabar("Setelan ini tidak ada di HP ini") }
     }
 
     /** Terkunci hanya bila Naqsya menjadi layar utama; tanpa itu tombol Home masih bisa dipakai keluar. */
@@ -295,7 +299,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun syaratXiaomi() = listOf(
-        Syarat("Akses penggunaan", "Supaya Naqsya tahu aplikasi apa yang sedang dibuka.", kunci.lihatAplikasi, true, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)),
+        Syarat("Akses penggunaan", "Supaya Naqsya tahu aplikasi apa yang sedang dibuka.", kunci.lihatAplikasi, true, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName"))),
         Syarat("Tampil di atas aplikasi lain", "Pilih Naqsya, lalu nyalakan.", kunci.tampilDiAtas, true, Kunci.setelanTampil(packageName)),
         Syarat("Buka jendela baru dari latar belakang", "Cari tulisan ini di daftar izin, lalu pilih Selalu izinkan.", kunci.munculDariBelakang, true, Kunci.setelanMuncul(packageName)),
         Syarat("Mulai otomatis", "Supaya tetap terkunci setelah HP dinyalakan ulang.", kunci.mulaiOtomatis, false, Kunci.setelanOtomatis),

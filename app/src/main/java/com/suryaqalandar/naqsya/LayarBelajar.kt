@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 
 /** Tempat anak di menu belajar: menu, daftar isi satu pelajaran, atau satu butirnya. */
 data class Tempat(val id: String? = null, val butir: Int? = null)
@@ -190,8 +191,11 @@ private val skala: Float @Composable get() = UKURAN[Naqsya.ukuran(PelajaranKini.
 
 /** Lebar tulisan Naskh satu baris yang terpanjang. Cukup beberapa yang hurufnya paling banyak yang diukur. */
 private fun TextMeasurer.terlebar(kata: List<String>, ukuran: Int, d: Density): Dp = with(d) {
-    kata.distinct().sortedByDescending { k -> k.count { it.isLetter() } }.take(8).maxOf { measure(it, TextStyle(fontFamily = Naskh, fontSize = ukuran.sp), softWrap = false, maxLines = 1).size.width }.toDp()
+    kata.distinct().sortedByDescending { k -> k.count { it.isLetter() } }.take(24).maxOf { measure(it, TextStyle(fontFamily = Naskh, fontSize = ukuran.sp), softWrap = false, maxLines = 1).size.width }.toDp()
 }
+
+/** Di jendela yang sangat sempit pun tulisan tidak pernah lebih kecil dari ini. */
+private const val TERKECIL = 12
 
 /** Ukuran terbesar sampai [mau] yang tidak memotong satu kata pun di [lebar] ini. */
 @Composable
@@ -200,9 +204,9 @@ private fun muat(teks: List<String>, mau: Int, lebar: Dp): Int {
     return remember(teks, mau, lebar, d) {
         // Sedikit saja kepanjangan: dikecilkan supaya tetap satu baris, tidak menyisakan satu kata di baris kedua.
         val utuh = if (teks.size == 1) ukur.terlebar(teks, mau, d) + 2.dp else 0.dp
-        if (utuh > lebar && utuh <= lebar * 1.22f) return@remember (mau * (lebar / utuh)).toInt()
+        if (utuh > lebar && utuh <= lebar * 1.22f) return@remember (mau * (lebar / utuh)).toInt().coerceAtLeast(TERKECIL)
         val w = ukur.terlebar(teks.flatMap { it.split(' ', '\n') }.filter { it.isNotEmpty() }, mau, d)
-        if (w <= lebar) mau else (mau * (lebar / w)).toInt()
+        if (w <= lebar) mau else (mau * (lebar / w)).toInt().coerceAtLeast(TERKECIL)
     }
 }
 
@@ -233,7 +237,7 @@ private fun BarisBernomor(x: Baris, ringkas: Boolean) = Row(Modifier.fillMaxWidt
     Angka(x.label)
     if (ringkas) {
         Tulis(x.arti, 16, Modifier.weight(1f), baris = 1.3)
-        BoxWithConstraints(Modifier.weight(1f)) { Tulis(x.arab, muat(listOf(x.arab), 29, maxWidth), Modifier.fillMaxWidth(), huruf = Naskh, rata = TextAlign.End, baris = 1.7) }
+        BoxWithConstraints(Modifier.weight(1f)) { Tulis(x.arab, muat(listOf(x.arab), (23.2f * skala).roundToInt(), maxWidth), Modifier.fillMaxWidth(), huruf = Naskh, rata = TextAlign.End, baris = 1.7) }
     } else Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             BoxWithConstraints(Modifier.fillMaxWidth()) { Tulis(x.arab, muat(listOf(x.arab), (25 * skala).toInt(), maxWidth), Modifier.fillMaxWidth(), huruf = Naskh, rata = TextAlign.Start, baris = 1.7) }
@@ -285,7 +289,7 @@ private fun DaftarKata(kata: List<String>, kolom: Int, berpasangan: Boolean) = B
         if (berpasangan) {
             val w = (0 until kolom).map { k -> ukur.terlebar(kata.filterIndexed { n, _ -> n % kolom == k }, mau, d) + 10.dp }
             val jumlah = w.reduce { a, b -> a + b }
-            w.map { it / jumlah } to if (jumlah > lebar) (mau * (lebar / jumlah)).toInt() else mau
+            w.map { it / jumlah } to if (jumlah > lebar) (mau * (lebar / jumlah)).toInt().coerceAtLeast(TERKECIL) else mau
         } else {
             val w = ukur.terlebar(kata, mau, d) + 20.dp
             List((kolom downTo 1).firstOrNull { w <= lebar / it } ?: 1) { 1f } to mau

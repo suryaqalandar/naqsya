@@ -64,6 +64,7 @@ class PenjagaWaktu : Service() {
      */
     private val layarHp = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
+            memaksaSejak = 0
             if (Naqsya.modeAnak) Naqsya.segarkanHari()
             if (!Naqsya.modeAnak || Naqsya.bolehMain || Naqsya.diDepan) return
             when (i.action) {
@@ -77,9 +78,10 @@ class PenjagaWaktu : Service() {
     private var percobaan = 0
     private val ulangi = object : Runnable {
         override fun run() {
-            // Percobaan pertama bisa kalah cepat dari layar HP, jadi yang berikutnya tetap dijalankan walau Naqsya tampak di depan.
-            if (percobaan > 0 && Naqsya.diDepan || !Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) return
-            kembali()
+            if (!Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) { tirai.buka(); return }
+            if (percobaan == 0 || !Naqsya.diDepan) kembali()
+            // Baru dianggap sudah kembali setelah sekitar setengah detik: tepat sesudah Home ditekan, Naqsya masih tampak di depan.
+            else if (percobaan >= 2) { tirai.buka(150); return }
             if (++percobaan < JEDA_ULANG.size) h.postDelayed(this, JEDA_ULANG[percobaan])
         }
     }
@@ -90,7 +92,8 @@ class PenjagaWaktu : Service() {
         super.onCreate(); hidup = this
         val saring = IntentFilter(@Suppress("DEPRECATION") Intent.ACTION_CLOSE_SYSTEM_DIALOGS)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(tombolHome, saring, RECEIVER_EXPORTED) else registerReceiver(tombolHome, saring)
-        registerReceiver(layarHp, IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_USER_PRESENT) })
+        val layar = IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_USER_PRESENT) }
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(layarHp, layar, RECEIVER_NOT_EXPORTED) else registerReceiver(layarHp, layar)
     }
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -114,7 +117,7 @@ class PenjagaWaktu : Service() {
         terakhir = kini
         Naqsya.segarkanHari()
         val menelepon = sedangMenelepon()
-        if (!Naqsya.modeAnak || !getSystemService(PowerManager::class.java).isInteractive) { tirai.buka(); return }
+        if (!Naqsya.modeAnak || !getSystemService(PowerManager::class.java).isInteractive) { tirai.buka(); memaksaSejak = 0; return }
         if (menelepon) tirai.buka()
         val lihat = kunci.lihatAplikasi
         if (lihat) perbaruiDepan()
@@ -126,7 +129,7 @@ class PenjagaWaktu : Service() {
         }
         if (bermain) jagaIklan(kini)
         if (lihat) cegat(kini, menelepon) else jagaTanpaIzin(kini, menelepon)
-        matikanBilaMemaksa(kini, menelepon)
+        if (lihat) matikanBilaMemaksa(kini, menelepon) else memaksaSejak = 0
     }
 
     /** Tanpa izin akses penggunaan pun, selama anak belum boleh bermain hanya Naqsya yang boleh tampil. */
@@ -186,10 +189,14 @@ class PenjagaWaktu : Service() {
         (if (kunci.layarUtama) Kunci.niatRumah().setPackage(packageName) else Intent(this, MainActivity::class.java))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION).putExtra(MainActivity.PINTU, pintu))
 
+    private val matikanNanti = Runnable { if (Naqsya.modeAnak && !Naqsya.bolehMain && kunci.matikanLayarBoleh) kunci.matikanLayar() }
+    /** Tombol di layar istirahat sudah ditekan: anak mulai mengaji atau orang tua memasukkan PIN, jangan dimatikan di tengahnya. */
+    fun batalMatikan() = h.removeCallbacks(matikanNanti)
+
     private fun habis() {
         paksaKembali()
         // Beri waktu membaca pesannya, lalu layar mati. Hanya sekali: setelah dinyalakan lagi, layar istirahat tetap bisa dipakai untuk mengaji.
-        if (kunci.matikanLayarBoleh) h.postDelayed({ if (!Naqsya.bolehMain) kunci.matikanLayar() }, 4000)
+        h.removeCallbacks(matikanNanti); h.postDelayed(matikanNanti, 4000)
         getSystemService(NotificationManager::class.java).notify(HABIS, pesan("habis", "Waktu bermain habis. Ketuk untuk kembali."))
     }
 

@@ -91,4 +91,12 @@ class PenjagaTest {
         tampil("game.a"); tunggu(1); habiskan()
         siarkan(android.content.Intent.ACTION_SCREEN_OFF); siarkan(android.content.Intent.ACTION_SCREEN_ON); siarkan(android.content.Intent.ACTION_USER_PRESENT); tunggu(3); assertEquals(0, habiskan())
     }
+
+    /** Layar mati lama, lalu dinyalakan: hitungan "permainan memaksa" harus mulai dari nol, tidak langsung mematikan layar lagi. */
+    @Test fun layarTidakLangsungMatiLagiSaatDinyalakan() {
+        val p = PenjagaWaktu.hidup!!; fun sejak() = org.robolectric.util.ReflectionHelpers.getField<Long>(p, "memaksaSejak")
+        habiskanWaktu(); tampil("game.a"); tunggu(2); assertTrue(sejak() > 0)
+        val daya = shadowOf(app.getSystemService(android.os.PowerManager::class.java))
+        daya.turnScreenOn(false); tunggu(60); assertEquals(0L, sejak()); daya.turnScreenOn(true); tunggu(1); assertTrue(android.os.SystemClock.elapsedRealtime() - sejak() < 2000)
+    }
 }

@@ -63,6 +63,10 @@ class GambarTest {
     @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran2() = besar(2)
     @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran6() = besar(6)
     @Test fun hurufBesar() = foto("52-huruf-besar", { Naqsya.pindahBacaan(1, 9); Naqsya.ubahUkuran(Materi.JILID, 6) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w200dp-h900dp-mdpi") fun sangatSempit() = foto("53-sempit") {
+        androidx.compose.foundation.layout.Column { KartuHalaman(Materi.halaman(1, 14)); KartuHalaman(Materi.halaman(6, 17)) }
+    }
+    @Test fun asmaDikecilkan() = foto("54-asma-kecil", { Naqsya.ubahUkuran("asma", 0) }) { LayarBelajar(Tempat("asma", 0), {}, null, {}, {}) }
     @Test fun ujian() = foto("07-ujian", { Naqsya.pindahBacaan(5, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     private fun belajar(nama: String, t: Tempat, wajib: Boolean = true) = foto(nama) { LayarBelajar(t, {}, if (wajib) ({}) else null, {}, {}) }

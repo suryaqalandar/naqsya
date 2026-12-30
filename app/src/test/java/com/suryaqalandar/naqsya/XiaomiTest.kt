@@ -94,4 +94,11 @@ class XiaomiTest {
         ShadowBuild.setManufacturer("samsung"); umumkan("homekey"); lewat(1); assertFalse(p.tirai.tampil)
         Naqsya.ubahModeAnak(false); ShadowBuild.setManufacturer("Xiaomi"); umumkan("homekey"); lewat(1); assertFalse(p.tirai.tampil); assertEquals(0, habiskan())
     }
+    /** Usapan Home yang dibatalkan: Naqsya tidak pernah pergi, jadi tirainya harus segera dibuka lagi. */
+    @Test fun usapanHomeYangBatalTidakMeninggalkanTirai() {
+        val p = penjaga(); Naqsya.diDepan = true; lewat(50); umumkan("homekey"); lewat(1); assertTrue(p.tirai.tampil); lewat(900); assertFalse(p.tirai.tampil)
+    }
+    @Test fun merekJugaDikenaliDariNamaDagang() {
+        ShadowBuild.setManufacturer("lain"); ShadowBuild.setBrand("POCO"); assertFalse(k.pakaiRumah); ShadowBuild.setBrand("lain"); assertTrue(k.pakaiRumah)
+    }
 }
