@@ -117,21 +117,25 @@ fun LayarPengaturan(
         Tulis("Berikan satu izin supaya Naqsya tahu saat anak membuka aplikasi yang tidak diizinkan.", 15, tebal = 400, huruf = Inter, baris = 1.45)
         Tombol("Beri izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = izin)
     }
-    if (terkunci && bolehTambah) Kotak("Sisa waktu bermain") {
-        val menit = ((sisa + MENIT - 1) / MENIT).toInt()
-        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Bulat("−", "Kurangi sisa hari ini 15 menit") { ubahSisa(-15) }
-            Tulis(if (menit > 0) lamaTeks(menit) else "Habis", 22, tebal = 600, huruf = Inter)
-            Bulat("+", "Tambah sisa hari ini 15 menit") { ubahSisa(15) }
-        }
-    }
-    Kotak("Waktu bermain sekali mengaji") {
-        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+    Kotak("Waktu bermain") {
+        Tulis(if (a.wajibMengaji) "Jatah setiap selesai mengaji" else "Jatah setiap hari", 15, Modifier.fillMaxWidth().padding(top = 10.dp), W.Redup, 400, Inter, TextAlign.Center)
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Bulat("−", "Kurangi 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit - 15).coerceAtLeast(15))) }
-            Tulis(lamaTeks(a.batasMenit), 22, tebal = 600, huruf = Inter)
+            Tulis(lamaTeks(a.batasMenit), 26, tebal = 600, huruf = Inter)
             Bulat("+", "Tambah 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit + 15).coerceAtMost(240))) }
         }
-        Tulis("Setelah habis, anak bisa mengaji lagi. Begitu Anda setujui, waktunya terisi lagi.", 14, Modifier.padding(bottom = 10.dp), W.Redup, 400, Inter, baris = 1.4)
+        // Yang sedang berjalan sengaja dibuat berbeda bentuk dari jatah tetapnya.
+        if (terkunci && bolehTambah) {
+            Pemisah()
+            val menit = ((sisa + MENIT - 1) / MENIT).toInt()
+            Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                Tulis("Sisa saat ini", 16, huruf = Inter); Tulis(if (menit > 0) lamaTeks(menit) else "Habis", 16, tebal = 600, huruf = Inter)
+            }
+            Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), Arrangement.spacedBy(10.dp)) {
+                Pil("Kurangi 15 menit", "Kurangi sisa saat ini 15 menit", Modifier.weight(1f)) { ubahSisa(-15) }
+                Pil("Tambah 15 menit", "Tambah sisa saat ini 15 menit", Modifier.weight(1f)) { ubahSisa(15) }
+            }
+        }
     }
     Kotak("Aturan") {
         Saklar("Mengaji dulu", "Didampingi dan disetujui orang tua sebelum bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }
@@ -213,6 +217,12 @@ fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, unduh: (R
         }
     }
 }
+
+@Composable
+private fun Pil(t: String, uraian: String, m: Modifier, tekan: () -> Unit) = Box(
+    m.heightIn(min = 48.dp).clip(CircleShape).background(W.BiruMuda).clickable(role = Role.Button, onClick = tekan).semantics { contentDescription = uraian }.padding(8.dp),
+    Alignment.Center,
+) { Tulis(t, 14, tebal = 600, huruf = Inter, rata = TextAlign.Center) }
 
 @Composable
 private fun Bulat(t: String, uraian: String, tekan: () -> Unit) = Box(
