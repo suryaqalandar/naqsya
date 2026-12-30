@@ -17,7 +17,7 @@ def cermin(d):  # dicerminkan terhadap sumbu tengah x = 200; hanya M L C Q Z mut
         else: h.append(f"{400 - float(t):g}" if n % 2 == 0 else t); n += 1
     return " ".join(h)
 
-KULIT, KULIT2, KULIT3 = "#D9A074", "#C4875B", "#E6B48B"
+KULIT, KULIT2, KULIT3 = "#F0C6A0", "#DDA57C", "#F8D9BC"
 PUTIH, TEDUH, LIPAT = "#FFFFFF", "#E6EDF2", "#D3DEE6"
 PECI, PECI2 = "#1B1F27", "#2E3440"
 BIRU, BIRU2, MERAH, MERAH2 = "#22315C", "#33467C", "#D9405A", "#B52C46"
@@ -80,9 +80,9 @@ for m in (lambda d: d, cermin):
     x = 167 if m("M0 0") == "M0 0" else 233
     isi(bulat(x, 161, 9.5, 11), "#2A1B16"); isi(bulat(x + 3.2, 156.5, 3.2), PUTIH); isi(bulat(x - 3, 166, 1.6), "#8C6A58")
     garis(m("M150 158 C154 146 176 144 183 157"), "#2A1B16", 3.6)
-    isi(m("M136 190 C136 182 158 182 158 190 C158 198 136 198 136 190 Z"), "#E39A80")
+    isi(m("M136 190 C136 182 158 182 158 190 C158 198 136 198 136 190 Z"), "#F0A78F")
 garis("M192 186 C194 192 206 192 208 186", KULIT2, 3.6)
-garis("M184 207 C190 215 210 215 216 207", "#9A4B3E", 4); garis("M196 222 C199 224 202 224 205 222", KULIT2, 2.4)
+garis("M184 207 C190 215 210 215 216 207", "#B25A4C", 4); garis("M196 222 C199 224 202 224 205 222", KULIT2, 2.4)
 
 # peci: sisi hampir tegak, atasnya sedikit cembung, tepi depan melengkung
 isi("M114 128 C112 98 116 66 126 38 C146 20 172 14 200 14 C228 14 254 20 274 38 C284 66 288 98 286 128 C262 104 232 96 200 96 C168 96 138 104 114 128 Z", PECI)
