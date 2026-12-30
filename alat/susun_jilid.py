@@ -92,7 +92,7 @@ PETUNJUK = {
     "Bunyi mirip": "Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.",
     "Dari huruf ke kata": "Kanan dibaca satu-satu, kiri dibaca bersambung.",
     "Fathah tegak": "Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.",
-    "Dibaca sangat panjang": "Bacaan panjang bertemu tasydid ditarik enam ketukan.",
+    "Dibaca sangat panjang": "Tanda layar di atas alif: tarik enam ketukan, lalu masuk ke tasydid.",
     "Nun mati: campuran": "Jelas, melebur, menjadi mim, atau samar? Dengarkan huruf sesudahnya.",
     "Waqaf: pantulan lebih kuat": "Huruf qalqalah di akhir dipantulkan lebih jelas saat berhenti.",
     "Tanda waqaf": "Tunjuk tandanya, lalu berhenti atau lanjut sesuai artinya.",

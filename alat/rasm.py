@@ -24,4 +24,15 @@ def lafaz(s):
     """Lam pada lafaz Allah (juga lillah, billah, Allahumma) diberi fathah tegak karena dibaca panjang. Kata seperti al-lahab tidak ikut."""
     s = re.sub(f"(ل[{K}]?ل{SY}){F}(ه[{F}{K}{D}{SU}])(?![ء-ي]|{SY})|(ل[{K}]?ل{SY}){F}(ه{D}م{SY})", lambda m: (m[1] or m[3]) + KA + (m[2] or m[4]), s)
     # Fathah tegak menggantikan fathah, tidak ditulis bersama: satu tanda untuk satu bunyi, seperti mushaf Indonesia.
-    return s.replace(F + KA, KA)
+    return layar(s.replace(F + KA, KA))
+
+LAYAR = "\u06E4"
+def layar(s):
+    """Mad lazim, yang ditarik enam ketukan, diberi tanda layar di atas alifnya: alif panjang yang bertemu tasydid dalam satu kata.
+    Hamzah panjang (aamana) ditulis alif berfathah tegak seperti mushaf Indonesia, supaya tanda layar hanya berarti satu hal."""
+    def kata(m):
+        w = m[0]
+        # Alif sesudah wa, fa, ka, atau la di awal kata adalah hamzah wasal (walladzina, wattaqa), bukan bacaan panjang.
+        if re.match(f"(أ{F})?[وفكل]{F}ا[لتدطزذ]{SY}", w): return w
+        return re.sub(f"({F}ا|آ)(?=[ء-ي]{SY})", rf"\1{LAYAR}", w)
+    return re.sub("[ء-\u0652\u0670]+", kata, s).replace("آ", "ا" + KA)

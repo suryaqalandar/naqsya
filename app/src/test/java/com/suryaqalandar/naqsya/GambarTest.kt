@@ -75,6 +75,9 @@ class GambarTest {
         tekan("TikTok"); assertEquals(emptySet<String>(), a.izin); tekan("Jangan izinkan"); assertEquals(emptySet<String>(), a.izin)
         tekan("TikTok"); tekan("Tetap izinkan"); assertEquals(setOf("tt"), a.izin); tekan("Mewarnai"); assertEquals(setOf("tt", "Mewarnai"), a.izin); tekan("TikTok"); assertEquals(setOf("Mewarnai"), a.izin)
     }
+    @Test fun layarFatihah() = foto("56-layar-fatihah", { Naqsya.pindahBacaan(6, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test fun layarLatihan() = foto("57-layar-latihan", { Naqsya.pindahBacaan(5, 31) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test fun layarPembuka() = foto("58-layar-pembuka", { Naqsya.pindahBacaan(6, 19) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun ujian() = foto("07-ujian", { Naqsya.pindahBacaan(5, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     private fun belajar(nama: String, t: Tempat, wajib: Boolean = true) = foto(nama) { LayarBelajar(t, {}, if (wajib) ({}) else null, {}, {}) }

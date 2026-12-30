@@ -86,6 +86,15 @@ class KunciTest {
         assertTrue("lafaz Allah berfathah tegak", semua.any { "\u0644\u0651\u0670\u0647\u064F" in it })
         assertTrue(Materi.jilid.flatten().all { it.petunjuk.isNotBlank() })
     }
+    /** Mad lazim (enam ketukan) selalu bertanda layar, dan tanda itu tidak dipakai untuk bacaan lain. */
+    @Test fun madLazimBertandaLayar() {
+        val kata = (Materi.jilid.flatten().flatMap { it.latihan + it.baru.map { b -> b.first } } + Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }).flatMap { it.split(' ', '\u00A0') }
+        fun urut(t: String) = t.replace(Regex("([\u064B-\u0650])\u0651"), "\u0651$1")
+        val bertanda = kata.filter { '\u06E4' in it }
+        assertTrue(bertanda.all { Regex("\u064E\u0627\u06E4[\u0621-\u064A]\u0651").containsMatchIn(it) })
+        listOf("الضَّاۤلِّيْنَ", "الْحَاۤقَّةُ", "الطَّاۤمَّةُ", "الصَّاۤخَّةُ", "تَحَاۤضُّوْنَ", "صَاۤفَّاتٍ", "لَضَاۤلُّوْنَ").forEach { assertTrue(it, urut(it) in bertanda) }
+        assertTrue(kata.none { 'آ' in it || Regex("^[\u0648\u0641]\u064E\u0627\u06E4").containsMatchIn(it) })
+    }
     @Test fun tanpaLatin() {
         assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") || it.second.endsWith(" berhenti") || it.second.endsWith(" lanjut") })
         assertFalse(app.assets.open("pelajaran.json").bufferedReader().use { it.readText() }.contains("latin"))

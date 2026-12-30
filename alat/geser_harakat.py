@@ -157,4 +157,34 @@ for l in GPOS.LookupList.Lookup:
             perlu = max(tinggi(g, m, tanda[m][1:], x, JARAK) for m in ukur)
             a.XCoordinate, a.YCoordinate = round(x), round(perlu if tegak else max(perlu, a.YCoordinate)); r.BaseAnchor[kelas] = a
             if len(sys.argv) > 3 and not tegak: print(g, round(x), a.YCoordinate)
+
+# Alif bertanda layar (mad lazim) menjadi satu gambar: tandanya lebar dan tebal, tepat di tengah atas alif, dan alifnya diberi ruang
+# di kedua sisi supaya tanda itu tidak menyentuh harakat huruf sebelah. Panjangnya jadi terlihat, bukan hanya terdengar.
+from fontTools.otlLib import builder as B
+from fontTools.ttLib.tables import otTables as ot
+from fontTools.ttLib.tables._g_l_y_f import Glyph
+LX, LY, SELA, KIRI, KANAN = 1.08, 1.3, 150, 230, 150
+def alif_bertanda(asal, baru, bersambung, tanda, LX, LY, KIRI, KANAN):
+    b = bentuk(asal).bounds; atas = b[3]; x = puncak(asal); m = glyf[tanda]; m.recalcBounds(glyf)
+    separuh = (m.xMax - m.xMin) / 2 * LX; lebar = t["hmtx"][asal][0]
+    kiri, kanan = max(0, round(separuh + KIRI - x)), max(0, round(separuh + KANAN - (lebar - x)))
+    glyf[baru] = Glyph(); t["hmtx"][baru] = (lebar, 0); glyf[baru] = copy.deepcopy(glyf[asal])
+    if bersambung: panjangkan(baru, 0, kanan)
+    else: t["hmtx"][baru] = (lebar + kanan, 0)
+    pena = TTGlyphPen(None); glyf[baru].draw(TransformPen(pena, (1, 0, 0, 1, kiri, 0)), glyf)
+    glyf[tanda].draw(TransformPen(pena, (LX, 0, 0, LY, kiri + x - (m.xMin + m.xMax) / 2 * LX, atas + SELA - m.yMin * LY)), glyf)
+    glyf[baru] = pena.glyph(); glyf[baru].flags[0] |= 0x40; glyf[baru].recalcBounds(glyf)
+    t["hmtx"][baru] = (t["hmtx"][baru][0] + kiri, glyf[baru].xMin); t["GDEF"].table.GlyphClassDef.classDefs[baru] = 1
+alif_bertanda("uni0627.fina", "alif.layar.fina", True, "_madda", LX, LY, KIRI, KANAN); alif_bertanda("uni0627", "alif.layar", False, "_madda", LX, LY, KIRI, KANAN)
+# Fathah tegak pada alif (aamana, qur'aan) berdiri lurus di atas alifnya, tidak di sampingnya.
+alif_bertanda("uni0627.fina", "alif.tegak.fina", True, "uni0670", 1, .85, 0, 0); alif_bertanda("uni0627", "alif.tegak", False, "uni0670", 1, .85, 0, 0)
+t.setGlyphOrder(glyf.glyphOrder); t.getReverseGlyphMap(rebuild=True)
+GSUB = t["GSUB"].table; l = ot.Lookup(); l.LookupType, l.LookupFlag = 4, 0
+l.SubTable = [B.buildLigatureSubstSubtable({("uni0627.fina", "uni06E4"): "alif.layar.fina", ("uni0627", "uni06E4"): "alif.layar",
+                                                 ("uni0627.fina", "uni0670"): "alif.tegak.fina", ("uni0627", "uni0670"): "alif.tegak"})]; l.SubTableCount = 1
+GSUB.LookupList.Lookup.append(l); GSUB.LookupList.LookupCount += 1
+for r in GSUB.FeatureList.FeatureRecord:  # sesudah aturan lam-alif, supaya lam-alif tetap utuh
+    if r.FeatureTag == "liga": r.Feature.LookupListIndex.append(GSUB.LookupList.LookupCount - 1); r.Feature.LookupCount += 1
+# Tanda layar pada huruf pembuka surat ikut ditebalkan.
+c = glyf["uni0653"].components[0]; m = glyf["_madda"]; c.transform = ((1, 0), (0, LY)); c.y -= round(m.yMin * (LY - 1)); c.flags |= 0x40; glyf["uni0653"].recalcBounds(glyf)
 t.save(sys.argv[2])
