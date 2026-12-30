@@ -74,7 +74,7 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
                         TombolPanah("Berikutnya", true, n < p.isi.lastIndex) { ke(n + 1) }
                     }
                 }) {
-                KartuButir(b)
+                CompositionLocalProvider(PelajaranKini provides p.id) { KartuButir(b) }
             }
         }
     }
@@ -165,24 +165,28 @@ private fun UntukPendamping(u: Ulama) = Column(
     Tulis(u.sumber, 14, warna = W.Redup, baris = 1.35)
 }
 
+/** Pelajaran yang sedang dibuka, supaya ukuran tulisannya tidak terbawa ke pelajaran lain. */
+val PelajaranKini = compositionLocalOf { Materi.JILID }
+
 /** Mengecilkan dan membesarkan tulisan Arab. [tengah] mengisi ruang di antara kedua tombolnya. */
 @Composable
 private fun UbahUkuran(tengah: @Composable () -> Unit) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+    val id = PelajaranKini.current; val kini = Naqsya.ukuran(id)
     @Composable fun Huruf(tambah: Boolean, besar: Int, uraian: String, tuju: Int) {
         val bisa = tuju in UKURAN.indices
-        Box(Modifier.size(48.dp).clip(CircleShape).background(W.BiruMuda.copy(alpha = if (bisa) 1f else .5f)).clickable(bisa, role = Role.Button) { Naqsya.ubahUkuran(tuju) }.semantics { contentDescription = uraian }, Alignment.Center) {
+        Box(Modifier.size(48.dp).clip(CircleShape).background(W.BiruMuda.copy(alpha = if (bisa) 1f else .5f)).clickable(bisa, role = Role.Button) { Naqsya.ubahUkuran(id, tuju) }.semantics { contentDescription = uraian }, Alignment.Center) {
             val w = if (bisa) W.Tua else W.Pudar
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
                 Tulis("A", besar, warna = w, tebal = 600, huruf = Inter, baris = 1.0); Tanda(tambah, (besar * .55f).dp, 2.dp, w)
             }
         }
     }
-    Huruf(false, 15, "Perkecil tulisan", Naqsya.ukuran - 1)
+    Huruf(false, 15, "Perkecil tulisan", kini - 1)
     Box(Modifier.weight(1f), Alignment.Center) { tengah() }
-    Huruf(true, 19, "Perbesar tulisan", Naqsya.ukuran + 1)
+    Huruf(true, 19, "Perbesar tulisan", kini + 1)
 }
 
-private val skala get() = UKURAN[Naqsya.ukuran]
+private val skala: Float @Composable get() = UKURAN[Naqsya.ukuran(PelajaranKini.current)]
 
 /** Lebar tulisan Naskh satu baris yang terpanjang. Cukup beberapa yang hurufnya paling banyak yang diukur. */
 private fun TextMeasurer.terlebar(kata: List<String>, ukuran: Int, d: Density): Dp = with(d) {
@@ -212,7 +216,7 @@ fun KartuButir(b: Butir) = Column(
     b.baris.forEachIndexed { i, x ->
         // Ayat dibaca bersambung, jadi tanpa garis; doa dan rukun dipisah garis tipis.
         if (i > 0 && x.arti.isNotEmpty()) Garis()
-        if (x.label.toIntOrNull() != null) BarisBernomor(x, ringkas = b.baris.none { ' ' in it.arab } && Naqsya.ukuran <= UKURAN_AWAL)
+        if (x.label.toIntOrNull() != null) BarisBernomor(x, ringkas = b.baris.none { ' ' in it.arab } && Naqsya.ukuran(PelajaranKini.current) <= UKURAN_AWAL)
         else Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
             if (x.label.isNotEmpty()) Tulis(x.label, 15, Modifier.clip(CircleShape).background(W.BiruMuda).padding(14.dp, 4.dp), tebal = 600)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {

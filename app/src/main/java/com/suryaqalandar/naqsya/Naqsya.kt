@@ -40,8 +40,9 @@ object Naqsya {
     /** Tanggal-tanggal anak mengaji dan disetujui, untuk bintang sepekan. */
     var hariNgaji by mutableStateOf(emptySet<String>()); private set
     val bacaan get() = Materi.halaman(jilid, halaman)
-    /** Tingkat ukuran tulisan Arab, 0 sampai [UKURAN].lastIndex; berlaku untuk semua pelajaran. */
-    var ukuran by mutableStateOf(UKURAN_AWAL); private set
+    /** Tingkat ukuran tulisan Arab, 0 sampai [UKURAN].lastIndex; tiap pelajaran punya ukurannya sendiri. */
+    private var ukuranTiap by mutableStateOf(emptyMap<String, Int>())
+    fun ukuran(id: String) = ukuranTiap[id] ?: UKURAN_AWAL
 
     /** Benar sejak anak membuka aplikasi lain sampai kembali ke Naqsya. */
     @Volatile var sedangMain = false
@@ -64,7 +65,8 @@ object Naqsya {
         Materi.muat(app)
         java.io.File(app.filesDir, "buku").deleteRecursively()  // sisa fitur buku versi 0.4-0.5
         Materi.halaman(p.getInt("jilidBawaan", p.getInt("jilid", 1)), p.getInt("halamanBawaan", p.getInt("halaman", 1))).let { jilid = it.jilid; halaman = it.nomor }
-        ukuran = p.getInt("ukuran", UKURAN_AWAL).coerceIn(UKURAN.indices)
+        // Sebelum 1.4 ukurannya satu untuk semua; yang sudah dipilih diteruskan ke jilid.
+        ukuranTiap = Materi.pelajaran.associate { it.id to p.getInt("ukuran-${it.id}", if (it.id == Materi.JILID) p.getInt("ukuran", UKURAN_AWAL) else UKURAN_AWAL).coerceIn(UKURAN.indices) }
         terakhir = Materi.pelajaran.associate { it.id to p.getInt("terakhir-${it.id}", -1) }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
@@ -116,7 +118,7 @@ object Naqsya {
         p.edit().putStringSet("hariNgaji", hariNgaji).apply()
     }
 
-    fun ubahUkuran(n: Int) { ukuran = n.coerceIn(UKURAN.indices); p.edit().putInt("ukuran", ukuran).apply() }
+    fun ubahUkuran(id: String, n: Int) { ukuranTiap = ukuranTiap + (id to n.coerceIn(UKURAN.indices)); p.edit().putInt("ukuran-$id", ukuran(id)).apply() }
 
     fun ingatPelajaran(id: String) { pelajaranAkhir = id; p.edit().putString("pelajaranAkhir", id).apply() }
 

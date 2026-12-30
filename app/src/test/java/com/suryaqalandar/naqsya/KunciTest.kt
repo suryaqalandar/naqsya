@@ -86,6 +86,12 @@ class KunciTest {
         assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") || it.second.endsWith(" berhenti") || it.second.endsWith(" lanjut") })
         assertFalse(app.assets.open("pelajaran.json").bufferedReader().use { it.readText() }.contains("latin"))
     }
+    @Test fun ukuranTulisanTerpisahTiapPelajaran() {
+        app.getSharedPreferences("naqsya", Context.MODE_PRIVATE).edit().putInt("ukuran", 5).commit(); Naqsya.muat(app)
+        assertEquals("pilihan lama diteruskan ke jilid saja", 5, Naqsya.ukuran(Materi.JILID)); assertEquals(UKURAN_AWAL, Naqsya.ukuran("doa"))
+        Naqsya.ubahUkuran("doa", 3); Naqsya.muat(app); assertEquals(listOf(5, 3, UKURAN_AWAL), listOf(Materi.JILID, "doa", "surat").map(Naqsya::ukuran))
+        Naqsya.ubahUkuran(Materi.JILID, 0); assertEquals(3, Naqsya.ukuran("doa"))
+    }
     @Test fun pilihanTolakIklanTersimpan() {
         assertTrue(Naqsya.atur.tolakIklan); Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = false)); Naqsya.muat(app); assertFalse(Naqsya.atur.tolakIklan)
     }
