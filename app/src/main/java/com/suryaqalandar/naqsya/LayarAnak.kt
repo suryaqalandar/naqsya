@@ -149,10 +149,10 @@ fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {
         drawPath(Path.combine(PathOperation.Difference, penuh, potong), W.Matahari)
     }
     Tulis("Waktunya istirahat", 36, Modifier.fillMaxWidth(), W.Putih, 600, rata = TextAlign.Center, baris = 1.1)
-    Tulis("Waktu bermain hari ini sudah habis. Sampai jumpa besok, insyaallah.", 19, Modifier.fillMaxWidth(), Color(0xFFC9DBEA), rata = TextAlign.Center)
+    Tulis("Waktu bermain sudah habis. Kalau ingin bermain lagi, mengaji lagi dulu bersama Ayah atau Ibu, ya.", 19, Modifier.fillMaxWidth(), Color(0xFFC9DBEA), rata = TextAlign.Center)
     BintangPekan(gelap = true)
     Spacer(Modifier.weight(1f))
-    Tombol("Belajar bersama Ahmad", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = mengaji)
+    Tombol("Mengaji lagi", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = mengaji)
 }
 
 private fun jalurBintang(sisi: Float) = Path().apply {

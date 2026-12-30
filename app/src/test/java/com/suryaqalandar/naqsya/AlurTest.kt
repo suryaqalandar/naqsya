@@ -54,6 +54,14 @@ class AlurTest {
 
             s.onActivity { it.onBackPressedDispatcher.onBackPressed(); assertFalse("tombol kembali tidak menutup Naqsya", it.isFinishing) }
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
+            // Mengaji lagi mengisi satu jatah penuh, dan bisa diulang.
+            repeat(2) { n ->
+                tekan("Mengaji lagi"); ketuk("Kembali"); ada("Waktunya istirahat"); tekan("Mengaji lagi"); assertFalse(Naqsya.bolehMain)
+                tekan("Jilid 1-6"); tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertEquals(0L, Naqsya.sisa)
+                s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); tekan("Sudah mengaji"); pin("4821")
+                ada("menit lagi"); assertEquals(Naqsya.batas, Naqsya.sisa); assertTrue(Naqsya.bolehMain); assertEquals(3 to 19 + n, Naqsya.jilid to Naqsya.halaman)
+                Naqsya.simpanHari(Naqsya.hari.pakai(0).copy(terpakai = Naqsya.hari.terpakai + Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
+            }
             gerigi(); pin("4821"); ada("Habis"); ketuk("Tambah sisa hari ini 15 menit"); ada("15 menit")
             ketuk("Tambah sisa hari ini 15 menit"); ada("30 menit"); ketuk("Kurangi sisa hari ini 15 menit"); ada("15 menit"); assertEquals(15 * MENIT, Naqsya.sisa)
             tekan("Kembali ke layar anak"); ada("menit lagi")
@@ -75,7 +83,7 @@ class AlurTest {
         }
         // Pengaturan yang tertinggal terbuka tertutup sendiri saat aplikasi ditinggalkan.
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
-            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("Waktu bermain setiap hari")
+            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("Waktu bermain sekali mengaji")
             s.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle(); ada("Naqsya sedang ditutup")
         }
     }

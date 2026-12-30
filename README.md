@@ -4,19 +4,19 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 1.0.0
+## Isi versi 1.1.0
 
 - Menu belajar: Jilid 1-6 (196 halaman), Juz 'Amma dan Al-Fatihah, surat pilihan, tajwid (20), doa harian (34), dzikir dan shalawat (10), wudhu dan shalat (14), aqidah Ahlussunnah wal Jama'ah An-Nahdliyah (26), hadits pendek (20), Asmaul Husna
 - Kartu Lanjutkan ke bacaan terakhir, dan bintang mengaji untuk tiap hari dalam sepekan
 - Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
 - Hanya aplikasi pilihan orang tua yang tampil; Play Store ditolak, juga dari dalam game
 - Iklan dan situs dewasa disaring lewat DNS keluarga AdGuard; internet tetap mengikuti HP
-- Batas waktu bermain setiap hari (awal: 1 jam), peringatan 10 dan 5 menit. Sisa waktu hari ini bisa ditambah atau dikurangi 15 menit tanpa mengubah jatah tetapnya
+- Sekali mengaji yang disetujui orang tua memberi satu jatah waktu bermain (awal: 1 jam), dengan peringatan 10 dan 5 menit. Setelah habis, mengaji lagi dan disetujui lagi mengisi jatah penuh, sehari boleh berkali-kali. Sisa waktu bisa ditambah atau dikurangi 15 menit tanpa mengubah jatah tetapnya
 - Tombol Home tidak membawa keluar. Orang tua keluar lewat tombol **Keluar** (atau pemberitahuan Naqsya) lalu PIN; salah PIN berapa kali pun tidak mengunci
 
 PIN, pengaturan, dan catatan belajar hanya disimpan di HP, dan hilang bila Naqsya dicopot. Aplikasi tidak meminta izin mikrofon atau telepon. Internet dipakai Naqsya hanya saat orang tua menekan **Cek pembaruan**. Selain itu, nama situs yang dibuka aplikasi anak ditanyakan ke AdGuard DNS bila *Tolak iklan* menyala.
 
-Status: **rilis 1.0.0** untuk keluarga sendiri. Sebelum dibagikan luas, lihat [Sebelum dibagikan luas](#sebelum-dibagikan-luas).
+Status: **rilis 1.1.0** untuk keluarga sendiri. Sebelum dibagikan luas, lihat [Sebelum dibagikan luas](#sebelum-dibagikan-luas).
 
 ## Memasang
 

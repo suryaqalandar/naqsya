@@ -25,6 +25,12 @@ class AturanTest {
         assertEquals("tambah lalu kurang kembali seperti semula", h, h.tambah(15 * MENIT, jam).kurangi(15 * MENIT, jam))
         assertEquals(0, Hari("a", terpakai = 55 * MENIT).kurangi(15 * MENIT, jam).sisa(jam)); assertEquals(jam, h.kurangi(15 * MENIT, jam).untuk("b").sisa(jam))
     }
+    @Test fun mengajiLagiMengisiHanyaBilaHabis() {
+        val awal = Hari("a").setujui(jam); assertEquals(jam, awal.sisa(jam)); assertEquals(Bacaan.DISETUJUI, awal.bacaan)
+        assertEquals("belum habis: tidak menumpuk", 50 * MENIT, Hari("a", terpakai = 10 * MENIT).setujui(jam).sisa(jam))
+        var h = awal
+        repeat(3) { h = h.copy(terpakai = h.terpakai + h.sisa(jam) + 400); assertEquals(0, h.sisa(jam)); h = h.setujui(jam); assertEquals(jam, h.sisa(jam)) }
+    }
     @Test fun peringatanMunculSekali() {
         assertEquals(10, peringatan(10 * MENIT + 500, 10 * MENIT - 500)); assertNull(peringatan(10 * MENIT - 500, 10 * MENIT - 1500))
         assertEquals(5, peringatan(5 * MENIT + 1, 5 * MENIT)); assertNull(peringatan(500, 0))

@@ -28,12 +28,12 @@ data class Tempat(val id: String? = null, val butir: Int? = null)
 
 /** Menu belajar. [minta] null berarti belajar bebas yang tidak perlu persetujuan. */
 @Composable
-fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kembali: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {}) {
+fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kembali: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {}, bisaKembali: Boolean = minta == null) {
     BackHandler(t.id != null) { pindah(if (t.butir != null) Tempat(t.id) else Tempat()) }
     val p = Materi.pelajaran.firstOrNull { it.id == t.id }
     val naik = { pindah(Tempat()) }
     when {
-        p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", if (minta == null) kembali else null, orangTua, keluar, null, sambut = true) {
+        p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", if (bisaKembali) kembali else null, orangTua, keluar, null, sambut = true) {
             KartuLanjutkan(pindah)
             Materi.pelajaran.forEachIndexed { i, x ->
                 val akhir = Naqsya.terakhir[x.id] ?: -1

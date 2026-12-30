@@ -117,7 +117,7 @@ fun LayarPengaturan(
         Tulis("Berikan satu izin supaya Naqsya tahu saat anak membuka aplikasi yang tidak diizinkan.", 15, tebal = 400, huruf = Inter, baris = 1.45)
         Tombol("Beri izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = izin)
     }
-    if (terkunci && bolehTambah) Kotak("Sisa waktu hari ini") {
+    if (terkunci && bolehTambah) Kotak("Sisa waktu bermain") {
         val menit = ((sisa + MENIT - 1) / MENIT).toInt()
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Bulat("−", "Kurangi sisa hari ini 15 menit") { ubahSisa(-15) }
@@ -125,12 +125,13 @@ fun LayarPengaturan(
             Bulat("+", "Tambah sisa hari ini 15 menit") { ubahSisa(15) }
         }
     }
-    Kotak("Waktu bermain setiap hari") {
+    Kotak("Waktu bermain sekali mengaji") {
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Bulat("−", "Kurangi 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit - 15).coerceAtLeast(15))) }
             Tulis(lamaTeks(a.batasMenit), 22, tebal = 600, huruf = Inter)
             Bulat("+", "Tambah 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit + 15).coerceAtMost(240))) }
         }
+        Tulis("Setelah habis, anak bisa mengaji lagi. Begitu Anda setujui, waktunya terisi lagi.", 14, Modifier.padding(bottom = 10.dp), W.Redup, 400, Inter, baris = 1.4)
     }
     Kotak("Aturan") {
         Saklar("Mengaji dulu", "Didampingi dan disetujui orang tua sebelum bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }

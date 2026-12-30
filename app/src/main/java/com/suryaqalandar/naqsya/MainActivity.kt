@@ -132,9 +132,13 @@ class MainActivity : ComponentActivity() {
             Tujuan.KODE -> Tujuan.KODE
             Tujuan.PIN_BARU -> if (Naqsya.siap) Tujuan.ATUR else Tujuan.DASAR
             Tujuan.ATUR -> if (Naqsya.siap) Tujuan.DASAR else Tujuan.ATUR
+            Tujuan.SETUJU -> dariSetuju()
             else -> Tujuan.DASAR
         }
     }
+
+    /** Batal memasukkan PIN kembali ke bacaan yang tadi, bukan ke layar istirahat. */
+    private fun dariSetuju() = if (Naqsya.sisa <= 0) Tujuan.MENGAJI else Tujuan.DASAR
 
     private fun muatAplikasi() = lifecycleScope.launch {
         semua = withContext(Dispatchers.IO) {
@@ -163,7 +167,7 @@ class MainActivity : ComponentActivity() {
             Tujuan.COPOT -> LayarPin("PIN untuk mencopot", ket = "Naqsya akan dihapus dari HP ini.", batal = ::mundur) {
                 if (Naqsya.periksaPin(it)) { copot(); null } else "PIN salah"
             }
-            Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN.", batal = dasar) {
+            Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN." + if (Naqsya.sisa <= 0) " Waktu bermain terisi lagi ${lamaTeks(a.batasMenit)}." else "", batal = ::mundur) {
                 if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(tempat.id == Materi.JILID); tempat = Tempat(); dasar(); null } else "PIN salah"
             }
             Tujuan.PULIH -> LayarPin("Kode pemulihan", 8, "Masukkan 8 angka yang Anda tulis saat memasang Naqsya.", batal = ::mundur) {
@@ -184,7 +188,7 @@ class MainActivity : ComponentActivity() {
                 { if (it && !layar) { layarMatiNanti = true; setelan(kunci.niatMatikanLayar()) } else Naqsya.simpanAtur(a.copy(matikanLayar = it)) },
                 { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
-            Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, null, dasar, orangTua, mintaKeluar)
+            Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, if (Naqsya.perluDisetujui) ({ tujuan = Tujuan.SETUJU }) else null, dasar, orangTua, mintaKeluar, bisaKembali = true)
             Tujuan.PINTU -> LayarPintu(mintaKeluar) { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
             Tujuan.DASAR -> when {
                 !Naqsya.siap -> LayarSambutan { tujuan = Tujuan.PIN_BARU }

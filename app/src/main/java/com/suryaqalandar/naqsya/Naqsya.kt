@@ -51,6 +51,9 @@ object Naqsya {
     val sisa get() = hari.sisa(batas)
     val bolehMain get() = modeAnak && sisa > 0 && (!atur.wajibMengaji || hari.bacaan == Bacaan.DISETUJUI)
 
+    /** Benar bila belajar kali ini membuka waktu bermain: yang pertama hari ini, atau setelah waktunya habis. */
+    val perluDisetujui get() = sisa <= 0 || (atur.wajibMengaji && hari.bacaan != Bacaan.DISETUJUI)
+
     fun muat(c: Context) {
         app = c.applicationContext
         siap = p.getBoolean("siap", false)
@@ -101,7 +104,7 @@ object Naqsya {
     /** Orang tua mendampingi lalu menyetujui. Halaman jilid hanya maju bila tadi memang membaca jilid. */
     fun setujuiBacaan(dariJilid: Boolean = true) {
         if (dariJilid) Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
-        simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI)); catatNgaji()
+        simpanHari(hari.setujui(batas)); catatNgaji()
     }
 
     /** Cukup dua bulan terakhir yang disimpan. */

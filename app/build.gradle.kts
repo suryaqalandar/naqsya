@@ -11,8 +11,8 @@ android {
         applicationId = "com.suryaqalandar.naqsya"
         minSdk = 28
         targetSdk = 35
-        versionCode = 26
-        versionName = "1.0.0"
+        versionCode = 27
+        versionName = "1.1.0"
     }
     // Satu kunci tetap untuk semua APK, supaya versi baru selalu bisa dipasang di atas yang lama. Bila berganti
     // atau hilang, Naqsya lama harus dicopot dulu. Kunci ini aman selama repo ini tetap PRIVAT.
