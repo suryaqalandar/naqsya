@@ -34,6 +34,10 @@ object Naqsya {
     var halaman by mutableStateOf(1); private set
     /** Nomor butir yang terakhir dibuka di tiap pelajaran; -1 bila belum pernah. */
     var terakhir by mutableStateOf(emptyMap<String, Int>()); private set
+    /** Pelajaran yang terakhir dibuka, untuk kartu Lanjutkan. */
+    var pelajaranAkhir by mutableStateOf<String?>(null); private set
+    /** Tanggal-tanggal anak mengaji dan disetujui, untuk bintang sepekan. */
+    var hariNgaji by mutableStateOf(emptySet<String>()); private set
     val bacaan get() = Materi.halaman(jilid, halaman)
 
     /** Benar sejak anak membuka aplikasi lain sampai kembali ke Naqsya. */
@@ -66,7 +70,11 @@ object Naqsya {
             p.getString("tanggal", "")!!, p.getLong("terpakai", 0), p.getLong("tambahan", 0),
             if (p.getString("bacaan", "") == Bacaan.DISETUJUI.name) Bacaan.DISETUJUI else Bacaan.BELUM,
         )
+        // Sebelum 0.17 pelajaran terakhir belum dicatat; yang sudah maju di jilid ditawari melanjutkan jilid.
+        pelajaranAkhir = p.getString("pelajaranAkhir", null) ?: Materi.JILID.takeIf { jilid to halaman != 1 to 1 }
+        hariNgaji = p.getStringSet("hariNgaji", emptySet())!!.toSet()
         segarkanHari()
+        if (hari.bacaan == Bacaan.DISETUJUI) catatNgaji()
     }
 
     fun segarkanHari() { val b = hari.untuk(LocalDate.now().toString()); if (b != hari) simpanHari(b) }
@@ -93,15 +101,24 @@ object Naqsya {
     /** Orang tua mendampingi lalu menyetujui. Halaman jilid hanya maju bila tadi memang membaca jilid. */
     fun setujuiBacaan(dariJilid: Boolean = true) {
         if (dariJilid) Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
-        simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI))
+        simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI)); catatNgaji()
     }
+
+    /** Cukup dua bulan terakhir yang disimpan. */
+    private fun catatNgaji() {
+        hariNgaji = (hariNgaji + hari.tanggal).sorted().takeLast(60).toSet()
+        p.edit().putStringSet("hariNgaji", hariNgaji).apply()
+    }
+
+    fun ingatPelajaran(id: String) { pelajaranAkhir = id; p.edit().putString("pelajaranAkhir", id).apply() }
 
     fun pindahBacaan(j: Int, n: Int) {
         Materi.halaman(j, n).let { jilid = it.jilid; halaman = it.nomor }
         p.edit().putInt("jilidBawaan", jilid).putInt("halamanBawaan", halaman).apply()
+        ingatPelajaran(Materi.JILID)
     }
 
-    fun ingatButir(id: String, n: Int) { terakhir = terakhir + (id to n); p.edit().putInt("terakhir-$id", n).apply() }
+    fun ingatButir(id: String, n: Int) { terakhir = terakhir + (id to n); p.edit().putInt("terakhir-$id", n).apply(); ingatPelajaran(id) }
 
     /** Hanya untuk hari ini; [menit] negatif berarti dikurangi. */
     fun ubahWaktuHariIni(menit: Int) = simpanHari(if (menit > 0) hari.tambah(menit * MENIT, batas) else hari.kurangi(-menit * MENIT, batas))

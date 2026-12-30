@@ -39,7 +39,7 @@ class GambarTest {
     @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun pembukaKecil() = foto("00-pembuka-kecil") { LayarPembuka {} }
     @Test fun pin() = foto("02-pin") { LayarPin("PIN orang tua", lupa = {}, batal = {}) { null } }
     @Test fun kode() = foto("03-kode") { LayarKode("48210937") {} }
-    @Test @Config(qualifiers = "w360dp-h1300dp-xhdpi") fun menuPenuh() = foto("40-menu") { LayarBelajar(Tempat(), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1300dp-xhdpi") fun menuPenuh() = foto("40-menu", { Naqsya.ingatButir("surat", 2) }) { LayarBelajar(Tempat(), {}, {}, {}, {}) }
     @Test fun tajwid() = foto("41-tajwid") { LayarBelajar(Tempat("tajwid", 4), {}, {}, {}, {}) }
     @Test fun aqidah() = foto("42-aqidah") { LayarBelajar(Tempat("aqidah", 7), {}, {}, {}, {}) }
     @Test fun nabi() = foto("43-nabi") { LayarBelajar(Tempat("aqidah", 6), {}, {}, {}, {}) }
@@ -76,8 +76,19 @@ class GambarTest {
         Naqsya.pindahBacaan(6, 20); r.setContent { LayarBelajar(Tempat("jilid"), {}, null, {}, {}) }
         r.onNode(hasContentDescription("Pilih halaman")).performClick(); r.waitForIdle(); r.onRoot().captureRoboImage("build/gambar/15-pilih.png")
     }
-    @Test fun beranda() = foto("06-beranda") { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
-    @Test fun habis() = foto("07-habis") { LayarHabis({}, {}) }
+    private fun ngajiPekanIni() {
+        val app = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val senin = java.time.LocalDate.now().let { it.minusDays(it.dayOfWeek.value - 1L) }
+        app.getSharedPreferences("naqsya", android.content.Context.MODE_PRIVATE).edit().putStringSet("hariNgaji", setOf(senin.toString(), senin.plusDays(1).toString())).commit()
+        Naqsya.muat(app); Naqsya.setujuiBacaan(false)
+    }
+    @Test fun beranda() = foto("06-beranda", ::ngajiPekanIni) { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
+    @Test fun aplikasiBanyakBisaDigulir() {
+        r.setContent { LayarBeranda(42 * MENIT, 60 * MENIT, List(14) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, {}, {}, {}) }
+        r.onNodeWithText("Aplikasi 13").performScrollTo().assertIsDisplayed()
+        r.onRoot().captureRoboImage("build/gambar/48-beranda-penuh.png")
+    }
+    @Test fun habis() = foto("07-habis", ::ngajiPekanIni) { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
     @Test @Config(qualifiers = "w360dp-h1900dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, true, {}, true, {}, 75 * MENIT, {}, {}, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {
@@ -89,11 +100,4 @@ class GambarTest {
         androidx.compose.foundation.layout.Column { listOf(5 to 2, 5 to 16, 5 to 17, 2 to 9, 5 to 2, 6 to 11, 6 to 12, 6 to 13).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
     }
 
-    @Test fun bulanHarusDiketukLimaKali() {
-        var buka = 0
-        r.setContent { LayarHabis({}, { buka++ }) }
-        val bulan = r.onNode(SemanticsMatcher("bulan") { n -> n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsActions.OnClick) { null }?.label == "Menu orang tua" })
-        repeat(4) { bulan.performClick() }; assertEquals(0, buka)
-        bulan.performClick(); assertEquals(1, buka)
-    }
 }

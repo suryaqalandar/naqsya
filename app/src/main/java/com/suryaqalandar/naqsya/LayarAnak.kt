@@ -24,11 +24,13 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import java.time.LocalDate
 import kotlin.math.PI
 import kotlin.math.ceil
 import kotlin.math.cos
@@ -72,8 +74,9 @@ fun LayarPembuka(lanjut: () -> Unit) = Box(Modifier.fillMaxSize().background(W.L
 @Composable
 fun LayarBeranda(
     sisa: Long, batas: Long, mainan: List<Mainan>, buka: (Mainan) -> Unit, mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {},
-) = Box(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), Alignment.TopCenter) {
+) = BoxWithConstraints(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), Alignment.TopCenter) {
     IkonBilah(W.Langit)
+    val sisaTinggi = maxHeight - 270.dp  // batas bawah saja; daftar aplikasi yang panjang harus bisa digulir
     val menit = ceil(sisa / MENIT.toDouble()).toInt()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(270.dp), Alignment.BottomCenter) {
@@ -98,7 +101,7 @@ fun LayarBeranda(
             TombolAtur(Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 20.dp), tekan = orangTua)
         }
         Column(
-            Modifier.fillMaxWidth().weight(1f).background(W.Daun).padding(20.dp, 8.dp, 20.dp, 24.dp),
+            Modifier.fillMaxWidth().heightIn(min = sisaTinggi).background(W.Daun).padding(20.dp, 8.dp, 20.dp, 24.dp),
             Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally,
         ) {
             Row(
@@ -110,6 +113,7 @@ fun LayarBeranda(
                 Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis("Belajar lagi", 21, tebal = 600, baris = 1.2); Tulis("Waktu bermain tetap utuh", 15, baris = 1.25) }
                 Panah(true)
             }
+            BintangPekan()
             if (mainan.isNotEmpty()) BoxWithConstraints(Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih.copy(alpha = .4f)).padding(8.dp, 16.dp)) {
                 val lajur = (maxWidth / 100.dp).toInt().coerceIn(3, 6)
                 Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -136,12 +140,9 @@ fun LayarBeranda(
 
 @Composable
 fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {}) = Layar(W.Malam, atas = 14.dp) {
-    var n by remember { mutableIntStateOf(0) }
     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { TombolKeluar(latar = W.Putih.copy(alpha = .14f), warna = W.Putih, tekan = keluar); TombolAtur(warna = W.Putih, tekan = orangTua) }
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)) {
-        repeat(5) { i -> Canvas(Modifier.size(32.dp)) { bintang(i < n) } }
-    }
-    Canvas(Modifier.size(190.dp).align(Alignment.CenterHorizontally).ketukLima("Menu orang tua", { n = it }, orangTua)) {
+    Spacer(Modifier.height(8.dp))
+    Canvas(Modifier.size(190.dp).align(Alignment.CenterHorizontally)) {
         val s = size.width / 200f
         val penuh = Path().apply { addOval(Rect(Offset(100 * s, 100 * s), 84 * s)) }
         val potong = Path().apply { addOval(Rect(Offset(146 * s, 66 * s), 70 * s)) }
@@ -149,22 +150,49 @@ fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {
     }
     Tulis("Waktunya istirahat", 36, Modifier.fillMaxWidth(), W.Putih, 600, rata = TextAlign.Center, baris = 1.1)
     Tulis("Waktu bermain hari ini sudah habis. Sampai jumpa besok, insyaallah.", 19, Modifier.fillMaxWidth(), Color(0xFFC9DBEA), rata = TextAlign.Center)
+    BintangPekan(gelap = true)
     Spacer(Modifier.weight(1f))
     Tombol("Belajar bersama Ahmad", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = mengaji)
-    Tulis("Orang tua: ketuk bulan 5 kali", 15, Modifier.fillMaxWidth(), Color(0xFFC9DBEA), rata = TextAlign.Center)
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.bintang(nyala: Boolean) {
-    val o = center; val r = size.width / 2 - 2
-    val jalur = Path().apply {
-        repeat(10) { i ->
-            val a = -PI / 2 + i * PI / 5; val j = if (i % 2 == 0) r else r * .45f
-            val x = o.x + j * cos(a).toFloat(); val y = o.y + j * sin(a).toFloat()
-            if (i == 0) moveTo(x, y) else lineTo(x, y)
-        }
-        close()
+private fun jalurBintang(sisi: Float) = Path().apply {
+    val o = sisi / 2; val r = o * .96f
+    repeat(10) { i ->
+        val a = -PI / 2 + i * PI / 5; val j = if (i % 2 == 0) r else r * .5f
+        val x = o + j * cos(a).toFloat(); val y = o * 1.06f + j * sin(a).toFloat()
+        if (i == 0) moveTo(x, y) else lineTo(x, y)
     }
-    if (nyala) drawPath(jalur, W.Matahari) else drawPath(jalur, Color(0xFF5F7C96), style = Stroke(2.dp.toPx(), join = StrokeJoin.Round))
+    close()
+}
+
+/** Satu bintang untuk tiap hari mengaji, Senin sampai Ahad. Hari yang terlewat cukup kosong, tanpa teguran. */
+@Composable
+fun BintangPekan(gelap: Boolean = false) {
+    if (!Naqsya.atur.wajibMengaji && Naqsya.hariNgaji.isEmpty()) return
+    val hari = pekan(LocalDate.parse(Naqsya.hari.tanggal), Naqsya.hariNgaji)
+    val n = hari.count { it.mengaji }
+    val teks = if (gelap) W.Putih else W.Tua; val kosong = if (gelap) W.Putih.copy(alpha = .16f) else W.BiruMuda
+    Column(
+        Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(if (gelap) W.Putih.copy(alpha = .08f) else W.Putih).padding(14.dp, 12.dp)
+            .clearAndSetSemantics { contentDescription = "Bintang mengaji pekan ini: $n dari 7 hari" },
+        Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
+    ) {
+        Tulis("Bintang mengaji", 17, warna = teks, tebal = 600, baris = 1.2)
+        Row(Modifier.fillMaxWidth()) {
+            hari.forEach { h ->
+                val besar = remember(h.mengaji) { Animatable(if (h.mengaji && h.hariIni) .3f else 1f) }
+                LaunchedEffect(h.mengaji) { besar.animateTo(1f, spring(dampingRatio = .4f, stiffness = 200f)) }
+                Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+                    Canvas(Modifier.size(32.dp).graphicsLayer { scaleX = besar.value; scaleY = besar.value }) {
+                        val j = jalurBintang(size.width); val sudut = Stroke(3.dp.toPx(), join = StrokeJoin.Round)
+                        val w = if (h.mengaji) W.Matahari else kosong
+                        drawPath(j, w); if (h.mengaji) drawPath(j, w, style = sudut)
+                    }
+                    Tulis(h.nama, 13, warna = if (h.hariIni) teks else teks.copy(alpha = .65f), tebal = if (h.hariIni) 600 else 500, baris = 1.2)
+                }
+            }
+        }
+    }
 }
 
 @Composable

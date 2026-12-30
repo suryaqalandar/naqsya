@@ -2,6 +2,7 @@ package com.suryaqalandar.naqsya
 
 import java.security.MessageDigest
 import java.security.SecureRandom
+import java.time.LocalDate
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
@@ -36,6 +37,16 @@ data class Hari(
 /** Peringatan yang baru saja terlewati, dalam menit, atau null. */
 fun peringatan(sebelum: Long, sesudah: Long): Int? =
     listOf(5, 10).firstOrNull { sebelum > it * MENIT && sesudah <= it * MENIT && sesudah > 0 }
+
+/** Satu hari dalam pekan ini, dari Senin sampai Ahad. */
+data class HariPekan(val nama: String, val mengaji: Boolean, val hariIni: Boolean)
+
+fun pekan(hariIni: LocalDate, ngaji: Set<String>): List<HariPekan> {
+    val senin = hariIni.minusDays(hariIni.dayOfWeek.value - 1L)
+    return listOf("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Ahd").mapIndexed { i, n ->
+        senin.plusDays(i.toLong()).let { HariPekan(n, it.toString() in ngaji, it == hariIni) }
+    }
+}
 
 object Sandi {
     fun garam(): String = ByteArray(16).also { SecureRandom().nextBytes(it) }.hex()

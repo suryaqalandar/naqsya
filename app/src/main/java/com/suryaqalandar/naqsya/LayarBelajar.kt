@@ -34,6 +34,7 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
     val naik = { pindah(Tempat()) }
     when {
         p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", if (minta == null) kembali else null, orangTua, keluar, null, sambut = true) {
+            KartuLanjutkan(pindah)
             Materi.pelajaran.forEachIndexed { i, x ->
                 val akhir = Naqsya.terakhir[x.id] ?: -1
                 val ket = if (x.id == Materi.JILID) "Jilid ${Naqsya.jilid}, halaman ${Naqsya.halaman}" else x.isi.getOrNull(akhir)?.let { "Terakhir: ${it.judul}" } ?: x.ket
@@ -69,6 +70,22 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
                 KartuButir(b)
             }
         }
+    }
+}
+
+/** Langsung ke bacaan terakhir, tanpa mencari di daftar. Belum tampil sebelum ada yang dibaca. */
+@Composable
+private fun KartuLanjutkan(pindah: (Tempat) -> Unit) {
+    val p = Materi.pelajaran.firstOrNull { it.id == Naqsya.pelajaranAkhir } ?: return
+    val n = Naqsya.terakhir[p.id] ?: -1
+    val (tempat, ket) = if (p.id == Materi.JILID) Tempat(p.id) to "Jilid ${Naqsya.jilid}, halaman ${Naqsya.halaman}"
+    else p.isi.getOrNull(n)?.let { Tempat(p.id, n) to "${p.judul}: ${it.judul}" } ?: return
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Tua).clickable(role = Role.Button) { pindah(tempat) }.padding(20.dp, 14.dp, 14.dp, 14.dp),
+        Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis("Lanjutkan", 20, warna = W.Putih, tebal = 600, baris = 1.2); Tulis(ket, 15, warna = W.Putih.copy(alpha = .85f), baris = 1.25, maks = 1) }
+        Lambang(W.Matahari, 40) { Panah(true) }
     }
 }
 

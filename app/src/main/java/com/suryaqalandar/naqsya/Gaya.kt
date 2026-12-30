@@ -7,7 +7,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -17,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -144,18 +142,6 @@ fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, isi: @Composable Co
                 .heightIn(min = maxHeight).padding(20.dp, atas, 20.dp, 14.dp),
             verticalArrangement = Arrangement.spacedBy(jarak), content = isi,
         )
-    }
-}
-
-/** Pintu orang tua: lima ketukan berurutan, masing-masing paling lama berjarak 1,5 detik. */
-fun Modifier.ketukLima(uraian: String, saatKetuk: (Int) -> Unit = {}, buka: () -> Unit): Modifier = composed {
-    var n by remember { mutableIntStateOf(0) }
-    var pada by remember { mutableLongStateOf(0L) }
-    clickable(remember { MutableInteractionSource() }, null, onClickLabel = uraian) {
-        val kini = System.nanoTime() / 1_000_000
-        n = if (kini - pada > 1500) 1 else n + 1
-        pada = kini; saatKetuk(n)
-        if (n >= 5) { n = 0; saatKetuk(0); buka() }
     }
 }
 

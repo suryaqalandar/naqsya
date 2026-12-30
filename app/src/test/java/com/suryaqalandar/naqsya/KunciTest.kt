@@ -94,6 +94,17 @@ class KunciTest {
     @Test fun sumberTidakDitampilkanTetapiTercatat() {
         assertTrue(Materi.pelajaran.drop(1).flatMap { it.isi }.none { b -> "NU Online" in b.judul + b.sub + b.isi || b.baris.any { "NU Online" in it.arti + it.label } })
     }
+    @Test fun lanjutkanMengingatPelajaranTerakhir() {
+        assertNull(Naqsya.pelajaranAkhir); Naqsya.ingatButir("doa", 4); Naqsya.muat(app); assertEquals("doa", Naqsya.pelajaranAkhir)
+        Naqsya.pindahBacaan(2, 3); assertEquals("jilid", Naqsya.pelajaranAkhir)
+        p.edit().remove("pelajaranAkhir").commit(); Naqsya.muat(app); assertEquals("versi lama yang sudah maju", "jilid", Naqsya.pelajaranAkhir)
+    }
+    @Test fun satuBintangTiapHariMengaji() {
+        assertTrue(Naqsya.hariNgaji.isEmpty()); Naqsya.setujuiBacaan(); Naqsya.setujuiBacaan(false); Naqsya.muat(app)
+        assertEquals(setOf(LocalDate.now().toString()), Naqsya.hariNgaji)
+        val rabu = LocalDate.of(2026, 12, 30); val x = pekan(rabu, setOf("2026-12-27", "2026-12-28", "2026-12-30", "2027-01-03"))
+        assertEquals("Ahad pekan lalu tidak ikut", listOf(true, false, true, false, false, false, true), x.map { it.mengaji }); assertEquals(2, x.indexOfFirst { it.hariIni })
+    }
     @Test fun salahPinBerkaliKaliTidakMengunci() {
         Naqsya.simpanPin("4821"); repeat(30) { assertFalse(Naqsya.periksaPin("0000")) }
         assertTrue(Naqsya.periksaPin("4821"))
