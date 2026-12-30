@@ -190,8 +190,8 @@ class PenjagaWaktu : Service() {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION).putExtra(MainActivity.PINTU, pintu))
 
     private val matikanNanti = Runnable { if (Naqsya.modeAnak && !Naqsya.bolehMain && kunci.matikanLayarBoleh) kunci.matikanLayar() }
-    /** Tombol di layar istirahat sudah ditekan: anak mulai mengaji atau orang tua memasukkan PIN, jangan dimatikan di tengahnya. */
-    fun batalMatikan() = h.removeCallbacks(matikanNanti)
+    /** Orang tua sedang memasukkan PIN: ditunda. Nol berarti batal, karena PIN-nya sudah benar. */
+    fun tundaMatikan(lama: Long) { h.removeCallbacks(matikanNanti); if (lama > 0) h.postDelayed(matikanNanti, lama) }
 
     private fun habis() {
         paksaKembali()

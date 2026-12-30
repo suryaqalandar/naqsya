@@ -36,7 +36,7 @@ import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.sin
 
-data class Mainan(val paket: String, val nama: String, val ikon: ImageBitmap)
+data class Mainan(val paket: String, val nama: String, val ikon: ImageBitmap, val bahaya: Bahaya? = null)
 fun Drawable.gambar() = toBitmap(144, 144).asImageBitmap()
 
 /** Ahmad melambai menyapa. Lengan bawahnya lapisan sendiri yang berputar pada siku; digambar oleh alat/gambar_ahmad.py. */
@@ -149,7 +149,7 @@ fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {
         drawPath(Path.combine(PathOperation.Difference, penuh, potong), W.Matahari)
     }
     Tulis("Waktunya istirahat", 36, Modifier.fillMaxWidth(), W.Putih, 600, rata = TextAlign.Center, baris = 1.1)
-    Tulis("Waktu bermain sudah habis. Kalau ingin bermain lagi, mengaji lagi dulu bersama Ayah atau Ibu, ya.", 19, Modifier.fillMaxWidth(), Color(0xFFC9DBEA), rata = TextAlign.Center)
+    Tulis("Waktu bermain sudah habis. Kalau ingin bermain lagi, ajak Ayah atau Ibu mengaji bersama dulu, ya.", 19, Modifier.fillMaxWidth(), Color(0xFFC9DBEA), rata = TextAlign.Center)
     BintangPekan(gelap = true)
     Spacer(Modifier.weight(1f))
     Tombol("Mengaji lagi", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = mengaji)

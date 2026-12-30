@@ -76,3 +76,19 @@ fun harusDicegat(paket: String?, kita: String, izin: Set<String>, bolehMain: Boo
     in izin -> !bolehMain
     else -> true
 }
+
+/** Aplikasi yang isinya tidak bisa disaring Naqsya, beserta alasan dan pengganti yang lebih aman untuk orang tua. */
+enum class Bahaya(val alasan: String, val saran: String) {
+    VIDEO("Videonya terus berganti dan bisa diunggah siapa saja. Ucapan, tulisan, komentar, dan iklan di dalamnya tidak bisa disaring Naqsya.",
+        "YouTube Kids dengan setelan Hanya konten yang disetujui, atau video yang sudah Anda unduh sendiri."),
+    MEDSOS("Orang yang tidak dikenal bisa mengirim pesan dan komentar. Kata-kata, gambar, dan iklan di dalamnya tidak bisa disaring Naqsya.",
+        "Tidak perlu diizinkan. Kalau ada yang ingin dilihat, buka bersama di HP Anda."),
+    BROWSER("Dari browser, anak bisa membuka hampir semua situs. Penyaring hanya menolak sebagian situs dewasa dan iklan.",
+        "Tidak perlu diizinkan. Buka bersama anak saat memang diperlukan."),
+}
+
+private val VIDEO = setOf("com.zhiliaoapp.musically", "com.ss.android.ugc.trill", "com.zhiliaoapp.musically.go", "com.tiktok.lite.go", "com.google.android.youtube", "com.kwai.bulldog", "com.kwai.video")
+private val MEDSOS = setOf("com.instagram.android", "com.instagram.lite", "com.instagram.barcelona", "com.facebook.katana", "com.facebook.lite", "com.twitter.android", "com.twitter.android.lite", "com.snapchat.android")
+
+/** [browser]: aplikasi yang mengaku bisa membuka situs mana pun. */
+fun bahaya(paket: String, browser: Set<String>): Bahaya? = when (paket) { in VIDEO -> Bahaya.VIDEO; in MEDSOS -> Bahaya.MEDSOS; in browser -> Bahaya.BROWSER; else -> null }

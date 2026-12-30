@@ -57,7 +57,8 @@ class AlurTest {
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
             // Mengaji lagi mengisi satu jatah penuh, dan bisa diulang.
             repeat(2) { n ->
-                tekan("Mengaji lagi"); ketuk("Kembali"); ada("Waktunya istirahat"); tekan("Mengaji lagi"); assertFalse(Naqsya.bolehMain)
+                tekan("Mengaji lagi"); ada("PIN untuk mengaji lagi"); pin("0000"); ada("PIN salah"); r.onNodeWithText("Jilid 1-6").assertDoesNotExist(); tekan("Batal"); ada("Waktunya istirahat")
+                tekan("Mengaji lagi"); pin("4821"); ketuk("Kembali"); ada("Waktunya istirahat"); tekan("Mengaji lagi"); ada("PIN untuk mengaji lagi"); pin("4821"); assertFalse(Naqsya.bolehMain)
                 tekan("Jilid 1-6"); tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertEquals(0L, Naqsya.sisa)
                 s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); tekan("Sudah mengaji"); pin("4821")
                 ada("menit lagi"); assertEquals(Naqsya.batas, Naqsya.sisa); assertTrue(Naqsya.bolehMain); assertEquals(3 to 19 + n, Naqsya.jilid to Naqsya.halaman)

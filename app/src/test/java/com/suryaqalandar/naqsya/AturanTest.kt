@@ -49,4 +49,9 @@ class AturanTest {
         assertFalse(c("game.a")); assertTrue(c("game.a", main = false)); assertFalse(c("kita", main = false)); assertFalse(c(null))
         assertTrue(c("telepon")); assertFalse(c("telepon", tel = setOf("telepon")))
     }
+    @Test fun aplikasiBerisikoDikenali() {
+        val b = setOf("com.android.chrome", "com.mi.globalbrowser")
+        assertEquals(Bahaya.VIDEO, bahaya("com.ss.android.ugc.trill", b)); assertEquals(Bahaya.VIDEO, bahaya("com.google.android.youtube", b)); assertEquals(Bahaya.MEDSOS, bahaya("com.instagram.android", b))
+        assertEquals(Bahaya.BROWSER, bahaya("com.mi.globalbrowser", b)); assertNull("YouTube Kids aman", bahaya("com.google.android.apps.youtube.kids", b)); assertNull(bahaya("com.mewarnai", b))
+    }
 }

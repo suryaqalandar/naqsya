@@ -10,7 +10,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 1. Anak belajar satu pelajaran, didampingi orang tua.
 2. Orang tua menyetujui dengan PIN, lalu waktu bermain terbuka (awalnya 1 jam, bisa diatur mulai 5 menit).
-3. Waktu habis, layar mati. Ingin bermain lagi? Mengaji lagi.
+3. Waktu habis, layar mati. Ingin bermain lagi? Mengaji lagi, dibuka dengan PIN orang tua.
 
 Hanya aplikasi pilihan orang tua yang bisa dibuka. Play Store ditolak, iklan dan situs dewasa disaring, dan tombol Home tetap kembali ke Naqsya. Orang tua bisa keluar kapan saja lewat tombol **Keluar** dan PIN.
 
@@ -38,6 +38,7 @@ PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pela
 
 - Di Xiaomi, Redmi, dan POCO layar utama bawaan tidak diganti; saat Home ditekan, tirai bergambar Ahmad menutup layar HP sampai Naqsya kembali. Perlu beberapa izin tambahan.
 - Bilah notifikasi masih bisa ditarik, dan mode aman HP mematikan penjagaan.
+- Ucapan, tulisan, dan komentar di dalam aplikasi seperti TikTok tidak bisa disaring; Naqsya memperingatkan orang tua sebelum mengizinkannya.
 - Iklan di dalam video YouTube dan sebagian game tidak bisa disaring.
 - Layar panggilan WhatsApp mungkin tertutup Naqsya.
 - Anak yang tahu kunci layar HP bisa mengganti PIN.

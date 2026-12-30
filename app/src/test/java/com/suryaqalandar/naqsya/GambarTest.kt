@@ -67,6 +67,14 @@ class GambarTest {
         androidx.compose.foundation.layout.Column { KartuHalaman(Materi.halaman(1, 14)); KartuHalaman(Materi.halaman(6, 17)) }
     }
     @Test fun asmaDikecilkan() = foto("54-asma-kecil", { Naqsya.ubahUkuran("asma", 0) }) { LayarBelajar(Tempat("asma", 0), {}, null, {}, {}) }
+    @Test fun peringatanTiktok() = foto("55-peringatan") { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(20.dp)) { PeringatanAplikasi(mainan[0].copy(nama = "TikTok", bahaya = Bahaya.VIDEO), {}) {} } }
+    @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun izinkanAplikasiBerisikoHarusDipastikan() {
+        var a by mutableStateOf(Pengaturan()); val m = mainan[0].copy(paket = "tt", nama = "TikTok", bahaya = Bahaya.VIDEO)
+        r.setContent { LayarPengaturan(a, listOf(m, mainan[2]), true, true, true, { a = it }, true, {}, {}, {}, {}, {}, {}) {} }
+        fun tekan(t: String) { r.onNodeWithText(t).performClick(); r.waitForIdle() }
+        tekan("TikTok"); assertEquals(emptySet<String>(), a.izin); tekan("Jangan izinkan"); assertEquals(emptySet<String>(), a.izin)
+        tekan("TikTok"); tekan("Tetap izinkan"); assertEquals(setOf("tt"), a.izin); tekan("Mewarnai"); assertEquals(setOf("tt", "Mewarnai"), a.izin); tekan("TikTok"); assertEquals(setOf("Mewarnai"), a.izin)
+    }
     @Test fun ujian() = foto("07-ujian", { Naqsya.pindahBacaan(5, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     private fun belajar(nama: String, t: Tempat, wajib: Boolean = true) = foto(nama) { LayarBelajar(t, {}, if (wajib) ({}) else null, {}, {}) }

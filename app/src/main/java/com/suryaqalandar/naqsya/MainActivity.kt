@@ -3,6 +3,7 @@ package com.suryaqalandar.naqsya
 import android.Manifest
 import android.app.NotificationManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -23,7 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, IZIN_XIAOMI, PINTU, COPOT, KELUAR }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, BUKA_NGAJI, IZIN_XIAOMI, PINTU, COPOT, KELUAR }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -148,10 +149,11 @@ class MainActivity : ComponentActivity() {
 
     private fun muatAplikasi() = lifecycleScope.launch {
         semua = withContext(Dispatchers.IO) {
+            val browser = packageManager.queryIntentActivities(Intent(Intent.ACTION_VIEW, Uri.parse("http://contoh.id")).addCategory(Intent.CATEGORY_BROWSABLE), PackageManager.MATCH_ALL).map { it.activityInfo.packageName }.toSet()
             packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
                 .filter { it.activityInfo.packageName !in setOf(packageName, Kunci.PLAY) }
                 .distinctBy { it.activityInfo.packageName }
-                .map { Mainan(it.activityInfo.packageName, it.loadLabel(packageManager).toString(), it.loadIcon(packageManager).gambar()) }
+                .map { Mainan(it.activityInfo.packageName, it.loadLabel(packageManager).toString(), it.loadIcon(packageManager).gambar(), bahaya(it.activityInfo.packageName, browser)) }
                 .sortedWith(compareBy({ it.paket !in Naqsya.atur.izin }, { it.nama.lowercase() }))
         }
     }
@@ -165,7 +167,7 @@ class MainActivity : ComponentActivity() {
         val a = Naqsya.atur
         when (tujuan) {
             Tujuan.PIN -> LayarPin("PIN orang tua", lupa = ::lupaPin, batal = ::mundur) {
-                if (Naqsya.periksaPin(it)) { sesudahPin(); null } else "PIN salah"
+                if (Naqsya.periksaPin(it)) { PenjagaWaktu.hidup?.tundaMatikan(0); sesudahPin(); null } else "PIN salah"
             }
             Tujuan.KELUAR -> LayarPin("PIN untuk keluar", ket = "Khusus Ayah dan Ibu. HP langsung kembali ke layar biasa.", lupa = ::lupaPin, batal = dasar) {
                 if (Naqsya.periksaPin(it)) { keluar(); null } else "PIN salah"
@@ -175,6 +177,9 @@ class MainActivity : ComponentActivity() {
             }
             Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN." + if (Naqsya.sisa <= 0) " Waktu bermain terisi lagi ${lamaTeks(a.batasMenit)}." else "", batal = ::mundur) {
                 if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(tempat.id == Materi.JILID); tempat = Tempat(); dasar(); null } else "PIN salah"
+            }
+            Tujuan.BUKA_NGAJI -> LayarPin("PIN untuk mengaji lagi", ket = "Ayah atau Ibu yang membuka, lalu mendampingi belajarnya.", lupa = ::lupaPin, batal = dasar) {
+                if (Naqsya.periksaPin(it)) { PenjagaWaktu.hidup?.tundaMatikan(0); mengaji(); null } else "PIN salah"
             }
             Tujuan.PULIH -> LayarPin("Kode pemulihan", 8, "Masukkan 8 angka yang Anda tulis saat memasang Naqsya.", batal = ::mundur) {
                 if (Naqsya.periksaPemulihan(it)) { tujuan = Tujuan.PIN_BARU; null } else "Kode salah"
@@ -202,7 +207,11 @@ class MainActivity : ComponentActivity() {
                 !Naqsya.siap -> LayarSambutan { tujuan = Tujuan.PIN_BARU }
                 !Naqsya.modeAnak -> LayarTerbuka(::kunciUntukAnak, orangTua)
                 a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarBelajar(tempat, { tempat = it }, { tujuan = Tujuan.SETUJU }, dasar, orangTua, mintaKeluar)
-                Naqsya.sisa <= 0 -> { val tetap = { PenjagaWaktu.hidup?.batalMatikan() }; LayarHabis({ tetap(); mengaji() }, { tetap(); orangTua() }, { tetap(); mintaKeluar() }) }
+                Naqsya.sisa <= 0 -> {
+                    // Selama papan PIN terbuka layar tetap menyala semenit; tanpa PIN yang benar, layar tetap mati.
+                    fun lewatPin(t: Tujuan) { PenjagaWaktu.hidup?.tundaMatikan(MENIT); tujuan = t }
+                    LayarHabis({ lewatPin(Tujuan.BUKA_NGAJI) }, { lewatPin(Tujuan.PIN) }, { lewatPin(Tujuan.KELUAR) })
+                }
                 else -> LayarBeranda(Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, ::main, mengaji, orangTua, mintaKeluar)
             }
         }

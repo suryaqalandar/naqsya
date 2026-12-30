@@ -17,6 +17,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 /** Papan angka. [periksa] mengembalikan pesan kesalahan, atau null bila diterima. */
 @Composable
@@ -124,7 +127,7 @@ fun LayarPengaturan(
             Tulis(lamaTeks(a.batasMenit), 26, tebal = 600, huruf = Inter)
             Bulat(true, "Tambah waktu") { ubah(a.copy(batasMenit = waktuSesudah(a.batasMenit))) }
         }
-        Tulis("Kalau habis, layar mati. Ingin bermain lagi, mengaji lagi.", 14, Modifier.fillMaxWidth().padding(bottom = 12.dp), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
+        Tulis("Kalau habis, layar mati. Ingin bermain lagi, mengaji lagi. PIN Anda diminta sebelum dan sesudahnya.", 14, Modifier.fillMaxWidth().padding(bottom = 12.dp), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
     }
     Kotak("Aturan") {
         Saklar("Mengaji dulu", "Didampingi dan disetujui orang tua sebelum bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }
@@ -138,9 +141,13 @@ fun LayarPengaturan(
     Kotak("Aplikasi yang diizinkan") {
         // HP orang tua bisa berisi ratusan aplikasi; daftar dipendekkan supaya tombol di bawahnya mudah dicapai.
         var buka by remember { mutableStateOf(false) }
+        var tanya by remember { mutableStateOf<Mainan?>(null) }
         val pendek = semua.size > 8 && !buka
         val tampil = if (pendek) semua.filterIndexed { i, m -> i < 6 || m.paket in a.izin } else semua
-        tampil.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, "", m.paket in a.izin, m) { ya -> ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
+        tampil.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, if (m.bahaya != null) "Isinya tidak bisa disaring" else "", m.paket in a.izin, m) { ya -> if (ya && m.bahaya != null) tanya = m else ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
+        tanya?.let { m ->
+            Dialog({ tanya = null }) { PeringatanAplikasi(m, { tanya = null }) { tanya = null; ubah(a.copy(izin = a.izin + m.paket)) } }
+        }
         if (pendek) { Pemisah(); Tombol("Tampilkan semua (${semua.size})", Modifier.fillMaxWidth(), Color.Transparent, W.Biru, Inter) { buka = true } }
         if (semua.isEmpty()) Tulis("Belum ada aplikasi lain di HP ini.", 15, Modifier.padding(vertical = 12.dp), huruf = Inter)
     }
@@ -152,6 +159,23 @@ fun LayarPengaturan(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Tombol("Copot Naqsya dari HP ini", Modifier.fillMaxWidth(), Color.Transparent, W.Merah, Inter, copot)
         Tulis("PIN diminta sekali lagi. PIN dan catatan belajar di Naqsya ikut terhapus; aplikasi lain tidak berubah.", 14, Modifier.fillMaxWidth(), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
+    }
+}
+
+/** Keputusan tetap pada orang tua; pilihan yang lebih aman dibuat paling mudah ditekan. */
+@Composable
+fun PeringatanAplikasi(m: Mainan, jangan: () -> Unit, izinkan: () -> Unit) = Column(
+    Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).verticalScroll(rememberScrollState()).padding(20.dp), Arrangement.spacedBy(14.dp),
+) {
+    val b = m.bahaya ?: return@Column
+    Tulis("Izinkan ${m.nama}?", 21, tebal = 600, huruf = Inter, baris = 1.25)
+    Tulis(b.alasan, 15, tebal = 400, huruf = Inter, baris = 1.5)
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(14.dp), Arrangement.spacedBy(4.dp)) {
+        Tulis("Yang lebih aman", 14, tebal = 600, huruf = Inter); Tulis(b.saran, 15, tebal = 400, huruf = Inter, baris = 1.45)
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Tombol("Jangan izinkan", Modifier.fillMaxWidth(), huruf = Inter, tekan = jangan)
+        Tombol("Tetap izinkan", Modifier.fillMaxWidth(), Color.Transparent, W.Merah, Inter, izinkan)
     }
 }
 
