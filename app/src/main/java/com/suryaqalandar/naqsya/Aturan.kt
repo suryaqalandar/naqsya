@@ -7,7 +7,7 @@ import javax.crypto.spec.PBEKeySpec
 
 const val MENIT = 60_000L
 
-enum class Bacaan { BELUM, MENUNGGU, DISETUJUI }
+enum class Bacaan { BELUM, DISETUJUI }
 
 /** Catatan pemakaian satu hari. Murni hitungan, tanpa Android, supaya mudah diuji. */
 data class Hari(

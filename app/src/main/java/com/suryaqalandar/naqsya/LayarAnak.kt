@@ -42,10 +42,7 @@ fun KartuHalaman(hal: Halaman) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(W.Putih).padding(14.dp, 14.dp),
     verticalArrangement = Arrangement.spacedBy(6.dp),
 ) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), Arrangement.SpaceBetween) {
-        Tulis("Jilid ${hal.jilid}", 16, warna = W.Redup); Tulis("Halaman ${hal.nomor}", 16, warna = W.Redup)
-    }
-    if (hal.jilid > 1) Tulis(hal.judul, 16, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.2)
+    Tulis(hal.judul, 16, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.2)
     val hurufTerpanjang = hal.latihan.maxOf { t -> t.count { it.isLetter() } }
     val ukuran = when {
         hal.kolom == 1 -> 29
@@ -74,66 +71,62 @@ fun KartuHalaman(hal: Halaman) = Column(
     }
 }
 
-enum class Tahap { SIAP, MEREKAM, SELESAI }
-
+/** Jilid dan halaman dipilih sendiri; ketuk tulisan halaman untuk melihat semua nomor. */
 @Composable
-fun LayarBaca(hal: Halaman, tahap: Tahap, pesan: String?, rekam: () -> Unit, henti: () -> Unit, panggil: () -> Unit, ulang: () -> Unit, orangTua: () -> Unit) =
-    Column(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(
-            Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp, 16.dp, 20.dp, 8.dp),
-            Arrangement.spacedBy(12.dp),
-        ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Ahmad(Modifier.width(62.dp)); Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Tulis("Ayo mengaji bersama Ahmad!", 24, tebal = 600, baris = 1.1)
-                Spacer(Modifier.height(4.dp))
-                Tulis("Sesudah itu boleh bermain.", 15)
-            }
-            TombolAtur(Modifier.align(Alignment.Top), tekan = orangTua)
-        }
-        KartuHalaman(hal)
-        }
-        // Tetap terlihat di bawah walau halamannya panjang dan digulir.
-        Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 8.dp, 20.dp, 14.dp).heightIn(min = 92.dp), Arrangement.spacedBy(6.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-            when (tahap) {
-                Tahap.SIAP, Tahap.MEREKAM -> Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-                    val m = tahap == Tahap.MEREKAM
-                    TombolRekam(m, if (m) henti else rekam)
-                    Tulis(if (m) "Ahmad mendengarkan. Ketuk bila selesai." else pesan ?: "Ketuk, lalu baca dengan suara.", 19, Modifier.widthIn(max = 200.dp), tebal = 600)
-                }
-                Tahap.SELESAI -> {
-                    Tulis("Alhamdulillah, selesai!", 22, tebal = 600)
-                    Tombol("Panggil Ayah atau Ibu", Modifier.fillMaxWidth(), tekan = panggil)
-                    Tombol("Baca lagi", latar = Color.Transparent, warna = W.Tua, tekan = ulang)
-                }
-            }
-        }
+fun PilihBacaan(kini: Halaman, redup: Color, pindah: (Int, Int) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    var buka by remember { mutableStateOf(false) }
+    val jumlah = Materi.jilid[kini.jilid - 1].size
+    @Composable fun Kotak(teks: String, uraian: String, dipilih: Boolean, m: Modifier, tekan: () -> Unit) = Box(
+        m.height(48.dp).clip(RoundedCornerShape(16.dp)).background(if (dipilih) W.Tua else redup)
+            .clickable(role = Role.Button, onClick = tekan).semantics { contentDescription = uraian }, Alignment.Center,
+    ) { Tulis(teks, if (teks in "‹›") 30 else 19, tebal = 600, baris = 1.0, warna = if (dipilih) W.Putih else W.Tua) }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        Tulis("Jilid", 17, tebal = 600)
+        for (x in 1..Materi.jilid.size) Kotak("$x", "Jilid $x", x == kini.jilid, Modifier.weight(1f)) { if (x != kini.jilid) pindah(x, 1) }
     }
-
-@Composable
-private fun TombolRekam(merekam: Boolean, tekan: () -> Unit) = Box(
-    Modifier.size(84.dp).clip(CircleShape).background(if (merekam) W.Merah else W.Matahari)
-        .clickable(role = Role.Button, onClick = tekan)
-        .semantics { contentDescription = if (merekam) "Selesai merekam" else "Mulai merekam" },
-    Alignment.Center,
-) {
-    Canvas(Modifier.size(42.dp)) {
-        val s = size.width / 24f
-        if (merekam) drawRoundRect(W.Putih, Offset(5 * s, 5 * s), Size(14 * s, 14 * s), CornerRadius(3 * s))
-        else {
-            val g = Stroke(2 * s, cap = StrokeCap.Round)
-            drawRoundRect(W.Tua, Offset(9 * s, 3 * s), Size(6 * s, 11 * s), CornerRadius(3 * s), g)
-            drawArc(W.Tua, 0f, 180f, false, Offset(5 * s, 4 * s), Size(14 * s, 14 * s), style = g)
-            drawLine(W.Tua, Offset(12 * s, 18 * s), Offset(12 * s, 21 * s), 2 * s, StrokeCap.Round)
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+        Kotak("‹", "Halaman sebelumnya", false, Modifier.width(56.dp)) { if (kini.nomor > 1) pindah(kini.jilid, kini.nomor - 1) }
+        Kotak(if (buka) "Tutup daftar" else "Halaman ${kini.nomor} dari $jumlah", "Pilih halaman", false, Modifier.weight(1f)) { buka = !buka }
+        Kotak("›", "Halaman berikutnya", false, Modifier.width(56.dp)) { if (kini.nomor < jumlah) pindah(kini.jilid, kini.nomor + 1) }
+    }
+    if (buka) (1..jumlah).chunked(6).forEach { baris ->
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+            baris.forEach { x -> Kotak("$x", "Buka halaman $x", x == kini.nomor, Modifier.weight(1f)) { pindah(kini.jilid, x); buka = false } }
+            repeat(6 - baris.size) { Spacer(Modifier.weight(1f)) }
         }
     }
 }
 
+/** Mengaji didampingi orang tua. [minta] null berarti latihan bebas yang tidak perlu persetujuan. */
+@Composable
+fun LayarMengaji(hal: Halaman, pindah: (Int, Int) -> Unit, minta: (() -> Unit)?, kembali: () -> Unit, orangTua: () -> Unit) =
+    Column(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp, 14.dp, 20.dp, 8.dp),
+            Arrangement.spacedBy(12.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Ahmad(Modifier.width(56.dp)); Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Tulis("Ayo mengaji bersama Ahmad!", 23, tebal = 600, baris = 1.1)
+                    Spacer(Modifier.height(4.dp))
+                    Tulis(if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih halaman yang kamu suka.", 15)
+                }
+                TombolAtur(Modifier.align(Alignment.Top), tekan = orangTua)
+            }
+            PilihBacaan(hal, W.Putih, pindah)
+            KartuHalaman(hal)
+        }
+        // Tetap terlihat di bawah walau halamannya panjang dan digulir.
+        Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 8.dp, 20.dp, 14.dp)) {
+            if (minta != null) Tombol("Sudah mengaji", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = minta)
+            else Tombol("Kembali", Modifier.fillMaxWidth(), tekan = kembali)
+        }
+    }
+
 @Composable
 fun LayarBeranda(
-    sisa: Long, batas: Long, mainan: List<Mainan>, ayah: Boolean, ibu: Boolean, buka: (Mainan) -> Unit,
-    mengaji: () -> Unit, telepon: (Boolean) -> Unit, orangTua: () -> Unit,
+    sisa: Long, batas: Long, mainan: List<Mainan>, buka: (Mainan) -> Unit, mengaji: () -> Unit, orangTua: () -> Unit,
 ) = Box(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), Alignment.TopCenter) {
     val menit = ceil(sisa / MENIT.toDouble()).toInt()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -189,17 +182,12 @@ fun LayarBeranda(
                 }
             }
             if (mainan.isEmpty()) Tulis("Belum ada aplikasi. Minta Ayah atau Ibu memilihkan, ya.", 18, rata = TextAlign.Center)
-            Spacer(Modifier.weight(1f))
-            if (ayah || ibu) Row(Modifier.widthIn(max = 560.dp).fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
-                if (ayah) Tombol("Telepon Ayah", Modifier.weight(1f)) { telepon(true) }
-                if (ibu) Tombol("Telepon Ibu", Modifier.weight(1f)) { telepon(false) }
-            }
         }
     }
 }
 
 @Composable
-fun LayarHabis(ayah: Boolean, ibu: Boolean, mengaji: () -> Unit, telepon: (Boolean) -> Unit, orangTua: () -> Unit) = Layar(W.Malam) {
+fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit) = Layar(W.Malam) {
     var n by remember { mutableIntStateOf(0) }
     TombolAtur(Modifier.align(Alignment.End), W.Putih, orangTua)
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)) {
@@ -215,10 +203,6 @@ fun LayarHabis(ayah: Boolean, ibu: Boolean, mengaji: () -> Unit, telepon: (Boole
     Tulis("Waktu bermain hari ini sudah habis. Sampai jumpa besok, insyaallah.", 19, Modifier.fillMaxWidth(), Color(0xFFC9DBEA), rata = TextAlign.Center)
     Spacer(Modifier.weight(1f))
     Tombol("Mengaji bersama Ahmad", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = mengaji)
-    if (ayah || ibu) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
-        if (ayah) Tombol("Telepon Ayah", Modifier.weight(1f)) { telepon(true) }
-        if (ibu) Tombol("Telepon Ibu", Modifier.weight(1f)) { telepon(false) }
-    }
     Tulis("Orang tua: ketuk bulan 5 kali", 15, Modifier.fillMaxWidth(), Color(0xFFC9DBEA), rata = TextAlign.Center)
 }
 
@@ -233,40 +217,6 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.bintang(nyala: Bool
         close()
     }
     if (nyala) drawPath(jalur, W.Matahari) else drawPath(jalur, Color(0xFF5F7C96), style = Stroke(2.dp.toPx(), join = StrokeJoin.Round))
-}
-
-/** Latihan bebas: anak boleh membuka lagi jilid dan halaman yang sudah dicapai. */
-@Composable
-fun LayarMengaji(jilid: Int, terbuka: Int, kembali: () -> Unit) {
-    var j by remember { mutableIntStateOf(jilid) }
-    var n by remember { mutableIntStateOf(terbuka) }
-    val akhir = if (j < jilid) Materi.jilid[j - 1].size else terbuka
-    Layar(W.Daun, 14.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Tulis("Mengaji", 32, tebal = 600, baris = 1.1); Tulis("Ulangi halaman yang kamu suka.", 16)
-            }
-            Ahmad(Modifier.width(56.dp), melambai = false)
-        }
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-            for (x in 1..Materi.jilid.size) {
-                val buka = x <= jilid
-                Box(
-                    Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(16.dp)).background(if (x == j) W.Tua else if (buka) W.Matahari else Color(0xFFA9D8B5))
-                        .clickable(enabled = buka, role = Role.Button) { j = x; n = if (x == jilid) terbuka else 1 }
-                        .semantics { contentDescription = "Jilid $x" + if (buka) "" else ", belum terbuka" }, Alignment.Center,
-                ) { Tulis("$x", 20, tebal = 600, warna = if (x == j) W.Putih else W.Tua) }
-            }
-        }
-        KartuHalaman(Materi.halaman(j, n))
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
-            val ada = n > 1; val lanjut = n < akhir
-            Tombol("Sebelumnya", Modifier.weight(1f), if (ada) W.Matahari else Color(0xFFA9D8B5), W.Tua) { if (ada) n-- }
-            Tombol("Berikutnya", Modifier.weight(1f), if (lanjut) W.Matahari else Color(0xFFA9D8B5), W.Tua) { if (lanjut) n++ }
-        }
-        Spacer(Modifier.weight(1f))
-        Tombol("Kembali", Modifier.fillMaxWidth(), tekan = kembali)
-    }
 }
 
 @Composable

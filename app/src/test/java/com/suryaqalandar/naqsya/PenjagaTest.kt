@@ -16,7 +16,6 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import org.robolectric.shadows.ShadowSettings
 import org.robolectric.shadows.ShadowUsageStatsManager.EventBuilder
 import java.time.Duration
 
@@ -29,9 +28,9 @@ class PenjagaTest {
     @Before fun siapkan() {
         app.getSharedPreferences("naqsya", Context.MODE_PRIVATE).edit().clear().commit(); Naqsya.muat(app)
         shadowOf(app.getSystemService(AppOpsManager::class.java)).setMode(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), app.packageName, AppOpsManager.MODE_ALLOWED)
-        ShadowSettings.setCanDrawOverlays(true)
+        Kunci(app).tawarkanRumah(true)
         Naqsya.simpanAtur(Pengaturan(izin = setOf("game.a"))); Naqsya.ubahModeAnak(true); Naqsya.setujuiBacaan()
-        Naqsya.diDepan = false; Naqsya.sedangMain = false; Naqsya.jedaSampai = 0; Naqsya.teleponSampai = 0
+        Naqsya.diDepan = false; Naqsya.sedangMain = false; Naqsya.jedaSampai = 0
         Robolectric.buildService(PenjagaWaktu::class.java).create().startCommand(0, 1)
     }
     // Jam uji berjalan nyata sedangkan detak penjaga semu, jadi kejadian dicatat sedikit lebih awal.
@@ -41,8 +40,7 @@ class PenjagaTest {
     private fun dibuka() = shadowOf(app).nextStartedActivity
 
     @Test fun keluarKeLayarUtamaDikembalikan() {
-        assertTrue(Kunci(app).ringan); tampil("peluncur"); tunggu(1)
-        assertEquals(MainActivity::class.java.name, dibuka().component!!.className)
+        tampil("peluncur"); tunggu(1); assertTrue(dibuka().hasCategory(android.content.Intent.CATEGORY_HOME))
     }
     @Test fun playStoreMenampilkanPintuTerkunci() {
         tampil(Kunci.PLAY); tunggu(1); assertTrue(dibuka().getBooleanExtra(MainActivity.PINTU, false))

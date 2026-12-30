@@ -4,26 +4,22 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.2.0
+## Isi versi 0.3.0
 
-- Hanya aplikasi pilihan orang tua yang tampil; keluar dari Naqsya otomatis dikembalikan
+- Mengaji Jilid 1-6 (113 halaman); jilid dan halaman bebas dipilih. Didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
+- Hanya aplikasi pilihan orang tua yang tampil; Play Store ditolak, juga dari dalam game
 - Batas waktu bermain per hari (awal: 1 jam), peringatan 10 dan 5 menit
-- Tombol gerigi di setiap layar anak: PIN, lalu menu orang tua, termasuk **Tutup Naqsya** kapan saja
-- Mengaji Jilid 1-6 (113 halaman) sambil direkam, disetujui orang tua sebelum bermain
-- Play Store ditolak, juga dari dalam game
-- Telepon Ayah atau Ibu
+- Tombol Home tidak membawa keluar. Satu-satunya jalan keluar: gerigi, PIN, **Keluar dari Naqsya**
 
-Rekaman dan semua data hanya disimpan di HP. Aplikasi tidak meminta izin internet.
+Semua data hanya disimpan di HP. Aplikasi tidak meminta izin internet, mikrofon, atau telepon.
 
-## Dua tingkat penguncian
+## Cara penguncian bekerja
 
-**Ringan, tanpa reset HP**: orang tua memberi izin *Akses penggunaan* dan *Tampil di atas aplikasi lain* dari dalam aplikasi. Naqsya memeriksa aplikasi yang tampil dua kali per detik dan mengembalikan anak. Masih ada celah: bilah notifikasi bisa ditarik, dan mode aman mematikan penjaga.
+1. Saat **Kunci untuk anak** ditekan, Naqsya menjadi layar utama HP, jadi tombol Home selalu kembali ke Naqsya. Saat keluar, layar utama bawaan dipakai lagi.
+2. Dengan izin *Data penggunaan aplikasi*, penjaga memeriksa aplikasi yang tampil dua kali per detik dan mengembalikan anak dari aplikasi yang tidak diizinkan.
+3. Izin admin perangkat (boleh dilewati) hanya untuk mematikan layar saat waktu habis.
 
-**Penuh**: Naqsya dijadikan pengelola HP (*Device Owner*). HP harus baru direset dan belum punya akun Google:
-
-    adb shell dpm set-device-owner com.suryaqalandar.naqsya/.KunciAdmin
-
-Untuk melepas keduanya: Menu orang tua > Pengaturan > Lepas Naqsya dari HP ini.
+Celah yang diketahui: bilah notifikasi masih bisa ditarik, dan mode aman mematikan penjaga.
 
 ## Bahan mengaji
 

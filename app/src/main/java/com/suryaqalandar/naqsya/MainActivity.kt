@@ -1,8 +1,8 @@
 package com.suryaqalandar.naqsya
 
 import android.Manifest
+import android.app.NotificationManager
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -21,24 +21,23 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, MENU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, PINTU }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, PINTU }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
-    private val perekam by lazy { Perekam(this) }
     private var tujuan by mutableStateOf(Tujuan.DASAR)
-    private var tahap by mutableStateOf(Tahap.SIAP)
-    private var pesan by mutableStateOf<String?>(null)
     private var semua by mutableStateOf<List<Mainan>>(emptyList())
-    private var pengelola by mutableStateOf(false)
     private var lihat by mutableStateOf(false)
-    private var atas by mutableStateOf(false)
     private var layar by mutableStateOf(false)
-    private var mainanTerakhir: Mainan? = null
     private var kode by mutableStateOf("")
-    private var mintaIzin = false
+    private var mainanTerakhir: Mainan? = null
+    /** Benar selama orang tua memilih Naqsya di Setelan layar utama. */
+    private var menungguRumah = false
 
-    private val izin = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { mintaIzin = false }
+    private val izin = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    private val jadiRumah = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (kunci.layarUtama) mulaiKunci() else bukaSetelanRumah()
+    }
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b); enableEdgeToEdge()
@@ -57,31 +56,35 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0; Tirai.tutup()
-        lihat = kunci.lihatAplikasi; atas = kunci.tampilDiAtas; layar = kunci.matikanLayarBoleh
+        Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
+        lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh
         Naqsya.segarkanHari()
-        pengelola = kunci.pengelola
         muatAplikasi()
-        if (Naqsya.modeAnak) { kunci.pasang(); kunci.mulai(this); PenjagaWaktu.jalankan(this) }
+        getSystemService(NotificationManager::class.java).cancel(PenjagaWaktu.HABIS)
+        if (menungguRumah) {
+            menungguRumah = false
+            if (kunci.layarUtama) { mulaiKunci(); return }
+            kunci.tawarkanRumah(false); kabar("Belum terkunci. Pilih Naqsya sebagai layar utama.")
+        }
+        if (Naqsya.modeAnak) {
+            // Layar utama diganti dari luar: tampilkan apa adanya bahwa HP belum terkunci.
+            if (kunci.layarUtama) PenjagaWaktu.jalankan(this) else Naqsya.ubahModeAnak(false)
+        }
     }
 
     override fun onStop() {
         super.onStop()
-        // Menu orang tua tidak boleh tertinggal terbuka saat layar mati atau berpindah aplikasi.
-        if (Naqsya.siap && Naqsya.modeAnak && !mintaIzin && Naqsya.jedaSampai == 0L) tujuan = Tujuan.DASAR
-        if (tahap == Tahap.MEREKAM) { perekam.selesai(); tahap = Tahap.SIAP }
-        perekam.hentikanPutar()
+        // Pengaturan tidak boleh tertinggal terbuka saat layar mati atau berpindah aplikasi.
+        if (Naqsya.modeAnak && Naqsya.jedaSampai == 0L) tujuan = Tujuan.DASAR
     }
-
-    override fun onDestroy() { perekam.lepas(); super.onDestroy() }
 
     private fun mundur() {
         tujuan = when (tujuan) {
             Tujuan.PULIH -> Tujuan.PIN
-            Tujuan.ATUR -> if (Naqsya.siap) Tujuan.MENU else Tujuan.ATUR
-            Tujuan.PIN_BARU -> if (Naqsya.siap) Tujuan.ATUR else Tujuan.DASAR
-            Tujuan.KODE -> Tujuan.KODE
             Tujuan.IZIN -> Tujuan.ATUR
+            Tujuan.KODE -> Tujuan.KODE
+            Tujuan.PIN_BARU -> if (Naqsya.siap) Tujuan.ATUR else Tujuan.DASAR
+            Tujuan.ATUR -> if (Naqsya.siap) Tujuan.DASAR else Tujuan.ATUR
             else -> Tujuan.DASAR
         }
     }
@@ -99,54 +102,39 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun Isi() {
         val orangTua = { tujuan = Tujuan.PIN }
+        val dasar = { tujuan = Tujuan.DASAR }
         val a = Naqsya.atur
         when (tujuan) {
             Tujuan.PIN -> LayarPin("PIN orang tua", tunggu = Naqsya::tungguPin, lupa = { tujuan = Tujuan.PULIH }, batal = ::mundur) {
-                if (Naqsya.periksaPin(it)) { tujuan = Tujuan.MENU; null } else "PIN salah"
+                if (Naqsya.periksaPin(it)) { tujuan = Tujuan.ATUR; null } else "PIN salah"
+            }
+            Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi bacaannya, lalu memasukkan PIN.", tunggu = Naqsya::tungguPin, batal = dasar) {
+                if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(); dasar(); null } else "PIN salah"
             }
             Tujuan.PULIH -> LayarPin("Kode pemulihan", 8, "Masukkan 8 angka yang Anda tulis saat memasang Naqsya.", Naqsya::tungguPin, batal = ::mundur) {
                 if (Naqsya.periksaPemulihan(it)) { tujuan = Tujuan.PIN_BARU; null } else "Kode salah"
             }
             Tujuan.PIN_BARU -> PinBaru()
             Tujuan.KODE -> LayarKode(kode) {
-                if (!Naqsya.siap) mintaSemuaIzin()
-                tujuan = if (Naqsya.siap || pengelola) Tujuan.ATUR else Tujuan.IZIN
+                if (!Naqsya.siap && Build.VERSION.SDK_INT >= 33) izin.launch(Manifest.permission.POST_NOTIFICATIONS)
+                tujuan = if (Naqsya.siap) Tujuan.ATUR else Tujuan.IZIN
             }
             Tujuan.IZIN -> LayarIzin(
-                lihat, atas, layar,
-                { setelan(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) },
-                { setelan(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))) },
-                { setelan(kunci.niatMatikanLayar()) },
+                lihat, layar, { setelan(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, { setelan(kunci.niatMatikanLayar()) },
                 { setelan(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) },
             ) { tujuan = Tujuan.ATUR }
-            Tujuan.PINTU -> LayarPintu { tujuan = Tujuan.DASAR; if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
-            Tujuan.MENU -> LayarMenu(
-                Naqsya.hari.bacaan == Bacaan.MENUNGGU, "Jilid ${Naqsya.jilid}, halaman ${Naqsya.halaman}", perekam.ada,
-                !a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI,
-                putar = { if (!perekam.putar {}) kabar("Rekaman tidak bisa diputar") },
-                setuju = { perekam.hentikanPutar(); Naqsya.setujuiBacaan(); tahap = Tahap.SIAP; kunci.segarkanDaftar(); tujuan = Tujuan.DASAR },
-                ulang = { perekam.hentikanPutar(); Naqsya.ulangBacaan(); tahap = Tahap.SIAP; tujuan = Tujuan.DASAR },
-                tambah = { Naqsya.tambahWaktu(15); kunci.segarkanDaftar(); tujuan = Tujuan.DASAR },
-                atur = { tujuan = Tujuan.ATUR }, tutup = { tujuan = Tujuan.DASAR }, keluar = ::tutupNaqsya,
-            )
             Tujuan.ATUR -> LayarPengaturan(
-                a, semua, pengelola || (lihat && atas), pengelola || layar, pengelola, Naqsya.bacaan, Naqsya::simpanAtur,
-                { j, n -> if (j in 1..Materi.jilid.size) Naqsya.pindahBacaan(j, n) }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::lepas, ::kunciUntukAnak,
-            )
-            Tujuan.MENGAJI -> LayarMengaji(Naqsya.jilid, Naqsya.halaman) { tujuan = Tujuan.DASAR }
+                a, semua, Naqsya.modeAnak, lihat, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI), Naqsya::simpanAtur,
+                { Naqsya.tambahWaktu(15); dasar() }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar,
+            ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
+            Tujuan.MENGAJI -> LayarMengaji(Naqsya.bacaan, Naqsya::pindahBacaan, null, dasar, orangTua)
+            Tujuan.PINTU -> LayarPintu { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
             Tujuan.DASAR -> when {
                 !Naqsya.siap -> LayarSambutan { tujuan = Tujuan.PIN_BARU }
                 !Naqsya.modeAnak -> LayarTerbuka(::kunciUntukAnak, orangTua)
-                a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarBaca(
-                    Naqsya.bacaan, if (Naqsya.hari.bacaan == Bacaan.MENUNGGU) Tahap.SELESAI else tahap, pesan,
-                    rekam = ::rekam, henti = ::henti, panggil = orangTua,
-                    ulang = { Naqsya.ulangBacaan(); tahap = Tahap.SIAP }, orangTua = orangTua,
-                )
-                Naqsya.sisa <= 0 -> LayarHabis(a.telponAyah.isNotBlank(), a.telponIbu.isNotBlank(), { tujuan = Tujuan.MENGAJI }, ::telepon, orangTua)
-                else -> LayarBeranda(
-                    Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, a.telponAyah.isNotBlank(), a.telponIbu.isNotBlank(),
-                    ::main, { tujuan = Tujuan.MENGAJI }, ::telepon, orangTua,
-                )
+                a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI -> LayarMengaji(Naqsya.bacaan, Naqsya::pindahBacaan, { tujuan = Tujuan.SETUJU }, dasar, orangTua)
+                Naqsya.sisa <= 0 -> LayarHabis({ tujuan = Tujuan.MENGAJI }, orangTua)
+                else -> LayarBeranda(Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, ::main, { tujuan = Tujuan.MENGAJI }, orangTua)
             }
         }
     }
@@ -164,42 +152,10 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun mintaSemuaIzin() {
-        mintaIzin = true
-        izin.launch(buildList {
-            add(Manifest.permission.RECORD_AUDIO)
-            if (packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) add(Manifest.permission.CALL_PHONE)
-            if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
-        }.toTypedArray())
-    }
-
-    private fun rekam() {
-        if (perekam.mulai()) { pesan = null; tahap = Tahap.MEREKAM }
-        else pesan = "Mikrofon belum diizinkan. Panggil Ayah atau Ibu, ya."
-    }
-
-    private fun henti() {
-        if (perekam.selesai() >= 5) { Naqsya.kirimBacaan(); tahap = Tahap.SELESAI }
-        else { tahap = Tahap.SIAP; pesan = "Terlalu sebentar. Baca semua barisnya, ya." }
-    }
-
     private fun main(m: Mainan) {
         val i = packageManager.getLaunchIntentForPackage(m.paket) ?: return
         mainanTerakhir = m
-        kunci.segarkanDaftar()
         try { startActivity(i); Naqsya.sedangMain = true } catch (e: Exception) { kabar("${m.nama} tidak bisa dibuka") }
-    }
-
-    private fun telepon(ayah: Boolean) {
-        val n = if (ayah) Naqsya.atur.telponAyah else Naqsya.atur.telponIbu
-        Naqsya.teleponSampai = SystemClock.elapsedRealtime() + 15_000
-        try { startActivity(Intent(Intent.ACTION_CALL, Uri.fromParts("tel", n, null))) }
-        catch (e: Exception) { kabar("Belum bisa menelepon dari HP ini") }
-    }
-
-    private fun kunciUntukAnak() {
-        Naqsya.selesaiSiap(); Naqsya.ubahModeAnak(true); tujuan = Tujuan.DASAR
-        kunci.pasang(); kunci.mulai(this); PenjagaWaktu.jalankan(this)
     }
 
     private fun setelan(i: Intent) {
@@ -207,14 +163,35 @@ class MainActivity : ComponentActivity() {
         try { startActivity(i) } catch (e: Exception) { Naqsya.jedaSampai = 0; kabar("Setelan ini tidak ada di HP ini") }
     }
 
-    /** Orang tua boleh menutup Naqsya kapan saja, tanpa menunggu waktu habis. */
-    private fun tutupNaqsya() {
-        Naqsya.ubahModeAnak(false); kunci.buka(this); PenjagaWaktu.hentikan(this); tujuan = Tujuan.DASAR
-        startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        finishAndRemoveTask()
+    /** Terkunci hanya bila Naqsya menjadi layar utama; tanpa itu tombol Home masih bisa dipakai keluar. */
+    private fun kunciUntukAnak() {
+        Naqsya.selesaiSiap()
+        kunci.tawarkanRumah(true)
+        val i = kunci.niatJadiRumah()
+        if (kunci.layarUtama) mulaiKunci() else if (i != null) jadiRumah.launch(i) else bukaSetelanRumah()
     }
 
-    private fun lepas() { Naqsya.ubahModeAnak(false); kunci.lepas(this); pengelola = kunci.pengelola; layar = false; PenjagaWaktu.hentikan(this); tujuan = Tujuan.DASAR }
+    private fun bukaSetelanRumah() {
+        menungguRumah = true
+        kabar("Pilih Naqsya sebagai layar utama, lalu tekan kembali")
+        try { startActivity(Kunci.setelanRumah) } catch (e: Exception) { menungguRumah = false; kunci.tawarkanRumah(false) }
+    }
+
+    private fun mulaiKunci() {
+        Naqsya.ubahModeAnak(true); tujuan = Tujuan.DASAR
+        PenjagaWaktu.jalankan(this)
+        // Pindah ke tugas layar utama, sehingga menekan Home tidak mengubah apa pun.
+        startActivity(Kunci.niatRumah().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        if (intent?.hasCategory(Intent.CATEGORY_HOME) != true) finishAndRemoveTask()
+    }
+
+    /** Satu-satunya jalan keluar: gerigi, PIN, lalu Keluar dari Naqsya. */
+    private fun keluar() {
+        Naqsya.ubahModeAnak(false); PenjagaWaktu.hentikan(this); tujuan = Tujuan.DASAR
+        kunci.tawarkanRumah(false)
+        startActivity(Kunci.niatRumah().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        finishAndRemoveTask()
+    }
 
     private fun kabar(t: String) = Toast.makeText(this, t, Toast.LENGTH_LONG).show()
 

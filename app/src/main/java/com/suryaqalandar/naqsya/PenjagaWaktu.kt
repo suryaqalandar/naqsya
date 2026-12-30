@@ -55,11 +55,11 @@ class PenjagaWaktu : Service() {
             it == AudioManager.MODE_IN_CALL || it == AudioManager.MODE_RINGTONE
         }
         if (!Naqsya.modeAnak || !getSystemService(PowerManager::class.java).isInteractive) return
-        val ringan = kunci.ringan
-        if (ringan) perbaruiDepan()
-        val bermain = !Naqsya.diDepan && (if (ringan) depan in Naqsya.atur.izin else Naqsya.sedangMain)
+        val lihat = kunci.lihatAplikasi
+        if (lihat) perbaruiDepan()
+        val bermain = !Naqsya.diDepan && (if (lihat) depan in Naqsya.atur.izin else Naqsya.sedangMain)
         if (bermain && !menelepon) hitung(lama)
-        if (ringan) cegat(kini, menelepon)
+        if (lihat) cegat(kini, menelepon)
     }
 
     private fun hitung(lama: Long) {
@@ -84,25 +84,23 @@ class PenjagaWaktu : Service() {
 
     /** Mengembalikan anak ke Naqsya bila ia keluar atau membuka aplikasi yang tidak diizinkan. */
     private fun cegat(kini: Long, menelepon: Boolean) {
-        if (Naqsya.diDepan) { Tirai.tutup(); return }
-        if (kini < Naqsya.jedaSampai) return
-        val telepon = if (menelepon || kini < Naqsya.teleponSampai) kunci.paketTelepon else emptySet()
-        if (!harusDicegat(depan, packageName, Naqsya.atur.izin, Naqsya.bolehMain, telepon)) { Tirai.tutup(); return }
-        if (kini - dicegatPada < 1500) return
+        if (Naqsya.diDepan || kini < Naqsya.jedaSampai || kini - dicegatPada < 1500) return
+        val telepon = if (menelepon) kunci.paketTelepon else emptySet()
+        if (!harusDicegat(depan, packageName, Naqsya.atur.izin, Naqsya.bolehMain, telepon)) return
         dicegatPada = kini
-        val niat = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            .putExtra(MainActivity.PINTU, depan == Kunci.PLAY && Naqsya.bolehMain)
-        Tirai.tampil(this, niat)
-        startActivity(niat)
+        kembali(depan == Kunci.PLAY && Naqsya.bolehMain)
     }
+
+    /** Sebagai layar utama HP, Naqsya boleh tampil sendiri dari latar belakang. */
+    private fun kembali(pintu: Boolean = false) = startActivity(
+        (if (kunci.layarUtama) Kunci.niatRumah().setPackage(packageName) else Intent(this, MainActivity::class.java))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(MainActivity.PINTU, pintu))
 
     private fun habis() {
         Naqsya.sedangMain = false
-        kunci.segarkanDaftar()
-        startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        if (kunci.pengelola || kunci.matikanLayarBoleh) h.postDelayed({ if (!Naqsya.bolehMain) kunci.matikanLayar() }, 4000)
-        else getSystemService(NotificationManager::class.java)
-            .notify(2, pesan("habis", "Waktu bermain habis. Ketuk untuk kembali."))
+        kembali()
+        if (kunci.matikanLayarBoleh) h.postDelayed({ if (!Naqsya.bolehMain) kunci.matikanLayar() }, 4000)
+        getSystemService(NotificationManager::class.java).notify(HABIS, pesan("habis", "Waktu bermain habis. Ketuk untuk kembali."))
     }
 
     private fun pesan(saluran: String, isi: String): Notification = Notification.Builder(this, saluran)
@@ -110,9 +108,10 @@ class PenjagaWaktu : Service() {
         .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
         .build()
 
-    override fun onDestroy() { h.removeCallbacks(detak); Tirai.tutup(); super.onDestroy() }
+    override fun onDestroy() { h.removeCallbacks(detak); super.onDestroy() }
 
     companion object {
+        const val HABIS = 2
         fun jalankan(c: Context) { c.startForegroundService(Intent(c, PenjagaWaktu::class.java)) }
         fun hentikan(c: Context) { c.stopService(Intent(c, PenjagaWaktu::class.java)) }
     }

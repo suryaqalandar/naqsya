@@ -17,8 +17,6 @@ data class Pengaturan(
     val wajibMengaji: Boolean = true,
     val ingatkan: Boolean = true,
     val izin: Set<String> = emptySet(),
-    val telponAyah: String = "",
-    val telponIbu: String = "",
 )
 
 /** Satu-satunya tempat keadaan aplikasi. Semua layar membaca dari sini. */
@@ -40,8 +38,6 @@ object Naqsya {
     @Volatile var diDepan = false
     /** Sampai kapan (elapsedRealtime) penjaga berhenti mencegat, saat orang tua membuka setelan dari Naqsya. */
     @Volatile var jedaSampai = 0L
-    /** Sampai kapan layar telepon boleh tampil setelah tombol telepon ditekan. */
-    @Volatile var teleponSampai = 0L
 
     val batas get() = atur.batasMenit * MENIT
     val sisa get() = hari.sisa(batas)
@@ -55,11 +51,11 @@ object Naqsya {
         Materi.halaman(p.getInt("jilid", 1), p.getInt("halaman", 1)).let { jilid = it.jilid; halaman = it.nomor }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
-            p.getStringSet("izin", emptySet())!!.toSet(), p.getString("ayah", "")!!, p.getString("ibu", "")!!,
+            p.getStringSet("izin", emptySet())!!.toSet(),
         )
         hari = Hari(
             p.getString("tanggal", "")!!, p.getLong("terpakai", 0), p.getLong("tambahan", 0),
-            Bacaan.valueOf(p.getString("bacaan", Bacaan.BELUM.name)!!),
+            if (p.getString("bacaan", "") == Bacaan.DISETUJUI.name) Bacaan.DISETUJUI else Bacaan.BELUM,
         )
         segarkanHari()
     }
@@ -75,12 +71,13 @@ object Naqsya {
     fun simpanAtur(a: Pengaturan) {
         atur = a
         p.edit().putInt("batas", a.batasMenit).putBoolean("wajib", a.wajibMengaji).putBoolean("ingat", a.ingatkan)
-            .putStringSet("izin", a.izin).putString("ayah", a.telponAyah).putString("ibu", a.telponIbu).apply()
+            .putStringSet("izin", a.izin).apply()
     }
 
     fun ubahModeAnak(aktif: Boolean) { modeAnak = aktif; p.edit().putBoolean("modeAnak", aktif).apply() }
     fun selesaiSiap() { siap = true; p.edit().putBoolean("siap", true).apply() }
 
+    /** Orang tua mendampingi lalu menyetujui; bacaan berikutnya maju satu halaman. */
     fun setujuiBacaan() {
         Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
         simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI))
@@ -91,8 +88,6 @@ object Naqsya {
         p.edit().putInt("jilid", jilid).putInt("halaman", halaman).apply()
     }
 
-    fun ulangBacaan() = simpanHari(hari.copy(bacaan = Bacaan.BELUM))
-    fun kirimBacaan() = simpanHari(hari.copy(bacaan = Bacaan.MENUNGGU))
     fun tambahWaktu(menit: Int) = simpanHari(hari.tambah(menit * MENIT, batas))
 
     // PIN
