@@ -79,6 +79,10 @@ class KunciTest {
         assertTrue(semua.none { Regex("\u0644\u0651\u064E\u0647[\u0656\u0657]").containsMatchIn(it) })
         assertTrue(Materi.jilid.flatten().all { it.petunjuk.isNotBlank() })
     }
+    @Test fun tanpaLatin() {
+        assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") })
+        assertFalse(app.assets.open("pelajaran.json").bufferedReader().use { it.readText() }.contains("latin"))
+    }
     @Test fun limaKaliSalahPinHarusMenunggu() {
         Naqsya.simpanPin("4821"); repeat(5) { assertFalse(Naqsya.periksaPin("0000")) }
         assertTrue(Naqsya.tungguPin() > 0); assertFalse("PIN benar pun ditolak selama menunggu", Naqsya.periksaPin("4821"))

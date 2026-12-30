@@ -44,8 +44,8 @@ fun LayarBeranda(
             Canvas(Modifier.fillMaxSize().semantics { contentDescription = "Matahari turun mengikuti sisa waktu, tinggal $menit menit" }) {
                 val r = minOf(size.width / 2 - 40.dp.toPx(), 155.dp.toPx())
                 val o = Offset(size.width / 2, 222.dp.toPx())
-                drawArc(W.Putih, 180f, 180f, false, Offset(o.x - r, o.y - r), Size(2 * r, 2 * r),
-                    style = Stroke(6.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(1f, 15.dp.toPx()))))
+                // 25 titik berjarak sama, simetris kiri dan kanan
+                for (i in 0..24) { val s = PI * i / 24; drawCircle(W.Putih, 3.dp.toPx(), Offset(o.x - r * cos(s).toFloat(), o.y - r * sin(s).toFloat())) }
                 val bagian = 1f - (sisa.toFloat() / batas.coerceAtLeast(1)).coerceIn(0f, 1f)
                 val sudut = PI * (1 - bagian)
                 drawCircle(W.Matahari, 32.dp.toPx(), Offset(o.x + r * cos(sudut).toFloat(), o.y - r * sin(sudut).toFloat()))
@@ -55,25 +55,26 @@ fun LayarBeranda(
                     quadraticTo(w * .8f, b - 16.dp.toPx(), w, b - 58.dp.toPx()); lineTo(w, b + 1); lineTo(0f, b + 1); close()
                 }, W.Daun)
             }
-            Column(Modifier.align(Alignment.TopCenter).padding(top = 94.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Tulis("$menit", 58, tebal = 600, baris = 1.0); Tulis("menit lagi", 20)
+            Column(Modifier.align(Alignment.TopCenter).padding(top = 116.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Tulis("$menit", 58, tebal = 600, baris = 1.0); Tulis("menit lagi", 20, baris = 1.2)
             }
-            TombolAtur(Modifier.align(Alignment.TopEnd).padding(top = 12.dp, end = 16.dp), tekan = orangTua)
+            TombolAtur(Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 20.dp), tekan = orangTua)
         }
         Column(
             Modifier.fillMaxWidth().weight(1f).background(W.Daun).padding(20.dp, 8.dp, 20.dp, 24.dp),
-            Arrangement.spacedBy(20.dp), Alignment.CenterHorizontally,
+            Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally,
         ) {
             Row(
-                Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(W.Matahari)
-                    .clickable(role = Role.Button, onClick = mengaji).padding(18.dp, 10.dp),
+                Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Matahari)
+                    .clickable(role = Role.Button, onClick = mengaji).padding(16.dp, 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Ahmad(Modifier.width(48.dp)); Spacer(Modifier.width(16.dp))
-                Column { Tulis("Belajar lagi", 21, tebal = 600); Tulis("Tidak mengurangi waktu bermain", 15) }
+                Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis("Belajar lagi", 21, tebal = 600, baris = 1.2); Tulis("Waktu bermain tetap utuh", 15, baris = 1.25) }
+                Panah(true)
             }
-            BoxWithConstraints(Modifier.widthIn(max = 720.dp).fillMaxWidth()) {
-                val lajur = (maxWidth / 112.dp).toInt().coerceIn(3, 6)
+            if (mainan.isNotEmpty()) BoxWithConstraints(Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih.copy(alpha = .4f)).padding(8.dp, 16.dp)) {
+                val lajur = (maxWidth / 100.dp).toInt().coerceIn(3, 6)
                 Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
                     mainan.chunked(lajur).forEach { baris ->
                         Row {
@@ -82,8 +83,8 @@ fun LayarBeranda(
                                     Modifier.weight(1f).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button) { buka(m) }.padding(4.dp),
                                     Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally,
                                 ) {
-                                    Image(m.ikon, null, Modifier.size(84.dp).clip(RoundedCornerShape(24.dp)))
-                                    Tulis(m.nama, 16, tebal = 600, rata = TextAlign.Center, baris = 1.15)
+                                    Image(m.ikon, null, Modifier.size(76.dp).clip(RoundedCornerShape(20.dp)))
+                                    Tulis(m.nama, 16, tebal = 600, rata = TextAlign.Center, baris = 1.2, maks = 2)
                                 }
                             }
                             repeat(lajur - baris.size) { Spacer(Modifier.weight(1f)) }
@@ -97,7 +98,7 @@ fun LayarBeranda(
 }
 
 @Composable
-fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit) = Layar(W.Malam) {
+fun LayarHabis(mengaji: () -> Unit, orangTua: () -> Unit) = Layar(W.Malam, atas = 14.dp) {
     var n by remember { mutableIntStateOf(0) }
     TombolAtur(Modifier.align(Alignment.End), W.Putih, orangTua)
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)) {
@@ -132,7 +133,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.bintang(nyala: Bool
 @Composable
 fun LayarPintu(kembali: () -> Unit) = Layar(W.Biru) {
     Spacer(Modifier.weight(1f))
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(W.Putih).padding(24.dp, 28.dp), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(20.dp, 24.dp), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
         Box(Modifier.size(170.dp).clip(CircleShape).background(W.Langit), Alignment.Center) { Ahmad(Modifier.width(96.dp), melambai = false) }
         Tulis("Pintu ini terkunci", 31, tebal = 600, rata = TextAlign.Center, baris = 1.1)
         Tulis("Game ini ingin membuka Play Store. Kalau ingin aplikasi baru, bilang ke Ayah atau Ibu, ya.", 18, rata = TextAlign.Center)

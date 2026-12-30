@@ -9,7 +9,7 @@ data class Halaman(
 )
 
 /** Satu ayat, satu potong doa, atau satu nama. [label] berisi nomor rukun atau keterangan kapan dibaca. */
-data class Baris(val arab: String, val latin: String, val arti: String, val label: String)
+data class Baris(val arab: String, val arti: String, val label: String)
 data class Butir(val judul: String, val sub: String, val isi: String, val sumber: String, val baris: List<Baris>)
 data class Ulama(val arab: String, val arti: String, val sumber: String)
 /** Pelajaran di menu belajar. Jilid 1-6 punya layar sendiri, jadi [isi]-nya kosong. */
@@ -38,7 +38,7 @@ object Materi {
             Pelajaran(p.getString("id"), p.getString("judul"), p.getString("ket"), Ulama(u.getString("arab"), u.getString("arti"), u.getString("sumber")),
                 p.getJSONArray("isi").tiap { x ->
                     Butir(x.getString("judul"), x.getString("sub"), x.getString("isi"), x.getString("sumber"), x.getJSONArray("baris").tiap { b ->
-                        Baris(b.getString("arab"), b.getString("latin"), b.getString("arti"), b.getString("label"))
+                        Baris(b.getString("arab"), b.getString("arti"), b.getString("label"))
                     })
                 })
         }

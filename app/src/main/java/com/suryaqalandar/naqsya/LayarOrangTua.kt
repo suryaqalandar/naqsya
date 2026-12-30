@@ -68,7 +68,7 @@ fun LayarPin(
 
 @Composable
 fun LayarKode(kode: String, lanjut: () -> Unit) = Layar(W.Kabut) {
-    Tulis("Simpan kode pemulihan ini", 26, tebal = 600, huruf = Inter)
+    Tulis("Simpan kode pemulihan", 26, tebal = 600, huruf = Inter)
     Tulis("Dipakai bila Anda lupa PIN. Kode ini hanya tampil sekali. Tulis di kertas dan simpan di tempat yang tidak dijangkau anak.", 16, huruf = Inter, tebal = 400, baris = 1.5)
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(24.dp), Alignment.Center) {
         Tulis(kode.chunked(4).joinToString("  "), 34, huruf = Inter, tebal = 600)
@@ -84,9 +84,9 @@ private fun Saklar(nama: String, ket: String, nyala: Boolean, ikon: Mainan? = nu
     Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
 ) {
     if (ikon != null) androidx.compose.foundation.Image(ikon.ikon, null, Modifier.size(42.dp).clip(RoundedCornerShape(12.dp)))
-    Column(Modifier.weight(1f)) {
+    Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
         Tulis(nama, 16, huruf = Inter)
-        if (ket.isNotEmpty()) Tulis(ket, 14, tebal = 400, huruf = Inter, warna = W.Redup)
+        if (ket.isNotEmpty()) Tulis(ket, 14, baris = 1.4, tebal = 400, huruf = Inter, warna = W.Redup)
     }
     Box(Modifier.size(50.dp, 30.dp).clip(CircleShape).background(if (nyala) W.Hijau else Color(0xFF7E93A5)).padding(3.dp), if (nyala) Alignment.CenterEnd else Alignment.CenterStart) {
         Box(Modifier.size(24.dp).clip(CircleShape).background(W.Putih))
@@ -99,6 +99,9 @@ private fun Kotak(judul: String, isi: @Composable ColumnScope.() -> Unit) = Colu
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp, 6.dp), content = isi)
 }
 
+@Composable
+private fun Pemisah() = Box(Modifier.fillMaxWidth().height(1.dp).background(W.Kabut))
+
 fun lamaTeks(menit: Int): String = listOfNotNull(
     (menit / 60).takeIf { it > 0 }?.let { "$it jam" }, (menit % 60).takeIf { it > 0 }?.let { "$it menit" },
 ).joinToString(" ")
@@ -108,7 +111,7 @@ fun LayarPengaturan(
     a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, bolehTambah: Boolean,
     ubah: (Pengaturan) -> Unit, tambah: () -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, selesai: () -> Unit,
 ) = Layar(W.Kabut, 26.dp) {
-    Tulis("Pengaturan", 28, tebal = 600, huruf = Inter)
+    Tulis("Pengaturan", 26, tebal = 600, huruf = Inter)
     if (terkunci) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Tombol("Kembali ke layar anak", Modifier.fillMaxWidth(), huruf = Inter, tekan = selesai)
         if (bolehTambah) Tombol("Tambah waktu 15 menit", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, tambah)
@@ -128,10 +131,11 @@ fun LayarPengaturan(
     }
     Kotak("Aturan") {
         Saklar("Mengaji dulu", "Didampingi dan disetujui orang tua sebelum bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }
+        Pemisah()
         Saklar("Peringatan waktu", "10 dan 5 menit sebelum habis", a.ingatkan) { ubah(a.copy(ingatkan = it)) }
     }
     Kotak("Aplikasi yang diizinkan") {
-        semua.forEach { m -> Saklar(m.nama, "", m.paket in a.izin, m) { ya -> ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
+        semua.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, "", m.paket in a.izin, m) { ya -> ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
         if (semua.isEmpty()) Tulis("Belum ada aplikasi lain di HP ini.", 15, Modifier.padding(vertical = 12.dp), huruf = Inter)
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -162,7 +166,7 @@ fun LayarIzin(lihat: Boolean, layar: Boolean, beriLihat: () -> Unit, beriLayar: 
     }
     Langkah("Mematikan layar (boleh dilewati)", "Untuk mematikan layar saat waktu bermain habis.", layar, beriLayar)
     Spacer(Modifier.weight(1f))
-    Tombol(if (lihat) "Lanjut" else "Nanti saja", Modifier.fillMaxWidth(), huruf = Inter, tekan = lanjut)
+    Tombol(if (lihat) "Lanjut" else "Nanti saja", Modifier.fillMaxWidth(), if (lihat) W.Tua else W.BiruMuda, if (lihat) W.Putih else W.Tua, Inter, lanjut)
 }
 
 @Composable
@@ -185,7 +189,7 @@ fun LayarTerbuka(kunci: () -> Unit, atur: () -> Unit) = Layar(W.Kabut) {
 fun LayarSambutan(lanjut: () -> Unit) = Layar(W.Langit) {
     Spacer(Modifier.weight(1f))
     Ahmad(Modifier.width(170.dp).align(Alignment.CenterHorizontally))
-    Tulis("Assalamu'alaikum, saya Ahmad", 31, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.15)
+    Tulis("Assalamu'alaikum,\nsaya Ahmad", 31, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.15)
     Tulis("Di Naqsya, anak mengaji dulu, baru bermain. Ayah atau Ibu yang memilih aplikasinya dan menentukan waktunya.", 18, Modifier.fillMaxWidth(), rata = TextAlign.Center, baris = 1.4)
     Spacer(Modifier.weight(1f))
     Tombol("Mulai", Modifier.fillMaxWidth(), tekan = lanjut)

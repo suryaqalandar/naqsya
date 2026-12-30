@@ -4,7 +4,7 @@ Kata Jilid 2-6 diambil dari teks Al-Qur'an; angka di belakangnya adalah surat:ay
 
 ## Jilid 1
 
-**Halaman 1. Huruf baru** (contoh: اَ = a, بَ = ba)
+**Halaman 1. Huruf baru** (contoh: اَ, بَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -24,7 +24,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - اَ
 - بَ
 
-**Halaman 2. Huruf baru** (contoh: تَ = ta)
+**Halaman 2. Huruf baru** (contoh: تَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -44,7 +44,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - بَ
 - تَ
 
-**Halaman 3. Huruf baru** (contoh: ثَ = tsa)
+**Halaman 3. Huruf baru** (contoh: ثَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -64,7 +64,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - ثَ
 - اَ
 
-**Halaman 4. Huruf baru** (contoh: جَ = ja)
+**Halaman 4. Huruf baru** (contoh: جَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -84,7 +84,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - بَ
 - جَ
 
-**Halaman 5. Huruf baru** (contoh: حَ = ḥa)
+**Halaman 5. Huruf baru** (contoh: حَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -104,7 +104,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - جَ
 - حَ
 
-**Halaman 6. Huruf baru** (contoh: خَ = kha)
+**Halaman 6. Huruf baru** (contoh: خَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -144,7 +144,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - ثَ
 - خَ
 
-**Halaman 8. Huruf baru** (contoh: دَ = da)
+**Halaman 8. Huruf baru** (contoh: دَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -164,7 +164,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - دَ
 - حَ
 
-**Halaman 9. Huruf baru** (contoh: ذَ = dza)
+**Halaman 9. Huruf baru** (contoh: ذَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -184,7 +184,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - جَ
 - خَ
 
-**Halaman 10. Huruf baru** (contoh: رَ = ra)
+**Halaman 10. Huruf baru** (contoh: رَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -204,7 +204,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - دَ
 - حَ
 
-**Halaman 11. Huruf baru** (contoh: زَ = za)
+**Halaman 11. Huruf baru** (contoh: زَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -224,7 +224,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - حَ
 - زَ
 
-**Halaman 12. Huruf baru** (contoh: سَ = sa)
+**Halaman 12. Huruf baru** (contoh: سَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -244,7 +244,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - زَ
 - سَ
 
-**Halaman 13. Huruf baru** (contoh: شَ = sya)
+**Halaman 13. Huruf baru** (contoh: شَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -284,7 +284,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - ذَ
 - شَ
 
-**Halaman 15. Huruf baru** (contoh: صَ = ṣa)
+**Halaman 15. Huruf baru** (contoh: صَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -304,7 +304,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - رَ
 - سَ
 
-**Halaman 16. Huruf baru** (contoh: ضَ = ḍa)
+**Halaman 16. Huruf baru** (contoh: ضَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -324,7 +324,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - ضَ
 - سَ
 
-**Halaman 17. Huruf baru** (contoh: طَ = ṭa)
+**Halaman 17. Huruf baru** (contoh: طَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -344,7 +344,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - صَ
 - زَ
 
-**Halaman 18. Huruf baru** (contoh: ظَ = ẓa)
+**Halaman 18. Huruf baru** (contoh: ظَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -364,7 +364,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - سَ
 - ظَ
 
-**Halaman 19. Huruf baru** (contoh: عَ = 'a)
+**Halaman 19. Huruf baru** (contoh: عَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -384,7 +384,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - ضَ
 - طَ
 
-**Halaman 20. Huruf baru** (contoh: غَ = gha)
+**Halaman 20. Huruf baru** (contoh: غَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -424,7 +424,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - صَ
 - ذَ
 
-**Halaman 22. Huruf baru** (contoh: فَ = fa)
+**Halaman 22. Huruf baru** (contoh: فَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -444,7 +444,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - غَ
 - فَ
 
-**Halaman 23. Huruf baru** (contoh: قَ = qa)
+**Halaman 23. Huruf baru** (contoh: قَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -464,7 +464,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - ظَ
 - قَ
 
-**Halaman 24. Huruf baru** (contoh: كَ = ka)
+**Halaman 24. Huruf baru** (contoh: كَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -484,7 +484,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - كَ
 - فَ
 
-**Halaman 25. Huruf baru** (contoh: لَ = la)
+**Halaman 25. Huruf baru** (contoh: لَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -504,7 +504,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - كَ
 - لَ
 
-**Halaman 26. Huruf baru** (contoh: مَ = ma)
+**Halaman 26. Huruf baru** (contoh: مَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -544,7 +544,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - زَ
 - مَ
 
-**Halaman 28. Huruf baru** (contoh: نَ = na)
+**Halaman 28. Huruf baru** (contoh: نَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -564,7 +564,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - لَ
 - نَ
 
-**Halaman 29. Huruf baru** (contoh: وَ = wa)
+**Halaman 29. Huruf baru** (contoh: وَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -584,7 +584,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - كَ
 - لَ
 
-**Halaman 30. Huruf baru** (contoh: هَ = ha)
+**Halaman 30. Huruf baru** (contoh: هَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -604,7 +604,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - كَ
 - مَ
 
-**Halaman 31. Huruf baru** (contoh: يَ = ya)
+**Halaman 31. Huruf baru** (contoh: يَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -646,7 +646,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 
 ## Jilid 2
 
-**Halaman 1. Bentuk huruf saat disambung** (contoh: بَبَبَ = ba ba ba, تَتَتَ = ta ta ta)
+**Halaman 1. Bentuk huruf saat disambung** (contoh: بَبَبَ, تَتَتَ)
 
 Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 
@@ -663,7 +663,7 @@ Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 - تَتَتَ
 - ثَثَثَ
 
-**Halaman 2. Bentuk huruf saat disambung** (contoh: جَجَجَ = ja ja ja, حَحَحَ = ḥa ḥa ḥa)
+**Halaman 2. Bentuk huruf saat disambung** (contoh: جَجَجَ, حَحَحَ)
 
 Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 
@@ -680,7 +680,7 @@ Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 - حَحَحَ
 - خَخَخَ
 
-**Halaman 3. Bentuk huruf saat disambung** (contoh: سَسَسَ = sa sa sa, شَشَشَ = sya sya sya)
+**Halaman 3. Bentuk huruf saat disambung** (contoh: سَسَسَ, شَشَشَ)
 
 Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 
@@ -697,7 +697,7 @@ Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 - صَصَ
 - ضَضَ
 
-**Halaman 4. Bentuk huruf saat disambung** (contoh: طَطَطَ = ṭa ṭa ṭa, ظَظَظَ = ẓa ẓa ẓa)
+**Halaman 4. Bentuk huruf saat disambung** (contoh: طَطَطَ, ظَظَظَ)
 
 Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 
@@ -714,7 +714,7 @@ Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 - عَعَ
 - غَغَ
 
-**Halaman 5. Bentuk huruf saat disambung** (contoh: فَفَفَ = fa fa fa, قَقَقَ = qa qa qa)
+**Halaman 5. Bentuk huruf saat disambung** (contoh: فَفَفَ, قَقَقَ)
 
 Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 
@@ -731,7 +731,7 @@ Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 - كَكَ
 - لَلَ
 
-**Halaman 6. Bentuk huruf saat disambung** (contoh: مَمَمَ = ma ma ma, نَنَنَ = na na na)
+**Halaman 6. Bentuk huruf saat disambung** (contoh: مَمَمَ, نَنَنَ)
 
 Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 
@@ -748,7 +748,7 @@ Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 - هَهَ
 - يَيَ
 
-**Halaman 7. Huruf yang tidak menyambung ke kiri** (contoh: بَدَ = bada, بَرَ = bara)
+**Halaman 7. Huruf yang tidak menyambung ke kiri** (contoh: بَدَ, بَرَ)
 
 Petunjuk: Huruf dal, dzal, ra, zai, dan wawu tidak disambung ke huruf sesudahnya.
 
@@ -765,7 +765,7 @@ Petunjuk: Huruf dal, dzal, ra, zai, dan wawu tidak disambung ke huruf sesudahnya
 - يَدَيَ
 - جَذَجَ
 
-**Halaman 8. Hamzah dan ta marbuthah** (contoh: ءَ أَ = a, ةَ = ta)
+**Halaman 8. Hamzah dan ta marbuthah** (contoh: ءَ أَ, ةَ)
 
 Petunjuk: Semua bentuk hamzah berbunyi sama. Ta bulat berbunyi ta.
 
@@ -833,7 +833,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - شَشَشَ
 - صَصَ
 
-**Halaman 12. Bacaan panjang dengan alif** (contoh: بَ = ba, بَا = baa)
+**Halaman 12. Bacaan panjang dengan alif** (contoh: بَ, بَا)
 
 Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 
@@ -901,7 +901,7 @@ Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 - عَصَاكَ (28:31)
 - خَافَ (79:40)
 
-**Halaman 16. Alif berbentuk ya** (contoh: عَلَى = 'alaa)
+**Halaman 16. Alif berbentuk ya** (contoh: عَلَى)
 
 Petunjuk: Ya tanpa titik di akhir kata dibaca seperti alif: panjang aa.
 
@@ -951,7 +951,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 
 ## Jilid 3
 
-**Halaman 1. Kasrah** (contoh: اِ = i, بِ = bi)
+**Halaman 1. Kasrah** (contoh: اِ, بِ)
 
 Petunjuk: Garis di bawah huruf berbunyi i. Bacanya pendek.
 
@@ -968,7 +968,7 @@ Petunjuk: Garis di bawah huruf berbunyi i. Bacanya pendek.
 - حَ
 - تِ
 
-**Halaman 2. Kasrah** (contoh: دِ = di, ذِ = dzi)
+**Halaman 2. Kasrah** (contoh: دِ, ذِ)
 
 Petunjuk: Garis di bawah huruf berbunyi i. Bacanya pendek.
 
@@ -985,7 +985,7 @@ Petunjuk: Garis di bawah huruf berbunyi i. Bacanya pendek.
 - رِ
 - سِ
 
-**Halaman 3. Kasrah** (contoh: ضِ = ḍi, طِ = ṭi)
+**Halaman 3. Kasrah** (contoh: ضِ, طِ)
 
 Petunjuk: Garis di bawah huruf berbunyi i. Bacanya pendek.
 
@@ -1002,7 +1002,7 @@ Petunjuk: Garis di bawah huruf berbunyi i. Bacanya pendek.
 - فِ
 - غِ
 
-**Halaman 4. Kasrah** (contoh: كِ = ki, لِ = li)
+**Halaman 4. Kasrah** (contoh: كِ, لِ)
 
 Petunjuk: Garis di bawah huruf berbunyi i. Bacanya pendek.
 
@@ -1053,7 +1053,7 @@ Petunjuk: Bedakan bunyi a dan i dengan jelas.
 - خَطِفَ (37:10)
 - زَاغَتِ (33:10)
 
-**Halaman 7. Bacaan panjang dengan ya** (contoh: بِ = bi, بِيْ = bii)
+**Halaman 7. Bacaan panjang dengan ya** (contoh: بِ, بِيْ)
 
 Petunjuk: Ya sukun sesudah kasrah: bunyi i dipanjangkan dua ketukan.
 
@@ -1121,7 +1121,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - بِيْ
 - جَ
 
-**Halaman 11. Dhammah** (contoh: اُ = u, بُ = bu)
+**Halaman 11. Dhammah** (contoh: اُ, بُ)
 
 Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 
@@ -1138,7 +1138,7 @@ Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 - ثُ
 - جُ
 
-**Halaman 12. Dhammah** (contoh: دُ = du, ذُ = dzu)
+**Halaman 12. Dhammah** (contoh: دُ, ذُ)
 
 Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 
@@ -1155,7 +1155,7 @@ Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 - زُ
 - رُ
 
-**Halaman 13. Dhammah** (contoh: ضُ = ḍu, طُ = ṭu)
+**Halaman 13. Dhammah** (contoh: ضُ, طُ)
 
 Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 
@@ -1172,7 +1172,7 @@ Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 - ظُ
 - عُ
 
-**Halaman 14. Dhammah** (contoh: كُ = ku, لُ = lu)
+**Halaman 14. Dhammah** (contoh: كُ, لُ)
 
 Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 
@@ -1223,7 +1223,7 @@ Petunjuk: Bedakan bunyi a, i, dan u dengan jelas.
 - ذُكِرَ (39:45)
 - قُضِيَ (46:29)
 
-**Halaman 17. Bacaan panjang dengan wawu** (contoh: بُ = bu, بُوْ = buu)
+**Halaman 17. Bacaan panjang dengan wawu** (contoh: بُ, بُوْ)
 
 Petunjuk: Wawu sukun sesudah dhammah: bunyi u dipanjangkan dua ketukan.
 
@@ -1274,7 +1274,7 @@ Petunjuk: Wawu sukun sesudah dhammah: bunyi u dipanjangkan dua ketukan.
 - صَاغِرُوْنَ (27:37)
 - يَقُوْمُ (83:6)
 
-**Halaman 20. Hii: ha dibaca panjang** (contoh: بِهٖ = bihii)
+**Halaman 20. Hii: ha dibaca panjang** (contoh: بِهٖ)
 
 Petunjuk: Kasrah tegak di bawah ha dibaca panjang seperti ada ya sukun.
 
@@ -1291,7 +1291,7 @@ Petunjuk: Kasrah tegak di bawah ha dibaca panjang seperti ada ya sukun.
 - ظُهُوْرِهٖ (43:13)
 - لِقَائِهٖ (32:23)
 
-**Halaman 21. Huu: ha dibaca panjang** (contoh: لَهٗ = lahuu)
+**Halaman 21. Huu: ha dibaca panjang** (contoh: لَهٗ)
 
 Petunjuk: Dhammah terbalik di atas ha dibaca panjang seperti ada wawu sukun.
 
@@ -1308,7 +1308,7 @@ Petunjuk: Dhammah terbalik di atas ha dibaca panjang seperti ada wawu sukun.
 - فَمَثَلُهٗ (7:176)
 - جَزَاؤُهٗ (12:75)
 
-**Halaman 22. Alif di akhir yang tidak dibaca** (contoh: قَالُوْا = qaaluu)
+**Halaman 22. Alif di akhir yang tidak dibaca** (contoh: قَالُوْا)
 
 Petunjuk: Alif sesudah wawu di akhir kata hanya ditulis, tidak dibaca.
 
@@ -1358,7 +1358,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 
 ## Jilid 4
 
-**Halaman 1. Tanwin fathah** (contoh: بًا = ban)
+**Halaman 1. Tanwin fathah** (contoh: بًا)
 
 Petunjuk: Dua garis di atas berbunyi an.
 
@@ -1375,7 +1375,7 @@ Petunjuk: Dua garis di atas berbunyi an.
 - أَذًى (4:102)
 - كِتَابًا (78:29)
 
-**Halaman 2. Tanwin kasrah** (contoh: بٍ = bin)
+**Halaman 2. Tanwin kasrah** (contoh: بٍ)
 
 Petunjuk: Dua garis di bawah berbunyi in.
 
@@ -1392,7 +1392,7 @@ Petunjuk: Dua garis di bawah berbunyi in.
 - نُوْحٍ (66:10)
 - خَاطِئَةٍ (96:16)
 
-**Halaman 3. Tanwin dhammah** (contoh: بٌ = bun)
+**Halaman 3. Tanwin dhammah** (contoh: بٌ)
 
 Petunjuk: Berbunyi un.
 
@@ -1443,7 +1443,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - قَتَرَةٌ (80:41)
 - أَبَدًا (98:8)
 
-**Halaman 6. Huruf mati (sukun)** (contoh: مَنْ = man)
+**Halaman 6. Huruf mati (sukun)** (contoh: مَنْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
@@ -1460,7 +1460,7 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 - فَمَنْ (99:7)
 - وَلَهُمْ (85:10)
 
-**Halaman 7. Huruf mati (sukun)** (contoh: بَسْ = bas)
+**Halaman 7. Huruf mati (sukun)** (contoh: بَسْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
@@ -1477,7 +1477,7 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 - أَشْتَاتًا (99:6)
 - يَصْلَاهَا (92:15)
 
-**Halaman 8. Huruf mati (sukun)** (contoh: بَحْ = baḥ)
+**Halaman 8. Huruf mati (sukun)** (contoh: بَحْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
@@ -1494,7 +1494,7 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 - مِثْلُهَا (89:8)
 - رَحْمَةً (44:6)
 
-**Halaman 9. Huruf mati (sukun)** (contoh: بَرْ = bar)
+**Halaman 9. Huruf mati (sukun)** (contoh: بَرْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
@@ -1511,7 +1511,7 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 - قَرْيَةٍ (65:8)
 - يَفْتَرُوْنَ (46:28)
 
-**Halaman 10. Huruf mati (sukun)** (contoh: بَعْ = ba')
+**Halaman 10. Huruf mati (sukun)** (contoh: بَعْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
@@ -1528,7 +1528,7 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 - يَعْلَمُ (100:9)
 - فَبِئْسَ (58:8)
 
-**Halaman 11. Fathah bertemu ya mati** (contoh: بَيْ = bai)
+**Halaman 11. Fathah bertemu ya mati** (contoh: بَيْ)
 
 Petunjuk: Dibaca ai, lembut dan tidak ditarik.
 
@@ -1545,7 +1545,7 @@ Petunjuk: Dibaca ai, lembut dan tidak ditarik.
 - بَيْنَهُمْ (59:14)
 - وَيْلٌ (104:1)
 
-**Halaman 12. Fathah bertemu wawu mati** (contoh: بَوْ = bau)
+**Halaman 12. Fathah bertemu wawu mati** (contoh: بَوْ)
 
 Petunjuk: Dibaca au, lembut dan tidak ditarik.
 
@@ -1579,7 +1579,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - كِتَابٍ (57:22)
 - بَشَرٌ (41:6)
 
-**Halaman 14. Qalqalah: huruf mati yang memantul** (contoh: بَقْ = baq, بَطْ = baṭ)
+**Halaman 14. Qalqalah: huruf mati yang memantul** (contoh: بَقْ, بَطْ)
 
 Petunjuk: Ba, jim, dal, tha, dan qaf yang mati dipantulkan sedikit.
 
@@ -1596,7 +1596,7 @@ Petunjuk: Ba, jim, dal, tha, dan qaf yang mati dipantulkan sedikit.
 - تَقْوِيْمٍ (95:4)
 - مَطْلَعِ (97:5)
 
-**Halaman 15. Qalqalah: huruf mati yang memantul** (contoh: بَبْ = bab, بَجْ = baj, بَدْ = bad)
+**Halaman 15. Qalqalah: huruf mati yang memantul** (contoh: بَبْ, بَجْ, بَدْ)
 
 Petunjuk: Ba, jim, dal, tha, dan qaf yang mati dipantulkan sedikit.
 
@@ -1649,7 +1649,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 
 ## Jilid 5
 
-**Halaman 1. Tasydid: huruf dobel** (contoh: رَبَّ = rabba)
+**Halaman 1. Tasydid: huruf dobel** (contoh: رَبَّ)
 
 Petunjuk: Tahan sebentar pada huruf bertasydid.
 
@@ -1683,7 +1683,7 @@ Petunjuk: Tahan sebentar pada huruf bertasydid.
 - وَبَشِّرِ (61:13)
 - وَسَخَّرَ (45:13)
 
-**Halaman 3. Nun dan mim bertasydid: dengung** (contoh: إِنَّ = inna, ثُمَّ = tsumma)
+**Halaman 3. Nun dan mim bertasydid: dengung** (contoh: إِنَّ, ثُمَّ)
 
 Petunjuk: Dengungkan sekitar dua ketukan.
 
@@ -1717,7 +1717,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - رَبِّكَ (110:3)
 - رَبِّيْ
 
-**Halaman 5. Alif lam dibaca jelas (qamariyah)** (contoh: اَلْ = al)
+**Halaman 5. Alif lam dibaca jelas (qamariyah)** (contoh: اَلْ)
 
 Petunjuk: Bunyi l terdengar jelas.
 
@@ -1747,7 +1747,7 @@ Petunjuk: Bunyi l terdengar jelas.
 - الْيَتِيْمَ (107:2)
 - الْغَفُوْرُ (85:14)
 
-**Halaman 7. Alif lam melebur (syamsiyah)** (contoh: اَلشَّ = asy-sya)
+**Halaman 7. Alif lam melebur (syamsiyah)** (contoh: اَلشَّ)
 
 Petunjuk: Bunyi l hilang, masuk ke huruf bertasydid sesudahnya.
 
@@ -1777,7 +1777,7 @@ Petunjuk: Bunyi l hilang, masuk ke huruf bertasydid sesudahnya.
 - اللَّاتِيْ (33:50)
 - التَّكَاثُرُ (102:1)
 
-**Halaman 9. Lafaz Allah dibaca tebal** (contoh: هُوَ اللَّهُ = huwallaahu)
+**Halaman 9. Lafaz Allah dibaca tebal** (contoh: هُوَ اللَّهُ)
 
 Petunjuk: Sesudah fathah atau dhammah, lam dibaca tebal.
 
@@ -1790,7 +1790,7 @@ Petunjuk: Sesudah fathah atau dhammah, lam dibaca tebal.
 - سُبْحَانَ اللَّهِ (59:23)
 - نَاقَةَ اللَّهِ (91:13)
 
-**Halaman 10. Lafaz Allah dibaca tipis** (contoh: بِسْمِ اللَّهِ = bismillaahi)
+**Halaman 10. Lafaz Allah dibaca tipis** (contoh: بِسْمِ اللَّهِ)
 
 Petunjuk: Sesudah kasrah, lam dibaca tipis.
 
@@ -1803,7 +1803,7 @@ Petunjuk: Sesudah kasrah, lam dibaca tipis.
 - بِإِذْنِ اللَّهِ (64:11)
 - رَحْمَةِ اللَّهِ (3:107)
 
-**Halaman 11. Alif kecil di atas dibaca panjang** (contoh: هَٰذَا = haadzaa)
+**Halaman 11. Alif kecil di atas dibaca panjang** (contoh: هَٰذَا)
 
 Petunjuk: Fathah tegak dibaca panjang aa.
 
@@ -1820,7 +1820,7 @@ Petunjuk: Fathah tegak dibaca panjang aa.
 - الرَّحْمَٰنُ (78:38)
 - وَذَٰلِكَ (98:5)
 
-**Halaman 12. Dibaca lebih panjang: bertemu hamzah** (contoh: جَاءَ = jaa-a)
+**Halaman 12. Dibaca lebih panjang: bertemu hamzah** (contoh: جَاءَ)
 
 Petunjuk: Bacaan panjang yang diikuti hamzah ditarik lebih lama.
 
@@ -1910,7 +1910,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 
 ## Jilid 6
 
-**Halaman 1. Izhar: nun mati dibaca jelas** (contoh: مَنْ آمَنَ = man aamana)
+**Halaman 1. Izhar: nun mati dibaca jelas** (contoh: مَنْ آمَنَ)
 
 Petunjuk: Bunyi n jelas, tanpa dengung.
 
@@ -1923,7 +1923,7 @@ Petunjuk: Bunyi n jelas, tanpa dengung.
 - مَاءً غَدَقًا (72:16)
 - ذَرَّةٍ خَيْرًا (99:7)
 
-**Halaman 2. Idgham dengan dengung** (contoh: مَنْ يَقُوْلُ = may yaquulu)
+**Halaman 2. Idgham dengan dengung** (contoh: مَنْ يَقُوْلُ)
 
 Petunjuk: Bunyi n masuk ke huruf berikutnya sambil berdengung.
 
@@ -1949,7 +1949,7 @@ Petunjuk: Bunyi n masuk ke huruf berikutnya sambil berdengung.
 - وَلِسَانًا وَشَفَتَيْنِ (90:9)
 - مِنْ نُطْفَةٍ (80:19)
 
-**Halaman 4. Idgham tanpa dengung** (contoh: مِنْ رَبِّهِمْ = mir rabbihim)
+**Halaman 4. Idgham tanpa dengung** (contoh: مِنْ رَبِّهِمْ)
 
 Petunjuk: Bunyi n hilang ke lam atau ra, tanpa dengung.
 
@@ -1962,7 +1962,7 @@ Petunjuk: Bunyi n hilang ke lam atau ra, tanpa dengung.
 - يَوْمَئِذٍ لَخَبِيْرٌ (100:11)
 - مِنْ رَحِيْقٍ
 
-**Halaman 5. Iqlab: nun mati menjadi mim** (contoh: مِنْ بَعْدِ = mim ba'di)
+**Halaman 5. Iqlab: nun mati menjadi mim** (contoh: مِنْ بَعْدِ)
 
 Petunjuk: Bunyi n menjadi m yang berdengung.
 
@@ -1988,7 +1988,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - وَلَيَالٍ عَشْرٍ (89:2)
 - مِنْ نُطْفَةٍ (80:19)
 
-**Halaman 7. Ikhfa: nun mati dibaca samar** (contoh: مِنْ قَبْلِ = ming qabli)
+**Halaman 7. Ikhfa: nun mati dibaca samar** (contoh: مِنْ قَبْلِ)
 
 Petunjuk: Bunyi n samar, berdengung dua ketukan.
 
@@ -2014,7 +2014,7 @@ Petunjuk: Bunyi n samar, berdengung dua ketukan.
 - صَفًّا صَفًّا (89:22)
 - شَيْءٍ شَهِيْدٌ (85:9)
 
-**Halaman 9. Ikhfa di tengah kata** (contoh: أَنْتَ = anta)
+**Halaman 9. Ikhfa di tengah kata** (contoh: أَنْتَ)
 
 Petunjuk: Sama seperti ikhfa, tetapi di dalam satu kata.
 
@@ -2031,7 +2031,7 @@ Petunjuk: Sama seperti ikhfa, tetapi di dalam satu kata.
 - يَنْطِقُوْنَ (77:35)
 - إِنْسٌ (55:74)
 
-**Halaman 10. Mim mati bertemu ba: samar** (contoh: تَرْمِيْهِمْ بِحِجَارَةٍ = tarmiihim biḥijaaratin)
+**Halaman 10. Mim mati bertemu ba: samar** (contoh: تَرْمِيْهِمْ بِحِجَارَةٍ)
 
 Petunjuk: Bibir hampir rapat sambil berdengung.
 
@@ -2044,7 +2044,7 @@ Petunjuk: Bibir hampir rapat sambil berdengung.
 - أَيُّهُمْ بِذَٰلِكَ (68:40)
 - يَأْتِيْكُمْ بِمَاءٍ (67:30)
 
-**Halaman 11. Mim mati bertemu mim: melebur** (contoh: لَهُمْ مَا = lahum maa)
+**Halaman 11. Mim mati bertemu mim: melebur** (contoh: لَهُمْ مَا)
 
 Petunjuk: Dua mim menjadi satu dengan dengung.
 
@@ -2057,7 +2057,7 @@ Petunjuk: Dua mim menjadi satu dengan dengung.
 - عَلَيْكُمْ مِدْرَارًا (71:11)
 - خَلَقْنَاهُمْ مِمَّا (70:39)
 
-**Halaman 12. Mim mati bertemu huruf lain: jelas** (contoh: لَكُمْ دِيْنُكُمْ = lakum diinukum)
+**Halaman 12. Mim mati bertemu huruf lain: jelas** (contoh: لَكُمْ دِيْنُكُمْ)
 
 Petunjuk: Bunyi m jelas, tanpa dengung.
 

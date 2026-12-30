@@ -255,13 +255,15 @@ for s, nama in ((1, "Al-Fatihah"), (114, "An-Nas"), (113, "Al-Falaq"), (112, "Al
     isi = [t for (x, _), t in sorted(ayat.items()) if x == s]
     tambah(6, f"Surat {nama}", isi if s == 1 else [BASMALAH] + isi, kolom=1)
 
+for h in (h for hal in jilid for h in hal):  # latin tidak ditampilkan; yang disimpan hanya keterangan cara membaca
+    h["baru"] = [(a, b if b.startswith("bila ") else "") for a, b in h["baru"]]
 json.dump(jilid, open(sys.argv[2], "w"), ensure_ascii=False, separators=(",", ":"))
 with open(sys.argv[3], "w") as f:
     f.write("# Daftar periksa Jilid 1-6\n\nKata Jilid 2-6 diambil dari teks Al-Qur'an; angka di belakangnya adalah surat:ayat contoh tempat kata itu ada.\n")
     for j, hal in enumerate(jilid, 1):
         f.write(f"\n## Jilid {j}\n")
         for n, h in enumerate(hal, 1):
-            f.write(f"\n**Halaman {n}. {h['judul']}**" + (" (contoh: " + ", ".join(f"{a} = {b}" for a, b in h["baru"]) + ")" if h["baru"] else "") + "\n\n")
+            f.write(f"\n**Halaman {n}. {h['judul']}**" + (" (contoh: " + ", ".join(a + (f" = {b}" if b else "") for a, b in h["baru"]) + ")" if h["baru"] else "") + "\n\n")
             f.write(f"Petunjuk: {h['petunjuk']}\n\n")
             for x in h["latihan"]:
                 x0 = asli.get(x, x); k = frasa.get(x0) if " " in x else asal.get(x0) or asal.get(x)

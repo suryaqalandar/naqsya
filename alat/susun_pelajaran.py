@@ -56,7 +56,7 @@ def cocokkan_nu(judul, teks, nu):
     beda = [(x, y) for x, y in zip(a, b) if x[1] and y[1] and x[1] != y[1]]
     if len(a) != len(b) or beda: catatan.append(f"harakat beda dengan NU Online: {judul} {len(a)}/{len(b)} {beda[:4]}")
 def tulis(t): t = seragam(t); return rapi(sukunkan(rapi(t)))
-def baris(arab, latin="", arti="", label=""): return dict(arab=tulis(arab), latin=latin, arti=arti, label=label)
+def baris(arab, latin="", arti="", label=""): return dict(arab=tulis(arab), arti=arti, label=label)  # latin hanya catatan penyusun, tidak ikut ke aplikasi
 
 # ---------- Surat pendek ----------
 SURAT = {
@@ -168,7 +168,7 @@ DOA = [
   ("اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ وَاشْفِ أَنْتَ الشَّافِي", "Allahumma rabban naasi adzhibil ba'sa wasyfi antasy syaafii", "Ya Allah, Tuhan manusia, hilangkanlah penyakit ini dan sembuhkanlah. Engkaulah Yang Maha Menyembuhkan."),
   ("لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا", "Laa syifaa-a illaa syifaa-uka syifaa-al laa yughaadiru saqamaa", "Tidak ada kesembuhan kecuali dari-Mu, kesembuhan yang tidak menyisakan sakit."),
   nu="اَللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، وَاشْفِ أَنْتَ الشَّافِيْ، لَاشِفَاءَ إِلَّا شِفَاؤُكَ شِفَـــاءً لَا يُغَادِرُ سَقَمًا"),
- doa("Sesudah adzan", "Setelah menjawab adzan dan bershalawat", "NU Online",
+ doa("Sesudah adzan", "Dibaca setelah bershalawat", "NU Online",
   ("اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ", "Allahumma rabba haadzihid da'watit taammah, wash shalaatil qaa-imah", "Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan,"),
   ("آتِ سَيِّدَنَا مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيعَةَ", "aati sayyidanaa muhammadanil wasiilata wal fadhiilah, wad darajatar rafii'ah", "berilah junjungan kami Nabi Muhammad wasilah, keutamaan, dan derajat yang tinggi,"),
   ("وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ", "wab'atshu maqaamam mahmuudanil ladzii wa'adtah, innaka laa tukhliful mii'aad", "dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji."),
@@ -352,7 +352,7 @@ Ar-Rasyiid|Yang memberi bimbingan
 Ash-Shabuur|Mahasabar""".split("\n")
 assert len(nama) == len(ARTI) == 99, (len(nama), len(ARTI))
 asma = [baris(n.replace("حْمَنُ", "حْمَٰنُ").replace(rapi("الْحَىُّ"), rapi("الْحَيُّ")).replace("ءُوف", "ءُوْف"), *a.split("|"), str(i)) for i, (n, a) in enumerate(zip(nama, ARTI), 1)]
-ASMA = [dict(judul=f"Nama {i + 1} sampai {i + 9}", sub=", ".join(x["latin"] for x in asma[i:i + 2]) + ", ...", isi="", sumber="HR at-Tirmidzi", baris=asma[i:i + 9]) for i in range(0, 99, 9)]
+ASMA = [dict(judul=f"Nama {i + 1} sampai {i + 9}", sub="9 nama Allah", isi="", sumber="HR at-Tirmidzi", baris=asma[i:i + 9]) for i in range(0, 99, 9)]
 
 # ---------- Untuk pendamping: perkataan ulama, dicocokkan dengan naskah kitabnya ----------
 def ulama(kunci, arab, arti, sumber):
@@ -362,7 +362,7 @@ def ulama(kunci, arab, arti, sumber):
 P = [
  dict(id="jilid", judul="Jilid 1-6", ket="Belajar membaca Al-Qur'an", isi=[], ulama=ulama("ihya",
   "الصَّبِيُّ أَمَانَةٌ عِنْدَ وَالِدَيْهِ وَقَلْبُهُ الطَّاهِرُ جَوْهَرَةٌ نَفِيسَةٌ", "Anak adalah amanah bagi kedua orang tuanya, dan hatinya yang bersih adalah permata yang berharga.", "Imam al-Ghazali, Ihya' Ulumiddin")),
- dict(id="surat", judul="Surat pendek", ket="Al-Fatihah, An-Nas sampai Ad-Dhuha", isi=surat, ulama=ulama("tibyan",
+ dict(id="surat", judul="Surat pendek", ket=f"{len(surat)} surat", isi=surat, ulama=ulama("tibyan",
   "وَأَمَّا تَعْلِيمُ الصِّبْيَانِ مِنْ آخِرِ الْمُصْحَفِ إِلَى أَوَّلِهِ فَحَسَنٌ", "Mengajari anak-anak dari akhir mushaf ke awalnya itu baik.", "Imam an-Nawawi, at-Tibyan fi Adab Hamalat al-Qur'an")),
  dict(id="doa", judul="Doa harian", ket=f"{len(DOA)} doa sehari-hari", isi=DOA, ulama=ulama("adzkar",
   "لَا يُحْسَبُ شَيْءٌ مِنْهَا وَلَا يُعْتَدُّ بِهِ حَتَّى يَتَلَفَّظَ بِهِ بِحَيْثُ يُسْمِعُ نَفْسَهُ", "Dzikir belum terhitung sampai dilafalkan dengan suara yang terdengar oleh dirinya sendiri.", "Imam an-Nawawi, al-Adzkar")),
@@ -373,10 +373,10 @@ P = [
 ]
 json.dump(P, open(keluar, "w"), ensure_ascii=False, separators=(",", ":"))
 with open(periksa, "w") as f:
-    f.write("# Daftar periksa pelajaran\n\nDisusun otomatis oleh `alat/susun_pelajaran.py`. Tandai bila ada tulisan, latin, atau arti yang perlu diperbaiki.\n")
+    f.write("# Daftar periksa pelajaran\n\nDisusun otomatis oleh `alat/susun_pelajaran.py`. Tandai bila ada tulisan atau arti yang perlu diperbaiki.\n")
     for p in P:
         f.write(f"\n## {p['judul']}\n\n> {p['ulama']['arab']}\n>\n> {p['ulama']['arti']} ({p['ulama']['sumber']})\n")
         for x in p["isi"]:
             f.write(f"\n### {x['judul']}\n\n{x['sub']}. Sumber: {x['sumber']}\n" + (f"\n{x['isi']}\n" if x["isi"] else "") + "\n")
-            for b in x["baris"]: f.write("- " + "  \n  ".join(filter(None, [(b["label"] + ". " if b["label"] else "") + b["arab"], b["latin"], b["arti"]])) + "\n")
+            for b in x["baris"]: f.write("- " + "  \n  ".join(filter(None, [(b["label"] + ". " if b["label"] else "") + b["arab"], b["arti"]])) + "\n")
 print({p["id"]: len(p["isi"]) for p in P}, *catatan, sep="\n")

@@ -1,5 +1,7 @@
 package com.suryaqalandar.naqsya
 
+import android.graphics.Paint
+import android.graphics.Rect
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,12 +22,24 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.core.content.res.ResourcesCompat
+import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -37,28 +51,61 @@ object W {
     val Tua = Color(0xFF14304A); val Malam = Color(0xFF0B1A2B); val Langit = Color(0xFFBFE3F2)
     val Daun = Color(0xFF7CC08D); val Hijau = Color(0xFF23704F); val Matahari = Color(0xFFFFC93C)
     val Merah = Color(0xFFB83A2A); val Biru = Color(0xFF1F6FA8); val Kabut = Color(0xFFF3F7FA)
-    val BiruMuda = Color(0xFFD6E8F3); val Redup = Color(0xFF3B566E); val Putih = Color.White
+    val BiruMuda = Color(0xFFD6E8F3); val Redup = Color(0xFF3B566E); val Putih = Color.White; val Pudar = Color(0xFFB4C4D1)
 }
 
-@OptIn(ExperimentalTextApi::class)
-private fun keluarga(r: Int) = FontFamily(listOf(400, 500, 600).map {
-    Font(r, FontWeight(it), variationSettings = FontVariation.Settings(FontVariation.weight(it)))
-})
-val Baloo = keluarga(R.font.baloo)
-val Inter = keluarga(R.font.inter)
+val Baloo = FontFamily(Font(R.font.baloo_500, FontWeight(500)), Font(R.font.baloo_600, FontWeight(600)))
+val Inter = FontFamily(Font(R.font.inter_400, FontWeight(400)), Font(R.font.inter_500, FontWeight(500)), Font(R.font.inter_600, FontWeight(600)))
 /** Naskh untuk belajar: huruf tidak ditumpuk, sehingga tiap huruf dan harakat mudah dikenali. */
 val Naskh = FontFamily(Font(R.font.syahrazad))
 
+/** Selisih tinggi di atas dan di bawah garis dasar tiap font, dalam satuan ukuran hurufnya. */
+private fun naikTurun(f: FontFamily) = when (f) { Baloo -> .554; Naskh -> 0.646; else -> .728 }
+
+/**
+ * Tinggi teks selalu tepat jumlah baris kali jarak baris. Compose menambah ruang di atas dan bawah untuk font yang tinggi
+ * (Baloo, Naskh), sehingga jarak antarbagian menjadi renggang dan tidak sama; ruang itu dibuang rata di sini.
+ */
 @Composable
 fun Tulis(
     isi: String, ukuran: Int, modifier: Modifier = Modifier, warna: Color = W.Tua, tebal: Int = 500,
-    huruf: FontFamily = Baloo, rata: TextAlign? = null, baris: Double = 1.3,
-) = Text(isi, modifier, warna, style = TextStyle(
-    fontFamily = huruf, fontSize = ukuran.sp, lineHeight = (ukuran * baris).sp,
-    platformStyle = PlatformTextStyle(includeFontPadding = false),
-    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-    fontWeight = FontWeight(tebal), textAlign = rata ?: TextAlign.Unspecified,
-))
+    huruf: FontFamily = Baloo, rata: TextAlign? = null, baris: Double = 1.3, maks: Int = Int.MAX_VALUE,
+) {
+    val jumlah = remember { intArrayOf(1) }
+    val tinggi = with(LocalDensity.current) { (ukuran * baris).sp.toPx() }
+    Text(isi, modifier.layout { m, c ->
+        val p = m.measure(c.copy(minHeight = 0))
+        val h = (jumlah[0] * tinggi).roundToInt().coerceIn(c.minHeight, maxOf(c.minHeight, c.maxHeight))
+        // Garis dasar baris pertama selalu di tempat yang sama, apa pun hurufnya.
+        val dasar = tinggi / 2 + (ukuran * naikTurun(huruf)).sp.toPx() / 2
+        layout(p.width, h) { p.place(0, (dasar - p[FirstBaseline]).roundToInt()) }
+    }, warna, maxLines = maks, overflow = TextOverflow.Ellipsis, onTextLayout = { jumlah[0] = it.lineCount }, style = TextStyle(
+        fontFamily = huruf, fontSize = ukuran.sp, lineHeight = (ukuran * baris).sp,
+        platformStyle = PlatformTextStyle(includeFontPadding = false),
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+        fontWeight = FontWeight(tebal), textAlign = rata ?: TextAlign.Unspecified,
+    ))
+}
+
+/** Panah digambar, bukan huruf, supaya tepat di tengah tombolnya. */
+@Composable
+fun Panah(kanan: Boolean, warna: Color = W.Tua) = Canvas(Modifier.size(20.dp)) {
+    val x = size.width; val a = if (kanan) .36f else .64f; val b = if (kanan) .64f else .36f
+    drawPath(Path().apply { moveTo(x * a, x * .2f); lineTo(x * b, x * .5f); lineTo(x * a, x * .8f) }, warna,
+        style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+}
+
+/** Satu huruf Arab, diletakkan menurut bentuk goresannya sehingga tepat di tengah. */
+@Composable
+fun HurufTengah(huruf: String, ukuran: Int, modifier: Modifier = Modifier) {
+    val c = LocalContext.current
+    val kuas = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = ResourcesCompat.getFont(c, R.font.syahrazad); color = W.Tua.toArgb() } }
+    Canvas(modifier) {
+        kuas.textSize = ukuran.dp.toPx()
+        val b = Rect(); kuas.getTextBounds(huruf, 0, huruf.length, b)
+        drawIntoCanvas { it.nativeCanvas.drawText(huruf, center.x - b.exactCenterX(), center.y - b.exactCenterY(), kuas) }
+    }
+}
 
 @Composable
 fun Tombol(
@@ -72,11 +119,11 @@ fun Tombol(
 
 /** Kerangka layar: lebar dibatasi agar rapi di tablet, dan bisa digulir bila layar pendek. */
 @Composable
-fun Layar(latar: Color, jarak: Dp = 20.dp, isi: @Composable ColumnScope.() -> Unit) =
+fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, isi: @Composable ColumnScope.() -> Unit) =
     BoxWithConstraints(Modifier.fillMaxSize().background(latar).systemBarsPadding().imePadding(), Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState())
-                .heightIn(min = maxHeight).padding(horizontal = 22.dp, vertical = 24.dp),
+                .heightIn(min = maxHeight).padding(20.dp, atas, 20.dp, 14.dp),
             verticalArrangement = Arrangement.spacedBy(jarak), content = isi,
         )
     }
