@@ -13,8 +13,8 @@ android {
         applicationId = "com.suryaqalandar.naqsya"
         minSdk = 28
         targetSdk = 35
-        versionCode = 47
-        versionName = "1.4.6 uji"
+        versionCode = 48
+        versionName = "1.4.7 uji"
     }
     // Kunci tanda tangan disimpan di luar repo: gradle -PkunciNaqsya=/jalur/kunci.properties assembleRelease
     // Tanpa itu APK rilis tidak bertanda tangan. Kunci yang berganti berarti Naqsya lama harus dicopot dulu.
@@ -26,7 +26,8 @@ android {
             keyAlias = k.getProperty("alias"); keyPassword = k.getProperty("sandi")
         }
     }
-    buildTypes { release { signingConfig = signingConfigs.findByName("rilis"); isMinifyEnabled = false } }
+    buildTypes { release { signingConfig = signingConfigs.findByName("rilis"); isMinifyEnabled = true; isShrinkResources = true
+        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "pangkas.pro") } }
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
