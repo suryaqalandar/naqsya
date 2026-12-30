@@ -116,6 +116,7 @@ class KunciTest {
         fun polos(t: String) = t.replace(Regex("[\u064B-\u0670\u06D6-\u06ED\u08D9،]"), "").replace(Regex(" +"), " ")
         fun isi(p: String, j: String) = polos(Materi.pelajaran.first { it.id == p }.isi.first { it.judul == j }.baris.joinToString(" ") { it.arab })
         assertEquals("اللهم لك صمت وبك امنت وعلى رزقك أفطرت برحمتك يا أرحم الراحمين", isi("doa", "Berbuka puasa"))
+        assertTrue("الوسيلة والفضيلة والشرف والدرجة العالية الرفيعة وابعثه مقاما محمودا الذي" in isi("doa", "Sesudah adzan"))
         assertEquals("رب زدني علما وارزقني فهما واجعلني من عبادك الصالحين", isi("doa", "Minta tambahan ilmu"))
         assertEquals("اللهم أنت السلام ومنك السلام وإليك يعود السلام فحينا ربنا بالسلام وأدخلنا الجنة دار السلام تباركت ربنا وتعاليت يا ذا الجلال والإكرام", isi("dzikir", "Memohon keselamatan"))
         assertTrue(isi("shalat", "Sesudah wudhu").endsWith("واجعلني من المتطهرين واجعلني من عبادك الصالحين"))

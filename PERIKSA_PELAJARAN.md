@@ -1568,8 +1568,8 @@ Mendoakan kesembuhan. Sumber: HR at-Tirmidzi
 
 Dibaca setelah bershalawat. Sumber: Bacaan masyhur
 
-- اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّآمَّةِ وَالصَّلَاةِ الْقَاۤئِمَةِ، اٰتِ سَيِّدَنَا مُحَمَّدًا اࣙلْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالدَّرَجَةَ الرَّفِيْعَةَ، وَابْعَثْهُ مَقَامًا مَحْمُوْدًا اࣙلَّذِيْ وَعَدْتَهٗۤ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ  
-  Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan, berilah junjungan kami Nabi Muhammad wasilah, keutamaan, dan derajat yang tinggi, dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji.
+- اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّآمَّةِ وَالصَّلَاةِ الْقَاۤئِمَةِ، اٰتِ سَيِّدَنَا مُحَمَّدًا اࣙلْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالشَّرَفَ وَالدَّرَجَةَ الْعَالِيَةَ الرَّفِيْعَةَ، وَابْعَثْهُ مَقَامًا مَحْمُوْدًا اࣙلَّذِيْ وَعَدْتَهٗۤ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ  
+  Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan, berilah junjungan kami Nabi Muhammad wasilah, keutamaan, kemuliaan, dan derajat yang tinggi lagi luhur, dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji.
 
 ### Berbuka puasa
 
