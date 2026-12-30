@@ -18,8 +18,8 @@ data class Pengaturan(
     val ingatkan: Boolean = true,
     val izin: Set<String> = emptySet(),
     val tolakIklan: Boolean = true,
-    /** Aplikasi yang tetap boleh memakai internet (disaring). Yang lain dibuka tanpa internet. */
-    val internet: Set<String> = emptySet(),
+    /** Hanya berjalan bila izin admin perangkat diberikan. */
+    val matikanLayar: Boolean = false,
 )
 
 /** Satu-satunya tempat keadaan aplikasi. Semua layar membaca dari sini. */
@@ -36,11 +36,6 @@ object Naqsya {
     /** Nomor butir yang terakhir dibuka di tiap pelajaran; -1 bila belum pernah. */
     var terakhir by mutableStateOf(emptyMap<String, Int>()); private set
     val bacaan get() = Materi.halaman(jilid, halaman)
-    /** Kata yang ditandai keliru pada pertemuan ini, dan yang harus diulang dari pertemuan sebelumnya. */
-    var tanda by mutableStateOf(emptyList<String>()); private set
-    var ulang by mutableStateOf(emptyList<String>()); private set
-    /** Lebih dari sepertiga kata di halaman ini keliru: halamannya dibaca lagi, belum maju. */
-    val perluDiulang get() = bacaan.latihan.toSet().let { it.count { k -> k in tanda } * 3 > it.size }
 
     /** Benar sejak anak membuka aplikasi lain sampai kembali ke Naqsya. */
     @Volatile var sedangMain = false
@@ -60,31 +55,20 @@ object Naqsya {
         Materi.muat(app)
         java.io.File(app.filesDir, "buku").deleteRecursively()  // sisa fitur buku versi 0.4-0.5
         Materi.halaman(p.getInt("jilidBawaan", p.getInt("jilid", 1)), p.getInt("halamanBawaan", p.getInt("halaman", 1))).let { jilid = it.jilid; halaman = it.nomor }
-        fun kata(kunci: String) = p.getString(kunci, "")!!.split("\n").filter { it.isNotEmpty() }
-        tanda = kata("tanda"); ulang = kata("ulang")
         terakhir = Materi.pelajaran.associate { it.id to p.getInt("terakhir-${it.id}", -1) }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
             p.getStringSet("izin", emptySet())!!.toSet(), p.getBoolean("tolakIklan", true),
-            // Dari versi sebelum 0.10: game tanpa internet, aplikasi lain tetap dengan internet yang disaring.
-            p.getStringSet("internet", null)?.toSet() ?: p.getStringSet("izin", emptySet())!!.filterNot(::game).toSet(),
+            // Sebelum 0.11 izin admin hanya dipakai untuk mematikan layar, jadi izinnya sama dengan pilihannya.
+            p.getBoolean("matikanLayar", siap && Kunci(app).matikanLayarBoleh),
         )
+        p.edit().putBoolean("matikanLayar", atur.matikanLayar).apply()  // dicatat sekarang, supaya izin admin yang diberikan nanti tidak ikut menyalakannya
         hari = Hari(
             p.getString("tanggal", "")!!, p.getLong("terpakai", 0), p.getLong("tambahan", 0),
             if (p.getString("bacaan", "") == Bacaan.DISETUJUI.name) Bacaan.DISETUJUI else Bacaan.BELUM,
         )
         segarkanHari()
     }
-
-    fun game(paket: String) = try {
-        app.packageManager.getApplicationInfo(paket, 0).category == android.content.pm.ApplicationInfo.CATEGORY_GAME
-    } catch (e: android.content.pm.PackageManager.NameNotFoundException) { false }
-
-    /** Mengizinkan atau mencabut satu aplikasi. Game baru dibuka tanpa internet, yang lain dengan internet yang disaring. */
-    fun izinkan(paket: String, ya: Boolean) = simpanAtur(atur.copy(
-        izin = if (ya) atur.izin + paket else atur.izin - paket,
-        internet = if (ya && !game(paket)) atur.internet + paket else atur.internet - paket,
-    ))
 
     fun segarkanHari() { val b = hari.untuk(LocalDate.now().toString()); if (b != hari) simpanHari(b) }
 
@@ -98,23 +82,20 @@ object Naqsya {
         atur = a
         p.edit().putInt("batas", a.batasMenit).putBoolean("wajib", a.wajibMengaji).putBoolean("ingat", a.ingatkan)
             .putStringSet("izin", a.izin)
-            .putBoolean("tolakIklan", a.tolakIklan).putStringSet("internet", a.internet).apply()
+            .putBoolean("tolakIklan", a.tolakIklan).putBoolean("matikanLayar", a.matikanLayar)
+            .remove("internet").remove("tanda").remove("ulang").apply()
     }
 
     fun ubahModeAnak(aktif: Boolean) { modeAnak = aktif; p.edit().putBoolean("modeAnak", aktif).apply() }
+    /** Permintaan kunci pencopotan hanya muncul sendiri sekali; sesudahnya lewat sakelar di Pengaturan. */
+    var adminDitanya get() = p.getBoolean("adminDitanya", false); set(v) { p.edit().putBoolean("adminDitanya", v).apply() }
     fun selesaiSiap() { siap = true; p.edit().putBoolean("siap", true).apply() }
 
     /** Orang tua mendampingi lalu menyetujui. Halaman jilid hanya maju bila tadi memang membaca jilid. */
     fun setujuiBacaan(dariJilid: Boolean = true) {
-        if (dariJilid) {
-            if (!perluDiulang) Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
-            ulang = tanda.takeLast(6); tanda = emptyList(); simpanTanda()
-        }
+        if (dariJilid) Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
         simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI))
     }
-
-    fun tandai(kata: String) { tanda = if (kata in tanda) tanda - kata else tanda + kata; simpanTanda() }
-    private fun simpanTanda() = p.edit().putString("tanda", tanda.joinToString("\n")).putString("ulang", ulang.joinToString("\n")).apply()
 
     fun pindahBacaan(j: Int, n: Int) {
         Materi.halaman(j, n).let { jilid = it.jilid; halaman = it.nomor }

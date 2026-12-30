@@ -42,16 +42,6 @@ class KunciTest {
         Naqsya.setujuiBacaan(); assertEquals(5 to 10, Naqsya.jilid to Naqsya.halaman)
         Naqsya.pindahBacaan(2, 99); assertEquals(Materi.jilid[1].size, Naqsya.halaman)
     }
-    @Test fun kataKeliruDiulangBesok() {
-        Naqsya.pindahBacaan(2, 10); val h = Naqsya.bacaan
-        Naqsya.tandai(h.latihan[0]); Naqsya.tandai(h.latihan[1]); Naqsya.tandai(h.latihan[1]); Naqsya.muat(app)
-        assertFalse(Naqsya.perluDiulang); Naqsya.setujuiBacaan()
-        assertEquals(11, Naqsya.halaman); assertEquals(listOf(h.latihan[0]), Naqsya.ulang); assertTrue(Naqsya.tanda.isEmpty())
-        Naqsya.setujuiBacaan(false); assertEquals("belum dibaca, jadi tetap diulang", 1, Naqsya.ulang.size)
-        Naqsya.bacaan.latihan.take(5).forEach(Naqsya::tandai); assertTrue(Naqsya.perluDiulang)
-        Naqsya.setujuiBacaan(); assertEquals(11, Naqsya.halaman); assertEquals(5, Naqsya.ulang.size)
-        Naqsya.setujuiBacaan(); assertEquals(12, Naqsya.halaman); assertTrue(Naqsya.ulang.isEmpty())
-    }
     @Test fun tiapJilidDitutupUjian() = Materi.jilid.forEachIndexed { i, x -> assertEquals("EBTA Jilid ${i + 1}", x.last().judul) }
     @Test fun enamJilidUrutSampaiTamat() {
         assertEquals(6, Materi.jilid.size)
@@ -95,22 +85,13 @@ class KunciTest {
         assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") || it.second.endsWith(" berhenti") || it.second.endsWith(" lanjut") })
         assertFalse(app.assets.open("pelajaran.json").bufferedReader().use { it.readText() }.contains("latin"))
     }
-    @Test fun gameTanpaInternetAplikasiLainDisaring() {
-        val pm = org.robolectric.Shadows.shadowOf(app.packageManager)
-        fun pasang(n: String, k: Int) = pm.installPackage(android.content.pm.PackageInfo().apply { packageName = n; applicationInfo = android.content.pm.ApplicationInfo().apply { packageName = n; category = k } })
-        pasang("game", android.content.pm.ApplicationInfo.CATEGORY_GAME); pasang("murattal", android.content.pm.ApplicationInfo.CATEGORY_AUDIO)
-        p.edit().putStringSet("izin", setOf("game", "murattal")).commit(); Naqsya.muat(app)
-        assertEquals(Jalur.TUTUP, jalurUntuk("game", Naqsya.atur)); assertEquals(Jalur.SARING, jalurUntuk("murattal", Naqsya.atur)); assertNull(jalurUntuk("lain", Naqsya.atur))
-        Naqsya.izinkan("game", false); Naqsya.izinkan("game", true); Naqsya.muat(app); assertEquals(setOf("murattal"), Naqsya.atur.internet)
-        assertNull(jalurUntuk("game", Naqsya.atur.copy(tolakIklan = false)))
+    @Test fun pilihanLayarMatiTersimpan() {
+        assertFalse(Naqsya.atur.matikanLayar); assertTrue(Naqsya.atur.tolakIklan)
+        Naqsya.simpanAtur(Naqsya.atur.copy(matikanLayar = true, tolakIklan = false)); Naqsya.muat(app)
+        assertTrue(Naqsya.atur.matikanLayar); assertFalse(Naqsya.atur.tolakIklan)
     }
-    @Test fun pertanyaanDnsLangsungDitolak() {
-        val dns = byteArrayOf(0x12, 0x34, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 97, 0, 0, 1, 0, 1)
-        val b = byteArrayOf(0x45, 0, 0, 47, 0, 1, 0, 0, 64, 17, 9, 9, 10, 111, 0, 1, 10, 111, 0, 2, 0x30, 0x39, 0, 53, 0, 27, 7, 7) + dns
-        val r = tolakDns(b, b.size)!!
-        assertArrayEquals(byteArrayOf(10, 111, 0, 2, 10, 111, 0, 1, 0, 53, 0x30, 0x39), r.copyOfRange(12, 24)); assertEquals(0x1234, r[28] * 256 + r[29])
-        assertEquals(0x81, r[30].toInt() and 0xFF); assertEquals(3, r[31].toInt() and 0xF); assertEquals(b.size, r.size)
-        b[23] = 80; assertNull(tolakDns(b, b.size)); assertNull(tolakDns(ByteArray(10), 10))
+    @Test fun sumberTidakDitampilkanTetapiTercatat() {
+        assertTrue(Materi.pelajaran.drop(1).flatMap { it.isi }.none { b -> "NU Online" in b.judul + b.sub + b.isi || b.baris.any { "NU Online" in it.arti + it.label } })
     }
     @Test fun limaKaliSalahPinHarusMenunggu() {
         Naqsya.simpanPin("4821"); repeat(5) { assertFalse(Naqsya.periksaPin("0000")) }

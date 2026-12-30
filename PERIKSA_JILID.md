@@ -126,7 +126,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 
 **Halaman 7. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - خَ
 - حَ
@@ -283,7 +283,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 
 **Halaman 15. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - اَ
 - حَ
@@ -474,7 +474,7 @@ Petunjuk: Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.
 
 **Halaman 25. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - رَ
 - اَ
@@ -611,7 +611,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 
 **Halaman 32. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - عَ
 - سَ
@@ -954,7 +954,7 @@ Petunjuk: Baca tiap huruf sama pendeknya, jangan ada yang ditarik.
 
 **Halaman 12. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - بَعَثَ (62:2)
 - غَ
@@ -1070,7 +1070,7 @@ Petunjuk: Ya tanpa titik di akhir kata dibaca seperti alif: panjang aa.
 
 **Halaman 19. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - ثَ
 - رَ
@@ -1279,7 +1279,7 @@ Petunjuk: Kasrah tegak di bawah ha dibaca panjang seperti ada ya sukun.
 
 **Halaman 11. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - وَصَاحِبَتِهٖ (80:36)
 - وَمِنَ (76:26)
@@ -1494,7 +1494,7 @@ Petunjuk: Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.
 
 **Halaman 24. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - صِرَاطِيْ
 - جَجَجَ
@@ -1601,7 +1601,7 @@ Petunjuk: Bunyi n di akhir harus terdengar.
 
 **Halaman 5. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - بَصِيْرٌ
 - أَبُوْكِ
@@ -1686,7 +1686,7 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
 **Halaman 10. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - خَوْفٌ (46:13)
 - مَعَكُمْ (59:11)
@@ -1805,7 +1805,7 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
 **Halaman 17. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - أَبِيْ
 - تَحْتِهَا (98:8)
@@ -1930,7 +1930,7 @@ Petunjuk: Bacaan panjang yang diikuti hamzah ditarik lebih lama.
 
 **Halaman 7. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - شُفَعَاءَ (39:43)
 - الْأَنْهَارُ (98:8)
@@ -2117,7 +2117,7 @@ Petunjuk: Bacaan panjang bertemu tasydid ditarik enam ketukan.
 
 **Halaman 20. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - مُسَمًّى (71:4)
 - فَلَمَّا (68:26)
@@ -2265,7 +2265,7 @@ Petunjuk: Bunyi m jelas, tanpa dengung.
 
 **Halaman 9. Ulangan**
 
-Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.
 
 - كُنْتُمْ (83:17)
 - الصَّلَاةَ (98:5)

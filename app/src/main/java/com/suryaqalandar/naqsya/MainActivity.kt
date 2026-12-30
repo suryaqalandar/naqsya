@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, PINTU }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, PINTU, COPOT }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -48,6 +48,11 @@ class MainActivity : ComponentActivity() {
     }
     /** Orang tua sudah pernah membuka setelan izin tetapi belum menyala: baru tampilkan bantuannya. */
     private var dicoba by mutableStateOf(false)
+    private val izinAdmin = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        layar = kunci.matikanLayarBoleh
+        if (!layar) kabar("Naqsya masih bisa dicopot tanpa PIN. Bisa diubah di Pengaturan.")
+        kunciUntukAnak()
+    }
     private var kunciSesudahIklan = false
     private val izinIklan = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         Naqsya.jedaSampai = 0
@@ -107,7 +112,7 @@ class MainActivity : ComponentActivity() {
     private fun mundur() {
         tujuan = when (tujuan) {
             Tujuan.PULIH -> Tujuan.PIN
-            Tujuan.IZIN -> Tujuan.ATUR
+            Tujuan.IZIN, Tujuan.COPOT -> Tujuan.ATUR
             Tujuan.KODE -> Tujuan.KODE
             Tujuan.PIN_BARU -> if (Naqsya.siap) Tujuan.ATUR else Tujuan.DASAR
             Tujuan.ATUR -> if (Naqsya.siap) Tujuan.DASAR else Tujuan.ATUR
@@ -135,6 +140,9 @@ class MainActivity : ComponentActivity() {
             Tujuan.PIN -> LayarPin("PIN orang tua", tunggu = Naqsya::tungguPin, lupa = ::lupaPin, batal = ::mundur) {
                 if (Naqsya.periksaPin(it)) { sesudahPin(); null } else "PIN salah"
             }
+            Tujuan.COPOT -> LayarPin("PIN untuk mencopot", ket = "Naqsya akan dihapus dari HP ini.", tunggu = Naqsya::tungguPin, batal = ::mundur) {
+                if (Naqsya.periksaPin(it)) { copot(); null } else "PIN salah"
+            }
             Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN.", tunggu = Naqsya::tungguPin, batal = dasar) {
                 if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(tempat.id == Materi.JILID); tempat = Tempat(); dasar(); null } else "PIN salah"
             }
@@ -149,10 +157,11 @@ class MainActivity : ComponentActivity() {
             ) { tujuan = Tujuan.ATUR }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, layar, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI),
-                { SaringIklan.atur(this, null); Naqsya.simpanAtur(it) }, { m, ya -> SaringIklan.atur(this, null); Naqsya.izinkan(m, ya) },
-                iklan, { if (it && !iklan) mintaIklan(false) else { SaringIklan.atur(this, null); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
-                { Naqsya.tambahWaktu(15); dasar() }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, ::copot,
+                { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) },
+                iklan, { if (it && !iklan) mintaIklan(false) else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
+                { Naqsya.tambahWaktu(15); dasar() }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
+                { Naqsya.simpanAtur(a.copy(matikanLayar = it)); if (it && !layar) setelan(kunci.niatMatikanLayar()) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, null, dasar, orangTua)
             Tujuan.PINTU -> LayarPintu { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
@@ -183,10 +192,9 @@ class MainActivity : ComponentActivity() {
         val i = packageManager.getLaunchIntentForPackage(m.paket) ?: return
         mainanTerakhir = m
         lifecycleScope.launch {
-            val j = jalurUntuk(m.paket, Naqsya.atur)
-            if (j != null && SaringIklan.siap(this@MainActivity)) {
-                SaringIklan.atur(this@MainActivity, j)
-                repeat(30) { if (SaringIklan.aktif != j) delay(50) }  // aplikasi baru dibuka setelah iklannya tertutup
+            if (Naqsya.atur.tolakIklan && SaringIklan.siap(this@MainActivity)) {
+                SaringIklan.atur(this@MainActivity, true)
+                repeat(30) { if (!SaringIklan.aktif) delay(50) }  // aplikasi baru dibuka setelah penyaringnya siap
             }
             try { startActivity(i); Naqsya.sedangMain = true } catch (e: Exception) { kabar("${m.nama} tidak bisa dibuka") }
         }
@@ -231,6 +239,10 @@ class MainActivity : ComponentActivity() {
     /** Terkunci hanya bila Naqsya menjadi layar utama; tanpa itu tombol Home masih bisa dipakai keluar. */
     private fun kunciUntukAnak() {
         Naqsya.selesaiSiap()
+        if (!kunci.matikanLayarBoleh && !Naqsya.adminDitanya) {
+            Naqsya.adminDitanya = true
+            try { izinAdmin.launch(kunci.niatMatikanLayar()); return } catch (e: Exception) { kabar("HP ini tidak mendukung kunci pencopotan") }
+        }
         if (Naqsya.atur.tolakIklan && Naqsya.atur.izin.isNotEmpty() && !SaringIklan.siap(this)) mintaIklan(true) else jadikanRumah()
     }
 
@@ -273,13 +285,13 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun lepas() {
-        Naqsya.ubahModeAnak(false); PenjagaWaktu.hentikan(this); SaringIklan.atur(this, null); tujuan = Tujuan.DASAR
+        Naqsya.ubahModeAnak(false); PenjagaWaktu.hentikan(this); SaringIklan.atur(this, false); tujuan = Tujuan.DASAR
         kunci.tawarkanRumah(false)
     }
 
     /** Semua kunci dan izin admin dilepas dulu, sehingga Android tidak menolak pencopotan. */
     private fun copot() {
-        lepas(); kunci.lepasMatikanLayar()
+        lepas(); kunci.lepasMatikanLayar(); Naqsya.adminDitanya = false
         lifecycleScope.launch {
             repeat(20) { if (kunci.matikanLayarBoleh) delay(100) }
             layar = kunci.matikanLayarBoleh

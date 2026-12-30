@@ -16,7 +16,7 @@ import android.provider.Settings
 import android.telecom.TelecomManager
 import android.util.Log
 
-/** Hanya dipakai untuk mematikan layar saat waktu habis. */
+/** Mencegah pencopotan langsung dari ikon, dan mematikan layar saat waktu habis. */
 class KunciAdmin : DeviceAdminReceiver()
 
 /**
@@ -64,7 +64,7 @@ class Kunci(private val c: Context) {
 
     fun niatMatikanLayar(): Intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
         .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin)
-        .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Dipakai hanya untuk mematikan layar saat waktu bermain habis.")
+        .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Supaya Naqsya tidak bisa dicopot tanpa PIN orang tua, dan layar bisa dimatikan saat waktu bermain habis.")
 
     /** Panggilan masuk tetap boleh tampil. */
     val paketTelepon: Set<String> get() = setOfNotNull(

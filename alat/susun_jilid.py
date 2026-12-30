@@ -95,7 +95,7 @@ PETUNJUK = {
     "Tanda waqaf": "Tunjuk tandanya, lalu berhenti atau lanjut sesuai artinya.",
     "Huruf pembuka surat": "Kanan yang tertulis, kiri cara membacanya. Huruf bertanda layar ditarik enam ketukan.",
     "Huruf baru": "Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.",
-    "Ulangan": "Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.",
+    "Ulangan": "Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.",
     "Bentuk huruf saat disambung": "Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.",
     "Huruf yang tidak menyambung ke kiri": "Huruf dal, dzal, ra, zai, dan wawu tidak disambung ke huruf sesudahnya.",
     "Hamzah dan ta marbuthah": "Semua bentuk hamzah berbunyi sama. Ta bulat berbunyi ta.",

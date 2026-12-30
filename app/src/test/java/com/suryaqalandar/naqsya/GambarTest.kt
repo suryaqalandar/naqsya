@@ -40,7 +40,6 @@ class GambarTest {
     @Test fun pin() = foto("02-pin") { LayarPin("PIN orang tua", lupa = {}, batal = {}) { null } }
     @Test fun kode() = foto("03-kode") { LayarKode("48210937") {} }
     @Test fun baca() = foto("04-baca", { Naqsya.pindahBacaan(1, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
-    @Test fun ulangKemarin() = foto("06-ulang", { Naqsya.pindahBacaan(4, 8); Naqsya.bacaan.latihan.take(3).forEach(Naqsya::tandai); Naqsya.setujuiBacaan(); Naqsya.tandai(Naqsya.bacaan.latihan[4]) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun ujian() = foto("07-ujian", { Naqsya.pindahBacaan(5, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     private fun belajar(nama: String, t: Tempat, wajib: Boolean = true) = foto(nama) { LayarBelajar(t, {}, if (wajib) ({}) else null, {}, {}) }
@@ -72,14 +71,14 @@ class GambarTest {
     @Test fun beranda() = foto("06-beranda") { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
     @Test fun habis() = foto("07-habis") { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
-    @Test @Config(qualifiers = "w360dp-h1900dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal"), internet = setOf("Murattal")), mainan, true, false, false, true, {}, { _, _ -> }, true, {}, {}, {}, {}, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1900dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, true, {}, true, {}, {}, {}, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {
-        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, false, {}, { _, _ -> }, false, {}, {}, {}, {}, {}, {}, {}, {}) }
+        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, false, {}, false, {}, {}, {}, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
     @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(true, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h2600dp-xhdpi") fun semuaBentuk() = foto("14-bentuk") {
-        androidx.compose.foundation.layout.Column { listOf(5 to 16, 5 to 17, 2 to 9, 5 to 2, 6 to 11, 6 to 12, 6 to 13).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
+        androidx.compose.foundation.layout.Column { listOf(5 to 2, 5 to 16, 5 to 17, 2 to 9, 5 to 2, 6 to 11, 6 to 12, 6 to 13).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
     }
 
     @Test fun bulanHarusDiketukLimaKali() {

@@ -24,6 +24,7 @@ class AlurTest {
     private fun tekan(t: String) { val n = r.onNodeWithText(t); try { n.performScrollTo() } catch (e: AssertionError) { }; n.performClick(); r.waitForIdle() }
     private fun pin(p: String) = p.forEach { tekan(it.toString()) }
     private fun ada(t: String) = r.onNodeWithText(t).assertExists()
+    private fun admin() = shadowOf(app.getSystemService(android.app.admin.DevicePolicyManager::class.java)).setActiveAdmin(android.content.ComponentName(app, KunciAdmin::class.java))
     private fun gerigi() { r.onNodeWithContentDescription("Menu orang tua").performClick(); r.waitForIdle() }
 
     @Test fun pasangLaluMengajiLaluBermainLaluKeluar() {
@@ -33,7 +34,7 @@ class AlurTest {
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
             tekan("Mulai"); pin("4821"); ada("Ulangi PIN"); pin("1111"); ada("PIN tadi tidak sama. Buat lagi dari awal."); pin("4821"); pin("4821")
             tekan("Sudah saya tulis"); ada("Satu izin lagi"); r.onNodeWithText("Sakelarnya abu-abu?").assertDoesNotExist(); tekan("Beri izin"); ada("Sakelarnya abu-abu?"); tekan("Nanti saja"); ada("Play Store belum ditolak")
-            assertFalse(Naqsya.modeAnak); tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak); assertTrue(Kunci(app).layarUtama)
+            admin(); assertFalse(Naqsya.modeAnak); tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak); assertTrue(Kunci(app).layarUtama)
         }
         assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.hasCategory(Intent.CATEGORY_HOME) })
 
@@ -64,15 +65,16 @@ class AlurTest {
         shadowOf(app.getSystemService(android.app.KeyguardManager::class.java)).setIsDeviceSecure(true)
         shadowOf(app.getSystemService(android.app.AppOpsManager::class.java))
             .setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_ALLOWED)
-        val dpm = app.getSystemService(android.app.admin.DevicePolicyManager::class.java)
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use {
             tekan("Mulai"); pin("4821"); pin("4821"); ada("Pengaturan"); assertFalse(Naqsya.adaPemulihan)
+            tekan("Kunci untuk anak"); assertFalse("kunci pencopotan diminta dulu", Naqsya.modeAnak)
+            assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.action == android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN }); admin()
             tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak)
         }
-        shadowOf(dpm).setActiveAdmin(android.content.ComponentName(app, KunciAdmin::class.java)); assertTrue(Kunci(app).matikanLayarBoleh)
+        assertTrue(Kunci(app).matikanLayarBoleh)
         generateSequence { shadowOf(app).nextStartedActivity }.toList()
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use {
-            tekan("Assalamu'alaikum!"); gerigi(); pin("4821"); tekan("Copot Naqsya dari HP ini"); r.waitForIdle()
+            tekan("Assalamu'alaikum!"); gerigi(); pin("4821"); tekan("Copot Naqsya dari HP ini"); ada("PIN untuk mencopot"); pin("0000"); ada("PIN salah"); assertTrue(Naqsya.modeAnak); pin("4821"); r.waitForIdle()
             shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3))
             assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama); assertFalse(Kunci(app).matikanLayarBoleh)
             val i = generateSequence { shadowOf(app).nextStartedActivity }.toList().last { it.action == Intent.ACTION_DELETE }

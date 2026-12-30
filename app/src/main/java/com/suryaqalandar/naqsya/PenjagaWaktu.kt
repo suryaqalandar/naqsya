@@ -60,15 +60,14 @@ class PenjagaWaktu : Service() {
         if (lihat) perbaruiDepan()
         val bermain = !Naqsya.diDepan && (if (lihat) depan in Naqsya.atur.izin else Naqsya.sedangMain)
         if (bermain && !menelepon) hitung(lama)
-        if (bermain && lihat) jagaIklan(kini)
+        if (bermain) jagaIklan(kini)
         if (lihat) cegat(kini, menelepon)
     }
 
-    /** Memasang lagi penolak iklan bila anak berpindah aplikasi lewat daftar aplikasi terbaru, atau bila jalurnya terputus. */
+    /** Memasang lagi penolak iklan bila terputus, misalnya setelah HP dinyalakan ulang. */
     private fun jagaIklan(kini: Long) {
-        val j = jalurUntuk(depan, Naqsya.atur)
-        if (j == SaringIklan.aktif || kini - iklanPada < 3000 || (j != null && !SaringIklan.siap(this))) return
-        iklanPada = kini; SaringIklan.atur(this, j)
+        if (SaringIklan.aktif || !Naqsya.atur.tolakIklan || kini - iklanPada < 3000 || !SaringIklan.siap(this)) return
+        iklanPada = kini; SaringIklan.atur(this, true)
     }
 
     private fun hitung(lama: Long) {
@@ -108,7 +107,7 @@ class PenjagaWaktu : Service() {
     private fun habis() {
         Naqsya.sedangMain = false
         kembali()
-        if (kunci.matikanLayarBoleh) h.postDelayed({ if (!Naqsya.bolehMain) kunci.matikanLayar() }, 4000)
+        if (Naqsya.atur.matikanLayar && kunci.matikanLayarBoleh) h.postDelayed({ if (!Naqsya.bolehMain) kunci.matikanLayar() }, 4000)
         getSystemService(NotificationManager::class.java).notify(HABIS, pesan("habis", "Waktu bermain habis. Ketuk untuk kembali."))
     }
 
