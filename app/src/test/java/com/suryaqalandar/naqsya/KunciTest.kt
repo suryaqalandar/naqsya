@@ -26,7 +26,7 @@ class KunciTest {
     }
     @Test fun tidakMemintaMikrofonAtauTelepon() {
         val izin = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions!!.toList()
-        listOf("RECORD_AUDIO", "CALL_PHONE", "SYSTEM_ALERT_WINDOW").forEach { assertFalse(it, "android.permission.$it" in izin) }
+        listOf("RECORD_AUDIO", "CALL_PHONE").forEach { assertFalse(it, "android.permission.$it" in izin) }
     }
     @Test fun dataVersiLamaTetapTerbaca() {
         p.edit().putString("bacaan", "MENUNGGU").putString("tanggal", LocalDate.now().toString()).putInt("halaman", 4).putString("ayah", "0812").commit()

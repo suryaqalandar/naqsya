@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, PINTU, COPOT, KELUAR }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, IZIN_XIAOMI, PINTU, COPOT, KELUAR }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
     private var semua by mutableStateOf<List<Mainan>>(emptyList())
     private var lihat by mutableStateOf(false)
     private var layar by mutableStateOf(false)
+    private var syarat by mutableStateOf<List<Syarat>>(emptyList())
     /** Android sudah mengizinkan Naqsya memasang penolak iklan. */
     private var iklan by mutableStateOf(false)
     private var kode by mutableStateOf("")
@@ -74,7 +75,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(b); enableEdgeToEdge()
         if (b == null) {
             bacaNiat(intent)
-            pembuka = Naqsya.siap && tujuan == Tujuan.DASAR && !kunciNanti
+            pembuka = Naqsya.siap && tujuan == Tujuan.DASAR && !kunciNanti && !intent.hasExtra(PINTU)
             if (pembuka) lifecycleScope.launch { delay(2800); pembuka = false }
         }
         setContent {
@@ -98,6 +99,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime()) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
+        if (!kunci.pakaiRumah) { kunci.tawarkanRumah(false); syarat = syaratXiaomi() }
         lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
         tungguIzin?.cancel(); tungguIzin = null
         if (tujuan == Tujuan.IZIN && lihat) tujuan = Tujuan.ATUR
@@ -110,8 +112,8 @@ class MainActivity : ComponentActivity() {
             kunci.tawarkanRumah(false); kabar("Belum terkunci. Pilih Naqsya sebagai layar utama.")
         }
         if (Naqsya.modeAnak) {
-            // Layar utama diganti dari luar: tampilkan apa adanya bahwa HP belum terkunci.
-            if (kunci.layarUtama) PenjagaWaktu.jalankan(this) else Naqsya.ubahModeAnak(false)
+            // Layar utama atau izinnya diubah dari luar: tampilkan apa adanya bahwa HP belum terkunci.
+            if (kunci.terkunci) { PenjagaWaktu.jalankan(this); if (!kunci.pakaiRumah) kunci.sembunyiDariTerakhir(true) } else Naqsya.ubahModeAnak(false)
         }
         if (kunciNanti) { kunciNanti = false; kunciUntukAnak() }
     }
@@ -176,6 +178,9 @@ class MainActivity : ComponentActivity() {
                 dicoba, ::mintaLihat,
                 { setelan(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) },
             ) { tujuan = Tujuan.ATUR }
+            Tujuan.IZIN_XIAOMI -> LayarIzinXiaomi(
+                syarat, { setelan(it) }, { setelan(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }, dasar,
+            ) { if (kunci.terkunci) mulaiKunci() }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, layar,
                 { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) },
@@ -282,7 +287,19 @@ class MainActivity : ComponentActivity() {
         if (laluKunci) jadikanRumah()
     }
 
+    private fun syaratXiaomi() = listOf(
+        Syarat("Akses penggunaan", "Supaya Naqsya tahu aplikasi apa yang sedang dibuka.", kunci.lihatAplikasi, true, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)),
+        Syarat("Tampil di atas aplikasi lain", "Pilih Naqsya, lalu nyalakan.", kunci.tampilDiAtas, true, Kunci.setelanTampil(packageName)),
+        Syarat("Buka jendela baru dari latar belakang", "Cari tulisan ini di daftar izin, lalu pilih Selalu izinkan.", kunci.munculDariBelakang, true, Kunci.setelanMuncul(packageName)),
+        Syarat("Mulai otomatis", "Supaya tetap terkunci setelah HP dinyalakan ulang.", kunci.mulaiOtomatis, false, Kunci.setelanOtomatis),
+    )
+
     private fun jadikanRumah() {
+        if (!kunci.pakaiRumah) {
+            syarat = syaratXiaomi()
+            if (kunci.terkunci && Naqsya.xiaomiDitanya) mulaiKunci() else tujuan = Tujuan.IZIN_XIAOMI
+            return
+        }
         kunci.tawarkanRumah(true)
         val i = kunci.niatJadiRumah()
         if (kunci.layarUtama) mulaiKunci() else if (i != null) jadiRumah.launch(i) else bukaSetelanRumah()
@@ -298,6 +315,7 @@ class MainActivity : ComponentActivity() {
         Naqsya.ubahModeAnak(true); tujuan = Tujuan.DASAR
         getSystemService(NotificationManager::class.java).cancel(PenjagaWaktu.DIBUKA)
         PenjagaWaktu.jalankan(this)
+        if (!kunci.pakaiRumah) { Naqsya.xiaomiDitanya = true; kunci.sembunyiDariTerakhir(true); return }
         // Pindah ke tugas layar utama, sehingga menekan Home tidak mengubah apa pun.
         startActivity(Kunci.niatRumah().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         if (intent?.hasCategory(Intent.CATEGORY_HOME) != true) finishAndRemoveTask()
@@ -312,7 +330,7 @@ class MainActivity : ComponentActivity() {
 
     private fun lepas() {
         Naqsya.ubahModeAnak(false); PenjagaWaktu.hentikan(this); SaringIklan.atur(this, false); tujuan = Tujuan.DASAR
-        kunci.tawarkanRumah(false)
+        kunci.tawarkanRumah(false); if (!kunci.pakaiRumah) kunci.sembunyiDariTerakhir(false)
     }
 
     /** Semua kunci dan izin admin dilepas dulu, sehingga Android tidak menolak pencopotan. */

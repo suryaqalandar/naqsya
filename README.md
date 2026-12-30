@@ -36,6 +36,7 @@ PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pela
 
 ## Keterbatasan
 
+- Di Xiaomi, Redmi, dan POCO layar utama bawaan tidak diganti; saat Home ditekan, layar HP terlihat sebentar sebelum kembali ke Naqsya.
 - Bilah notifikasi masih bisa ditarik, dan mode aman HP mematikan penjagaan.
 - Iklan di dalam video YouTube dan sebagian game tidak bisa disaring.
 - Layar panggilan WhatsApp mungkin tertutup Naqsya.
@@ -43,6 +44,6 @@ PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pela
 
 ## Untuk pengembang
 
-Kotlin dan Jetpack Compose. Uji dengan `gradle testDebugUnitTest`. Rakit dengan `gradle -PkunciNaqsya=/jalur/kunci.properties assembleRelease`; kuncinya disimpan di luar repo. Materi disusun oleh skrip di `alat/`. Versi baru diterbitkan lewat cabang `rilis`.
+Kotlin dan Jetpack Compose. Uji dengan `gradle testDebugUnitTest`. Rakit dengan `gradle -PkunciNaqsya=/jalur/kunci.properties assembleRelease`; kuncinya disimpan di luar repo. Materi disusun oleh skrip di `alat/`. Font: `pisah_lam_alif.py`, lalu `geser_harakat.py`. Versi baru diterbitkan lewat cabang `rilis`.
 
 Teks Al-Qur'an: *quran-simple*. Font: Scheherazade New (diubah), Baloo 2, dan Inter, berlisensi OFL (lihat `lisensi/`).

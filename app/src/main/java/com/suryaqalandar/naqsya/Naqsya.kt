@@ -19,7 +19,7 @@ data class Pengaturan(
     val tolakIklan: Boolean = true,
 )
 
-val UKURAN = listOf(1f, 1.25f, 1.55f, 1.9f, 2.3f)
+val UKURAN = listOf(1f, 1.25f, 1.55f, 1.9f, 2.3f, 2.8f, 3.4f)
 const val UKURAN_AWAL = 1
 
 /** Satu-satunya tempat keadaan aplikasi. Semua layar membaca dari sini. */
@@ -100,6 +100,8 @@ object Naqsya {
     fun ubahModeAnak(aktif: Boolean) { modeAnak = aktif; p.edit().putBoolean("modeAnak", aktif).apply() }
     /** Permintaan kunci pencopotan hanya muncul sendiri sekali; sesudahnya lewat sakelar di Pengaturan. */
     var adminDitanya get() = p.getBoolean("adminDitanya", false); set(v) { p.edit().putBoolean("adminDitanya", v).apply() }
+    /** Daftar izin Xiaomi sudah pernah dilihat dan dilengkapi. */
+    var xiaomiDitanya get() = p.getBoolean("xiaomiDitanya", false); set(v) { p.edit().putBoolean("xiaomiDitanya", v).apply() }
     fun selesaiSiap() { siap = true; p.edit().putBoolean("siap", true).apply() }
 
     /** Orang tua mendampingi lalu menyetujui. Halaman jilid hanya maju bila tadi memang membaca jilid. */

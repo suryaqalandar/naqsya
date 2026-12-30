@@ -31,6 +31,28 @@ class Kunci(private val c: Context) {
     val layarUtama: Boolean get() =
         c.packageManager.resolveActivity(niatRumah(), PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == c.packageName
 
+    /**
+     * Di Xiaomi, Redmi, dan POCO gerakan layar menyatu dengan peluncur bawaannya. Mengganti layar utama merusak gerakan itu, dan
+     * kerusakannya tertinggal walau Naqsya sudah ditutup atau dicopot. Di sana Naqsya tidak pernah menjadi layar utama;
+     * penjaga yang mengembalikan anak.
+     */
+    val pakaiRumah: Boolean get() = Build.MANUFACTURER.lowercase() !in setOf("xiaomi", "redmi", "poco")
+
+    /** Syarat supaya HP benar-benar terkunci sudah lengkap. */
+    val terkunci: Boolean get() = if (pakaiRumah) layarUtama else lihatAplikasi && tampilDiAtas && munculDariBelakang != false
+    val tampilDiAtas: Boolean get() = Settings.canDrawOverlays(c)
+    /** Izin khusus Xiaomi; null bila HP tidak mau memberi tahu. */
+    val munculDariBelakang: Boolean? get() = izinXiaomi(10021)
+    val mulaiOtomatis: Boolean? get() = izinXiaomi(10008)
+
+    private fun izinXiaomi(nomor: Int): Boolean? = try {
+        AppOpsManager::class.java.getMethod("checkOpNoThrow", Int::class.java, Int::class.java, String::class.java)
+            .invoke(c.getSystemService(AppOpsManager::class.java), nomor, Process.myUid(), c.packageName) == AppOpsManager.MODE_ALLOWED
+    } catch (e: Exception) { null }
+
+    /** Selama dikunci, Naqsya tidak muncul di daftar aplikasi terakhir, sehingga tidak bisa diusap sampai tertutup. */
+    fun sembunyiDariTerakhir(ya: Boolean) = c.getSystemService(android.app.ActivityManager::class.java).appTasks.forEach { it.setExcludeFromRecents(ya) }
+
     val lihatAplikasi: Boolean get() = c.getSystemService(AppOpsManager::class.java).let { a ->
         @Suppress("DEPRECATION")
         val m = if (Build.VERSION.SDK_INT >= 29) a.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), c.packageName)
@@ -79,6 +101,10 @@ class Kunci(private val c: Context) {
     companion object {
         const val PLAY = "com.android.vending"
         fun niatRumah(): Intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        fun setelanTampil(p: String) = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$p"))
+        fun setelanMuncul(p: String) = Intent("miui.intent.action.APP_PERM_EDITOR")
+            .setClassName("com.miui.securitycenter", "com.miui.permcenter.permissions.PermissionsEditorActivity").putExtra("extra_pkgname", p)
+        val setelanOtomatis get() = Intent().setClassName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")
         val setelanRumah get() = Intent(Settings.ACTION_HOME_SETTINGS)
     }
 }

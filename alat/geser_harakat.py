@@ -1,0 +1,120 @@
+"""Menaruh harakat atas tepat di atas hurufnya, untuk anak yang baru belajar membaca.
+
+Font aslinya menaruh harakat di tengah lebar huruf, sehingga pada fa, qaf, syin, dhad, lam, atau zai harakatnya jatuh di samping
+titik atau batang huruf. Di sini harakat berpusat di atas titiknya; huruf tanpa titik mengikuti saudaranya (sin seperti syin).
+Tingginya dinaikkan bila perlu, supaya selalu ada jarak dengan huruf.
+Pakai: python3 geser_harakat.py font-masuk.ttf font-hasil.ttf   (setelah pisah_lam_alif.py)
+"""
+import copy, sys
+from fontTools.ttLib import TTFont
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from shapely.geometry import LineString, Polygon
+from shapely.ops import unary_union
+
+t = TTFont(sys.argv[1]); glyf, gs, GPOS = t["glyf"], t.getGlyphSet(), t["GPOS"].table
+buka = lambda s: getattr(s, "ExtSubTable", s)
+JARAK, HARAKAT = 125, ("uni064E", "uni064F", "uni0652", "uni0651", "uni064B", "uni064C")
+
+def bentuk(nama):
+    p = DecomposingRecordingPen(gs); gs[nama].draw(p); hasil, kini = [], []
+    for op, a in p.value:
+        if op == "moveTo": kini = [a[0]]
+        elif op == "lineTo": kini.append(a[0])
+        elif op == "qCurveTo":
+            titik = list(a)
+            for i in range(len(titik) - 1):
+                c = titik[i]; e = titik[i + 1] if i == len(titik) - 2 else ((c[0] + titik[i + 1][0]) / 2, (c[1] + titik[i + 1][1]) / 2)
+                s = kini[-1]; kini += [((1 - u) ** 2 * s[0] + 2 * u * (1 - u) * c[0] + u * u * e[0], (1 - u) ** 2 * s[1] + 2 * u * (1 - u) * c[1] + u * u * e[1]) for u in (.25, .5, .75, 1)]
+        elif op == "closePath" and len(kini) > 2: hasil.append(Polygon(kini).buffer(0))
+    return unary_union(hasil)
+
+def titik_atas(nama):
+    """Pusat titik atau hamzah di atas huruf, atau None."""
+    g = glyf[nama]
+    if not g.isComposite(): return None
+    for c in g.components[1:]:
+        k = glyf[c.glyphName]
+        if c.y + k.yMin > 250: return c.x + (k.xMin + k.xMax) / 2
+    return None
+
+def puncak(nama):
+    x0, y0, x1, y1 = bentuk(nama).bounds; a = bentuk(nama).intersection(Polygon([(x0, y1 - 220), (x1, y1 - 220), (x1, y1), (x0, y1)])).bounds
+    return (a[0] + a[2]) / 2
+
+def geser(nama, dx):
+    """Menggeser gambar huruf beserta semua titik tempelnya; huruf menjadi selebar itu juga."""
+    g = glyf[nama]
+    if g.isComposite():
+        for c in g.components: c.x += dx
+    else: g.coordinates.translate((dx, 0))
+    g.recalcBounds(glyf); a, l = t["hmtx"][nama]; t["hmtx"][nama] = (a + dx, l + dx)
+    for l in GPOS.LookupList.Lookup:
+        for s in map(buka, l.SubTable):
+            if s.LookupType == 4 and nama in s.BaseCoverage.glyphs:
+                for x in s.BaseArray.BaseRecord[s.BaseCoverage.glyphs.index(nama)].BaseAnchor:
+                    if x is not None: x.XCoordinate += dx
+
+# Alif diberi ruang di kirinya, supaya harakatnya tidak menempel pada harakat huruf berikutnya (ayyuha, annahum).
+for n in ("uni0627", "uni0627.fina"): geser(n, 90)
+# Ra dan zai di akhir sangat sempit; sambungannya dipanjangkan supaya harakatnya bisa tepat di atasnya (bara, yara).
+for n, panjang, turunan in (("uni0631.fina", 150, ("uni0632.fina",)), ("uni0648.fina", 90, ("uni0624.fina",))):
+    a = t["hmtx"][n][0]; g = glyf[n]
+    for i, p in enumerate(g.coordinates):
+        if p[0] > a - 60: g.coordinates[i] = (p[0] + panjang, p[1])  # hanya tepi kanan sambungannya yang ditarik
+    g.recalcBounds(glyf)
+    for m in (n, *turunan): t["hmtx"][m] = (t["hmtx"][m][0] + panjang, t["hmtx"][m][1])
+for n in ("uni0631", "uni0632"): geser(n, 80); t["hmtx"][n] = (t["hmtx"][n][0] + 70, t["hmtx"][n][1])
+
+# Kasrah yang bertemu tasydid ditaruh di bawah huruf seperti mushaf Indonesia; di atas huruf anak bisa mengiranya fathah.
+lepas = 0
+for l in t["GSUB"].table.LookupList.Lookup:
+    for s in map(buka, l.SubTable):
+        if s.LookupType != 4: continue
+        for awal, isi in list(s.ligatures.items()):
+            baru = [x for x in isi if x.LigGlyph not in ("uni06510650", "uni0651064D")]; lepas += len(isi) - len(baru)
+            if baru: s.ligatures[awal] = baru
+            else: del s.ligatures[awal]
+assert lepas
+
+U = lambda c: f"uni{ord(c):04X}"
+SAUDARA = {"ب": "ت", "ج": "خ", "ح": "خ", "د": "ذ", "ر": "ز", "س": "ش", "ص": "ض", "ع": "غ"}
+sasaran = {}
+for c in "بتثجحخدذرزسشصضطظعغفقكلمنوهيىةئؤ":
+    for akhir in ("", ".fina", ".medi", ".init"):
+        n = U(c) + akhir
+        if n not in glyf.glyphs: continue
+        x0, _, x1, _ = bentuk(n).bounds
+        if c in "طظ": x = puncak(n)
+        elif titik_atas(n) is not None: x = titik_atas(n)
+        elif c in SAUDARA: x = titik_atas(U(SAUDARA[c]) + akhir)
+        elif c == "ل": x = puncak(n)
+        elif c == "ي" and akhir in (".init", ".medi"): x = titik_atas(U("ت") + akhir)
+        elif c in "كيى": x = (x0 + x1) / 2
+        elif c == "و": x = titik_atas(U("ؤ") + akhir) or (x0 + x1) / 2
+        else: continue  # mim dan ha sudah tepat
+        sasaran[n] = x
+
+def tinggi(nama, tanda, ma, x, jarak):
+    """Tinggi titik tempel terendah yang masih menyisakan jarak antara tanda dan huruf."""
+    h, m = bentuk(nama), bentuk(tanda); a = m.bounds; perlu = -9999
+    for i in range(25):
+        dx = a[0] + (a[2] - a[0]) * i / 24
+        km = m.intersection(LineString([(dx, -3000), (dx, 3000)])); kh = h.intersection(LineString([(x + dx - ma[0], -3000), (x + dx - ma[0], 3000)]))
+        if not km.is_empty and not kh.is_empty: perlu = max(perlu, kh.bounds[3] + jarak - (km.bounds[1] - ma[1]))
+    return perlu
+
+for l in GPOS.LookupList.Lookup:
+    for s in map(buka, l.SubTable):
+        if s.LookupType != 4 or len(s.BaseCoverage.glyphs) < 500: continue
+        tanda = {g: (m.Class, m.MarkAnchor.XCoordinate, m.MarkAnchor.YCoordinate) for g, m in zip(s.MarkCoverage.glyphs, s.MarkArray.MarkRecord)}
+        tegak = "uni064E" not in tanda  # tabel khusus fathah tegak
+        ukur = ("uni0670",) if tegak else HARAKAT; kelas = tanda[ukur[0]][0]
+        for g, r in zip(s.BaseCoverage.glyphs, s.BaseArray.BaseRecord):
+            if g not in sasaran or r.BaseAnchor[kelas] is None: continue
+            if tegak and g.startswith(("uni0649", "uni064A")): continue  # fathah tegak pada alif maqshurah sudah pas di cekungannya
+            b = bentuk(ukur[0]).bounds; geser = tanda[ukur[0]][1] - (b[0] + b[2]) / 2  # titik tempel tanda belum tentu di tengahnya
+            x = sasaran[g] + geser; a = copy.copy(r.BaseAnchor[kelas])
+            perlu = max(tinggi(g, m, tanda[m][1:], x, JARAK) for m in ukur)
+            a.XCoordinate, a.YCoordinate = round(x), round(perlu if tegak else max(perlu, a.YCoordinate)); r.BaseAnchor[kelas] = a
+            if len(sys.argv) > 3 and not tegak: print(g, round(x), a.YCoordinate)
+t.save(sys.argv[2])

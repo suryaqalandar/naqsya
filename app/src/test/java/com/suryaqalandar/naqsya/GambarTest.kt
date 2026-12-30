@@ -55,7 +55,8 @@ class GambarTest {
     @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran0() = besar(0)
     @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran1() = besar(1)
     @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran2() = besar(2)
-    @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran4() = besar(4)
+    @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran6() = besar(6)
+    @Test fun hurufBesar() = foto("52-huruf-besar", { Naqsya.pindahBacaan(1, 9); Naqsya.ubahUkuran(6) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun ujian() = foto("07-ujian", { Naqsya.pindahBacaan(5, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     private fun belajar(nama: String, t: Tempat, wajib: Boolean = true) = foto(nama) { LayarBelajar(t, {}, if (wajib) ({}) else null, {}, {}) }
@@ -97,6 +98,11 @@ class GambarTest {
         r.onRoot().captureRoboImage("build/gambar/48-beranda-penuh.png")
     }
     @Test fun habis() = foto("07-habis", ::ngajiPekanIni) { LayarHabis({}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1000dp-xhdpi") fun izinXiaomi() = foto("51-xiaomi") {
+        val i = android.content.Intent()
+        LayarIzinXiaomi(listOf(Syarat("Akses penggunaan", "Supaya Naqsya tahu aplikasi apa yang sedang dibuka.", true, true, i), Syarat("Tampil di atas aplikasi lain", "Pilih Naqsya, lalu nyalakan.", false, true, i),
+            Syarat("Buka jendela baru dari latar belakang", "Cari tulisan ini di daftar izin, lalu pilih Selalu izinkan.", null, true, i), Syarat("Mulai otomatis", "Supaya tetap terkunci setelah HP dinyalakan ulang.", false, false, i)), {}, {}, {}) {}
+    }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
     @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Ada(Rilis("0.19.0", "Bacaan baru dan perbaikan kecil.", "", 25_199_893)), {}, {}, {}) }) {} }
     @Test @Config(qualifiers = "w360dp-h1850dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {

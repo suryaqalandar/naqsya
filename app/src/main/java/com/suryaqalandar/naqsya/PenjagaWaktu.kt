@@ -31,7 +31,7 @@ class PenjagaWaktu : Service() {
     private var iklanPada = -10_000L
     private var dicegatPada = -10_000L
     private val detak = object : Runnable {
-        override fun run() { periksa(); h.postDelayed(this, 500) }
+        override fun run() { periksa(); h.postDelayed(this, if (kunci.pakaiRumah) 500 else 300) }
     }
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -149,7 +149,10 @@ class PenjagaWaktu : Service() {
 /** Setelah HP dinyalakan ulang atau Naqsya diperbarui, penjaga langsung bekerja lagi. */
 class SaatMenyala : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
-        if (i.action == Intent.ACTION_MY_PACKAGE_REPLACED) Pembaruan.bersihkan(c)
+        if (i.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+            Pembaruan.bersihkan(c)
+            Kunci(c).let { if (!it.pakaiRumah) it.tawarkanRumah(false) }  // versi sebelum 1.4 masih menjadi layar utama di Xiaomi
+        }
         if (i.action in listOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED) && Naqsya.modeAnak) PenjagaWaktu.jalankan(c)
     }
 }
