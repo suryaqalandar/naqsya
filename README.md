@@ -24,7 +24,7 @@ Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md) dan [pel
 
 1. Unduh APK, ketuk, lalu **Instal**.
 2. Buka Naqsya, tekan **Mulai**, dan buat PIN.
-3. Tekan **Beri izin**, lalu nyalakan sakelar Naqsya.
+3. Nyalakan izin yang diminta: **Akses penggunaan** dan **Tampil di atas aplikasi lain**.
 4. Pilih aplikasi untuk anak, tekan **Kunci untuk anak**, dan setujui pertanyaan Android.
 
 - **Memperbarui:** Pengaturan, **Cek pembaruan**. PIN dan catatan belajar tetap ada.
@@ -36,7 +36,7 @@ PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pela
 
 ## Keterbatasan
 
-- Di Xiaomi, Redmi, dan POCO layar utama bawaan tidak diganti; saat Home ditekan, tirai bergambar Ahmad menutup layar HP sampai Naqsya kembali. Perlu beberapa izin tambahan.
+- Layar utama bawaan HP tidak diganti. Saat Home ditekan, tirai bergambar Ahmad menutup layar sampai Naqsya kembali. Setelah HP dinyalakan ulang, Naqsya baru kembali beberapa saat kemudian.
 - Bilah notifikasi masih bisa ditarik, dan mode aman HP mematikan penjagaan.
 - Ucapan, tulisan, dan komentar di dalam aplikasi seperti TikTok tidak bisa disaring; Naqsya memperingatkan orang tua sebelum mengizinkannya.
 - Iklan di dalam video YouTube dan sebagian game tidak bisa disaring.

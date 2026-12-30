@@ -20,9 +20,13 @@ class KunciTest {
 
     @Before fun siapkan() { p.edit().clear().commit(); Naqsya.muat(app); Naqsya.ubahModeAnak(true) }
 
-    @Test fun layarUtamaHanyaSelamaDikunci() {
-        val k = Kunci(app)
-        assertFalse(k.layarUtama); k.tawarkanRumah(true); assertTrue(k.layarUtama); k.tawarkanRumah(false); assertFalse(k.layarUtama)
+    /** Di HP merek apa pun Naqsya tidak pernah bisa dipilih sebagai layar utama. */
+    @Test fun tidakPernahMenjadiLayarUtama() =
+        assertTrue(app.packageManager.queryIntentActivities(Kunci.niatRumah().setPackage(app.packageName), PackageManager.MATCH_DISABLED_COMPONENTS).isEmpty())
+    @Test fun tidakMenyebutMerekHp() {
+        val merek = Regex("xiaomi|redmi|poco|hyperos|miui", RegexOption.IGNORE_CASE)
+        listOf("src/main/java", "../README.md").flatMap { java.io.File(it).walk().filter { f -> f.isFile } }.also { assertTrue(it.size > 10) }
+            .forEach { f -> f.readLines().filterNot { "com.miui" in it || "miui.intent" in it }.forEach { assertFalse("${f.name}: $it", merek.containsMatchIn(it)) } }
     }
     @Test fun tidakMemintaMikrofonAtauTelepon() {
         val izin = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions!!.toList()

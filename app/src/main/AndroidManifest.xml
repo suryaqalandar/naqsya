@@ -7,8 +7,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
 
-    <!-- Hanya diminta di Xiaomi, Redmi, dan POCO: supaya penjaga boleh memunculkan Naqsya tanpa menjadi layar utama. -->
+    <!-- Supaya penjaga boleh memunculkan Naqsya tanpa mengganti layar utama HP. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Supaya HP tidak menghentikan penjaga saat anak bermain. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- Hanya dipakai saat orang tua menekan "Cek pembaruan" di Pengaturan. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -26,6 +29,8 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
         <package android:name="com.android.vending" />
+        <!-- Sebagian HP punya halaman izin tambahan; hanya dicek ada atau tidaknya. -->
+        <package android:name="com.miui.securitycenter" />
     </queries>
 
     <application
@@ -47,19 +52,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Aktif hanya selama HP dikunci untuk anak: tombol Home selalu kembali ke Naqsya. -->
-        <activity-alias
-            android:name=".Rumah"
-            android:enabled="false"
-            android:exported="true"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity-alias>
 
         <service
             android:name=".PenjagaWaktu"

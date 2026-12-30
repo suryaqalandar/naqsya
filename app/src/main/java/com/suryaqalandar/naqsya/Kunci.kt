@@ -4,13 +4,13 @@ import android.app.AppOpsManager
 import android.app.KeyguardManager
 import android.app.admin.DeviceAdminReceiver
 import android.app.admin.DevicePolicyManager
-import android.app.role.RoleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.os.Process
 import android.provider.Settings
 import android.telecom.TelecomManager
@@ -20,32 +20,25 @@ import android.util.Log
 class KunciAdmin : DeviceAdminReceiver()
 
 /**
- * Penguncian lewat dua hal: Naqsya menjadi layar utama HP selama dipakai anak, sehingga tombol Home
- * tidak membawa ke mana-mana, dan [PenjagaWaktu] mengembalikan anak dari aplikasi yang tidak diizinkan.
+ * Penguncian lewat dua hal: [PenjagaWaktu] mengembalikan anak begitu ia menekan Home atau membuka aplikasi yang tidak
+ * diizinkan, dan [Tirai] menutup layar sampai Naqsya tampil lagi. Layar utama bawaan HP tidak pernah diganti, di merek apa pun.
  */
 class Kunci(private val c: Context) {
     private val dpm = c.getSystemService(DevicePolicyManager::class.java)
     private val admin = ComponentName(c, KunciAdmin::class.java)
-    private val rumah = ComponentName(c, "${c.packageName}.Rumah")
-
-    val layarUtama: Boolean get() =
-        c.packageManager.resolveActivity(niatRumah(), PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == c.packageName
-
-    /**
-     * Di Xiaomi, Redmi, dan POCO gerakan layar menyatu dengan peluncur bawaannya. Mengganti layar utama merusak gerakan itu, dan
-     * kerusakannya tertinggal walau Naqsya sudah ditutup atau dicopot. Di sana Naqsya tidak pernah menjadi layar utama;
-     * penjaga yang mengembalikan anak.
-     */
-    val pakaiRumah: Boolean get() = listOf(Build.MANUFACTURER, Build.BRAND).none { it.lowercase() in setOf("xiaomi", "redmi", "poco") }
 
     /** Syarat supaya HP benar-benar terkunci sudah lengkap. */
-    val terkunci: Boolean get() = if (pakaiRumah) layarUtama else lihatAplikasi && tampilDiAtas && munculDariBelakang != false
+    val terkunci: Boolean get() = lihatAplikasi && tampilDiAtas && munculDariBelakang != false
     val tampilDiAtas: Boolean get() = Settings.canDrawOverlays(c)
-    /** Izin khusus Xiaomi; null bila HP tidak mau memberi tahu. */
-    val munculDariBelakang: Boolean? get() = izinXiaomi(10021)
-    val mulaiOtomatis: Boolean? get() = izinXiaomi(10008)
+    val bebasBaterai: Boolean get() = c.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(c.packageName)
 
-    private fun izinXiaomi(nomor: Int): Boolean? = try {
+    /** Sebagian HP punya halaman izin sendiri untuk dua hal di bawah; yang lain tidak memerlukannya. */
+    val punyaIzinTambahan: Boolean get() = try { c.packageManager.getPackageInfo(PENGELOLA, 0); true } catch (e: PackageManager.NameNotFoundException) { false }
+    /** Null bila HP tidak punya izin ini atau tidak mau memberi tahu. */
+    val munculDariBelakang: Boolean? get() = if (punyaIzinTambahan) izinTambahan(10021) else null
+    val mulaiOtomatis: Boolean? get() = if (punyaIzinTambahan) izinTambahan(10008) else null
+
+    private fun izinTambahan(nomor: Int): Boolean? = try {
         AppOpsManager::class.java.getMethod("checkOpNoThrow", Int::class.java, Int::class.java, String::class.java)
             .invoke(c.getSystemService(AppOpsManager::class.java), nomor, Process.myUid(), c.packageName) == AppOpsManager.MODE_ALLOWED
     } catch (e: Exception) { null }
@@ -61,16 +54,6 @@ class Kunci(private val c: Context) {
     }
 
     val matikanLayarBoleh: Boolean get() = dpm.isAdminActive(admin)
-
-    /** Menawarkan Naqsya sebagai layar utama; saat ditutup, layar utama bawaan HP dipakai lagi. */
-    fun tawarkanRumah(ya: Boolean) = c.packageManager.setComponentEnabledSetting(
-        rumah, if (ya) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-        PackageManager.DONT_KILL_APP,
-    )
-
-    /** Pertanyaan resmi Android "Jadikan Naqsya layar utama?", atau null bila tidak tersedia. */
-    fun niatJadiRumah(): Intent? = if (Build.VERSION.SDK_INT < 29) null else
-        c.getSystemService(RoleManager::class.java)?.takeIf { it.isRoleAvailable(RoleManager.ROLE_HOME) }?.createRequestRoleIntent(RoleManager.ROLE_HOME)
 
     /** HP punya PIN, pola, atau sandi sendiri, sehingga lupa PIN Naqsya cukup dibuka dengan itu. */
     val hpBerkunci: Boolean get() = c.getSystemService(KeyguardManager::class.java).isDeviceSecure
@@ -99,12 +82,14 @@ class Kunci(private val c: Context) {
     }
 
     companion object {
+        private const val PENGELOLA = "com.miui.securitycenter"
         const val PLAY = "com.android.vending"
         fun niatRumah(): Intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         fun setelanTampil(p: String) = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$p"))
         fun setelanMuncul(p: String) = Intent("miui.intent.action.APP_PERM_EDITOR")
-            .setClassName("com.miui.securitycenter", "com.miui.permcenter.permissions.PermissionsEditorActivity").putExtra("extra_pkgname", p)
-        val setelanOtomatis get() = Intent().setClassName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")
-        val setelanRumah get() = Intent(Settings.ACTION_HOME_SETTINGS)
+            .setClassName(PENGELOLA, "com.miui.permcenter.permissions.PermissionsEditorActivity").putExtra("extra_pkgname", p)
+        val setelanOtomatis get() = Intent().setClassName(PENGELOLA, "com.miui.permcenter.autostart.AutoStartManagementActivity")
+        @android.annotation.SuppressLint("BatteryLife")
+        fun setelanBaterai(p: String) = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$p"))
     }
 }

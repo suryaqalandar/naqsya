@@ -33,10 +33,10 @@ class PenjagaWaktu : Service() {
     private var iklanPada = -10_000L
     private var dicegatPada = -10_000L
     private val detak = object : Runnable {
-        // Tanpa menjadi layar utama, keluarnya anak harus ketahuan lebih cepat; di dalam Naqsya sendiri tidak perlu.
-        override fun run() { periksa(); h.postDelayed(this, if (kunci.pakaiRumah || Naqsya.diDepan) 500 else 200) }
+        // Keluarnya anak harus cepat ketahuan; di dalam Naqsya sendiri tidak perlu.
+        override fun run() { periksa(); h.postDelayed(this, if (Naqsya.diDepan) 500 else 200) }
     }
-    val tirai by lazy { Tirai(this) { kembali() } }
+    val tirai by lazy { Tirai(this, { if (Naqsya.modeAnak && !Naqsya.diDepan) { Naqsya.tertahan = true; Naqsya.izinDitanya = false } }) { kembali() } }
 
     /** Android mengumumkan tombol Home dan daftar aplikasi terakhir saat ditekan, sebelum layar HP sempat tampil. */
     private val tombolHome = object : BroadcastReceiver() {
@@ -47,11 +47,9 @@ class PenjagaWaktu : Service() {
     }
 
     /** Anak meninggalkan Naqsya atau permainannya: tirai dulu, lalu Naqsya dimunculkan, diulang sampai benar-benar tampil. */
-    fun ditinggal() {
-        if (!kunci.pakaiRumah) paksaKembali()
-    }
+    fun ditinggal() = paksaKembali()
 
-    /** Berlaku di semua HP. Tirainya hanya muncul bila izinnya ada; memunculkan Naqsya tetap dicoba berulang. */
+    /** Tirainya hanya muncul bila izinnya ada; memunculkan Naqsya tetap dicoba berulang. */
     private fun paksaKembali() {
         if (!Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) return
         tirai.tutup(); Naqsya.sedangMain = false
@@ -184,9 +182,9 @@ class PenjagaWaktu : Service() {
         kembali(depan == Kunci.PLAY && Naqsya.bolehMain)
     }
 
-    /** Sebagai layar utama HP, Naqsya boleh tampil sendiri dari latar belakang. */
+    /** Izin tampil di atas aplikasi lain membuat Naqsya boleh muncul sendiri dari latar belakang. */
     private fun kembali(pintu: Boolean = false) = startActivity(
-        (if (kunci.layarUtama) Kunci.niatRumah().setPackage(packageName) else Intent(this, MainActivity::class.java))
+        Intent(this, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION).putExtra(MainActivity.PINTU, pintu))
 
     private val matikanNanti = Runnable { if (Naqsya.modeAnak && !Naqsya.bolehMain && kunci.matikanLayarBoleh) kunci.matikanLayar() }
@@ -206,7 +204,7 @@ class PenjagaWaktu : Service() {
         .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
 
     /** Tugasnya diusap dari daftar aplikasi: penjaga tetap ada dan Naqsya dimunculkan lagi. */
-    override fun onTaskRemoved(i: Intent?) { super.onTaskRemoved(i); if (Naqsya.modeAnak && !kunci.pakaiRumah) ditinggal() }
+    override fun onTaskRemoved(i: Intent?) { super.onTaskRemoved(i); if (Naqsya.modeAnak) ditinggal() }
 
     override fun onDestroy() {
         hidup = null; h.removeCallbacksAndMessages(null); tirai.buka(); unregisterReceiver(tombolHome); unregisterReceiver(layarHp); super.onDestroy()
@@ -227,7 +225,7 @@ class PenjagaWaktu : Service() {
                 .setContentText("Ketuk untuk mengunci lagi untuk anak").setAutoCancel(true)
                 .setContentIntent(PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_IMMUTABLE)).build())
         }
-        /** Bila Android menolak, tidak apa-apa: penjaga dijalankan lagi begitu Naqsya tampil sebagai layar utama. */
+        /** Bila Android menolak, tidak apa-apa: penjaga dijalankan lagi begitu Naqsya dibuka. */
         fun jalankan(c: Context) {
             try { c.startForegroundService(Intent(c, PenjagaWaktu::class.java)) } catch (e: IllegalStateException) { Log.w("Naqsya", "Penjaga belum bisa dimulai", e) }
         }
@@ -240,7 +238,8 @@ class SaatMenyala : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         if (i.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
             Pembaruan.bersihkan(c)
-            Kunci(c).let { if (!it.pakaiRumah) it.tawarkanRumah(false) }  // versi sebelum 1.4 masih menjadi layar utama di Xiaomi
+            // Versi lama mengunci dengan mengganti layar utama. Tanpa izin yang baru HP tidak terkunci, jadi orang tua diberi tahu.
+            if (Naqsya.modeAnak && !Kunci(c).terkunci) { Naqsya.ubahModeAnak(false); PenjagaWaktu.kabarDibuka(c) }
         }
         if (i.action in listOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED) && Naqsya.modeAnak) PenjagaWaktu.jalankan(c)
     }

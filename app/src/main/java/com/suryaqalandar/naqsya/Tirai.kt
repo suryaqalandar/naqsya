@@ -18,15 +18,15 @@ import android.widget.ImageView
 import androidx.compose.ui.graphics.toArgb
 
 /**
- * Khusus HP yang layar utamanya tidak diganti (Xiaomi). Menutup layar HP seketika begitu anak menekan Home, sampai Naqsya tampil lagi,
+ * Menutup layar HP seketika begitu anak menekan Home, sampai Naqsya tampil lagi,
  * sehingga tidak ada celah untuk mengetuk apa pun di antaranya.
  */
-class Tirai(private val c: Context, private val ketuk: () -> Unit) {
+class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private val ketuk: () -> Unit) {
     private val h = Handler(Looper.getMainLooper())
     private val wm = c.getSystemService(WindowManager::class.java)
     private val lepas = Runnable { copot() }
     /** Naqsya tidak kunjung tampil: tirai menyerah dan beristirahat, supaya HP tidak pernah tertutup terus. */
-    private val menyerah = Runnable { copot(); istirahatSampai = SystemClock.elapsedRealtime() + ISTIRAHAT }
+    private val menyerah = Runnable { copot(); istirahatSampai = SystemClock.elapsedRealtime() + ISTIRAHAT; gagal() }
     private var istirahatSampai = 0L
     private var terpasang = false
     val tampil get() = terpasang

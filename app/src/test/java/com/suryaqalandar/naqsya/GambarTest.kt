@@ -116,18 +116,16 @@ class GambarTest {
         r.onRoot().captureRoboImage("build/gambar/48-beranda-penuh.png")
     }
     @Test fun habis() = foto("07-habis", ::ngajiPekanIni) { LayarHabis({}, {}) }
-    @Test @Config(qualifiers = "w360dp-h1000dp-xhdpi") fun izinXiaomi() = foto("51-xiaomi") {
-        val i = android.content.Intent()
-        LayarIzinXiaomi(listOf(Syarat("Akses penggunaan", "Supaya Naqsya tahu aplikasi apa yang sedang dibuka.", true, true, i), Syarat("Tampil di atas aplikasi lain", "Pilih Naqsya, lalu nyalakan.", false, true, i),
-            Syarat("Buka jendela baru dari latar belakang", "Cari tulisan ini di daftar izin, lalu pilih Selalu izinkan.", null, true, i), Syarat("Mulai otomatis", "Supaya tetap terkunci setelah HP dinyalakan ulang.", false, false, i)), {}, {}, {}) {}
-    }
+    private fun syarat(vararg n: Boolean?) = listOf("Akses penggunaan" to "Supaya Naqsya tahu aplikasi apa yang sedang dibuka. Pilih Naqsya, lalu nyalakan.", "Tampil di atas aplikasi lain" to "Supaya Naqsya langsung kembali saat anak menekan Home. Pilih Naqsya, lalu nyalakan.",
+        "Berjalan tanpa dibatasi baterai" to "Supaya HP tidak menghentikan Naqsya saat anak bermain. Pilih Izinkan.").mapIndexed { i, (a, b) -> Syarat(a, b, n[i], i < 2, android.content.Intent()) }
+    @Test @Config(qualifiers = "w360dp-h1000dp-xhdpi") fun izinKunci() = foto("51-izin-kunci") { LayarIzin(syarat(true, true, false), true, {}, {}, {}) {} }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
     @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Ada(Rilis("0.19.0", "Bacaan baru dan perbaikan kecil.", "", 25_199_893)), {}, {}, {}) }) {} }
     @Test @Config(qualifiers = "w360dp-h1850dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {
         LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, {}, false, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Mengunduh("0.19.0", 62), {}, {}, {}) }) {} }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
-    @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(true, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(syarat(true, false, false), false, {}, {}, {}) {} }
     @Test @Config(qualifiers = "w360dp-h2600dp-xhdpi") fun semuaBentuk() = foto("14-bentuk") {
         androidx.compose.foundation.layout.Column { listOf(5 to 2, 5 to 16, 5 to 17, 2 to 9, 5 to 2, 6 to 11, 6 to 12, 6 to 13).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
     }

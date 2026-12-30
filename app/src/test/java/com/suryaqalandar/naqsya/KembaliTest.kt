@@ -18,20 +18,18 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowSettings
 import org.robolectric.shadows.ShadowUsageStatsManager.EventBuilder
 import java.time.Duration
 
-/** Di Xiaomi Naqsya tidak boleh menyentuh layar utama bawaan, tetapi anak tetap dikembalikan. */
+/** Layar utama bawaan tidak pernah diganti, tetapi anak tetap dikembalikan. Berlaku sama di semua HP. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = NaqsyaApp::class)
-class XiaomiTest {
+class KembaliTest {
     private val app = ApplicationProvider.getApplicationContext<Application>()
     private val k = Kunci(app)
 
     @Before fun siapkan() {
-        ShadowBuild.setManufacturer("Xiaomi")
         app.getSharedPreferences("naqsya", Context.MODE_PRIVATE).edit().clear().commit(); Naqsya.muat(app)
         Naqsya.selesaiSiap(); Naqsya.simpanAtur(Pengaturan(izin = setOf("game.a"))); Naqsya.diDepan = false; Naqsya.jedaSampai = 0
     }
@@ -41,12 +39,19 @@ class XiaomiTest {
     }
 
     @Test fun kunciBergantungIzinBukanLayarUtama() {
-        assertFalse(k.pakaiRumah); izinkan(false); assertFalse(k.terkunci); izinkan(true); assertTrue(k.terkunci); assertFalse(k.layarUtama)
-        ShadowBuild.setManufacturer("samsung"); assertTrue(k.pakaiRumah); assertFalse(k.terkunci)
+        izinkan(false); assertFalse(k.terkunci); izinkan(true); assertTrue(k.terkunci)
+        ShadowSettings.setCanDrawOverlays(false); assertFalse(k.terkunci)
     }
-    @Test fun versiLamaDilepasDariLayarUtamaDanTetapTerkunci() {
-        izinkan(true); k.tawarkanRumah(true); assertTrue(k.layarUtama); Naqsya.ubahModeAnak(true)
-        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { assertFalse(k.layarUtama); assertTrue(Naqsya.modeAnak) }
+    /** Diperbarui dari versi yang mengganti layar utama: tanpa izin baru, orang tua diberi tahu dan HP tidak mengaku terkunci. */
+    @Test fun diperbaruiDariVersiLama() {
+        val nm = shadowOf(app.getSystemService(android.app.NotificationManager::class.java)); val baru = Intent(Intent.ACTION_MY_PACKAGE_REPLACED)
+        izinkan(true); Naqsya.ubahModeAnak(true); SaatMenyala().onReceive(app, baru); assertTrue(Naqsya.modeAnak); assertNull(nm.getNotification(PenjagaWaktu.DIBUKA))
+        ShadowSettings.setCanDrawOverlays(false); SaatMenyala().onReceive(app, baru); assertFalse(Naqsya.modeAnak); assertNotNull(nm.getNotification(PenjagaWaktu.DIBUKA))
+    }
+    /** HP yang menahan Naqsya tampil dari latar belakang ketahuan sendiri, tanpa daftar merek. */
+    @Test fun hpYangMenahanKetahuan() {
+        val p = penjaga(); Naqsya.izinDitanya = true; lewat(50); umumkan("homekey"); lewat(Tirai.PALING_LAMA + 100); assertTrue(Naqsya.tertahan); assertFalse(Naqsya.izinDitanya)
+        p.tirai.segar(); p.tirai.tutup(); ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { assertFalse("sudah bisa kembali", Naqsya.tertahan) }
     }
     @Test fun izinDicabutDitampilkanApaAdanya() {
         izinkan(false); Naqsya.ubahModeAnak(true)
@@ -56,7 +61,7 @@ class XiaomiTest {
         izinkan(true); Naqsya.ubahModeAnak(true); Naqsya.setujuiBacaan()
         Robolectric.buildService(PenjagaWaktu::class.java).create().startCommand(0, 1)
         shadowOf(app.getSystemService(UsageStatsManager::class.java)).addEvent(
-            EventBuilder.buildEvent().setPackage("com.miui.home").setTimeStamp(System.currentTimeMillis() - 100).setEventType(UsageEvents.Event.ACTIVITY_RESUMED).build())
+            EventBuilder.buildEvent().setPackage("peluncur").setTimeStamp(System.currentTimeMillis() - 100).setEventType(UsageEvents.Event.ACTIVITY_RESUMED).build())
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         val i = shadowOf(app).nextStartedActivity
         assertEquals(MainActivity::class.java.name, i.component?.className); assertFalse(i.hasCategory(Intent.CATEGORY_HOME))
@@ -80,7 +85,7 @@ class XiaomiTest {
         val p = penjaga(); Naqsya.jedaSampai = 0; umumkan("recentapps"); lewat(1); assertTrue(p.tirai.tampil)
         // Peluncur terus di depan karena Android menolak Naqsya: tirai tetap harus menyerah.
         shadowOf(app.getSystemService(UsageStatsManager::class.java)).addEvent(
-            EventBuilder.buildEvent().setPackage("com.miui.home").setTimeStamp(System.currentTimeMillis() - 100).setEventType(UsageEvents.Event.ACTIVITY_RESUMED).build())
+            EventBuilder.buildEvent().setPackage("peluncur").setTimeStamp(System.currentTimeMillis() - 100).setEventType(UsageEvents.Event.ACTIVITY_RESUMED).build())
         lewat(Tirai.PALING_LAMA + 100); assertFalse(p.tirai.tampil); lewat(Tirai.ISTIRAHAT - 1000); assertFalse("masih istirahat", p.tirai.tampil)
         Naqsya.diDepan = true; lewat(3000); p.tirai.buka()
         umumkan("homekey"); lewat(1); assertTrue(p.tirai.tampil); Naqsya.ubahModeAnak(false); lewat(600); assertFalse("orang tua keluar", p.tirai.tampil)
@@ -91,14 +96,10 @@ class XiaomiTest {
         Naqsya.jedaSampai = android.os.SystemClock.elapsedRealtime() + MENIT; umumkan("homekey"); lewat(1); assertFalse("orang tua di setelan", p.tirai.tampil); Naqsya.jedaSampai = 0
         app.getSystemService(android.media.AudioManager::class.java).mode = android.media.AudioManager.MODE_RINGTONE; umumkan("homekey"); lewat(1); assertFalse("ada telepon", p.tirai.tampil)
         app.getSystemService(android.media.AudioManager::class.java).mode = android.media.AudioManager.MODE_NORMAL
-        ShadowBuild.setManufacturer("samsung"); umumkan("homekey"); lewat(1); assertFalse(p.tirai.tampil)
-        Naqsya.ubahModeAnak(false); ShadowBuild.setManufacturer("Xiaomi"); umumkan("homekey"); lewat(1); assertFalse(p.tirai.tampil); assertEquals(0, habiskan())
+        Naqsya.ubahModeAnak(false); umumkan("homekey"); lewat(1); assertFalse(p.tirai.tampil); assertEquals(0, habiskan())
     }
     /** Usapan Home yang dibatalkan: Naqsya tidak pernah pergi, jadi tirainya harus segera dibuka lagi. */
     @Test fun usapanHomeYangBatalTidakMeninggalkanTirai() {
         val p = penjaga(); Naqsya.diDepan = true; lewat(50); umumkan("homekey"); lewat(1); assertTrue(p.tirai.tampil); lewat(900); assertFalse(p.tirai.tampil)
-    }
-    @Test fun merekJugaDikenaliDariNamaDagang() {
-        ShadowBuild.setManufacturer("lain"); ShadowBuild.setBrand("POCO"); assertFalse(k.pakaiRumah); ShadowBuild.setBrand("lain"); assertTrue(k.pakaiRumah)
     }
 }

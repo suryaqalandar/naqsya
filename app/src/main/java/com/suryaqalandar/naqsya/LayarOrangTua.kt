@@ -116,9 +116,9 @@ fun LayarPengaturan(
         Tombol("Keluar dari Naqsya", Modifier.fillMaxWidth(), W.BiruMuda, W.Merah, Inter, keluar)
     }
     if (!menjaga) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFE9AE)).padding(16.dp), Arrangement.spacedBy(10.dp)) {
-        Tulis("Play Store belum ditolak", 16, tebal = 600, huruf = Inter)
-        Tulis("Berikan satu izin supaya Naqsya tahu saat anak membuka aplikasi yang tidak diizinkan.", 15, tebal = 400, huruf = Inter, baris = 1.45)
-        Tombol("Beri izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = izin)
+        Tulis("Izin belum lengkap", 16, tebal = 600, huruf = Inter)
+        Tulis("Tanpa izin ini, anak masih bisa keluar dan membuka aplikasi lain.", 15, tebal = 400, huruf = Inter, baris = 1.45)
+        Tombol("Lengkapi izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = izin)
     }
     Kotak("Waktu bermain") {
         Tulis(if (a.wajibMengaji) "Jatah setiap selesai mengaji" else "Jatah setiap hari", 15, Modifier.fillMaxWidth().padding(top = 10.dp), W.Redup, 400, Inter, TextAlign.Center)
@@ -179,37 +179,14 @@ fun PeringatanAplikasi(m: Mainan, jangan: () -> Unit, izinkan: () -> Unit) = Col
     }
 }
 
-/** Satu-satunya izin saat pemasangan. Bantuan setelan terbatas baru muncul bila percobaan pertama belum berhasil. */
-@Composable
-fun LayarIzin(dicoba: Boolean, beri: () -> Unit, info: () -> Unit, lanjut: () -> Unit) = Layar(W.Kabut, 16.dp) {
-    Tulis("Satu izin lagi", 26, tebal = 600, huruf = Inter)
-    Tulis("Supaya Play Store dan aplikasi yang tidak Anda pilih bisa ditolak.", 16, tebal = 400, huruf = Inter, baris = 1.5)
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(12.dp)) {
-        listOf("Tekan tombol di bawah.", "Bila yang muncul daftar aplikasi, pilih Naqsya.", "Nyalakan sakelarnya.").forEachIndexed { i, t ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(30.dp).clip(CircleShape).background(W.BiruMuda), Alignment.Center) { Tulis("${i + 1}", 15, tebal = 600, huruf = Inter, baris = 1.0) }
-                Tulis(t, 16, Modifier.weight(1f), tebal = 400, huruf = Inter, baris = 1.35)
-            }
-        }
-    }
-    if (dicoba) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFE9AE)).padding(16.dp), Arrangement.spacedBy(10.dp)) {
-        Tulis("Sakelarnya abu-abu?", 16, tebal = 600, huruf = Inter)
-        Tulis("Buka Info aplikasi, ketuk titik tiga di kanan atas, pilih Izinkan setelan terbatas. Lalu kembali ke sini dan coba lagi.", 15, tebal = 400, huruf = Inter, baris = 1.45)
-        Tombol("Buka Info aplikasi", Modifier.fillMaxWidth(), W.Putih, W.Tua, Inter, info)
-    }
-    Spacer(Modifier.weight(1f))
-    Tombol("Beri izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = beri)
-    Tombol("Nanti saja", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, lanjut)
-}
-
 /** Satu izin yang dibutuhkan. [nyala] null berarti HP tidak memberi tahu keadaannya. */
 data class Syarat(val judul: String, val ket: String, val nyala: Boolean?, val wajib: Boolean, val setelan: android.content.Intent)
 
-/** Khusus Xiaomi, Redmi, dan POCO: Naqsya tidak menjadi layar utama, jadi perlu izin untuk muncul kembali. */
+/** Daftar izin, sama di semua HP. [lanjut] mengunci bila [laluKunci], selain itu meneruskan pemasangan. */
 @Composable
-fun LayarIzinXiaomi(syarat: List<Syarat>, buka: (android.content.Intent) -> Unit, info: () -> Unit, batal: () -> Unit, kunci: () -> Unit) = Layar(W.Kabut, 14.dp) {
-    Tulis("Izin untuk HP Xiaomi", 26, tebal = 600, huruf = Inter)
-    Tulis("Cukup sekali. Dengan izin ini, layar utama bawaan HP tidak perlu diganti.", 16, tebal = 400, huruf = Inter, baris = 1.5)
+fun LayarIzin(syarat: List<Syarat>, laluKunci: Boolean, buka: (Syarat) -> Unit, info: () -> Unit, batal: () -> Unit, lanjut: () -> Unit) = Layar(W.Kabut, 14.dp) {
+    Tulis("Izin untuk Naqsya", 26, tebal = 600, huruf = Inter)
+    Tulis("Cukup sekali. Dengan izin ini Naqsya bisa menolak aplikasi lain dan tombol Home, tanpa mengganti tampilan HP Anda.", 16, tebal = 400, huruf = Inter, baris = 1.5)
     syarat.forEach { x ->
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -218,7 +195,7 @@ fun LayarIzinXiaomi(syarat: List<Syarat>, buka: (android.content.Intent) -> Unit
             }
             if (x.nyala != true) {
                 Tulis(x.ket, 14, warna = W.Redup, tebal = 400, huruf = Inter, baris = 1.4)
-                Tombol("Buka setelan", Modifier.fillMaxWidth().semantics { contentDescription = "Buka setelan ${x.judul}" }, W.BiruMuda, W.Tua, Inter) { buka(x.setelan) }
+                Tombol("Buka setelan", Modifier.fillMaxWidth().semantics { contentDescription = "Buka setelan ${x.judul}" }, W.BiruMuda, W.Tua, Inter) { buka(x) }
             }
         }
     }
@@ -228,8 +205,8 @@ fun LayarIzinXiaomi(syarat: List<Syarat>, buka: (android.content.Intent) -> Unit
         Tombol("Buka Info aplikasi", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, info)
     }
     Spacer(Modifier.height(4.dp))
-    if (lengkap) Tombol("Kunci untuk anak", Modifier.fillMaxWidth(), huruf = Inter, tekan = kunci)
-    Tombol("Nanti saja", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, batal)
+    if (lengkap) Tombol(if (laluKunci) "Kunci untuk anak" else "Lanjut", Modifier.fillMaxWidth(), huruf = Inter, tekan = lanjut)
+    if (!lengkap || laluKunci) Tombol("Nanti saja", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, batal)
 }
 
 /** Versi terpasang dan satu tombol yang mengikuti keadaannya: cek, unduh, lalu pasang. */

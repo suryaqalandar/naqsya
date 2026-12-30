@@ -26,6 +26,10 @@ class AlurTest {
     private fun ketuk(uraian: String) { r.onNodeWithContentDescription(uraian).performClick(); r.waitForIdle() }
     private fun pin(p: String) = p.forEach { tekan(it.toString()) }
     private fun ada(t: String) = r.onNodeWithText(t).assertExists()
+    private fun izinkan() {
+        shadowOf(app.getSystemService(android.app.AppOpsManager::class.java)).setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_ALLOWED)
+        org.robolectric.shadows.ShadowSettings.setCanDrawOverlays(true)
+    }
     private fun admin() = shadowOf(app.getSystemService(android.app.admin.DevicePolicyManager::class.java)).setActiveAdmin(android.content.ComponentName(app, KunciAdmin::class.java))
     private fun gerigi() { r.onNodeWithContentDescription("Menu orang tua").performClick(); r.waitForIdle() }
 
@@ -35,12 +39,14 @@ class AlurTest {
             .setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_IGNORED)
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
             tekan("Mulai"); pin("4821"); ada("Ulangi PIN"); pin("1111"); ada("PIN tadi tidak sama. Buat lagi dari awal."); pin("4821"); pin("4821")
-            tekan("Sudah saya tulis"); ada("Satu izin lagi"); r.onNodeWithText("Sakelarnya abu-abu?").assertDoesNotExist(); tekan("Beri izin"); ada("Sakelarnya abu-abu?"); tekan("Nanti saja"); ada("Play Store belum ditolak")
-            admin(); assertFalse(Naqsya.modeAnak); tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak); assertTrue(Kunci(app).layarUtama)
+            tekan("Sudah saya tulis"); ada("Izin untuk Naqsya"); r.onNodeWithText("Lanjut").assertDoesNotExist(); tekan("Nanti saja"); ada("Izin belum lengkap")
+            admin(); tekan("Kunci untuk anak"); assertFalse(Naqsya.modeAnak); ada("Izin untuk Naqsya"); r.onNodeWithText("Kunci untuk anak").assertDoesNotExist()
+            ketuk("Buka setelan Tampil di atas aplikasi lain"); assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.action == android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION })
+            izinkan(); s.moveToState(androidx.lifecycle.Lifecycle.State.STARTED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle()
+            tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak)
         }
-        assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.hasCategory(Intent.CATEGORY_HOME) })
 
-        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use { s ->
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
             tekan("Assalamu'alaikum!"); ada("Ayo belajar bersama Ahmad!"); r.onNodeWithText("Sudah belajar").assertDoesNotExist()
             tekan("Doa harian"); tekan("Sebelum tidur"); ada("Sudah belajar"); ketuk("Berikutnya"); ada("Bangun tidur")
             s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Sebelum makan")
@@ -67,16 +73,16 @@ class AlurTest {
             gerigi(); pin("4821"); ada("1 jam"); ketuk("Kurangi waktu"); ada("55 menit"); ketuk("Tambah waktu"); ada("1 jam"); r.onNodeWithText("Sisa saat ini").assertDoesNotExist()
             tekan("Kembali ke layar anak"); ada("Waktunya istirahat")
             gerigi(); pin("4821"); tekan("Keluar dari Naqsya")
-            assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama)
+            assertFalse(Naqsya.modeAnak)
         }
         // Pemberitahuan "Kunci lagi untuk anak", lalu tombol Keluar yang langsung menutup.
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).putExtra(MainActivity.KUNCI, true)).use { r.waitForIdle(); assertTrue(Naqsya.modeAnak) }
-        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use {
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use {
             tekan("Assalamu'alaikum!"); tekan("Keluar"); ada("PIN untuk keluar"); repeat(8) { pin("1234") }; assertTrue(Naqsya.modeAnak); pin("4821")
-            assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama)
+            assertFalse(Naqsya.modeAnak)
         }
         // Pemberitahuan Keluar saat layar pembuka tampil dan jeda setelan sudah lewat: langsung ke PIN.
-        Kunci(app).tawarkanRumah(true); Naqsya.ubahModeAnak(true); assertTrue(Kunci(app).layarUtama)
+        Naqsya.ubahModeAnak(true)
         Robolectric.buildActivity(MainActivity::class.java, Intent(app, MainActivity::class.java)).setup().also { c ->
             r.waitForIdle(); ada("Assalamu'alaikum!"); c.pause(); Naqsya.jedaSampai = 1
             c.newIntent(Intent(app, MainActivity::class.java).putExtra(MainActivity.KELUAR, true)).resume(); r.waitForIdle(); ada("PIN untuk keluar")
@@ -93,8 +99,7 @@ class AlurTest {
     @Test fun hpBerkunciTanpaKodeLaluDicopot() {
         app.getSharedPreferences("naqsya", Context.MODE_PRIVATE).edit().clear().commit(); Naqsya.muat(app)
         shadowOf(app.getSystemService(android.app.KeyguardManager::class.java)).setIsDeviceSecure(true)
-        shadowOf(app.getSystemService(android.app.AppOpsManager::class.java))
-            .setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_ALLOWED)
+        izinkan(); Naqsya.izinDitanya = true
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use {
             tekan("Mulai"); pin("4821"); pin("4821"); ada("Pengaturan"); assertFalse(Naqsya.adaPemulihan)
             tekan("Kunci untuk anak"); assertFalse("kunci pencopotan diminta dulu", Naqsya.modeAnak)
@@ -103,10 +108,10 @@ class AlurTest {
         }
         assertTrue(Kunci(app).matikanLayarBoleh)
         generateSequence { shadowOf(app).nextStartedActivity }.toList()
-        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use {
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use {
             tekan("Assalamu'alaikum!"); gerigi(); pin("4821"); tekan("Copot Naqsya dari HP ini"); ada("PIN untuk mencopot"); pin("0000"); ada("PIN salah"); assertTrue(Naqsya.modeAnak); pin("4821"); r.waitForIdle()
             shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3))
-            assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama); assertFalse(Kunci(app).matikanLayarBoleh)
+            assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).matikanLayarBoleh)
             val i = generateSequence { shadowOf(app).nextStartedActivity }.toList().last { it.action == Intent.ACTION_DELETE }
             assertEquals("package:${app.packageName}", i.dataString)
         }

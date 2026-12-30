@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, BUKA_NGAJI, IZIN_XIAOMI, PINTU, COPOT, KELUAR }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -39,8 +39,8 @@ class MainActivity : ComponentActivity() {
     private var iklan by mutableStateOf(false)
     private var kode by mutableStateOf("")
     private var mainanTerakhir: Mainan? = null
-    /** Benar selama orang tua memilih Naqsya di Setelan layar utama. */
-    private var menungguRumah = false
+    /** Daftar izin dibuka karena orang tua hendak mengunci, bukan dari pemasangan atau Pengaturan. */
+    private var laluKunci by mutableStateOf(false)
     /** Orang tua mengetuk pemberitahuan "Kunci lagi untuk anak". */
     private var kunciNanti = false
     /** Menunggu orang tua menyalakan izin di Setelan; berhenti begitu Naqsya tampil lagi. */
@@ -53,8 +53,6 @@ class MainActivity : ComponentActivity() {
         Naqsya.jedaSampai = 0
         if (it.resultCode == RESULT_OK) tujuan = Tujuan.PIN_BARU
     }
-    /** Orang tua sudah pernah membuka setelan izin tetapi belum menyala: baru tampilkan bantuannya. */
-    private var dicoba by mutableStateOf(false)
     private val izinAdmin = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         layar = kunci.matikanLayarBoleh
         if (!layar) kabar("Naqsya masih bisa dicopot tanpa PIN. Bisa diubah di Pengaturan.")
@@ -66,10 +64,7 @@ class MainActivity : ComponentActivity() {
         iklan = SaringIklan.siap(this)
         Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = iklan))
         if (!iklan) kabar("Iklan belum ditolak. Bisa dinyalakan lagi di Pengaturan.")
-        if (kunciSesudahIklan) { kunciSesudahIklan = false; jadikanRumah() }
-    }
-    private val jadiRumah = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        if (kunci.layarUtama) mulaiKunci() else bukaSetelanRumah()
+        if (kunciSesudahIklan) { kunciSesudahIklan = false; periksaIzinLaluKunci() }
     }
 
     override fun onCreate(b: Bundle?) {
@@ -104,24 +99,18 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime() && tujuan != Tujuan.IZIN_XIAOMI) tujuan = Tujuan.DASAR
+        if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime() && tujuan != Tujuan.IZIN) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
-        PenjagaWaktu.hidup?.tirai?.buka(150)
-        if (!kunci.pakaiRumah) { kunci.tawarkanRumah(false); syarat = syaratXiaomi() }
-        lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
+        PenjagaWaktu.hidup?.tirai?.let { if (it.tampil) Naqsya.tertahan = false; it.buka(150) }
+        syarat = syaratKini(); lihat = kunci.terkunci; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
         tungguIzin?.cancel(); tungguIzin = null
-        if (tujuan == Tujuan.IZIN && lihat) tujuan = Tujuan.ATUR
         Naqsya.segarkanHari()
         muatAplikasi()
         getSystemService(NotificationManager::class.java).cancel(PenjagaWaktu.HABIS)
-        if (menungguRumah) {
-            menungguRumah = false
-            if (kunci.layarUtama) { mulaiKunci(); return }
-            kunci.tawarkanRumah(false); kabar("Belum terkunci. Pilih Naqsya sebagai layar utama.")
-        }
         if (Naqsya.modeAnak) {
-            // Layar utama atau izinnya diubah dari luar: tampilkan apa adanya bahwa HP belum terkunci.
-            if (kunci.terkunci) { PenjagaWaktu.jalankan(this); if (!kunci.pakaiRumah) kunci.sembunyiDariTerakhir(true) } else Naqsya.ubahModeAnak(false)
+            // Izinnya diubah dari luar: tampilkan apa adanya bahwa HP belum terkunci.
+            if (kunci.terkunci) { PenjagaWaktu.jalankan(this); kunci.sembunyiDariTerakhir(true) }
+            else { lepas(); kabar("Belum terkunci. Tekan Kunci untuk anak, lalu lengkapi izinnya.") }
         }
         if (kunciNanti) { kunciNanti = false; kunciUntukAnak() }
     }
@@ -135,7 +124,8 @@ class MainActivity : ComponentActivity() {
     private fun mundur() {
         tujuan = when (tujuan) {
             Tujuan.PULIH -> Tujuan.PIN
-            Tujuan.IZIN, Tujuan.COPOT -> Tujuan.ATUR
+            Tujuan.IZIN -> if (laluKunci) Tujuan.DASAR else Tujuan.ATUR
+            Tujuan.COPOT -> Tujuan.ATUR
             Tujuan.KODE -> Tujuan.KODE
             Tujuan.PIN_BARU -> if (Naqsya.siap) Tujuan.ATUR else Tujuan.DASAR
             Tujuan.ATUR -> if (Naqsya.siap) Tujuan.DASAR else Tujuan.ATUR
@@ -186,18 +176,14 @@ class MainActivity : ComponentActivity() {
             }
             Tujuan.PIN_BARU -> PinBaru()
             Tujuan.KODE -> LayarKode(kode, ::sesudahPin)
-            Tujuan.IZIN -> LayarIzin(
-                dicoba, ::mintaLihat,
-                { setelan(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) },
-            ) { tujuan = Tujuan.ATUR }
-            Tujuan.IZIN_XIAOMI -> LayarIzinXiaomi(
-                syarat, { setelan(it) }, { setelan(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }, dasar,
-            ) { if (kunci.terkunci) mulaiKunci() }
+            Tujuan.IZIN -> LayarIzin(syarat, laluKunci, ::bukaSyarat, { setelan(infoAplikasi) }, ::mundur) {
+                if (kunci.terkunci) { Naqsya.izinDitanya = true; if (laluKunci) mulaiKunci() else tujuan = Tujuan.ATUR }
+            }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, layar,
                 { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) },
                 iklan, { if (it && !iklan) mintaIklan(false) else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
-                { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
+                { laluKunci = false; tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
                 { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
@@ -246,7 +232,8 @@ class MainActivity : ComponentActivity() {
     private fun sesudahPin() {
         if (!kunci.hpBerkunci && !Naqsya.adaPemulihan) { kode = Naqsya.buatPemulihan(); tujuan = Tujuan.KODE; return }
         if (!Naqsya.siap && Build.VERSION.SDK_INT >= 33) izin.launch(Manifest.permission.POST_NOTIFICATIONS)
-        tujuan = if (Naqsya.siap || kunci.lihatAplikasi) Tujuan.ATUR else Tujuan.IZIN
+        laluKunci = false
+        tujuan = if (Naqsya.siap || kunci.terkunci) Tujuan.ATUR else Tujuan.IZIN
     }
 
     private fun lupaPin() {
@@ -256,17 +243,16 @@ class MainActivity : ComponentActivity() {
         kunciHp.launch(i)
     }
 
-    /** Membuka langsung sakelar Naqsya bila HP mendukung, lalu kembali sendiri begitu izinnya menyala. */
-    private fun mintaLihat() {
-        dicoba = true
-        Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 2 * MENIT
-        val umum = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
-        try { startActivity(Intent(umum).setData(Uri.parse("package:$packageName"))) } catch (e: Exception) { setelan(umum) }
+    private val infoAplikasi get() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+
+    /** Membuka setelannya, lalu kembali sendiri begitu izinnya menyala. */
+    private fun bukaSyarat(x: Syarat) {
+        setelan(x.setelan)
         tungguIzin?.cancel()
         tungguIzin = lifecycleScope.launch {
             repeat(240) {
                 delay(500)
-                if (kunci.lihatAplikasi) {
+                if (syaratKini().any { it.judul == x.judul && it.nyala == true }) {
                     if (!Naqsya.diDepan) startActivity(Intent(this@MainActivity, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     return@launch
                 }
@@ -286,14 +272,13 @@ class MainActivity : ComponentActivity() {
         if (pilihan.none { p -> try { startActivity(p); true } catch (e: Exception) { false } }) { Naqsya.jedaSampai = 0; kabar("Setelan ini tidak ada di HP ini") }
     }
 
-    /** Terkunci hanya bila Naqsya menjadi layar utama; tanpa itu tombol Home masih bisa dipakai keluar. */
     private fun kunciUntukAnak() {
         Naqsya.selesaiSiap()
         if (!kunci.matikanLayarBoleh && !Naqsya.adminDitanya) {
             Naqsya.adminDitanya = true
             try { izinAdmin.launch(kunci.niatMatikanLayar()); return } catch (e: Exception) { kabar("HP ini tidak mendukung kunci pencopotan") }
         }
-        if (Naqsya.atur.tolakIklan && Naqsya.atur.izin.isNotEmpty() && !SaringIklan.siap(this)) mintaIklan(true) else jadikanRumah()
+        if (Naqsya.atur.tolakIklan && Naqsya.atur.izin.isNotEmpty() && !SaringIklan.siap(this)) mintaIklan(true) else periksaIzinLaluKunci()
     }
 
     /** Pertanyaan resmi Android "Permintaan sambungan"; cukup disetujui sekali. */
@@ -304,41 +289,30 @@ class MainActivity : ComponentActivity() {
         try { if (i != null) { izinIklan.launch(i); return } } catch (e: Exception) { kabar("HP ini tidak mendukung penolak iklan") }
         Naqsya.jedaSampai = 0; kunciSesudahIklan = false; iklan = i == null
         Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = iklan))
-        if (laluKunci) jadikanRumah()
+        if (laluKunci) periksaIzinLaluKunci()
     }
 
-    private fun syaratXiaomi() = listOf(
-        Syarat("Akses penggunaan", "Supaya Naqsya tahu aplikasi apa yang sedang dibuka.", kunci.lihatAplikasi, true, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName"))),
-        Syarat("Tampil di atas aplikasi lain", "Pilih Naqsya, lalu nyalakan.", kunci.tampilDiAtas, true, Kunci.setelanTampil(packageName)),
-        Syarat("Buka jendela baru dari latar belakang", "Cari tulisan ini di daftar izin, lalu pilih Selalu izinkan.", kunci.munculDariBelakang, true, Kunci.setelanMuncul(packageName)),
-        Syarat("Mulai otomatis", "Supaya tetap terkunci setelah HP dinyalakan ulang.", kunci.mulaiOtomatis, false, Kunci.setelanOtomatis),
+    /** Sama di semua HP. Dua izin tambahan hanya muncul di HP yang memang memilikinya. */
+    private fun syaratKini() = listOfNotNull(
+        Syarat("Akses penggunaan", "Supaya Naqsya tahu aplikasi apa yang sedang dibuka. Pilih Naqsya, lalu nyalakan.", kunci.lihatAplikasi, true, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:$packageName"))),
+        Syarat("Tampil di atas aplikasi lain", "Supaya Naqsya langsung kembali saat anak menekan Home. Pilih Naqsya, lalu nyalakan.", kunci.tampilDiAtas, true, Kunci.setelanTampil(packageName)),
+        if (kunci.punyaIzinTambahan) Syarat("Buka jendela baru dari latar belakang", "Cari tulisan ini di daftar izin, lalu pilih Selalu izinkan.", kunci.munculDariBelakang, true, Kunci.setelanMuncul(packageName))
+        else if (Naqsya.tertahan) Syarat("Muncul dari latar belakang", "HP ini tadi menahan Naqsya saat hendak tampil lagi. Buka setelan, cari Izin, lalu izinkan muncul dari latar belakang.", null, true, infoAplikasi) else null,
+        Syarat("Berjalan tanpa dibatasi baterai", "Supaya HP tidak menghentikan Naqsya saat anak bermain. Pilih Izinkan.", kunci.bebasBaterai, false, Kunci.setelanBaterai(packageName)),
+        if (kunci.punyaIzinTambahan) Syarat("Mulai otomatis", "Supaya tetap terkunci setelah HP dinyalakan ulang.", kunci.mulaiOtomatis, false, Kunci.setelanOtomatis) else null,
     )
 
-    private fun jadikanRumah() {
-        if (!kunci.pakaiRumah) {
-            syarat = syaratXiaomi()
-            if (kunci.terkunci && Naqsya.xiaomiDitanya) mulaiKunci() else tujuan = Tujuan.IZIN_XIAOMI
-            return
-        }
-        kunci.tawarkanRumah(true)
-        val i = kunci.niatJadiRumah()
-        if (kunci.layarUtama) mulaiKunci() else if (i != null) jadiRumah.launch(i) else bukaSetelanRumah()
-    }
-
-    private fun bukaSetelanRumah() {
-        menungguRumah = true
-        kabar("Pilih Naqsya sebagai layar utama, lalu tekan kembali")
-        try { startActivity(Kunci.setelanRumah) } catch (e: Exception) { menungguRumah = false; kunci.tawarkanRumah(false) }
+    /** Daftar izin ditunjukkan bila belum lengkap, dan sekali saja bila tinggal yang disarankan. */
+    private fun periksaIzinLaluKunci() {
+        syarat = syaratKini()
+        if (kunci.terkunci && (Naqsya.izinDitanya || syarat.all { it.nyala == true })) mulaiKunci() else { laluKunci = true; tujuan = Tujuan.IZIN }
     }
 
     private fun mulaiKunci() {
         Naqsya.ubahModeAnak(true); tujuan = Tujuan.DASAR
         getSystemService(NotificationManager::class.java).cancel(PenjagaWaktu.DIBUKA)
         PenjagaWaktu.jalankan(this)
-        if (!kunci.pakaiRumah) { Naqsya.xiaomiDitanya = true; kunci.sembunyiDariTerakhir(true); return }
-        // Pindah ke tugas layar utama, sehingga menekan Home tidak mengubah apa pun.
-        startActivity(Kunci.niatRumah().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        if (intent?.hasCategory(Intent.CATEGORY_HOME) != true) finishAndRemoveTask()
+        kunci.sembunyiDariTerakhir(true)
     }
 
     /** Jalan keluar: tombol Keluar lalu PIN, atau gerigi, PIN, lalu Keluar dari Naqsya. */
@@ -350,7 +324,7 @@ class MainActivity : ComponentActivity() {
 
     private fun lepas() {
         Naqsya.ubahModeAnak(false); PenjagaWaktu.hentikan(this); SaringIklan.atur(this, false); tujuan = Tujuan.DASAR
-        kunci.tawarkanRumah(false); if (!kunci.pakaiRumah) kunci.sembunyiDariTerakhir(false)
+        kunci.sembunyiDariTerakhir(false)
     }
 
     /** Semua kunci dan izin admin dilepas dulu, sehingga Android tidak menolak pencopotan. */

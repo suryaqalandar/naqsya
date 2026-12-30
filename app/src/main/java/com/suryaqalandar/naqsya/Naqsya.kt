@@ -102,8 +102,10 @@ object Naqsya {
     fun ubahModeAnak(aktif: Boolean) { modeAnak = aktif; p.edit().putBoolean("modeAnak", aktif).apply() }
     /** Permintaan kunci pencopotan hanya muncul sendiri sekali; sesudahnya lewat sakelar di Pengaturan. */
     var adminDitanya get() = p.getBoolean("adminDitanya", false); set(v) { p.edit().putBoolean("adminDitanya", v).apply() }
-    /** Daftar izin Xiaomi sudah pernah dilihat dan dilengkapi. */
-    var xiaomiDitanya get() = p.getBoolean("xiaomiDitanya", false); set(v) { p.edit().putBoolean("xiaomiDitanya", v).apply() }
+    /** Daftar izin sudah pernah dilihat dan dilengkapi. */
+    var izinDitanya get() = p.getBoolean("izinDitanya", false); set(v) { p.edit().putBoolean("izinDitanya", v).apply() }
+    /** Penjaga pernah gagal memunculkan Naqsya: HP ini menahannya, dan orang tua perlu diberi tahu saat mengunci lagi. */
+    var tertahan get() = p.getBoolean("tertahan", false); set(v) { if (v != tertahan) p.edit().putBoolean("tertahan", v).apply() }
     fun selesaiSiap() { siap = true; p.edit().putBoolean("siap", true).apply() }
 
     /** Orang tua mendampingi lalu menyetujui. Halaman jilid hanya maju bila tadi memang membaca jilid. */

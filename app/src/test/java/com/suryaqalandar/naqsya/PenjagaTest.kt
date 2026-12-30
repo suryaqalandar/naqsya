@@ -28,7 +28,6 @@ class PenjagaTest {
     @Before fun siapkan() {
         app.getSharedPreferences("naqsya", Context.MODE_PRIVATE).edit().clear().commit(); Naqsya.muat(app)
         shadowOf(app.getSystemService(AppOpsManager::class.java)).setMode(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), app.packageName, AppOpsManager.MODE_ALLOWED)
-        Kunci(app).tawarkanRumah(true)
         Naqsya.simpanAtur(Pengaturan(izin = setOf("game.a"))); Naqsya.ubahModeAnak(true); Naqsya.setujuiBacaan()
         Naqsya.diDepan = false; Naqsya.sedangMain = false; Naqsya.jedaSampai = 0
         Robolectric.buildService(PenjagaWaktu::class.java).create().startCommand(0, 1)
@@ -40,7 +39,7 @@ class PenjagaTest {
     private fun dibuka() = shadowOf(app).nextStartedActivity
 
     @Test fun keluarKeLayarUtamaDikembalikan() {
-        tampil("peluncur"); tunggu(1); assertTrue(dibuka().hasCategory(android.content.Intent.CATEGORY_HOME))
+        tampil("peluncur"); tunggu(1); val i = dibuka(); assertEquals(MainActivity::class.java.name, i.component?.className); assertFalse(i.hasCategory(android.content.Intent.CATEGORY_HOME))
     }
     @Test fun playStoreMenampilkanPintuTerkunci() {
         tampil(Kunci.PLAY); tunggu(1); assertTrue(dibuka().getBooleanExtra(MainActivity.PINTU, false))
