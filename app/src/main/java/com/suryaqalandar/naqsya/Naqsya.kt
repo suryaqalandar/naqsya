@@ -19,6 +19,9 @@ data class Pengaturan(
     val tolakIklan: Boolean = true,
 )
 
+val UKURAN = listOf(1f, 1.25f, 1.55f, 1.9f, 2.3f)
+const val UKURAN_AWAL = 1
+
 /** Satu-satunya tempat keadaan aplikasi. Semua layar membaca dari sini. */
 object Naqsya {
     private lateinit var app: Context
@@ -37,6 +40,8 @@ object Naqsya {
     /** Tanggal-tanggal anak mengaji dan disetujui, untuk bintang sepekan. */
     var hariNgaji by mutableStateOf(emptySet<String>()); private set
     val bacaan get() = Materi.halaman(jilid, halaman)
+    /** Tingkat ukuran tulisan Arab, 0 sampai [UKURAN].lastIndex; berlaku untuk semua pelajaran. */
+    var ukuran by mutableStateOf(UKURAN_AWAL); private set
 
     /** Benar sejak anak membuka aplikasi lain sampai kembali ke Naqsya. */
     @Volatile var sedangMain = false
@@ -59,6 +64,7 @@ object Naqsya {
         Materi.muat(app)
         java.io.File(app.filesDir, "buku").deleteRecursively()  // sisa fitur buku versi 0.4-0.5
         Materi.halaman(p.getInt("jilidBawaan", p.getInt("jilid", 1)), p.getInt("halamanBawaan", p.getInt("halaman", 1))).let { jilid = it.jilid; halaman = it.nomor }
+        ukuran = p.getInt("ukuran", UKURAN_AWAL).coerceIn(UKURAN.indices)
         terakhir = Materi.pelajaran.associate { it.id to p.getInt("terakhir-${it.id}", -1) }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
@@ -107,6 +113,8 @@ object Naqsya {
         hariNgaji = (hariNgaji + hari.tanggal).sorted().takeLast(60).toSet()
         p.edit().putStringSet("hariNgaji", hariNgaji).apply()
     }
+
+    fun ubahUkuran(n: Int) { ukuran = n.coerceIn(UKURAN.indices); p.edit().putInt("ukuran", ukuran).apply() }
 
     fun ingatPelajaran(id: String) { pelajaranAkhir = id; p.edit().putString("pelajaranAkhir", id).apply() }
 

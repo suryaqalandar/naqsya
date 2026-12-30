@@ -16,12 +16,19 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** Tempat anak di menu belajar: menu, daftar isi satu pelajaran, atau satu butirnya. */
 data class Tempat(val id: String? = null, val butir: Int? = null)
@@ -158,25 +165,58 @@ private fun UntukPendamping(u: Ulama) = Column(
     Tulis(u.sumber, 14, warna = W.Redup, baris = 1.35)
 }
 
+/** Mengecilkan dan membesarkan tulisan Arab. [tengah] mengisi ruang di antara kedua tombolnya. */
+@Composable
+private fun UbahUkuran(tengah: @Composable () -> Unit) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+    @Composable fun Huruf(tanda: String, besar: Int, uraian: String, tuju: Int) {
+        val bisa = tuju in UKURAN.indices
+        Box(Modifier.size(48.dp).clip(CircleShape).background(W.BiruMuda.copy(alpha = if (bisa) 1f else .5f)).clickable(bisa, role = Role.Button) { Naqsya.ubahUkuran(tuju) }.semantics { contentDescription = uraian }, Alignment.Center) {
+            Tulis(tanda, besar, warna = if (bisa) W.Tua else W.Pudar, tebal = 600, huruf = Inter, baris = 1.0)
+        }
+    }
+    Huruf("A−", 15, "Perkecil tulisan", Naqsya.ukuran - 1)
+    Box(Modifier.weight(1f), Alignment.Center) { tengah() }
+    Huruf("A+", 19, "Perbesar tulisan", Naqsya.ukuran + 1)
+}
+
+private val skala get() = UKURAN[Naqsya.ukuran]
+
+/** Lebar tulisan Naskh satu baris yang terpanjang. Cukup beberapa yang hurufnya paling banyak yang diukur. */
+private fun TextMeasurer.terlebar(kata: List<String>, ukuran: Int, d: Density): Dp = with(d) {
+    kata.distinct().sortedByDescending { k -> k.count { it.isLetter() } }.take(8).maxOf { measure(it, TextStyle(fontFamily = Naskh, fontSize = ukuran.sp), softWrap = false, maxLines = 1).size.width }.toDp()
+}
+
+/** Ukuran terbesar sampai [mau] yang tidak memotong satu kata pun di [lebar] ini. */
+@Composable
+private fun muat(teks: List<String>, mau: Int, lebar: Dp): Int {
+    val ukur = rememberTextMeasurer(); val d = LocalDensity.current
+    return remember(teks, mau, lebar, d) {
+        val w = ukur.terlebar(teks.flatMap { it.split(' ', '\n') }.filter { it.isNotEmpty() }, mau, d)
+        if (w <= lebar) mau else (mau * (lebar / w)).toInt()
+    }
+}
+
 /** Surat, doa, atau bacaan shalat. Rukun dan Asmaul Husna yang bernomor ditulis ringkas satu baris. */
 @Composable
 fun KartuButir(b: Butir) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(14.dp),
 ) {
+    UbahUkuran { Tulis("Ukuran tulisan", 15, warna = W.Redup, baris = 1.0) }
     if (b.isi.isNotEmpty()) Tulis(b.isi, 16, Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(14.dp, 12.dp), baris = 1.4)
     // Kolom Arab dilebarkan hanya bila isinya panjang, supaya artinya tidak terpotong di tengah kata.
     val lebarArab = if (b.baris.maxOf { x -> x.arab.count { it.isLetter() } } > 12) 1.15f else .8f
     b.baris.forEachIndexed { i, x ->
         // Ayat dibaca bersambung, jadi tanpa garis; doa dan rukun dipisah garis tipis.
         if (i > 0 && x.arti.isNotEmpty()) Garis()
-        if (x.label.toIntOrNull() != null) Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        // Yang bernomor tetap ringkas selama tulisannya belum diperbesar; sesudah itu Arabnya turun ke baris sendiri.
+        if (x.label.toIntOrNull() != null && Naqsya.ukuran <= UKURAN_AWAL) Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             Angka(x.label)
             Tulis(x.arti, 16, Modifier.weight(1f), baris = 1.3)
             Tulis(x.arab, 25, Modifier.weight(lebarArab), huruf = Naskh, rata = TextAlign.End, baris = 1.7)
         } else Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
-            if (x.label.isNotEmpty()) Tulis(x.label, 15, Modifier.clip(CircleShape).background(W.BiruMuda).padding(14.dp, 4.dp), tebal = 600)
+            if (x.label.toIntOrNull() != null) Angka(x.label) else if (x.label.isNotEmpty()) Tulis(x.label, 15, Modifier.clip(CircleShape).background(W.BiruMuda).padding(14.dp, 4.dp), tebal = 600)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                Tulis(x.arab, 28, Modifier.fillMaxWidth(), huruf = Naskh, rata = TextAlign.Center, baris = 1.8)
+                BoxWithConstraints(Modifier.fillMaxWidth()) { Tulis(x.arab, muat(listOf(x.arab), (28 * skala).toInt(), maxWidth), Modifier.fillMaxWidth(), huruf = Naskh, rata = TextAlign.Center, baris = 1.8) }
             }
             if (x.arti.isNotEmpty()) Tulis(x.arti, 16, Modifier.fillMaxWidth(), W.Redup, rata = TextAlign.Center, baris = 1.4)
         }
@@ -189,37 +229,57 @@ fun KartuHalaman(hal: Halaman) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(12.dp),
 ) {
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp)) {
-        Tulis(hal.judul, 18, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.2)
+        UbahUkuran { Tulis(hal.judul, 18, tebal = 600, rata = TextAlign.Center, baris = 1.2) }
         if (hal.petunjuk.isNotEmpty()) Tulis(hal.petunjuk, 14, Modifier.fillMaxWidth(), W.Redup, rata = TextAlign.Center, baris = 1.35)
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        if (hal.baru.isNotEmpty()) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(vertical = 8.dp)) {
-            hal.baru.forEach { (arab, ket) ->
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Tulis(arab, if (hal.jilid == 1) 38 else 32, huruf = Naskh, baris = 1.8)
-                    if (ket.isNotEmpty()) Tulis(ket, if (hal.baru.size > 3) 12 else 14, Modifier.padding(horizontal = 2.dp), W.Redup, rata = TextAlign.Center, baris = 1.2)
+        if (hal.baru.isNotEmpty()) BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(vertical = 8.dp)) {
+            val besar = muat(hal.baru.map { it.first }, ((if (hal.jilid == 1) 38 else 32) * skala).toInt(), maxWidth / hal.baru.size - 6.dp)
+            Row(Modifier.fillMaxWidth()) {
+                hal.baru.forEach { (arab, ket) ->
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Tulis(arab, besar, huruf = Naskh, rata = TextAlign.Center, baris = 1.8)
+                        if (ket.isNotEmpty()) Tulis(ket, if (hal.baru.size > 3) 12 else 14, Modifier.padding(horizontal = 2.dp), W.Redup, rata = TextAlign.Center, baris = 1.2)
+                    }
                 }
             }
         }
-        DaftarKata(hal.latihan, hal.kolom)
+        DaftarKata(hal.latihan, hal.kolom, hal.petunjuk.startsWith("Kanan"))
     }
 }
 
-/** Deretan kata latihan. */
+/** Deretan kata latihan. Bila tulisannya diperbesar sampai tidak cukup, kolomnya berkurang; kata tidak pernah terpotong. [berpasangan]: kanan dan kiri harus tetap berdampingan. */
 @Composable
-private fun DaftarKata(kata: List<String>, kolom: Int) {
+private fun DaftarKata(kata: List<String>, kolom: Int, berpasangan: Boolean) = BoxWithConstraints(Modifier.fillMaxWidth()) {
     val hurufTerpanjang = kata.maxOf { t -> t.count { it.isLetter() } }
-    val ukuran = when {
+    val dasar = when {
         kolom == 1 -> 28
         kolom == 2 -> if (hurufTerpanjang > 13) 20 else if (hurufTerpanjang > 11) 24 else if (hurufTerpanjang > 8) 26 else 31
         hurufTerpanjang <= 2 -> 36
         hurufTerpanjang <= 5 -> 34
         else -> 30
     }
-    kata.chunked(kolom).forEach { baris ->
-        Row(Modifier.fillMaxWidth()) {
-            baris.forEach { Tulis(it, ukuran, Modifier.weight(1f), huruf = Naskh, rata = TextAlign.Center, baris = 1.75) }
-            repeat(kolom - baris.size) { Spacer(Modifier.weight(1f)) }
+    val mau = (dasar * skala).toInt()
+    val ukur = rememberTextMeasurer(); val d = LocalDensity.current; val lebar = maxWidth
+    // Berpasangan: ruang dibagi menurut isi tiap kolom, supaya yang panjang pun masih bisa membesar.
+    val (bobot, cukup) = remember(kata, kolom, mau, lebar, d, berpasangan) {
+        if (berpasangan) {
+            val w = (0 until kolom).map { k -> ukur.terlebar(kata.filterIndexed { n, _ -> n % kolom == k }, mau, d) + 10.dp }
+            val jumlah = w.reduce { a, b -> a + b }
+            w.map { it / jumlah } to if (jumlah > lebar) (mau * (lebar / jumlah)).toInt() else mau
+        } else {
+            val w = ukur.terlebar(kata, mau, d) + 8.dp
+            List((kolom downTo 1).firstOrNull { w <= lebar / it } ?: 1) { 1f } to mau
+        }
+    }
+    val ukuran = if (bobot.size > 1) cukup else muat(kata, cukup, lebar)
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
+        kata.chunked(bobot.size).forEach { baris ->
+            Row(Modifier.fillMaxWidth()) {
+                bobot.forEachIndexed { n, b ->
+                    if (n < baris.size) Tulis(baris[n], ukuran, Modifier.weight(b), huruf = Naskh, rata = TextAlign.Center, baris = 1.75) else Spacer(Modifier.weight(b))
+                }
+            }
         }
     }
 }

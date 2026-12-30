@@ -48,6 +48,14 @@ class GambarTest {
     @Test fun yasin() = foto("46-yasin") { LayarBelajar(Tempat("pilihan", 2), {}, {}, {}, {}) }
     @Test fun rukunIslam() = foto("47-rukun") { LayarBelajar(Tempat("aqidah", 17), {}, {}, {}, {}) }
     @Test fun baca() = foto("04-baca", { Naqsya.pindahBacaan(1, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    /** Beberapa bentuk halaman pada tiap ukuran tulisan. */
+    private fun besar(u: Int) = foto("50-ukuran-$u", { Naqsya.ubahUkuran(u) }) {
+        androidx.compose.foundation.layout.Column { (listOf(2 to 9) + Materi.jilid.flatten().filter { it.petunjuk.startsWith("Kanan") }.map { it.jilid to it.nomor }).distinct().forEach { KartuHalaman(Materi.halaman(it.first, it.second)) }; KartuButir(Materi.pelajaran.first { it.id == "asma" }.isi[8]) }
+    }
+    @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran0() = besar(0)
+    @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran1() = besar(1)
+    @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran2() = besar(2)
+    @Test @Config(qualifiers = "w320dp-h5200dp-mdpi") fun ukuran4() = besar(4)
     @Test fun ujian() = foto("07-ujian", { Naqsya.pindahBacaan(5, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     private fun belajar(nama: String, t: Tempat, wajib: Boolean = true) = foto(nama) { LayarBelajar(t, {}, if (wajib) ({}) else null, {}, {}) }
