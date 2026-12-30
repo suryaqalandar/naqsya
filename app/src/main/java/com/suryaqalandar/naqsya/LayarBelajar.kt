@@ -210,17 +210,6 @@ private fun muat(teks: List<String>, mau: Int, lebar: Dp): Int {
     }
 }
 
-private const val NUN_KECIL = '\u08D9'
-
-/** Arti nun kecil, hanya di halaman yang memakainya. Tanda layar tidak perlu dijelaskan: sudah diajarkan di jilid dan tajwid. */
-@Composable
-private fun KeteranganNun() = Row(
-    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFFFF1C9)).padding(14.dp, 4.dp, 14.dp, 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
-) {
-    Tulis("ا$NUN_KECIL", 28, Modifier.width(34.dp), huruf = Naskh, rata = TextAlign.Center, baris = 1.7)
-    Tulis("Nun kecil: kalau disambung, dibaca ni.", 15, Modifier.weight(1f), baris = 1.35)
-}
-
 /** Surat, doa, atau bacaan shalat. Rukun dan Asmaul Husna yang bernomor ditulis ringkas satu baris. */
 @Composable
 fun KartuButir(b: Butir) = Column(
@@ -228,7 +217,6 @@ fun KartuButir(b: Butir) = Column(
 ) {
     UbahUkuran { Tulis("Ukuran tulisan", 15, warna = W.Redup, baris = 1.0) }
     if (b.isi.isNotEmpty()) Tulis(b.isi, 16, Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(14.dp, 12.dp), baris = 1.4)
-    if (b.baris.any { NUN_KECIL in it.arab }) KeteranganNun()
     b.baris.forEachIndexed { i, x ->
         // Ayat dibaca bersambung, jadi tanpa garis; doa dan rukun dipisah garis tipis.
         if (i > 0 && x.arti.isNotEmpty()) Garis()
