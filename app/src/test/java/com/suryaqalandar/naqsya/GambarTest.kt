@@ -43,6 +43,7 @@ class GambarTest {
     @Test fun daftarSurat() = belajar("17-daftar", Tempat("surat"))
     @Test fun surat() = belajar("18-surat", Tempat("surat", 3))
     @Test fun doa() = belajar("19-doa", Tempat("doa", 0))
+    @Test fun tidur() = belajar("28-tidur", Tempat("doa", 2))
     @Test fun adzan() = belajar("26-adzan", Tempat("doa", 19))
     @Test fun belajarDulu() = belajar("27-belajar", Tempat("doa", 10))
     @Test fun rukun() = belajar("20-rukun", Tempat("shalat", 1))

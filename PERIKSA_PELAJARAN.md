@@ -385,11 +385,11 @@ Bersyukur setelah kenyang. Sumber: NU Online, dari Maslakul Akhyar Sayid Utsman 
 
 ### Sebelum tidur
 
-Berwudhu dulu, lalu berbaring. Sumber: NU Online, dari al-Adzkar Imam an-Nawawi
+Berwudhu dulu, lalu berbaring. Sumber: NU Online
 
-- بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوْتُ  
-  Bismikallaahumma ahyaa wa amuut  
-  Dengan nama-Mu, ya Allah, aku hidup dan aku mati.
+- اللَّهُمَّ بِاسْمِكَ أَحْيَا وَبِاسْمِكَ أَمُوْتُ  
+  Allahumma bismika ahyaa wa bismika amuut  
+  Ya Allah, dengan nama-Mu aku hidup, dan dengan nama-Mu aku mati.
 
 ### Bangun tidur
 

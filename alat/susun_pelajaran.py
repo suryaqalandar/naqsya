@@ -50,7 +50,7 @@ def seragam(t):  # penulisan disamakan dengan teks Al-Qur'an yang dipakai di sur
     return re.sub("ال(?=[أإآ])", "الْ", t)
 def cocokkan_nu(judul, teks, nu):
     """Bacaan harus sama huruf dan harakatnya dengan yang dimuat NU Online."""
-    d = lambda t: dasar(t).replace("باسم الله", "بسم الله").replace(" ", "")
+    d = lambda t: dasar(t).replace("باسم", "بسم").replace(" ", "")
     if d(teks) != d(nu): sys.exit(f"BEDA dengan NU Online: {judul}\n{d(teks)}\n{d(nu)}")
     a, b = ([x for x in huruf_vokal(t.replace("بِاسْمِ ال", "بِسْمِ ال")) if x[0] not in "اء"] for t in (teks, nu))  # alif dan hamzah ditulis berbeda-beda
     beda = [(x, y) for x, y in zip(a, b) if x[1] and y[1] and x[1] != y[1]]
@@ -114,8 +114,9 @@ DOA = [
  doa("Sesudah makan", "Bersyukur setelah kenyang", "NU Online, dari Maslakul Akhyar Sayid Utsman bin Yahya",
   ("الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ", "Alhamdu lillaahil ladzii ath'amanaa wa saqaanaa wa ja'alanaa minal muslimiin", "Segala puji bagi Allah yang memberi kami makan dan minum, dan menjadikan kami termasuk orang muslim."),
   nu="اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَــــانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ"),
- doa("Sebelum tidur", "Berwudhu dulu, lalu berbaring", "NU Online, dari al-Adzkar Imam an-Nawawi",
-  ("بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ", "Bismikallaahumma ahyaa wa amuut", "Dengan nama-Mu, ya Allah, aku hidup dan aku mati."), nu="بِاسْمِكَ اللهُمَّ أَحْيَا وَأَمُوْتُ"),
+ doa("Sebelum tidur", "Berwudhu dulu, lalu berbaring", "NU Online",
+  # NU Online menulis "بسمك"; di sini memakai alif, karena alif "ism" hanya dibuang pada basmalah lengkap. Bacaannya sama.
+  ("اللَّهُمَّ بِاسْمِكَ أَحْيَا وَبِاسْمِكَ أَمُوتُ", "Allahumma bismika ahyaa wa bismika amuut", "Ya Allah, dengan nama-Mu aku hidup, dan dengan nama-Mu aku mati."), nu="اَللّٰهُمَّ بِسْمِكَ أَحْيَا وَبِسْمِكَ أَمُوْتُ"),
  doa("Bangun tidur", "Begitu mata terbuka", "NU Online, dari HR al-Bukhari",
   ("الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "Alhamdu lillaahil ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur", "Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami. Kepada-Nya kami dibangkitkan."),
   cek=[("bukhari", 6312)], nu="اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ"),
