@@ -34,6 +34,9 @@ class GambarTest {
     private val mainan = listOf("Murattal" to W.Tua, "Kisah Nabi" to W.Matahari, "Mewarnai" to W.Putih, "Balap Roket" to W.Biru).map { Mainan(it.first, it.first, ikon(it.second)) }
 
     @Test fun sambutan() = foto("01-sambutan") { LayarSambutan {} }
+    @Test fun pembuka() = foto("00-pembuka") { LayarPembuka {} }
+    @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun pembukaTablet() = foto("00-pembuka-tablet") { LayarPembuka {} }
+    @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun pembukaKecil() = foto("00-pembuka-kecil") { LayarPembuka {} }
     @Test fun pin() = foto("02-pin") { LayarPin("PIN orang tua", lupa = {}, batal = {}) { null } }
     @Test fun kode() = foto("03-kode") { LayarKode("48210937") {} }
     @Test fun baca() = foto("04-baca", { Naqsya.pindahBacaan(1, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }

@@ -1,6 +1,7 @@
 <resources>
     <color name="tua">#14304A</color>
+    <color name="langit">#BFE3F2</color>
     <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/tua</item>
+        <item name="android:windowBackground">@color/langit</item>
     </style>
 </resources>

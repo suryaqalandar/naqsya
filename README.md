@@ -4,7 +4,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.7.0
+## Isi versi 0.7.1
 
 - Menu belajar: Jilid 1-6 (129 halaman), 23 surat pendek, 23 doa harian, wudhu dan shalat (14 bagian), Asmaul Husna
 - Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.

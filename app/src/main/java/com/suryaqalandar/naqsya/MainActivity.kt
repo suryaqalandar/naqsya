@@ -17,6 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -25,6 +26,8 @@ enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, MENGA
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
+    /** Layar pembuka, hanya saat Naqsya baru dibuka; tidak tampil bila anak dikembalikan dari Play Store. */
+    private var pembuka by mutableStateOf(false)
     private var tujuan by mutableStateOf(Tujuan.DASAR)
     private var semua by mutableStateOf<List<Mainan>>(emptyList())
     private var lihat by mutableStateOf(false)
@@ -43,10 +46,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b); enableEdgeToEdge()
-        if (b == null) bacaNiat(intent)
+        if (b == null) {
+            bacaNiat(intent)
+            pembuka = Naqsya.siap && tujuan == Tujuan.DASAR
+            if (pembuka) lifecycleScope.launch { delay(2200); pembuka = false }
+        }
         setContent {
-            BackHandler { mundur() }
-            Isi()
+            BackHandler { if (pembuka) pembuka = false else mundur() }
+            if (pembuka) LayarPembuka { pembuka = false } else Isi()
         }
     }
 

@@ -1,10 +1,13 @@
 package com.suryaqalandar.naqsya
 
 import android.graphics.drawable.Drawable
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -20,6 +23,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -33,6 +37,31 @@ import kotlin.math.sin
 
 data class Mainan(val paket: String, val nama: String, val ikon: ImageBitmap)
 fun Drawable.gambar() = toBitmap(144, 144).asImageBitmap()
+
+/** Ahmad bergamis dan beransel, digambar oleh alat/gambar_ahmad.py. */
+@Composable
+fun AhmadPembuka(modifier: Modifier = Modifier) = Image(painterResource(R.drawable.ahmad_pembuka), "Ahmad", modifier.aspectRatio(400f / 640f))
+
+/** Tampil sebentar setiap Naqsya dibuka; ketuk untuk melewati. */
+@Composable
+fun LayarPembuka(lanjut: () -> Unit) = Box(Modifier.fillMaxSize().background(W.Langit).clickable(remember { MutableInteractionSource() }, null, onClickLabel = "Lewati", onClick = lanjut)) {
+    val muncul = remember { Animatable(.9f) }
+    LaunchedEffect(Unit) { muncul.animateTo(1f, spring(dampingRatio = .5f, stiffness = 260f)) }
+    Canvas(Modifier.fillMaxSize()) {
+        val w = size.width; val h = size.height
+        drawPath(Path().apply { moveTo(0f, h * .77f); quadraticTo(w * .5f, h * .70f, w, h * .77f); lineTo(w, h); lineTo(0f, h); close() }, W.Daun)
+    }
+    Column(Modifier.fillMaxSize().systemBarsPadding().padding(20.dp, 24.dp), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
+        Spacer(Modifier.weight(.5f))
+        Tulis("Naqsya", 44, tebal = 600, baris = 1.1)
+        Tulis("Mengaji dulu, baru bermain", 18, rata = TextAlign.Center)
+        Box(Modifier.weight(5f).padding(top = 14.dp), Alignment.Center) {
+            AhmadPembuka(Modifier.fillMaxHeight().graphicsLayer { scaleX = muncul.value; scaleY = muncul.value; transformOrigin = TransformOrigin(.5f, 1f) })
+        }
+        Tulis("Assalamu'alaikum!", 26, Modifier.padding(top = 14.dp), tebal = 600, rata = TextAlign.Center)
+        Spacer(Modifier.weight(.5f))
+    }
+}
 
 @Composable
 fun LayarBeranda(

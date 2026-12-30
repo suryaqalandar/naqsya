@@ -188,7 +188,7 @@ fun LayarTerbuka(kunci: () -> Unit, atur: () -> Unit) = Layar(W.Kabut) {
 @Composable
 fun LayarSambutan(lanjut: () -> Unit) = Layar(W.Langit) {
     Spacer(Modifier.weight(1f))
-    Ahmad(Modifier.width(170.dp).align(Alignment.CenterHorizontally))
+    AhmadPembuka(Modifier.width(190.dp).align(Alignment.CenterHorizontally))
     Tulis("Assalamu'alaikum,\nsaya Ahmad", 31, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.15)
     Tulis("Di Naqsya, anak mengaji dulu, baru bermain. Ayah atau Ibu yang memilih aplikasinya dan menentukan waktunya.", 18, Modifier.fillMaxWidth(), rata = TextAlign.Center, baris = 1.4)
     Spacer(Modifier.weight(1f))

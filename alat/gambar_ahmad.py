@@ -1,0 +1,101 @@
+"""Menggambar Ahmad untuk layar pembuka: gamis putih, peci hitam, ransel biru-merah.
+
+python3 gambar_ahmad.py pratinjau.svg ../app/src/main/res/drawable/ahmad_pembuka.xml
+Satu daftar bentuk menghasilkan SVG (untuk dilihat) dan VectorDrawable (untuk aplikasi).
+"""
+import sys
+L, T = 400, 640
+bentuk = []  # (path, isi, garis, tebal)
+def isi(d, warna): bentuk.append((d, warna, None, 0))
+def garis(d, warna, tebal): bentuk.append((d, None, warna, tebal))
+def bulat(x, y, rx, ry=None): ry = ry or rx; return f"M{x-rx} {y}A{rx} {ry} 0 1 1 {x+rx} {y}A{rx} {ry} 0 1 1 {x-rx} {y}Z"
+def cermin(d):  # dicerminkan terhadap sumbu tengah x = 200; hanya M L C Q Z mutlak
+    import re
+    n = 0; h = []
+    for t in re.findall(r"[MLCQZ]|-?[\d.]+", d):
+        if t.isalpha(): h.append(t); n = 0
+        else: h.append(f"{400 - float(t):g}" if n % 2 == 0 else t); n += 1
+    return " ".join(h)
+
+KULIT, KULIT2, KULIT3 = "#D9A074", "#C4875B", "#E6B48B"
+PUTIH, TEDUH, LIPAT = "#FFFFFF", "#E6EDF2", "#D3DEE6"
+PECI, PECI2 = "#1B1F27", "#2E3440"
+BIRU, BIRU2, MERAH, MERAH2 = "#22315C", "#33467C", "#D9405A", "#B52C46"
+EMAS, TINTA = "#B98A4A", "#3A3F55"
+
+# kaki dan sandal
+for m in (lambda d: d, cermin):
+    isi(m("M116 528 L156 528 L154 584 L114 584 Z"), KULIT2)
+    isi(m("M78 604 C80 580 104 566 130 568 C156 570 170 586 170 606 C170 622 150 628 124 628 C96 628 76 622 78 604 Z"), "#5F6B78")
+    isi(m("M84 598 C88 578 108 566 130 568 C152 570 164 584 164 600 C164 612 146 618 124 618 C100 618 82 612 84 598 Z"), KULIT)
+    for x, r in ((95, 7), (107, 7.5), (120, 8), (134, 8.5), (150, 10)): isi(m(f"M{x-r} 606 C{x-r} {606-r*1.3} {x+r} {606-r*1.3} {x+r} 606 C{x+r} {606+r*1.3} {x-r} {606+r*1.3} {x-r} 606 Z"), KULIT3)
+    isi(m("M90 578 C104 560 150 560 164 580 L166 592 C152 588 146 594 142 606 L134 606 C130 592 112 588 86 594 Z"), MERAH)
+    garis(m("M90 580 C106 566 148 566 164 582"), "#4A5562", 4)
+
+# lengan di belakang badan, lalu tangan
+for m in (lambda d: d, cermin):
+    isi(m("M70 420 L104 424 C108 444 104 462 92 470 C80 474 68 464 67 448 Z"), KULIT)
+    garis(m("M82 452 C84 458 84 464 82 468"), KULIT2, 2.5); garis(m("M92 452 C94 458 94 462 92 467"), KULIT2, 2.5)
+    isi(m("M132 280 C112 288 104 306 98 330 L56 424 C72 434 92 438 112 436 L140 350 Z"), PUTIH)
+    isi(m("M120 372 L140 330 L140 350 L112 436 L100 436 Z"), TEDUH)
+    garis(m("M60 414 C76 424 94 427 114 426"), LIPAT, 2)
+
+# gamis
+isi("M150 266 C134 270 124 280 122 296 L118 400 L92 540 C120 556 160 560 200 560 C240 560 280 556 308 540 L282 400 L278 296 C276 280 266 270 250 266 Z", PUTIH)
+isi("M282 400 L308 540 C296 547 282 551 268 554 L262 420 L268 330 L279 320 Z", TEDUH)
+isi("M118 400 L92 540 C98 544 106 547 114 549 L132 410 L130 340 L121 330 Z", TEDUH)
+garis("M168 430 C166 476 160 520 154 554", LIPAT, 3); garis("M232 436 C236 480 240 520 244 555", LIPAT, 3); garis("M203 450 C204 490 204 520 203 552", LIPAT, 2.5)
+garis("M96 530 C130 546 166 549 200 549 C234 549 270 546 304 530", LIPAT, 2)
+
+# tali ransel
+for m in (lambda d: d, cermin):
+    isi(m("M150 264 L170 262 C156 290 150 322 148 352 L126 350 C126 316 132 284 150 264 Z"), BIRU)
+    garis(m("M155 270 C142 292 136 320 135 346"), BIRU2, 2.5)
+    isi(m("M127 340 L149 342 L148 366 L125 364 Z"), MERAH); isi(m("M122 362 L150 365 L149 379 L121 376 Z"), MERAH2)
+isi("M125 376 L145 379 L138 442 L120 440 Z", MERAH)
+isi("M255 379 L275 376 L279 412 L261 415 Z", MERAH); isi("M259 408 L282 402 L288 420 L265 428 Z", MERAH2)
+
+# saku
+isi("M222 340 L252 340 L252 372 C246 379 238 382 230 382 L222 374 Z", PUTIH); garis("M222 340 L222 374 L231 382 C240 382 247 379 252 372", LIPAT, 2)
+isi("M221 334 L253 334 L253 346 L221 346 Z", "#F3E9D8"); garis("M221 334 L253 334 M221 346 L253 346", TINTA, 1.6); garis("M225 340 C229 335 233 345 237 340 C241 335 245 345 249 340", EMAS, 2)
+
+# leher, kerah, dan bordir depan
+isi("M178 226 L222 226 L224 262 C216 270 184 270 176 262 Z", KULIT2)
+isi("M166 250 C178 266 222 266 234 250 L238 268 C222 284 178 284 162 268 Z", "#F3E9D8")
+garis("M166 250 C178 266 222 266 234 250", TINTA, 2); garis("M162 268 C178 284 222 284 238 268", TINTA, 1.6)
+garis("M168 262 C172 257 176 270 181 268 C185 262 188 276 192 273", EMAS, 2.2); garis("M232 262 C228 257 224 270 219 268 C215 262 212 276 208 273", EMAS, 2.2)
+isi("M189 277 L211 277 L211 420 L200 434 L189 420 Z", "#F8F1E4"); garis("M189 277 L189 420 L200 434 L211 420 L211 277", TINTA, 1.8)
+for y in range(304, 410, 26): garis(f"M200 {y-9} C192 {y-7} 193 {y+1} 200 {y} C207 {y-1} 208 {y+7} 200 {y+9}", EMAS, 2.2)
+for y in (286, 317, 343, 369): isi(bulat(200, y, 3.6), "#8A6A3C"); isi(bulat(200, y, 1.4), "#F8F1E4")
+
+# telinga, wajah
+for m in (lambda d: d, cermin):
+    isi(m("M130 142 C116 132 104 142 106 158 C108 176 120 188 134 182 Z"), KULIT); garis(m("M127 150 C117 148 113 158 118 168 C120 172 124 174 128 173"), KULIT2, 3)
+isi("M124 78 L276 78 C284 142 280 184 256 212 C240 230 220 240 200 240 C180 240 160 230 144 212 C120 184 116 142 124 78 Z", KULIT)
+isi("M122 80 L278 80 L279 130 C256 110 230 104 200 104 C170 104 144 110 121 130 Z", KULIT2)
+for m in (lambda d: d, cermin): isi(m("M121 100 L131 100 L127 140 C122 132 120 118 121 100 Z"), "#3B2A22")  # rambut di sisi peci
+for m in (lambda d: d, cermin):
+    garis(m("M150 138 C157 130 170 129 180 134"), "#3B2A22", 5)
+    isi(bulat(166, 161, 14.5, 12) if m("M0 0")=="M0 0" else bulat(234, 161, 14.5, 12), PUTIH)
+    x = 167 if m("M0 0") == "M0 0" else 233
+    isi(bulat(x, 161, 9.5, 11), "#2A1B16"); isi(bulat(x + 3.2, 156.5, 3.2), PUTIH); isi(bulat(x - 3, 166, 1.6), "#8C6A58")
+    garis(m("M150 158 C154 146 176 144 183 157"), "#2A1B16", 3.6)
+    isi(m("M136 190 C136 182 158 182 158 190 C158 198 136 198 136 190 Z"), "#E39A80")
+garis("M192 186 C194 192 206 192 208 186", KULIT2, 3.6)
+garis("M184 207 C190 215 210 215 216 207", "#9A4B3E", 4); garis("M196 222 C199 224 202 224 205 222", KULIT2, 2.4)
+
+# peci: sisi hampir tegak, atasnya sedikit cembung, tepi depan melengkung
+isi("M114 128 C112 98 116 66 126 38 C146 20 172 14 200 14 C228 14 254 20 274 38 C284 66 288 98 286 128 C262 104 232 96 200 96 C168 96 138 104 114 128 Z", PECI)
+isi("M126 38 C146 20 172 14 200 14 C228 14 254 20 274 38 C254 29 228 25 200 25 C172 25 146 29 126 38 Z", PECI2)
+isi("M136 48 C146 43 156 40 166 38 C160 56 157 74 157 92 C148 95 139 99 131 104 C130 84 131 66 136 48 Z", "#262B36")
+garis("M118 113 C142 94 170 87 200 87 C230 87 258 94 282 113", PECI2, 2.5)
+
+with open(sys.argv[1], "w") as f:
+    f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {T}">')
+    for d, i, g, t in bentuk: f.write(f'<path d="{d}" fill="{i or "none"}"' + (f' stroke="{g}" stroke-width="{t}" stroke-linecap="round" stroke-linejoin="round"' if g else "") + "/>")
+    f.write("</svg>")
+with open(sys.argv[2], "w") as f:
+    f.write(f'<!-- Dibuat oleh alat/gambar_ahmad.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{L}dp" android:height="{T}dp" android:viewportWidth="{L}" android:viewportHeight="{T}">\n')
+    for d, i, g, t in bentuk:
+        f.write(f'    <path android:pathData="{d}"' + (f' android:fillColor="{i}"' if i else "") + (f' android:strokeColor="{g}" android:strokeWidth="{t}" android:strokeLineCap="round" android:strokeLineJoin="round"' if g else "") + "/>\n")
+    f.write("</vector>\n")

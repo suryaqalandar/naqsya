@@ -38,7 +38,7 @@ class AlurTest {
         assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.hasCategory(Intent.CATEGORY_HOME) })
 
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use { s ->
-            ada("Ayo belajar bersama Ahmad!"); r.onNodeWithText("Sudah belajar").assertDoesNotExist()
+            tekan("Assalamu'alaikum!"); ada("Ayo belajar bersama Ahmad!"); r.onNodeWithText("Sudah belajar").assertDoesNotExist()
             tekan("Doa harian"); tekan("Sebelum tidur"); ada("Sudah belajar"); tekan("Berikutnya"); ada("Bangun tidur")
             s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Sebelum makan")
             s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Terakhir: Bangun tidur")
