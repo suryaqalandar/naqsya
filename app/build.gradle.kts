@@ -14,9 +14,8 @@ android {
         versionCode = 24
         versionName = "0.17.0"
     }
-    // Kunci tanda tangan UJI yang tetap. Pengelola HP hanya bisa diperbarui oleh APK
-    // bertanda tangan sama; bila berganti, HP anak harus direset. Rilis umum wajib memakai
-    // kunci lain yang disimpan sebagai GitHub Secret.
+    // Kunci tanda tangan UJI yang tetap, supaya APK baru bisa dipasang di atas yang lama. Bila berganti,
+    // Naqsya lama harus dicopot dulu. Rilis umum wajib memakai kunci lain yang disimpan di luar repo.
     signingConfigs {
         getByName("debug") {
             storeFile = file("uji.keystore"); storePassword = "naqsya-uji"
