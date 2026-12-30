@@ -10,3 +10,8 @@ __pycache__/
 *.zip
 *.webp
 *.pdf
+
+# Kunci tanda tangan
+*.keystore
+*.jks
+kunci.properties

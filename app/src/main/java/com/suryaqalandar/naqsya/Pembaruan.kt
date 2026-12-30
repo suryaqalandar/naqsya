@@ -47,11 +47,11 @@ fun bacaRilis(json: String, sumber: String): Rilis {
 }
 
 /**
- * Pembaruan lewat tempat rilis umum yang hanya berisi APK. Tidak pernah memeriksa sendiri; hanya saat orang tua menekan tombolnya.
+ * Pembaruan dari cabang "rilis" di repo ini, yang hanya berisi APK dan versi.json. Tidak pernah memeriksa sendiri; hanya saat orang tua menekan tombolnya.
  * APK yang diunduh diperiksa dulu: harus Naqsya, lebih baru, dan bertanda tangan sama dengan yang terpasang.
  */
 object Pembaruan {
-    var sumber = "https://raw.githubusercontent.com/suryaqalandar/naqsya-rilis/main/versi.json"
+    var sumber = "https://raw.githubusercontent.com/suryaqalandar/naqsya/rilis/versi.json"
     var status by mutableStateOf<StatusPembaruan>(StatusPembaruan.Diam); private set
 
     private fun berkas(c: Context) = File(c.cacheDir, "pembaruan/naqsya.apk")

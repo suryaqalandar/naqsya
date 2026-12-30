@@ -4,7 +4,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 1.1.0
+## Isi versi 1.1.1
 
 - Menu belajar: Jilid 1-6 (196 halaman), Juz 'Amma dan Al-Fatihah, surat pilihan, tajwid (20), doa harian (34), dzikir dan shalawat (10), wudhu dan shalat (14), aqidah Ahlussunnah wal Jama'ah An-Nahdliyah (26), hadits pendek (20), Asmaul Husna
 - Kartu Lanjutkan ke bacaan terakhir, dan bintang mengaji untuk tiap hari dalam sepekan
@@ -16,7 +16,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 PIN, pengaturan, dan catatan belajar hanya disimpan di HP, dan hilang bila Naqsya dicopot. Aplikasi tidak meminta izin mikrofon atau telepon. Internet dipakai Naqsya hanya saat orang tua menekan **Cek pembaruan**. Selain itu, nama situs yang dibuka aplikasi anak ditanyakan ke AdGuard DNS bila *Tolak iklan* menyala.
 
-Status: **rilis 1.1.0** untuk keluarga sendiri. Sebelum dibagikan luas, lihat [Sebelum dibagikan luas](#sebelum-dibagikan-luas).
+Status: **rilis 1.1.1** untuk keluarga sendiri. Sebelum dibagikan luas, lihat [Sebelum dibagikan luas](#sebelum-dibagikan-luas).
 
 ## Memasang
 
@@ -30,7 +30,7 @@ Kode pemulihan hanya diminta bila HP tidak punya kunci layar. Bila punya, lupa P
 
 ## Memperbarui
 
-Gerigi, PIN, **Cek pembaruan**, **Unduh**, lalu **Pasang**. PIN dan catatan belajar tetap ada. Sumbernya repo umum `suryaqalandar/naqsya-rilis`, yang hanya berisi `versi.json` (`versi`, `catatan`, `berkas`, `ukuran`) dan APK-nya; kode program tetap di repo ini. Berkas yang bukan Naqsya, tidak lebih baru, atau berbeda tanda tangan ditolak.
+Gerigi, PIN, **Cek pembaruan**, **Unduh**, lalu **Pasang**. PIN dan catatan belajar tetap ada. Sumbernya cabang `rilis` di repo ini, yang hanya berisi `versi.json` (`versi`, `catatan`, `berkas`, `ukuran`) dan APK-nya. Tombol ini hanya berfungsi bila repo ini umum. Berkas yang bukan Naqsya, tidak lebih baru, atau berbeda tanda tangan ditolak.
 
 ## Mencopot
 
@@ -75,9 +75,9 @@ Uji: `gradle testDebugUnitTest` (gambar tiap layar ada di `app/build/gambar`).
 
 ## Tanda tangan
 
-Semua APK memakai satu kunci, `app/uji.keystore`, supaya versi baru selalu bisa dipasang di atas yang lama. Jangan ganti atau hapus kunci itu, dan jangan jadikan repo ini umum.
+Semua APK resmi memakai satu kunci yang disimpan pemiliknya di luar repo, supaya versi baru selalu bisa dipasang di atas yang lama dan APK buatan orang lain ditolak. Kunci dan sandinya jangan pernah dimasukkan ke repo.
 
-Merakit APK rilis: `gradle assembleRelease`.
+Merakit APK rilis: `gradle -PkunciNaqsya=/jalur/kunci.properties assembleRelease`.
 
 ## Sebelum dibagikan luas
 

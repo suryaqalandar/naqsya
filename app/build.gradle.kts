@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -11,18 +13,20 @@ android {
         applicationId = "com.suryaqalandar.naqsya"
         minSdk = 28
         targetSdk = 35
-        versionCode = 27
-        versionName = "1.1.0"
+        versionCode = 28
+        versionName = "1.1.1"
     }
-    // Satu kunci tetap untuk semua APK, supaya versi baru selalu bisa dipasang di atas yang lama. Bila berganti
-    // atau hilang, Naqsya lama harus dicopot dulu. Kunci ini aman selama repo ini tetap PRIVAT.
-    signingConfigs {
-        getByName("debug") {
-            storeFile = file("uji.keystore"); storePassword = "naqsya-uji"
-            keyAlias = "uji"; keyPassword = "naqsya-uji"
+    // Kunci tanda tangan disimpan di luar repo: gradle -PkunciNaqsya=/jalur/kunci.properties assembleRelease
+    // Tanpa itu APK rilis tidak bertanda tangan. Kunci yang berganti berarti Naqsya lama harus dicopot dulu.
+    val kunci = (findProperty("kunciNaqsya") as String?)?.let(::File)
+    if (kunci != null) signingConfigs {
+        val k = Properties().apply { kunci.inputStream().use(::load) }
+        create("rilis") {
+            storeFile = kunci.resolveSibling(k.getProperty("berkas")); storePassword = k.getProperty("sandi")
+            keyAlias = k.getProperty("alias"); keyPassword = k.getProperty("sandi")
         }
     }
-    buildTypes { release { signingConfig = signingConfigs.getByName("debug"); isMinifyEnabled = false } }
+    buildTypes { release { signingConfig = signingConfigs.findByName("rilis"); isMinifyEnabled = false } }
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
