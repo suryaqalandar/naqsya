@@ -42,6 +42,17 @@ class KunciTest {
         Naqsya.setujuiBacaan(); assertEquals(5 to 10, Naqsya.jilid to Naqsya.halaman)
         Naqsya.pindahBacaan(2, 99); assertEquals(Materi.jilid[1].size, Naqsya.halaman)
     }
+    @Test fun kataKeliruDiulangBesok() {
+        Naqsya.pindahBacaan(2, 10); val h = Naqsya.bacaan
+        Naqsya.tandai(h.latihan[0]); Naqsya.tandai(h.latihan[1]); Naqsya.tandai(h.latihan[1]); Naqsya.muat(app)
+        assertFalse(Naqsya.perluDiulang); Naqsya.setujuiBacaan()
+        assertEquals(11, Naqsya.halaman); assertEquals(listOf(h.latihan[0]), Naqsya.ulang); assertTrue(Naqsya.tanda.isEmpty())
+        Naqsya.setujuiBacaan(false); assertEquals("belum dibaca, jadi tetap diulang", 1, Naqsya.ulang.size)
+        Naqsya.bacaan.latihan.take(5).forEach(Naqsya::tandai); assertTrue(Naqsya.perluDiulang)
+        Naqsya.setujuiBacaan(); assertEquals(11, Naqsya.halaman); assertEquals(5, Naqsya.ulang.size)
+        Naqsya.setujuiBacaan(); assertEquals(12, Naqsya.halaman); assertTrue(Naqsya.ulang.isEmpty())
+    }
+    @Test fun tiapJilidDitutupUjian() = Materi.jilid.forEachIndexed { i, x -> assertEquals("EBTA Jilid ${i + 1}", x.last().judul) }
     @Test fun enamJilidUrutSampaiTamat() {
         assertEquals(6, Materi.jilid.size)
         var h = Materi.halaman(1, 1); val dilalui = mutableListOf(h)
@@ -80,7 +91,7 @@ class KunciTest {
         assertTrue(Materi.jilid.flatten().all { it.petunjuk.isNotBlank() })
     }
     @Test fun tanpaLatin() {
-        assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") })
+        assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") || it.second.endsWith(" berhenti") || it.second.endsWith(" lanjut") })
         assertFalse(app.assets.open("pelajaran.json").bufferedReader().use { it.readText() }.contains("latin"))
     }
     @Test fun limaKaliSalahPinHarusMenunggu() {

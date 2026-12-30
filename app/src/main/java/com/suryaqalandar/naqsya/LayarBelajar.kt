@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -45,7 +46,13 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
         p.id == Materi.JILID -> Kerangka(t to Naqsya.bacaan, "Jilid ${Naqsya.jilid}", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih halaman sesukamu.", naik, orangTua,
             { if (minta != null) Tombol("Sudah mengaji", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = minta) else Tombol("Kembali", Modifier.fillMaxWidth(), tekan = naik) }) {
             PilihBacaan(Naqsya.bacaan, W.Putih, Naqsya::pindahBacaan)
-            KartuHalaman(Naqsya.bacaan)
+            if (minta != null && Naqsya.ulang.isNotEmpty()) KartuUlang(Naqsya.ulang, Naqsya.tanda, Naqsya::tandai)
+            KartuHalaman(Naqsya.bacaan, Naqsya.tanda, if (minta != null) Naqsya::tandai else null)
+            if (minta != null) Tulis(
+                when { Naqsya.tanda.isEmpty() -> "Ketuk kata yang masih keliru supaya diulang di pertemuan berikutnya."
+                    Naqsya.perluDiulang -> "Masih banyak yang keliru. Halaman ini dibaca lagi di pertemuan berikutnya."
+                    else -> "Kata yang ditandai diulang di pertemuan berikutnya." },
+                14, Modifier.fillMaxWidth(), rata = TextAlign.Center, baris = 1.35)
         }
         t.butir == null -> Kerangka(t, p.judul, p.ket, naik, orangTua, null) {
             p.isi.forEachIndexed { i, x ->
@@ -155,35 +162,55 @@ fun KartuButir(b: Butir) = Column(
 
 /** Kartu satu halaman, dibaca dari kanan. Ukuran huruf mengikuti panjang kata supaya tidak terpotong. */
 @Composable
-fun KartuHalaman(hal: Halaman) = Column(
+fun KartuHalaman(hal: Halaman, tanda: List<String> = emptyList(), tandai: ((String) -> Unit)? = null) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(12.dp),
 ) {
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp)) {
         Tulis(hal.judul, 18, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.2)
         if (hal.petunjuk.isNotEmpty()) Tulis(hal.petunjuk, 14, Modifier.fillMaxWidth(), W.Redup, rata = TextAlign.Center, baris = 1.35)
     }
-    val hurufTerpanjang = hal.latihan.maxOf { t -> t.count { it.isLetter() } }
-    val ukuran = when {
-        hal.kolom == 1 -> 28
-        hal.kolom == 2 -> if (hurufTerpanjang > 11) 24 else if (hurufTerpanjang > 8) 26 else 31
-        hurufTerpanjang <= 2 -> 36
-        hurufTerpanjang <= 5 -> 34
-        else -> 30
-    }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         if (hal.baru.isNotEmpty()) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(vertical = 8.dp)) {
             hal.baru.forEach { (arab, ket) ->
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Tulis(arab, if (hal.jilid == 1) 38 else 32, huruf = Naskh, baris = 1.8)
-                    if (ket.isNotEmpty()) Tulis(ket, 14, warna = W.Redup)
+                    if (ket.isNotEmpty()) Tulis(ket, if (hal.baru.size > 3) 12 else 14, Modifier.padding(horizontal = 2.dp), W.Redup, rata = TextAlign.Center, baris = 1.2)
                 }
             }
         }
-        hal.latihan.chunked(hal.kolom).forEach { baris ->
-            Row(Modifier.fillMaxWidth()) {
-                baris.forEach { Tulis(it, ukuran, Modifier.weight(1f), huruf = Naskh, rata = TextAlign.Center, baris = 1.75) }
-                repeat(hal.kolom - baris.size) { Spacer(Modifier.weight(1f)) }
+        DaftarKata(hal.latihan, hal.kolom, tanda, tandai)
+    }
+}
+
+/** Kata yang kemarin keliru, dibaca lebih dulu sebelum halaman baru. */
+@Composable
+private fun KartuUlang(kata: List<String>, tanda: List<String>, tandai: (String) -> Unit) = Column(
+    Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(12.dp),
+) {
+    Tulis("Ulang dulu yang kemarin", 18, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.2)
+    val panjang = kata.maxOf { t -> t.count { it.isLetter() } }
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { DaftarKata(kata, if (panjang > 14) 1 else if (panjang > 7) 2 else 3, tanda, tandai) }
+}
+
+/** Deretan kata latihan. Bila [tandai] ada, kata bisa diketuk untuk ditandai keliru. */
+@Composable
+private fun DaftarKata(kata: List<String>, kolom: Int, tanda: List<String>, tandai: ((String) -> Unit)?) {
+    val hurufTerpanjang = kata.maxOf { t -> t.count { it.isLetter() } }
+    val ukuran = when {
+        kolom == 1 -> 28
+        kolom == 2 -> if (hurufTerpanjang > 13) 20 else if (hurufTerpanjang > 11) 24 else if (hurufTerpanjang > 8) 26 else 31
+        hurufTerpanjang <= 2 -> 36
+        hurufTerpanjang <= 5 -> 34
+        else -> 30
+    }
+    kata.chunked(kolom).forEach { baris ->
+        Row(Modifier.fillMaxWidth()) {
+            baris.forEach { k ->
+                val keliru = k in tanda
+                val m = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(if (keliru) W.Matahari.copy(alpha = .55f) else Color.Transparent)
+                Tulis(k, ukuran, if (tandai == null) m else m.clickable { tandai(k) }.semantics { selected = keliru }, huruf = Naskh, rata = TextAlign.Center, baris = 1.75)
             }
+            repeat(kolom - baris.size) { Spacer(Modifier.weight(1f)) }
         }
     }
 }

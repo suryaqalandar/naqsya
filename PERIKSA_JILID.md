@@ -126,7 +126,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 
 **Halaman 7. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
 - خَ
 - حَ
@@ -224,7 +224,24 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - حَ
 - زَ
 
-**Halaman 12. Huruf baru** (contoh: سَ)
+**Halaman 12. Bunyi mirip** (contoh: ذَ, زَ)
+
+Petunjuk: Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.
+
+- زَ
+- ذَ
+- زَ
+- ذَ
+- زَ
+- ذَ
+- زَ
+- ذَ
+- زَ
+- ذَ
+- زَ
+- ذَ
+
+**Halaman 13. Huruf baru** (contoh: سَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -244,7 +261,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - زَ
 - سَ
 
-**Halaman 13. Huruf baru** (contoh: شَ)
+**Halaman 14. Huruf baru** (contoh: شَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -264,9 +281,9 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - زَ
 - شَ
 
-**Halaman 14. Ulangan**
+**Halaman 15. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
 - اَ
 - حَ
@@ -284,7 +301,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - ذَ
 - شَ
 
-**Halaman 15. Huruf baru** (contoh: صَ)
+**Halaman 16. Huruf baru** (contoh: صَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -304,7 +321,24 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - رَ
 - سَ
 
-**Halaman 16. Huruf baru** (contoh: ضَ)
+**Halaman 17. Bunyi mirip** (contoh: سَ, صَ, شَ, ثَ)
+
+Petunjuk: Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.
+
+- ثَ
+- شَ
+- ثَ
+- صَ
+- سَ
+- صَ
+- شَ
+- ثَ
+- سَ
+- ثَ
+- صَ
+- ثَ
+
+**Halaman 18. Huruf baru** (contoh: ضَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -324,7 +358,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - ضَ
 - سَ
 
-**Halaman 17. Huruf baru** (contoh: طَ)
+**Halaman 19. Huruf baru** (contoh: طَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -344,7 +378,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - صَ
 - زَ
 
-**Halaman 18. Huruf baru** (contoh: ظَ)
+**Halaman 20. Huruf baru** (contoh: ظَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -364,7 +398,24 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - سَ
 - ظَ
 
-**Halaman 19. Huruf baru** (contoh: عَ)
+**Halaman 21. Bunyi mirip** (contoh: ذَ, ظَ, زَ, ضَ)
+
+Petunjuk: Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.
+
+- زَ
+- ذَ
+- ظَ
+- ذَ
+- زَ
+- ضَ
+- زَ
+- ذَ
+- ظَ
+- ضَ
+- ظَ
+- ضَ
+
+**Halaman 22. Huruf baru** (contoh: عَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -384,7 +435,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - ضَ
 - طَ
 
-**Halaman 20. Huruf baru** (contoh: غَ)
+**Halaman 23. Huruf baru** (contoh: غَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -404,9 +455,26 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - غَ
 - عَ
 
-**Halaman 21. Ulangan**
+**Halaman 24. Bunyi mirip** (contoh: اَ, عَ, غَ, خَ)
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.
+
+- اَ
+- غَ
+- عَ
+- خَ
+- اَ
+- غَ
+- اَ
+- غَ
+- عَ
+- خَ
+- عَ
+- خَ
+
+**Halaman 25. Ulangan**
+
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
 - رَ
 - اَ
@@ -424,7 +492,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - صَ
 - ذَ
 
-**Halaman 22. Huruf baru** (contoh: فَ)
+**Halaman 26. Huruf baru** (contoh: فَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -444,7 +512,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - غَ
 - فَ
 
-**Halaman 23. Huruf baru** (contoh: قَ)
+**Halaman 27. Huruf baru** (contoh: قَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -464,7 +532,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - ظَ
 - قَ
 
-**Halaman 24. Huruf baru** (contoh: كَ)
+**Halaman 28. Huruf baru** (contoh: كَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -484,7 +552,24 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - كَ
 - فَ
 
-**Halaman 25. Huruf baru** (contoh: لَ)
+**Halaman 29. Bunyi mirip** (contoh: قَ, كَ)
+
+Petunjuk: Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.
+
+- كَ
+- قَ
+- كَ
+- قَ
+- كَ
+- قَ
+- كَ
+- قَ
+- كَ
+- قَ
+- كَ
+- قَ
+
+**Halaman 30. Huruf baru** (contoh: لَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -504,7 +589,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - كَ
 - لَ
 
-**Halaman 26. Huruf baru** (contoh: مَ)
+**Halaman 31. Huruf baru** (contoh: مَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -524,9 +609,9 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - قَ
 - مَ
 
-**Halaman 27. Ulangan**
+**Halaman 32. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
 - عَ
 - سَ
@@ -544,7 +629,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 - زَ
 - مَ
 
-**Halaman 28. Huruf baru** (contoh: نَ)
+**Halaman 33. Huruf baru** (contoh: نَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -564,7 +649,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - لَ
 - نَ
 
-**Halaman 29. Huruf baru** (contoh: وَ)
+**Halaman 34. Huruf baru** (contoh: وَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -584,7 +669,7 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - كَ
 - لَ
 
-**Halaman 30. Huruf baru** (contoh: هَ)
+**Halaman 35. Huruf baru** (contoh: هَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -604,7 +689,24 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - كَ
 - مَ
 
-**Halaman 31. Huruf baru** (contoh: يَ)
+**Halaman 36. Bunyi mirip** (contoh: حَ, هَ, خَ)
+
+Petunjuk: Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.
+
+- هَ
+- خَ
+- هَ
+- خَ
+- حَ
+- خَ
+- حَ
+- خَ
+- هَ
+- خَ
+- هَ
+- حَ
+
+**Halaman 37. Huruf baru** (contoh: يَ)
 
 Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.
 
@@ -624,25 +726,40 @@ Petunjuk: Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek s
 - هَ
 - يَ
 
-**Halaman 32. Ulangan**
+**Halaman 38. EBTA Jilid 1**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya.
 
-- لَ
-- نَ
-- ثَ
-- مَ
-- قَ
+- جَ
+- غَ
 - وَ
+- نَ
 - تَ
-- نَ
-- هَ
 - ذَ
-- لَ
 - ثَ
-- وَ
-- هَ
+- طَ
+- ضَ
+- قَ
+- شَ
+- خَ
+- كَ
+- دَ
+- اَ
+- ظَ
+- عَ
+- رَ
+- صَ
+- فَ
 - يَ
+- حَ
+- بَ
+- لَ
+- زَ
+- سَ
+- هَ
+- مَ
+- حَ
+- عَ
 
 ## Jilid 2
 
@@ -782,7 +899,26 @@ Petunjuk: Semua bentuk hamzah berbunyi sama. Ta bulat berbunyi ta.
 - ؤَ
 - ئَ
 
-**Halaman 9. Membaca kata**
+**Halaman 9. Dari huruf ke kata**
+
+Petunjuk: Kanan dibaca satu-satu, kiri dibaca bersambung.
+
+- خَ لَ قَ
+- خَلَقَ (113:2)
+- جَ عَ لَ
+- جَعَلَ (71:19)
+- أَ مَ رَ
+- أَمَرَ (96:12)
+- كَ سَ بَ
+- كَسَبَ (111:2)
+- فَ تَ حَ
+- فَتَحَ (2:76)
+- وَ هَ نَ
+- وَهَنَ (19:4)
+- يَ دَ كَ
+- يَدَكَ (28:32)
+
+**Halaman 10. Membaca kata**
 
 Petunjuk: Baca tiap huruf sama pendeknya, jangan ada yang ditarik.
 
@@ -799,7 +935,7 @@ Petunjuk: Baca tiap huruf sama pendeknya, jangan ada yang ditarik.
 - صَدَقَ (48:27)
 - ظَهَرَ (30:41)
 
-**Halaman 10. Membaca kata**
+**Halaman 11. Membaca kata**
 
 Petunjuk: Baca tiap huruf sama pendeknya, jangan ada yang ditarik.
 
@@ -816,24 +952,24 @@ Petunjuk: Baca tiap huruf sama pendeknya, jangan ada yang ditarik.
 - بَلَغَ (46:15)
 - شَرَحَ (39:22)
 
-**Halaman 11. Ulangan**
+**Halaman 12. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
-- مَدَمَ
-- بَبَ
-- قَرَقَ
-- ظَظَ
+- بَعَثَ (62:2)
+- غَ
+- كَكَ
+- سَ
+- أَخَذَ (57:8)
+- مَمَمَ
 - ثَثَ
 - نَكَثَ (48:10)
-- نَنَ
-- قَقَ
-- ثَثَثَ
 - نَبَأَ (26:69)
-- شَشَشَ
-- صَصَ
+- مَ
+- يَيَيَ
+- فَخَلَقَ (75:38)
 
-**Halaman 12. Bacaan panjang dengan alif** (contoh: بَ, بَا)
+**Halaman 13. Bacaan panjang dengan alif** (contoh: بَ, بَا)
 
 Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 
@@ -850,7 +986,7 @@ Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 - لَا (109:2)
 - يَا (109:1)
 
-**Halaman 13. Bacaan panjang dengan alif**
+**Halaman 14. Bacaan panjang dengan alif**
 
 Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 
@@ -867,7 +1003,7 @@ Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 - مَاذَا (74:31)
 - زَاغَ (53:17)
 
-**Halaman 14. Bacaan panjang dengan alif**
+**Halaman 15. Bacaan panjang dengan alif**
 
 Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 
@@ -884,7 +1020,7 @@ Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 - أَزَاغَ (61:5)
 - هَاجَرَ (59:9)
 
-**Halaman 15. Bacaan panjang dengan alif**
+**Halaman 16. Bacaan panjang dengan alif**
 
 Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 
@@ -901,7 +1037,24 @@ Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 - عَصَاكَ (28:31)
 - خَافَ (79:40)
 
-**Halaman 16. Alif berbentuk ya** (contoh: عَلَى)
+**Halaman 17. Fathah tegak** (contoh: بَا, بَٰ)
+
+Petunjuk: Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.
+
+- سَا
+- سَٰ
+- سَ
+- مَٰ
+- مَ
+- مَا (113:2)
+- كَ
+- كَا
+- كَٰ
+- لَٰ
+- هَٰذَا (106:3)
+- وَهَٰذَا (95:3)
+
+**Halaman 18. Alif berbentuk ya** (contoh: عَلَى)
 
 Petunjuk: Ya tanpa titik di akhir kata dibaca seperti alif: panjang aa.
 
@@ -915,39 +1068,42 @@ Petunjuk: Ya tanpa titik di akhir kata dibaca seperti alif: panjang aa.
 - وَجَنَى (55:54)
 - عَسَى (60:7)
 
-**Halaman 17. Ulangan**
+**Halaman 19. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
-- هَوَهَ
-- كَزَكَ
-- فَلَا (93:10)
-- أَزَاغَ (61:5)
-- تَتَتَ
-- نَا
-- غَغَغَ
-- جَجَ
-- كَسَبَ (111:2)
-- بَ
-- هَدَى (16:36)
-- أَلَا (83:4)
+- ثَ
+- رَ
+- وَصَدَقَ (36:52)
+- سَا
+- سَسَ
+- فَزَفَ
+- حَ
+- مَعَاذَ (12:79)
+- ذَاتَ (111:3)
+- نَذَنَ
+- عَسَى (60:7)
+- تَا
 
-**Halaman 18. Ulangan**
+**Halaman 20. EBTA Jilid 2**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya.
 
-- صَدَقَ (48:27)
-- ةَ
-- كَزَكَ
-- جَعَلَ (71:19)
-- خَلَقَ (113:2)
-- لَلَ
+- غَغَ
+- سَسَ
+- ظَهَرَ (30:41)
 - بَا
-- هَهَ
-- وَهَنَ (19:4)
-- فَرَضَ (66:2)
-- عَصَايَ (20:18)
-- طَغَى (69:11)
+- جَجَجَ
+- بَبَ
+- ئَ
+- كَانَ (110:3)
+- يَدَيَ
+- كَكَكَ
+- يَيَيَ
+- وَهَٰذَا (95:3)
+- شَجَرَهَا (27:60)
+- أَتَاكَ (88:1)
+- وَجَعَلَ (71:16)
 
 ## Jilid 3
 
@@ -1057,13 +1213,13 @@ Petunjuk: Bedakan bunyi a dan i dengan jelas.
 
 Petunjuk: Ya sukun sesudah kasrah: bunyi i dipanjangkan dua ketukan.
 
-- بِيْ
+- بِيْ (46:9)
 - بِ
 - فِيْ (114:5)
 - سِيْ
 - سِ
 - نِيْ
-- لِيْ (71:28)
+- لِيْ
 - دِيْ
 - دِ
 - رِيْ
@@ -1074,54 +1230,71 @@ Petunjuk: Ya sukun sesudah kasrah: bunyi i dipanjangkan dua ketukan.
 
 Petunjuk: Ya sukun sesudah kasrah: bunyi i dipanjangkan dua ketukan.
 
-- فِيْهَا
+- فِيْهَا (98:8)
 - سَبِيْلِ (73:20)
 - بَنِيْ (61:14)
-- وَفِيْ (83:26)
+- وَفِيْ
 - قِيْلَ (77:48)
 - تَمِيْدَ (31:10)
 - أَخِيْهِ
-- شَرِيْكَ
+- شَرِيْكَ (6:163)
 - وَجِيْءَ
-- زِيْنَةَ
-- صِرَاطِيْ (6:153)
+- زِيْنَةَ (18:28)
+- صِرَاطِيْ
 - عِضِيْنَ (15:91)
 
 **Halaman 9. Bacaan panjang dengan ya**
 
 Petunjuk: Ya sukun sesudah kasrah: bunyi i dipanjangkan dua ketukan.
 
-- فِيْهِ (78:3)
+- فِيْهِ
 - خَالِدِيْنَ (98:8)
 - صَادِقِيْنَ (68:41)
 - عَشِيْرَتَكَ (26:214)
-- أَبِيْ (111:1)
+- أَبِيْ
 - وَغِيْضَ (11:44)
 - سِيْءَ (29:33)
 - يَمِيْزَ (3:179)
 - لَفِيْ (103:2)
-- خَطِيْئَتِيْ
+- خَطِيْئَتِيْ (26:82)
 - حَافِظِيْنَ (83:33)
 - ذَوِيْ
 
-**Halaman 10. Ulangan**
+**Halaman 10. Hii: ha dibaca panjang** (contoh: بِهٖ)
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kasrah tegak di bawah ha dibaca panjang seperti ada ya sukun.
 
-- حِ
-- نَ
-- تِ
-- زِ
-- ضِ
-- وَ
-- فِ
-- مِ
-- خَطِيْئَتِيْ
-- ذَوِيْ
-- بِيْ
-- جَ
+- عِبَادِهٖ (43:15)
+- وَمَلَئِهٖ (43:46)
+- خِيْفَتِهٖ (13:13)
+- ثَمَرِهٖ (36:35)
+- أَجَلِهٖ (2:282)
+- وَصَاحِبَتِهٖ (80:36)
+- زِيْنَتِهٖ (28:79)
+- سَبِيْلِهٖ (68:7)
+- شَاكِلَتِهٖ (17:84)
+- عَقِبِهٖ (43:28)
+- إِيْمَانِهٖ (16:106)
+- مَوَاضِعِهٖ (5:41)
 
-**Halaman 11. Dhammah** (contoh: اُ, بُ)
+**Halaman 11. Ulangan**
+
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+
+- وَصَاحِبَتِهٖ (80:36)
+- وَمِنَ (76:26)
+- وَجَنَى (55:54)
+- طَ
+- لِيْ
+- بَدَبَ
+- غَسَقِ (17:78)
+- يَ
+- ذَاتَ (111:3)
+- فِيْهِ
+- كِ
+- وَفِيْ
+
+**Halaman 12. Dhammah** (contoh: اُ, بُ)
 
 Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 
@@ -1138,7 +1311,7 @@ Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 - ثُ
 - جُ
 
-**Halaman 12. Dhammah** (contoh: دُ, ذُ)
+**Halaman 13. Dhammah** (contoh: دُ, ذُ)
 
 Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 
@@ -1155,7 +1328,7 @@ Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 - زُ
 - رُ
 
-**Halaman 13. Dhammah** (contoh: ضُ, طُ)
+**Halaman 14. Dhammah** (contoh: ضُ, طُ)
 
 Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 
@@ -1172,7 +1345,7 @@ Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 - ظُ
 - عُ
 
-**Halaman 14. Dhammah** (contoh: كُ, لُ)
+**Halaman 15. Dhammah** (contoh: كُ, لُ)
 
 Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 
@@ -1189,7 +1362,7 @@ Petunjuk: Tanda di atas huruf ini berbunyi u. Bibir dimajukan.
 - مَ
 - وِ
 
-**Halaman 15. Kata dengan dhammah**
+**Halaman 16. Kata dengan dhammah**
 
 Petunjuk: Bedakan bunyi a, i, dan u dengan jelas.
 
@@ -1206,7 +1379,7 @@ Petunjuk: Bedakan bunyi a, i, dan u dengan jelas.
 - سُنَنَ (4:26)
 - فَهُوَ (101:7)
 
-**Halaman 16. Kata dengan dhammah**
+**Halaman 17. Kata dengan dhammah**
 
 Petunjuk: Bedakan bunyi a, i, dan u dengan jelas.
 
@@ -1223,7 +1396,7 @@ Petunjuk: Bedakan bunyi a, i, dan u dengan jelas.
 - ذُكِرَ (39:45)
 - قُضِيَ (46:29)
 
-**Halaman 17. Bacaan panjang dengan wawu** (contoh: بُ, بُوْ)
+**Halaman 18. Bacaan panjang dengan wawu** (contoh: بُ, بُوْ)
 
 Petunjuk: Wawu sukun sesudah dhammah: bunyi u dipanjangkan dua ketukan.
 
@@ -1240,7 +1413,7 @@ Petunjuk: Wawu sukun sesudah dhammah: bunyi u dipanjangkan dua ketukan.
 - لُوْ
 - مُوْ
 
-**Halaman 18. Bacaan panjang dengan wawu**
+**Halaman 19. Bacaan panjang dengan wawu**
 
 Petunjuk: Wawu sukun sesudah dhammah: bunyi u dipanjangkan dua ketukan.
 
@@ -1253,11 +1426,11 @@ Petunjuk: Wawu sukun sesudah dhammah: bunyi u dipanjangkan dua ketukan.
 - يُوْسُفَ (12:99)
 - أُوْتِيَ (84:10)
 - بُطُوْنِ (53:32)
-- خَصِمُوْنَ
-- فَيَقُوْلُ (89:16)
+- خَصِمُوْنَ (43:58)
+- فَيَقُوْلُ
 - تَزُوْلَا (35:41)
 
-**Halaman 19. Bacaan panjang dengan wawu**
+**Halaman 20. Bacaan panjang dengan wawu**
 
 Petunjuk: Wawu sukun sesudah dhammah: bunyi u dipanjangkan dua ketukan.
 
@@ -1265,48 +1438,31 @@ Petunjuk: Wawu sukun sesudah dhammah: bunyi u dipanjangkan dua ketukan.
 - ثَمُوْدُ (91:11)
 - فُجُوْرَهَا (91:8)
 - سُوْءُ (47:14)
-- أَبُوْكِ (19:28)
+- أَبُوْكِ
 - تَضَعُوْنَ (24:58)
 - خَالِدُوْنَ (58:17)
 - أُوْحِيَ (72:1)
-- وَطُوْرِ
+- وَطُوْرِ (95:2)
 - لَذُوْ (41:43)
 - صَاغِرُوْنَ (27:37)
 - يَقُوْمُ (83:6)
-
-**Halaman 20. Hii: ha dibaca panjang** (contoh: بِهٖ)
-
-Petunjuk: Kasrah tegak di bawah ha dibaca panjang seperti ada ya sukun.
-
-- دُوْنِهٖ
-- وَرَسُوْلِهٖ (64:8)
-- عِبَادِهٖ (43:15)
-- خِيْفَتِهٖ (13:13)
-- قَمِيْصِهٖ (12:18)
-- أَجَلِهٖ (2:282)
-- شَاكِلَتِهٖ (17:84)
-- ثَمَرِهٖ (36:35)
-- وَصَاحِبَتِهٖ (80:36)
-- زِيْنَتِهٖ (28:79)
-- ظُهُوْرِهٖ (43:13)
-- لِقَائِهٖ (32:23)
 
 **Halaman 21. Huu: ha dibaca panjang** (contoh: لَهٗ)
 
 Petunjuk: Dhammah terbalik di atas ha dibaca panjang seperti ada wawu sukun.
 
 - مَعَهٗ (66:8)
+- وَرَسُوْلَهٗ (72:23)
 - كِتَابَهٗ (84:10)
-- وَلَهٗ (64:1)
-- يَرَهٗ (99:8)
-- جَاءَهٗ (80:2)
 - مَوَازِيْنُهٗ (101:8)
+- جَاءَهٗ (80:2)
 - قَدَرُهٗ (2:236)
-- يُسِيْغُهٗ (14:17)
-- صَاحِبُهٗ (18:37)
 - خَطِيْئَتُهٗ (2:81)
+- صَاحِبُهٗ (18:37)
 - فَمَثَلُهٗ (7:176)
+- يَعِظُهٗ (31:13)
 - جَزَاؤُهٗ (12:75)
+- يُسِيْغُهٗ (14:17)
 
 **Halaman 22. Alif di akhir yang tidak dibaca** (contoh: قَالُوْا)
 
@@ -1322,39 +1478,56 @@ Petunjuk: Alif sesudah wawu di akhir kata hanya ditulis, tidak dibaca.
 - فَذُوْقُوْا (78:30)
 - وَأَطِيْعُوْا (64:16)
 
-**Halaman 23. Ulangan**
+**Halaman 23. Fathah tegak** (contoh: هَٰذَا)
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.
 
-- وَطُوْرِ
-- جَزَاؤُهٗ (12:75)
-- كِتَابَهٗ (84:10)
-- دُ
-- إِذَا (113:5)
-- ذِ
-- أَثَرِ (48:29)
-- فِيْهَا
-- زِيْنَةَ
-- جَزَاءُ (59:17)
-- شَرِيْكَ
-- خَشِيَ (98:8)
+- هَٰذَا (106:3)
+- ذَٰلِكَ (100:7)
+- هَٰذِهِ (76:29)
+- كَذَٰلِكَ (77:44)
+- أُولَٰئِكَ (98:7)
+- فَذَٰلِكَ (107:2)
+- هَٰؤُلَاءِ (83:32)
+- وَذَٰلِكَ (98:5)
+- وَهَٰذَا (95:3)
 
 **Halaman 24. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
-- عِبَادِهٖ (43:15)
-- دُوْنِهٖ
-- غِ
-- نِ
-- لُوْ
-- أَخِيْهِ
-- رِ
-- فَهُوَ (101:7)
-- خَصِمُوْنَ
-- وَعَمِلُوْا
-- ظَ
+- صِرَاطِيْ
+- جَجَجَ
 - وَجِيْءَ
+- دُ
+- مَ
+- عَصَايَ (20:18)
+- صَاحِبُهٗ (18:37)
+- تَرَكَ (35:45)
+- اُ
+- رِ
+- رُوْ
+- وَعَمِلُوْا
+
+**Halaman 25. EBTA Jilid 3**
+
+Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya.
+
+- طُ
+- حَفِظَ (4:34)
+- وِ
+- نَشَاءُ (56:70)
+- ثُ
+- مِيْ
+- عَقِبِهٖ (43:28)
+- خِ
+- هِ
+- بِهَا (83:28)
+- ذَوِيْ
+- فِ
+- صِ
+- زُ
+- أَخِيْهِ
 
 ## Jilid 4
 
@@ -1362,7 +1535,7 @@ Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
 
 Petunjuk: Dua garis di atas berbunyi an.
 
-- قَلِيْلًا
+- قَلِيْلًا (77:46)
 - أَبَدًا (98:8)
 - جَمِيْعًا (70:14)
 - حَسَنَةً (42:23)
@@ -1379,14 +1552,14 @@ Petunjuk: Dua garis di atas berbunyi an.
 
 Petunjuk: Dua garis di bawah berbunyi in.
 
-- مُبِيْنٍ (67:29)
+- مُبِيْنٍ
 - ضَلَالٍ (67:29)
 - أَحَدٍ (69:47)
-- جُوْعٍ (106:4)
+- جُوْعٍ
 - سَفَرَةٍ (80:15)
 - صِرَاطٍ (67:22)
 - كِتَابٍ (57:22)
-- عَظِيْمٍ (83:5)
+- عَظِيْمٍ
 - شِقَاقٍ (41:52)
 - هُمَزَةٍ (104:1)
 - نُوْحٍ (66:10)
@@ -1399,7 +1572,7 @@ Petunjuk: Berbunyi un.
 - عَلِيْمٌ (67:13)
 - غَفُوْرٌ
 - جُنَاحٌ (33:5)
-- قَدِيْرٌ
+- قَدِيْرٌ (67:1)
 - كُتُبٌ (98:3)
 - خَاشِعَةٌ (88:2)
 - أَلِيْمٌ (71:1)
@@ -1421,54 +1594,156 @@ Petunjuk: Bunyi n di akhir harus terdengar.
 - قَتَرَةٌ (80:41)
 - حَكِيْمٌ (60:10)
 - إِنَاثًا (43:19)
-- غَفُوْرًا (48:14)
+- غَفُوْرًا
 - بَشَرٌ (41:6)
-- نَذِيْرٌ
-- عَظِيْمًا
+- نَذِيْرٌ (71:2)
+- عَظِيْمًا (48:29)
 
 **Halaman 5. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
-- كَثِيْرًا
-- غَفُوْرٌ
-- قَلِيْلًا
 - بَصِيْرٌ
-- عَظِيْمًا
-- وَهُدًى (45:20)
-- صَالِحًا (65:11)
-- هُمَزَةٍ (104:1)
+- أَبُوْكِ
 - مَاءً (78:14)
-- نَذِيْرٌ
-- قَتَرَةٌ (80:41)
-- أَبَدًا (98:8)
+- وَهُدًى (45:20)
+- كَثِيْرًا
+- إِنَاثًا (43:19)
+- هُمَزَةٍ (104:1)
+- بَشَرٌ (41:6)
+- شِ
+- صَالِحًا (65:11)
+- غَفُوْرٌ
+- بِ
 
-**Halaman 6. Huruf mati (sukun)** (contoh: مَنْ)
+**Halaman 6. Fathah bertemu ya mati** (contoh: بَيْ)
+
+Petunjuk: Dibaca ai, lembut dan tidak ditarik.
+
+- شَيْءٍ (85:9)
+- عَلَيْهَا (86:4)
+- كَيْفَ (105:1)
+- خَيْرٌ (97:3)
+- بَيْنَ (66:8)
+- حَيْثُ (68:44)
+- أَرَأَيْتَ (107:1)
+- لَيْسَ (88:6)
+- إِلَيْهِ (73:8)
+- غَيْرَ (68:3)
+- بَيْنَهُمَا (78:37)
+- وَيْلٌ (104:1)
+
+**Halaman 7. Fathah bertemu wawu mati** (contoh: بَوْ)
+
+Petunjuk: Dibaca au, lembut dan tidak ditarik.
+
+- يَوْمَ (101:4)
+- فَسَوْفَ (84:11)
+- لَوْلَا (68:49)
+- يَوْمَئِذٍ (102:8)
+- بِصَوْتِكَ (17:64)
+- قَوْمِ (71:2)
+- أَوْلِيَاءَ (60:1)
+- رَوْضَةٍ (30:15)
+- زَوْجٍ (50:7)
+- مَوْعِدَهُمُ (11:81)
+- خَوْفٌ (46:13)
+- أَوْحَيْنَا (42:52)
+
+**Halaman 8. Huruf mati (sukun)** (contoh: لَمْ)
+
+Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
+
+- عَلَيْهِمْ (105:3)
+- عَلَيْكُمْ (82:10)
+- وَهُمْ (85:7)
+- أَلَمْ (105:2)
+- بَيْنَهُمْ (59:14)
+- بِهِمْ (100:11)
+- فَهُمْ (68:47)
+- جَاءَهُمْ (61:6)
+- بِكُمْ (60:4)
+- مَعَكُمْ (59:11)
+- أَيْدِيْهِمْ
+- أَمْرًا (79:5)
+
+**Halaman 9. Huruf mati (sukun)** (contoh: مَنْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
 - وَإِنْ (68:51)
-- وَهُمْ (85:7)
-- وَجَعَلْنَا (78:13)
 - مِنْهُمْ (85:8)
-- تِلْكَ (79:12)
-- أَلَمْ (105:2)
 - مِنْهُ (78:37)
 - فَإِنْ (77:39)
-- بِهِمْ (100:11)
-- عِلْمٍ (53:28)
 - فَمَنْ (99:7)
-- وَلَهُمْ (85:10)
+- عَنْهُ (111:2)
+- لَئِنْ (96:15)
+- فَلَنْ (78:30)
+- تَكُنْ (68:48)
+- أَنْعَمْتَ (46:15)
+- كَأَنْ (45:8)
+- كَمَنْ (47:15)
 
-**Halaman 7. Huruf mati (sukun)** (contoh: بَسْ)
+**Halaman 10. Ulangan**
+
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+
+- خَوْفٌ (46:13)
+- مَعَكُمْ (59:11)
+- وُ
+- عَظِيْمٍ
+- لَيْسَ (88:6)
+- فَيَقُوْلُ
+- عَنْهُ (111:2)
+- فَسَوْفَ (84:11)
+- حَيْثُ (68:44)
+- غَفُوْرٌ
+- فَإِذَا (94:7)
+- مُبِيْنٍ
+
+**Halaman 11. Qalqalah: huruf mati yang memantul** (contoh: بَقْ, بَطْ)
+
+Petunjuk: Ba, jim, dal, tha, dan qaf yang mati dipantulkan sedikit.
+
+- خَلَقْنَا (95:4)
+- نُطْفَةٍ (80:19)
+- أُقْسِمُ (90:1)
+- أَطْعَمَهُمْ (106:4)
+- أَقْرَبُ (56:85)
+- إِطْعَامٌ (90:14)
+- وَيَقْدِرُ (42:12)
+- بَطْشَ (85:12)
+- تَقْوِيْمٍ (95:4)
+- فَوَسَطْنَ (100:5)
+- سَنُقْرِئُكَ (87:6)
+- مَطْلَعِ (97:5)
+
+**Halaman 12. Qalqalah: huruf mati yang memantul** (contoh: بَبْ, بَجْ, بَدْ)
+
+Petunjuk: Ba, jim, dal, tha, dan qaf yang mati dipantulkan sedikit.
+
+- وَلَقَدْ (81:23)
+- قَبْلُ (64:5)
+- تَجْرِيْ (98:8)
+- أَدْرَاكَ (104:5)
+- قَبْلِهِمْ (67:18)
+- أَجْرٌ (95:6)
+- وَقَدْ (91:10)
+- قَبْلِكَ (43:45)
+- أَجْمَعِيْنَ (44:40)
+- يَدْعُوْنَ (44:55)
+- نَجْزِيْ (77:44)
+- قَبْلِكُمْ (29:18)
+
+**Halaman 13. Huruf mati (sukun)** (contoh: بَسْ, بَصْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
 - أَصْحَابُ (90:19)
 - يَسْمَعُوْنَ (78:35)
 - يَشْعُرُوْنَ (43:66)
-- يَضْحَكُوْنَ
-- مُسْتَقِيْمٍ
+- يَضْحَكُوْنَ (83:34)
+- مُسْتَقِيْمٍ (67:22)
 - تَشْكُرُوْنَ (67:23)
 - فَضْلُ (62:4)
 - نَصْرُ (110:1)
@@ -1477,7 +1752,24 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 - أَشْتَاتًا (99:6)
 - يَصْلَاهَا (92:15)
 
-**Halaman 8. Huruf mati (sukun)** (contoh: بَحْ)
+**Halaman 14. Huruf mati (sukun)** (contoh: بَلْ, بَرْ)
+
+Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
+
+- وَجَعَلْنَا (78:13)
+- فِرْعَوْنَ (85:18)
+- نَفْسٍ (86:4)
+- كَانَتْ (78:21)
+- أَكْثَرَ (58:7)
+- يُغْنِيْ (92:11)
+- أَرْسَلْنَا (73:15)
+- قَالَتْ (66:11)
+- أَكْثَرُهُمْ (49:4)
+- يَفْتَرُوْنَ (46:28)
+- تِلْكَ (79:12)
+- بَغْتَةً (47:18)
+
+**Halaman 15. Huruf mati (sukun)** (contoh: بَحْ, بَخْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
@@ -1486,32 +1778,15 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 - أَزْوَاجًا (78:8)
 - أَخْرَجَ (87:4)
 - مِثْقَالَ (99:8)
-- يَظْهَرُوْا (24:31)
+- يَظْهَرُوْا
 - تَحْتِهَا (98:8)
 - بِإِذْنِ (97:4)
 - رِزْقًا (65:11)
-- مُخْلِصِيْنَ (98:5)
-- مِثْلُهَا (89:8)
+- مُخْلِصِيْنَ
+- لَبِثْتُمْ (30:56)
 - رَحْمَةً (44:6)
 
-**Halaman 9. Huruf mati (sukun)** (contoh: بَرْ)
-
-Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
-
-- نَفْسٍ (86:4)
-- كَانَتْ (78:21)
-- مَرْيَمَ (61:14)
-- أَكْثَرَ (58:7)
-- يُغْنِيْ (92:11)
-- يَفْعَلُوْنَ (85:7)
-- قَالَتْ (66:11)
-- يَكْسِبُوْنَ (83:14)
-- تُرْجَعُوْنَ (45:15)
-- بَغْتَةً (47:18)
-- قَرْيَةٍ (65:8)
-- يَفْتَرُوْنَ (46:28)
-
-**Halaman 10. Huruf mati (sukun)** (contoh: بَعْ)
+**Halaman 16. Huruf mati (sukun)** (contoh: بَعْ, بَأْ)
 
 Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 
@@ -1528,128 +1803,147 @@ Petunjuk: Huruf bersukun tidak punya bunyi vokal. Jangan ditambah e.
 - يَعْلَمُ (100:9)
 - فَبِئْسَ (58:8)
 
-**Halaman 11. Fathah bertemu ya mati** (contoh: بَيْ)
-
-Petunjuk: Dibaca ai, lembut dan tidak ditarik.
-
-- عَلَيْهِمْ (105:3)
-- شَيْئًا (82:19)
-- كَيْفَ (105:1)
-- خَيْرٌ (97:3)
-- بَيْنَ (66:8)
-- حَيْثُ (68:44)
-- أَرَأَيْتَ (107:1)
-- لَيْسَ (88:6)
-- إِلَيْهِ (73:8)
-- غَيْرَ (68:3)
-- بَيْنَهُمْ (59:14)
-- وَيْلٌ (104:1)
-
-**Halaman 12. Fathah bertemu wawu mati** (contoh: بَوْ)
-
-Petunjuk: Dibaca au, lembut dan tidak ditarik.
-
-- يَوْمَ (101:4)
-- فِرْعَوْنَ (85:18)
-- لَوْلَا (68:49)
-- يَوْمَئِذٍ (102:8)
-- فَسَوْفَ (84:11)
-- بِصَوْتِكَ (17:64)
-- لِقَوْمٍ (45:20)
-- أَوْلِيَاءَ (60:1)
-- زَوْجٍ (50:7)
-- تَخْشَوْهُ (9:13)
-- رَوْضَةٍ (30:15)
-- قَوْمًا (60:13)
-
-**Halaman 13. Ulangan**
-
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
-
-- نَحْنُ (76:28)
-- أَحَدٍ (69:47)
-- قَدِيْرٌ
-- وَجَعَلْنَا (78:13)
-- خَاشِعَةٌ (88:2)
-- مِثْقَالَ (99:8)
-- وَهُمْ (85:7)
-- وَيْلٌ (104:1)
-- لَوْلَا (68:49)
-- قَلِيْلًا
-- كِتَابٍ (57:22)
-- بَشَرٌ (41:6)
-
-**Halaman 14. Qalqalah: huruf mati yang memantul** (contoh: بَقْ, بَطْ)
-
-Petunjuk: Ba, jim, dal, tha, dan qaf yang mati dipantulkan sedikit.
-
-- خَلَقْنَا (95:4)
-- نُطْفَةٍ (80:19)
-- أُقْسِمُ (90:1)
-- أَطْعَمَهُمْ (106:4)
-- أَقْرَبُ (56:85)
-- إِطْعَامٌ (90:14)
-- وَيَقْدِرُ (42:12)
-- بَطْشَ (85:12)
-- تَقْهَرْ (93:9)
-- فَوَسَطْنَ (100:5)
-- تَقْوِيْمٍ (95:4)
-- مَطْلَعِ (97:5)
-
-**Halaman 15. Qalqalah: huruf mati yang memantul** (contoh: بَبْ, بَجْ, بَدْ)
-
-Petunjuk: Ba, jim, dal, tha, dan qaf yang mati dipantulkan sedikit.
-
-- وَلَقَدْ (81:23)
-- قَبْلُ (64:5)
-- تَجْرِيْ (98:8)
-- أَدْرَاكَ (104:5)
-- قَبْلِهِمْ (67:18)
-- أَجْرٌ (95:6)
-- وَقَدْ (91:10)
-- قَبْلِكَ (43:45)
-- أَجْمَعِيْنَ (44:40)
-- يَدْعُوْنَ (44:55)
-- نَجْزِيْ
-- قَبْلِكُمْ (29:18)
-
-**Halaman 16. Ulangan**
-
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
-
-- مَرْيَمَ (61:14)
-- يَضْحَكُوْنَ
-- يَصْلَاهَا (92:15)
-- وَهُمْ (85:7)
-- فَإِنْ (77:39)
-- مَطْلَعِ (97:5)
-- سَوَاءٌ (63:6)
-- سَفَرَةٍ (80:15)
-- تَقْهَرْ (93:9)
-- كِتَابًا (78:29)
-- غَيْرَ (68:3)
-- عَظِيْمًا
-
 **Halaman 17. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
-- مُسْتَقِيْمٍ
-- أَبَدًا (98:8)
-- زَوْجٍ (50:7)
+- أَبِيْ
+- تَحْتِهَا (98:8)
+- أَلَمْ (105:2)
+- مِثْقَالَ (99:8)
+- يُسْرًا (94:6)
+- يَئِسَ (60:13)
+- يُؤْمِنُ (69:33)
+- أَجْرٌ (95:6)
+- لَبِثْتُمْ (30:56)
+- أَشْتَاتًا (99:6)
+- خِ
+- بِكُمْ (60:4)
+
+**Halaman 18. EBTA Jilid 4**
+
+Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya.
+
+- أَصْحَابُ (90:19)
+- يَظْهَرُوْا
+- طُوًى (79:16)
+- فَسَوْفَ (84:11)
+- جُوْعٍ
+- كُتُبٌ (98:3)
+- مِنْهُمْ (85:8)
+- أَيْدِيْهِمْ
 - قَبْلِهِمْ (67:18)
-- نَجْزِيْ
-- وَقَدْ (91:10)
-- أَخْرَجَ (87:4)
-- رَوْضَةٍ (30:15)
-- رِزْقًا (65:11)
-- حَيْثُ (68:44)
-- هُزُوًا (45:35)
-- مَطْلَعِ (97:5)
+- فِرْعَوْنَ (85:18)
+- إِطْعَامٌ (90:14)
+- غَفُوْرًا
+- أَهْلِ (98:6)
+- إِلَيْهِ (73:8)
+- حَسَنَةً (42:23)
 
 ## Jilid 5
 
-**Halaman 1. Tasydid: huruf dobel** (contoh: رَبَّ)
+**Halaman 1. Alif lam dibaca jelas (qamariyah)** (contoh: اَلْ)
+
+Petunjuk: Bunyi l terdengar jelas.
+
+- الْأَرْضِ (88:20)
+- الْكِتَابِ (98:6)
+- الْقِيَامَةِ (75:6)
+- الْعَزِيْزُ (67:2)
+- الْيَوْمَ (69:35)
+- الْحَيَاةِ (43:35)
+- الْجِبَالُ (101:5)
+- الْغَيْبِ (81:24)
+- الْمَصِيْرُ
+- الْفَوْزُ (85:11)
+
+**Halaman 2. Alif lam dibaca jelas (qamariyah)**
+
+Petunjuk: Bunyi l terdengar jelas.
+
+- الْمُؤْمِنِيْنَ (85:10)
+- الْعَالَمِيْنَ (83:6)
+- الْكَافِرِيْنَ
+- الْأَنْهَارُ (98:8)
+- الْحَكِيْمُ
+- الْقَوْمِ (66:11)
+- الْبَلَدِ (95:3)
+- الْيَتِيْمَ (107:2)
+- الْغَفُوْرُ
+- الْخَاسِرِيْنَ (42:45)
+
+**Halaman 3. Waqaf: huruf terakhir dibaca mati** (contoh: الْعَالَمِيْنَ = bila lanjut, الْعَالَمِيْنْ = bila berhenti)
+
+Petunjuk: Kanan bila dilanjutkan, kiri bila berhenti.
+
+- الْعَالَمِيْنَ (83:6)
+- الْعَالَمِيْنْ
+- الْفَلَقِ (113:1)
+- الْفَلَقْ
+- حَسَدَ (113:5)
+- حَسَدْ
+- الْقَدْرِ (97:3)
+- الْقَدْرْ
+
+**Halaman 4. Waqaf: ta marbuthah dibaca ha** (contoh: الْقَارِعَةُ = bila lanjut, الْقَارِعَهْ = bila berhenti)
+
+Petunjuk: Saat berhenti, ta bulat berbunyi h.
+
+- الْقَارِعَةُ (101:3)
+- الْقَارِعَهْ
+- رَاضِيَةٍ (101:7)
+- رَاضِيَهْ
+- حَامِيَةٌ (101:11)
+- حَامِيَهْ
+- الْآخِرَةَ (75:21)
+- الْآخِرَهْ
+
+**Halaman 5. Waqaf: tanwin fathah dibaca panjang** (contoh: أَفْوَاجًا = bila lanjut, أَفْوَاجَا = bila berhenti)
+
+Petunjuk: Saat berhenti, an menjadi aa.
+
+- أَفْوَاجًا (110:2)
+- أَفْوَاجَا
+- أَحَدًا (72:26)
+- أَحَدَا
+- يُسْرًا (94:6)
+- يُسْرَا
+- نَارًا (111:3)
+- نَارَا
+
+**Halaman 6. Dibaca lebih panjang: bertemu hamzah** (contoh: جَاءَ)
+
+Petunjuk: Bacaan panjang yang diikuti hamzah ditarik lebih lama.
+
+- إِسْرَائِيْلَ (61:14)
+- جَاءَكُمْ (60:1)
+- آبَاؤُنَا (16:35)
+- وَحَدَائِقَ (80:30)
+- خَطِيْئَةً
+- شُفَعَاءَ (39:43)
+- أَضَاءَتْ (2:17)
+- جَزَاؤُهُمْ (98:8)
+- غُثَاءً (87:5)
+- آلَاءِ (55:77)
+- بَصَائِرُ (45:20)
+- ذَائِقَةُ (29:57)
+
+**Halaman 7. Ulangan**
+
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+
+- شُفَعَاءَ (39:43)
+- الْأَنْهَارُ (98:8)
+- غُثَاءً (87:5)
+- مُخْلِصِيْنَ
+- سَنُقْرِئُكَ (87:6)
+- الْغَفُوْرُ
+- ذَائِقَةُ (29:57)
+- الْمَصِيْرُ
+- خَطِيْئَةً
+- الْغَيْبِ (81:24)
+
+**Halaman 8. Tasydid: huruf dobel** (contoh: رَبَّ)
 
 Petunjuk: Tahan sebentar pada huruf bertasydid.
 
@@ -1666,12 +1960,12 @@ Petunjuk: Tahan sebentar pada huruf bertasydid.
 - كِذَّابًا (78:35)
 - نَزَّلَ (67:9)
 
-**Halaman 2. Tasydid: huruf dobel**
+**Halaman 9. Tasydid: huruf dobel**
 
 Petunjuk: Tahan sebentar pada huruf bertasydid.
 
 - كَلَّا (104:4)
-- رَبِّيْ
+- رَبِّيْ (89:16)
 - فَبِأَيِّ (77:50)
 - يَتَّقُوْنَ (41:18)
 - تَذَكَّرُوْنَ (69:42)
@@ -1683,7 +1977,7 @@ Petunjuk: Tahan sebentar pada huruf bertasydid.
 - وَبَشِّرِ (61:13)
 - وَسَخَّرَ (45:13)
 
-**Halaman 3. Nun dan mim bertasydid: dengung** (contoh: إِنَّ, ثُمَّ)
+**Halaman 10. Nun dan mim bertasydid: dengung** (contoh: إِنَّ, ثُمَّ)
 
 Petunjuk: Dengungkan sekitar dua ketukan.
 
@@ -1700,54 +1994,46 @@ Petunjuk: Dengungkan sekitar dua ketukan.
 - خَطْبُكُنَّ (12:51)
 - رِزْقُهُنَّ (2:233)
 
-**Halaman 4. Ulangan**
+**Halaman 11. Izhar: nun mati dibaca jelas** (contoh: مَنْ آمَنَ)
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Bunyi n jelas, tanpa dengung.
 
-- كِذَّابًا (78:35)
-- حَقًّا (31:9)
-- وَبَشِّرِ (61:13)
-- كَلَّا (104:4)
-- إِنَّا (108:1)
-- خَطْبُكُنَّ (12:51)
-- أَشَدُّ (79:27)
-- مُسَمًّى (71:4)
-- سُجَّدًا (48:29)
-- إِلَّا (103:3)
-- رَبِّكَ (110:3)
-- رَبِّيْ
+- غَاسِقٍ إِذَا (113:3)
+- طَيْرًا أَبَابِيْلَ (105:3)
+- ذَرَّةٍ خَيْرًا (99:7)
+- وَلَيَالٍ عَشْرٍ (89:2)
+- عَطَاءً حِسَابًا (78:36)
+- مَاءً غَدَقًا (72:16)
+- نَفْسٍ هُدَاهَا (32:13)
+- كَاذِبَةٍ خَاطِئَةٍ (96:16)
 
-**Halaman 5. Alif lam dibaca jelas (qamariyah)** (contoh: اَلْ)
+**Halaman 12. Idgham dengan dengung** (contoh: مَنْ يَقُوْلُ)
 
-Petunjuk: Bunyi l terdengar jelas.
+Petunjuk: Bunyi n masuk ke huruf berikutnya sambil berdengung.
 
-- الْأَرْضِ (88:20)
-- الْكِتَابِ (98:6)
-- الْقِيَامَةِ (75:6)
-- الْحَقُّ (78:39)
-- الْعَزِيْزُ (67:2)
-- الْيَوْمَ (69:35)
-- الْجِبَالُ (101:5)
-- الْغَيْبِ (81:24)
-- الْمَصِيْرُ (67:6)
-- الْفَوْزُ (85:11)
+- لَهَبٍ وَتَبَّ (111:1)
+- كَعَصْفٍ مَأْكُوْلٍ (105:5)
+- شَرًّا يَرَهُ (99:8)
+- عَامِلَةٌ نَاصِبَةٌ (88:3)
+- جُوْعٍ وَآمَنَهُمْ (106:4)
+- عَمَدٍ مُمَدَّدَةٍ (104:9)
+- يَوْمَئِذٍ يَصْدُرُ (99:6)
+- عِظَامًا نَخِرَةً (79:11)
 
-**Halaman 6. Alif lam dibaca jelas (qamariyah)**
+**Halaman 13. Idgham dengan dengung**
 
-Petunjuk: Bunyi l terdengar jelas.
+Petunjuk: Bunyi n masuk ke huruf berikutnya sambil berdengung.
 
-- الْمُؤْمِنِيْنَ (85:10)
-- الْعَالَمِيْنَ (83:6)
-- الْكَافِرِيْنَ (86:17)
-- الْأَنْهَارُ (98:8)
-- الْحَيَاةِ (43:35)
-- الْقَوْمِ (66:11)
-- الْجَنَّةِ (68:17)
-- الْبَلَدِ (95:3)
-- الْيَتِيْمَ (107:2)
-- الْغَفُوْرُ (85:14)
+- مَالًا وَعَدَّدَهُ (104:2)
+- خَيْرًا يَرَهُ (99:7)
+- صُحُفًا مُطَهَّرَةً (98:2)
+- يَوْمَئِذٍ نَاعِمَةٌ (88:8)
+- وَلِسَانًا وَشَفَتَيْنِ (90:9)
+- رَاضِيَةً مَرْضِيَّةً (89:28)
+- حِسَابًا يَسِيْرًا (84:8)
+- أَمْشَاجٍ نَبْتَلِيْهِ (76:2)
 
-**Halaman 7. Alif lam melebur (syamsiyah)** (contoh: اَلشَّ)
+**Halaman 14. Alif lam melebur (syamsiyah)** (contoh: اَلشَّ)
 
 Petunjuk: Bunyi l hilang, masuk ke huruf bertasydid sesudahnya.
 
@@ -1762,7 +2048,7 @@ Petunjuk: Bunyi l hilang, masuk ke huruf bertasydid sesudahnya.
 - الشَّمْسَ (71:16)
 - الذَّكَرَ (92:3)
 
-**Halaman 8. Alif lam melebur (syamsiyah)**
+**Halaman 15. Alif lam melebur (syamsiyah)**
 
 Petunjuk: Bunyi l hilang, masuk ke huruf bertasydid sesudahnya.
 
@@ -1770,14 +2056,14 @@ Petunjuk: Bunyi l hilang, masuk ke huruf bertasydid sesudahnya.
 - الصَّالِحَاتِ (103:3)
 - الظَّالِمِيْنَ (71:28)
 - وَالنَّهَارِ (92:2)
-- الرَّسُوْلَ
+- الرَّسُوْلَ (73:16)
 - وَالشَّهَادَةِ (64:18)
 - الدَّارِ (40:52)
 - الطَّيِّبَاتِ (45:16)
 - اللَّاتِيْ (33:50)
 - التَّكَاثُرُ (102:1)
 
-**Halaman 9. Lafaz Allah dibaca tebal** (contoh: هُوَ اللَّهُ)
+**Halaman 16. Lafaz Allah dibaca tebal** (contoh: هُوَ اللَّهُ)
 
 Petunjuk: Sesudah fathah atau dhammah, lam dibaca tebal.
 
@@ -1790,7 +2076,7 @@ Petunjuk: Sesudah fathah atau dhammah, lam dibaca tebal.
 - سُبْحَانَ اللَّهِ (59:23)
 - نَاقَةَ اللَّهِ (91:13)
 
-**Halaman 10. Lafaz Allah dibaca tipis** (contoh: بِسْمِ اللَّهِ)
+**Halaman 17. Lafaz Allah dibaca tipis** (contoh: بِسْمِ اللَّهِ)
 
 Petunjuk: Sesudah kasrah, lam dibaca tipis.
 
@@ -1803,153 +2089,7 @@ Petunjuk: Sesudah kasrah, lam dibaca tipis.
 - بِإِذْنِ اللَّهِ (64:11)
 - رَحْمَةِ اللَّهِ (3:107)
 
-**Halaman 11. Alif kecil di atas dibaca panjang** (contoh: هَٰذَا)
-
-Petunjuk: Fathah tegak dibaca panjang aa.
-
-- هَٰذَا (106:3)
-- هَٰذِهِ (76:29)
-- ذَٰلِكَ (100:7)
-- هَٰؤُلَاءِ (83:32)
-- أُولَٰئِكَ (98:7)
-- وَلَٰكِنْ (75:32)
-- وَلَٰكِنَّ (63:8)
-- كَذَٰلِكَ (77:44)
-- فَذَٰلِكَ (107:2)
-- الرَّحْمَٰنِ (78:37)
-- الرَّحْمَٰنُ (78:38)
-- وَذَٰلِكَ (98:5)
-
-**Halaman 12. Dibaca lebih panjang: bertemu hamzah** (contoh: جَاءَ)
-
-Petunjuk: Bacaan panjang yang diikuti hamzah ditarik lebih lama.
-
-- إِسْرَائِيْلَ (61:14)
-- جَاءَهُمْ (61:6)
-- آبَاؤُنَا (16:35)
-- وَحَدَائِقَ (80:30)
-- خَطِيْئَةً (4:112)
-- شُفَعَاءَ (39:43)
-- أَضَاءَتْ (2:17)
-- غُثَاءً (87:5)
-- جَاءَكُمْ (60:1)
-- آلَاءِ (55:77)
-- جَزَاؤُهُمْ (98:8)
-- بَصَائِرُ (45:20)
-
-**Halaman 13. Waqaf: huruf terakhir dibaca mati** (contoh: الْعَالَمِيْنَ = bila lanjut, الْعَالَمِيْنْ = bila berhenti)
-
-Petunjuk: Kanan bila dilanjutkan, kiri bila berhenti.
-
-- الْعَالَمِيْنَ (83:6)
-- الْعَالَمِيْنْ
-- نَسْتَعِيْنُ (1:5)
-- نَسْتَعِيْنْ
-- الْفَلَقِ (113:1)
-- الْفَلَقْ
-- حَسَدَ (113:5)
-- حَسَدْ
-
-**Halaman 14. Waqaf: ta marbuthah dibaca ha** (contoh: الْقَارِعَةُ = bila lanjut, الْقَارِعَهْ = bila berhenti)
-
-Petunjuk: Saat berhenti, ta bulat berbunyi h.
-
-- الْقَارِعَةُ (101:3)
-- الْقَارِعَهْ
-- الْقَيِّمَةِ (98:5)
-- الْقَيِّمَهْ
-- الْبَرِيَّةِ (98:7)
-- الْبَرِيَّهْ
-- رَاضِيَةً (89:28)
-- رَاضِيَهْ
-
-**Halaman 15. Waqaf: tanwin fathah dibaca panjang** (contoh: أَفْوَاجًا = bila lanjut, أَفْوَاجَا = bila berhenti)
-
-Petunjuk: Saat berhenti, an menjadi aa.
-
-- أَفْوَاجًا (110:2)
-- أَفْوَاجَا
-- تَوَّابًا (110:3)
-- تَوَّابَا
-- أَحَدًا (72:26)
-- أَحَدَا
-- يُسْرًا (94:6)
-- يُسْرَا
-
-**Halaman 16. Ulangan**
-
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
-
-- كِذَّابًا (78:35)
-- حَرَّمَ (25:68)
-- أَوَّلَ (41:21)
-- قُوَّةٍ (86:10)
-- يَتَذَكَّرُ (89:23)
-- وَحَدَائِقَ (80:30)
-- إِلَّا (103:3)
-- إِنَّكَ (84:6)
-- جَزَاؤُهُمْ (98:8)
-- أُمَّةٍ (45:28)
-- رَبِّكَ (110:3)
-- أَيُّهَا (109:1)
-
-**Halaman 17. Ulangan**
-
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
-
-- سَبِيْلِ اللَّهِ
-- سُبْحَانَ اللَّهِ (59:23)
-- الْقَوْمِ (66:11)
-- الرَّسُوْلَ
-- الْحَمْدُ لِلَّهِ (40:65)
-- بِاللَّهِ (85:8)
-- الدَّارِ (40:52)
-- هُوَ اللَّهُ (112:1)
-- وَالنَّهَارِ (92:2)
-- الْكِتَابِ (98:6)
-
-## Jilid 6
-
-**Halaman 1. Izhar: nun mati dibaca jelas** (contoh: مَنْ آمَنَ)
-
-Petunjuk: Bunyi n jelas, tanpa dengung.
-
-- غَاسِقٍ إِذَا (113:3)
-- مِنْ خَوْفٍ (106:4)
-- طَيْرًا أَبَابِيْلَ (105:3)
-- وَلَيَالٍ عَشْرٍ (89:2)
-- عَطَاءً حِسَابًا (78:36)
-- إِنْ هَٰذَا (74:24)
-- مَاءً غَدَقًا (72:16)
-- ذَرَّةٍ خَيْرًا (99:7)
-
-**Halaman 2. Idgham dengan dengung** (contoh: مَنْ يَقُوْلُ)
-
-Petunjuk: Bunyi n masuk ke huruf berikutnya sambil berdengung.
-
-- مِنْ مَسَدٍ (111:5)
-- لَهَبٍ وَتَبَّ (111:1)
-- شَرًّا يَرَهُ (99:8)
-- عَامِلَةٌ نَاصِبَةٌ (88:3)
-- جُوْعٍ وَآمَنَهُمْ
-- كَعَصْفٍ مَأْكُوْلٍ (105:5)
-- وَمَنْ يَعْمَلْ (99:8)
-- يَوْمَئِذٍ نَاعِمَةٌ (88:8)
-
-**Halaman 3. Idgham dengan dengung**
-
-Petunjuk: Bunyi n masuk ke huruf berikutnya sambil berdengung.
-
-- مَالًا وَعَدَّدَهُ (104:2)
-- عَمَدٍ مُمَدَّدَةٍ (104:9)
-- خَيْرًا يَرَهُ (99:7)
-- إِنْ نَفَعَتِ (87:9)
-- فَمَنْ يَعْمَلْ (99:7)
-- صُحُفًا مُطَهَّرَةً (98:2)
-- وَلِسَانًا وَشَفَتَيْنِ (90:9)
-- مِنْ نُطْفَةٍ (80:19)
-
-**Halaman 4. Idgham tanpa dengung** (contoh: مِنْ رَبِّهِمْ)
+**Halaman 18. Idgham tanpa dengung** (contoh: مِنْ رَبِّهِمْ)
 
 Petunjuk: Bunyi n hilang ke lam atau ra, tanpa dengung.
 
@@ -1958,37 +2098,75 @@ Petunjuk: Bunyi n hilang ke lam atau ra, tanpa dengung.
 - وَيْلٌ لِكُلِّ (104:1)
 - أَبَدًا رَضِيَ (98:8)
 - هُمَزَةٍ لُمَزَةٍ (104:1)
-- أَنْ رَآهُ (96:7)
+- غَفُوْرٌ رَحِيْمٌ (73:20)
 - يَوْمَئِذٍ لَخَبِيْرٌ (100:11)
-- مِنْ رَحِيْقٍ
+- شِهَابًا رَصَدًا (72:9)
 
-**Halaman 5. Iqlab: nun mati menjadi mim** (contoh: مِنْ بَعْدِ)
+**Halaman 19. Dibaca sangat panjang** (contoh: الضَّالِّيْنَ)
+
+Petunjuk: Bacaan panjang bertemu tasydid ditarik enam ketukan.
+
+- الضَّالِّيْنَ
+- الْحَاقَّةُ (69:3)
+- الطَّامَّةُ (79:34)
+- الصَّاخَّةُ (80:33)
+- دَابَّةٍ (45:4)
+- كَافَّةً (34:28)
+- خَاصَّةً (8:25)
+- صَوَافَّ (22:36)
+
+**Halaman 20. Ulangan**
+
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
+
+- مُسَمًّى (71:4)
+- فَلَمَّا (68:26)
+- رَبِّكَ (110:3)
+- الْغَيْبِ (81:24)
+- صَوَافَّ (22:36)
+- يَصْلَاهَا (92:15)
+- كُتُبٌ (98:3)
+- مَالًا وَعَدَّدَهُ (104:2)
+- كَاذِبَةٍ خَاطِئَةٍ (96:16)
+- الْحَكِيْمُ
+
+**Halaman 21. EBTA Jilid 5**
+
+Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya.
+
+- الزَّكَاةَ (98:5)
+- إِنَّ اللَّهَ (76:30)
+- السَّمَاوَاتِ (85:9)
+- مَالًا وَعَدَّدَهُ (104:2)
+- يَوْمَئِذٍ يَصْدُرُ (99:6)
+- أَيُّهَا (109:1)
+- الضَّالِّيْنَ
+- وَسَخَّرَ (45:13)
+- سَبِيْلِ اللَّهِ
+- الْفَوْزُ (85:11)
+- الْيَوْمَ (69:35)
+- مُسَمًّى (71:4)
+- كَاذِبَةٍ خَاطِئَةٍ (96:16)
+- ذَائِقَةُ (29:57)
+- الْكَافِرِيْنَ
+- أَبَدًا رَضِيَ (98:8)
+
+## Jilid 6
+
+**Halaman 1. Iqlab: nun mati menjadi mim** (contoh: مِنْ بَعْدِ)
 
 Petunjuk: Bunyi n menjadi m yang berdengung.
 
 - مِنْ بَعْدِ (98:4)
 - حِلٌّ بِهَٰذَا (90:2)
 - كِرَامٍ بَرَرَةٍ (80:16)
-- هَنِيْئًا بِمَا (77:43)
-- حَدِيْثٍ بَعْدَهُ
+- هَنِيْئًا بِمَا
+- حَدِيْثٍ بَعْدَهُ (77:50)
 - سَمِيْعًا بَصِيْرًا (76:2)
 - يَوْمَئِذٍ بَاسِرَةٌ (75:24)
 - يُؤْمِنْ بِرَبِّهِ (72:13)
 
-**Halaman 6. Ulangan**
-
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
-
-- عَامِلَةٌ نَاصِبَةٌ (88:3)
-- حَدِيْثٍ بَعْدَهُ
-- أَبَدًا رَضِيَ (98:8)
-- كِرَامٍ بَرَرَةٍ (80:16)
-- مِنْ رَحِيْقٍ
-- مَاءً غَدَقًا (72:16)
-- وَلَيَالٍ عَشْرٍ (89:2)
-- مِنْ نُطْفَةٍ (80:19)
-
-**Halaman 7. Ikhfa: nun mati dibaca samar** (contoh: مِنْ قَبْلِ)
+**Halaman 2. Ikhfa: nun mati dibaca samar** (contoh: مِنْ قَبْلِ)
 
 Petunjuk: Bunyi n samar, berdengung dua ketukan.
 
@@ -2001,7 +2179,7 @@ Petunjuk: Bunyi n samar, berdengung dua ketukan.
 - ضَالًّا فَهَدَىٰ (93:7)
 - مَنْ زَكَّاهَا (91:9)
 
-**Halaman 8. Ikhfa: nun mati dibaca samar**
+**Halaman 3. Ikhfa: nun mati dibaca samar**
 
 Petunjuk: Bunyi n samar, berdengung dua ketukan.
 
@@ -2012,9 +2190,9 @@ Petunjuk: Bunyi n samar, berdengung dua ketukan.
 - مَنْ دَسَّاهَا (91:10)
 - حُبًّا جَمًّا (89:20)
 - صَفًّا صَفًّا (89:22)
-- شَيْءٍ شَهِيْدٌ (85:9)
+- شَيْءٍ شَهِيْدٌ
 
-**Halaman 9. Ikhfa di tengah kata** (contoh: أَنْتَ)
+**Halaman 4. Ikhfa di tengah kata** (contoh: أَنْتَ)
 
 Petunjuk: Sama seperti ikhfa, tetapi di dalam satu kata.
 
@@ -2024,18 +2202,33 @@ Petunjuk: Sama seperti ikhfa, tetapi di dalam satu kata.
 - أَنْزَلَ (65:10)
 - يَنْظُرُوْنَ (88:17)
 - أَنْفُسَهُمْ (59:19)
-- يُنْصَرُوْنَ (59:12)
+- يُنْصَرُوْنَ
 - أَنْقَضَ (94:3)
 - مُنْذِرُ (79:45)
 - أَنْشَأَكُمْ (67:23)
 - يَنْطِقُوْنَ (77:35)
 - إِنْسٌ (55:74)
 
-**Halaman 10. Mim mati bertemu ba: samar** (contoh: تَرْمِيْهِمْ بِحِجَارَةٍ)
+**Halaman 5. Nun mati: campuran**
+
+Petunjuk: Jelas, melebur, menjadi mim, atau samar? Dengarkan huruf sesudahnya.
+
+- مِنْ تَحْتِهَا (98:8)
+- حَاسِدٍ إِذَا (113:5)
+- أَنْ رَآهُ (96:7)
+- دَكًّا دَكًّا (89:21)
+- مِنْ مَسَدٍ (111:5)
+- وَمَنْ يَعْمَلْ (99:8)
+- عَيْنٌ جَارِيَةٌ (88:12)
+- مِنْ بَيْنِ (86:7)
+- أَشْتَاتًا لِيُرَوْا (99:6)
+- مِنْ خَوْفٍ (106:4)
+
+**Halaman 6. Mim mati bertemu ba: samar** (contoh: تَرْمِيْهِمْ بِحِجَارَةٍ)
 
 Petunjuk: Bibir hampir rapat sambil berdengung.
 
-- تَرْمِيْهِمْ بِحِجَارَةٍ (105:4)
+- تَرْمِيْهِمْ بِحِجَارَةٍ
 - رَبُّهُمْ بِذَنْبِهِمْ (91:14)
 - هُمْ بِالسَّاهِرَةِ (79:14)
 - وَجَزَاهُمْ بِمَا (76:12)
@@ -2044,44 +2237,107 @@ Petunjuk: Bibir hampir rapat sambil berdengung.
 - أَيُّهُمْ بِذَٰلِكَ (68:40)
 - يَأْتِيْكُمْ بِمَاءٍ (67:30)
 
-**Halaman 11. Mim mati bertemu mim: melebur** (contoh: لَهُمْ مَا)
+**Halaman 7. Mim mati bertemu mim: melebur** (contoh: لَهُمْ مَا)
 
 Petunjuk: Dua mim menjadi satu dengan dengung.
 
 - عَلَيْهِمْ مُؤْصَدَةٌ (104:8)
 - وَرَائِهِمْ مُحِيْطٌ (85:20)
 - وَأَسْقَيْنَاكُمْ مَاءً (77:27)
-- سَعْيُكُمْ مَشْكُوْرًا (76:22)
+- سَعْيُكُمْ مَشْكُوْرًا
 - قُلُوْبِهِمْ مَرَضٌ (74:31)
 - مِنْكُمْ مَرْضَىٰ (73:20)
 - عَلَيْكُمْ مِدْرَارًا (71:11)
 - خَلَقْنَاهُمْ مِمَّا (70:39)
 
-**Halaman 12. Mim mati bertemu huruf lain: jelas** (contoh: لَكُمْ دِيْنُكُمْ)
+**Halaman 8. Mim mati bertemu huruf lain: jelas** (contoh: لَكُمْ دِيْنُكُمْ)
 
 Petunjuk: Bunyi m jelas, tanpa dengung.
 
-- لَكُمْ دِيْنُكُمْ (109:6)
+- لَكُمْ دِيْنُكُمْ
 - هُمْ يُرَاءُوْنَ
 - صَلَاتِهِمْ سَاهُوْنَ (107:5)
 - إِيْلَافِهِمْ رِحْلَةَ
 - عَلَيْهِمْ طَيْرًا (105:3)
 - فَجَعَلَهُمْ كَعَصْفٍ (105:5)
-- عَنْهُمْ وَرَضُوْا (98:8)
+- عَنْهُمْ وَرَضُوْا
 - جَزَاؤُهُمْ عِنْدَ (98:8)
 
-**Halaman 13. Ulangan**
+**Halaman 9. Ulangan**
 
-Petunjuk: Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.
+Petunjuk: Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.
 
-- هُمَزَةٍ لُمَزَةٍ (104:1)
-- أَبَدًا رَضِيَ (98:8)
-- عَلَيْكُمْ مِدْرَارًا (71:11)
-- إِيْلَافِهِمْ رِحْلَةَ
+- كُنْتُمْ (83:17)
+- الصَّلَاةَ (98:5)
+- لَكُمْ دِيْنُكُمْ
+- مِنْ بَعْدِ (98:4)
+- تَرْمِيْهِمْ بِحِجَارَةٍ
 - هُمْ يُرَاءُوْنَ
-- جَزَاؤُهُمْ عِنْدَ (98:8)
-- جُوْعٍ وَآمَنَهُمْ
-- إِنْ كَانَ (96:11)
+- سَعْيُكُمْ مَشْكُوْرًا
+- وَمَنْ يَعْمَلْ (99:8)
+- شَيْءٍ شَهِيْدٌ
+- الْعَالَمِيْنْ
+
+**Halaman 10. Waqaf: pantulan lebih kuat** (contoh: الْفَلَقِ = bila lanjut, الْفَلَقْ = bila berhenti)
+
+Petunjuk: Huruf qalqalah di akhir dipantulkan lebih jelas saat berhenti.
+
+- الْفَلَقِ (113:1)
+- الْفَلَقْ
+- أَحَدٌ (112:4)
+- أَحَدْ
+- كَسَبَ (111:2)
+- كَسَبْ
+- الْبُرُوْجِ (85:1)
+- الْبُرُوْجْ
+
+**Halaman 11. Tanda waqaf** (contoh: م = harus berhenti, قلى = sebaiknya berhenti, ج = boleh berhenti, صلى = sebaiknya lanjut, لا = jangan berhenti)
+
+Petunjuk: Tunjuk tandanya, lalu berhenti atau lanjut sesuai artinya.
+
+- فَلَا يَحْزُنْكَ قَوْلُهُمْ ۘ إِنَّا نَعْلَمُ مَا يُسِرُّوْنَ وَمَا يُعْلِنُوْنَ
+- وَبِاللَّيْلِ ۗ أَفَلَا تَعْقِلُوْنَ
+- وَفِيْ أَنْفُسِكُمْ ۚ أَفَلَا تُبْصِرُوْنَ
+- وَقِفُوْهُمْ ۖ إِنَّهُمْ مَسْئُوْلُوْنَ
+- وَالَّذِيْ جَاءَ بِالصِّدْقِ وَصَدَّقَ بِهٖ ۙ أُولَٰئِكَ هُمُ الْمُتَّقُوْنَ
+
+**Halaman 12. Huruf pembuka surat**
+
+Petunjuk: Kanan yang tertulis, kiri cara membacanya. Huruf bertanda layar ditarik enam ketukan.
+
+- الٓمٓ
+- أَلِفْ لَامْ مِيْمْ
+- الٓر
+- أَلِفْ لَامْ رَا
+- الٓمٓر
+- أَلِفْ لَامْ مِيْمْ رَا
+- الٓمٓصٓ
+- أَلِفْ لَامْ مِيْمْ صَادْ
+- طه (20:1)
+- طَا هَا
+- يسٓ
+- يَا سِيْنْ
+- حمٓ
+- حَا مِيْمْ
+
+**Halaman 13. Huruf pembuka surat**
+
+Petunjuk: Kanan yang tertulis, kiri cara membacanya. Huruf bertanda layar ditarik enam ketukan.
+
+- طسٓ
+- طَا سِيْنْ
+- طسٓمٓ
+- طَا سِيْنْ مِيْمْ
+- صٓ
+- صَادْ
+- قٓ
+- قَافْ
+- نٓ
+- نُوْنْ
+- عٓسٓقٓ
+- عَيْنْ سِيْنْ قَافْ
+- كٓهيعٓصٓ
+- كَافْ هَا يَا عَيْنْ صَادْ
 
 **Halaman 14. Surat Al-Fatihah**
 
@@ -2164,3 +2420,24 @@ Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 - وَالْعَصْرِ
 - إِنَّ الْإِنْسَانَ لَفِيْ خُسْرٍ
 - إِلَّا الَّذِيْنَ آمَنُوْا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ
+
+**Halaman 22. EBTA Jilid 6**
+
+Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya.
+
+- ضَالًّا فَهَدَىٰ (93:7)
+- رَبُّهُمْ بِذَنْبِهِمْ (91:14)
+- إِنْ كَانَ (96:11)
+- خَلَقْنَاهُمْ مِمَّا (70:39)
+- عَلَيْهِمْ بِآنِيَةٍ (76:15)
+- عَنْهُمْ وَرَضُوْا
+- أَنْفُسَهُمْ (59:19)
+- يُنْصَرُوْنَ
+- حِلٌّ بِهَٰذَا (90:2)
+- إِيْلَافِهِمْ رِحْلَةَ
+- مَنْ دَسَّاهَا (91:10)
+- عَائِلًا فَأَغْنَىٰ (93:8)
+- مِنْ بَيْنِ (86:7)
+- سَعْيُكُمْ مَشْكُوْرًا
+- هَنِيْئًا بِمَا
+- دَكًّا دَكًّا (89:21)

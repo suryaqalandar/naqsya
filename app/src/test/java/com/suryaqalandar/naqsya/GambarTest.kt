@@ -40,6 +40,8 @@ class GambarTest {
     @Test fun pin() = foto("02-pin") { LayarPin("PIN orang tua", lupa = {}, batal = {}) { null } }
     @Test fun kode() = foto("03-kode") { LayarKode("48210937") {} }
     @Test fun baca() = foto("04-baca", { Naqsya.pindahBacaan(1, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test fun ulangKemarin() = foto("06-ulang", { Naqsya.pindahBacaan(4, 8); Naqsya.bacaan.latihan.take(3).forEach(Naqsya::tandai); Naqsya.setujuiBacaan(); Naqsya.tandai(Naqsya.bacaan.latihan[4]) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test fun ujian() = foto("07-ujian", { Naqsya.pindahBacaan(5, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     private fun belajar(nama: String, t: Tempat, wajib: Boolean = true) = foto(nama) { LayarBelajar(t, {}, if (wajib) ({}) else null, {}, {}) }
     @Test fun menu() = belajar("16-menu", Tempat())
@@ -75,7 +77,7 @@ class GambarTest {
 
     @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(false, false, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h2600dp-xhdpi") fun semuaBentuk() = foto("14-bentuk") {
-        androidx.compose.foundation.layout.Column { listOf(1 to 4, 3 to 8, 3 to 20, 3 to 21, 6 to 17).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
+        androidx.compose.foundation.layout.Column { listOf(1 to 21, 2 to 9, 5 to 2, 6 to 11, 6 to 12, 6 to 13).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
     }
 
     @Test fun bulanHarusDiketukLimaKali() {

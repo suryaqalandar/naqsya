@@ -3,6 +3,8 @@
 
 Kata latihan Jilid 2-6 diambil utuh dari teks Al-Qur'an (rasm imla'i berharakat, edisi "simple"),
 dipilih menurut kaidah tiap halaman. Kaidah tiap halaman hanya memakai bacaan yang sudah diajarkan.
+Urutan pokok bahasan mengikuti metode Iqro' (KH. As'ad Humam): langsung dibaca tanpa dieja, bertahap, dan ditutup EBTA.
+Isi latihannya disusun sendiri. Tambahannya: halaman bunyi mirip, dari huruf ke kata, campuran hukum nun mati, dan ulangan berjarak.
 Pakai: susun_jilid.py <ara-quransimple.json> <jilid.json> <daftar-periksa.md>
 """
 import json, random, re, sys
@@ -81,10 +83,19 @@ def pilih_frasa(syarat, n, sasaran, maks=15):
     assert len(hasil) == n, hasil
     return hasil
 
+AYAT_WAQAF = ((36, 76), (37, 138), (51, 21), (37, 24), (39, 33))  # satu ayat pendek untuk tiap tanda
 jilid, asli = [[] for _ in range(6)], {}
 PETUNJUK = {
+    "Bunyi mirip": "Bunyinya hampir sama. Contohkan bedanya, lalu biarkan anak membaca.",
+    "Dari huruf ke kata": "Kanan dibaca satu-satu, kiri dibaca bersambung.",
+    "Fathah tegak": "Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.",
+    "Dibaca sangat panjang": "Bacaan panjang bertemu tasydid ditarik enam ketukan.",
+    "Nun mati: campuran": "Jelas, melebur, menjadi mim, atau samar? Dengarkan huruf sesudahnya.",
+    "Waqaf: pantulan lebih kuat": "Huruf qalqalah di akhir dipantulkan lebih jelas saat berhenti.",
+    "Tanda waqaf": "Tunjuk tandanya, lalu berhenti atau lanjut sesuai artinya.",
+    "Huruf pembuka surat": "Kanan yang tertulis, kiri cara membacanya. Huruf bertanda layar ditarik enam ketukan.",
     "Huruf baru": "Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.",
-    "Ulangan": "Kalau masih banyak yang keliru, ulangi dulu halaman sebelumnya.",
+    "Ulangan": "Kata yang sudah benar tidak perlu diulang. Yang keliru, tandai saja.",
     "Bentuk huruf saat disambung": "Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.",
     "Huruf yang tidak menyambung ke kiri": "Huruf dal, dzal, ra, zai, dan wawu tidak disambung ke huruf sesudahnya.",
     "Hamzah dan ta marbuthah": "Semua bentuk hamzah berbunyi sama. Ta bulat berbunyi ta.",
@@ -112,12 +123,27 @@ PETUNJUK = {
     "Mim mati bertemu ba: samar": "Bibir hampir rapat sambil berdengung.", "Mim mati bertemu mim: melebur": "Dua mim menjadi satu dengan dengung.", "Mim mati bertemu huruf lain: jelas": "Bunyi m jelas, tanpa dengung.",
 }
 def tambah(j, judul, latihan, baru=(), kolom=3):
-    jilid[j - 1].append(dict(judul=judul, baru=[[sukunkan(rapi(b[0])), b[1]] for b in baru], latihan=[sukunkan(rapi(x)) for x in latihan], kolom=kolom, petunjuk="Baca pelan, satu ayat satu napas bila mampu." if judul.startswith("Surat") else PETUNJUK[judul]))
+    jilid[j - 1].append(dict(judul=judul, baru=[[sukunkan(rapi(b[0])), b[1]] for b in baru], latihan=[sukunkan(rapi(x)) for x in latihan], kolom=kolom, petunjuk="Baca pelan, satu ayat satu napas bila mampu." if judul.startswith("Surat") else "Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya." if judul.startswith("EBTA") else PETUNJUK[judul]))
     asli.update({sukunkan(rapi(x)): rapi(x) for x in latihan})
 def ulangan(j, n=12, kolom=3):
     r = random.Random(j * 100 + len(jilid[j - 1]))
-    sudah = [w for h in jilid[j - 1] if h["judul"] != "Ulangan" and not h["judul"].startswith("Waqaf") and h["kolom"] == kolom for w in h["latihan"]]
-    tambah(j, "Ulangan", r.sample(list(dict.fromkeys(sudah)), n), kolom=kolom)
+    sudah = [w for h in jilid[j - 1] if h["judul"] != "Ulangan" and not h["judul"].startswith("Waqaf") and h["kolom"] >= kolom for w in h["latihan"]]
+    # Seperempatnya diambil dari jilid sebelumnya supaya pelajaran lama tidak lupa.
+    lama = [w for h in jilid[j - 2] if h["judul"] not in ("Ulangan", f"EBTA Jilid {j - 1}") for w in h["latihan"]] if j > 1 else []
+    lama = r.sample(sorted(set(lama)), n // 4) if lama else []
+    pilihan = lama + r.sample([w for w in dict.fromkeys(sudah) if w not in lama], n - len(lama))
+    r.shuffle(pilihan); tambah(j, "Ulangan", pilihan, kolom=kolom)
+
+def ebta(j, n=15, kolom=3):
+    """Ujian akhir jilid: bergiliran mengambil satu kata dari tiap pokok bahasan."""
+    r = random.Random(j); lewat = ("Ulangan", "Waqaf", "Surat", "Tanda", "Huruf pembuka", "Dari huruf", "Bunyi mirip")
+    sumber = [r.sample(h["latihan"], len(h["latihan"])) for h in jilid[j - 1] if not h["judul"].startswith(lewat)]
+    hasil = []
+    while len(hasil) < n:
+        for x in sumber:
+            w = next((w for w in x if w not in hasil), None)
+            if w and len(hasil) < n: hasil.append(w); x.remove(w)
+    r.shuffle(hasil); tambah(j, f"EBTA Jilid {j}", hasil, kolom=kolom)
 
 def acak(benih, baru, dekat, n=12):
     r = random.Random(benih); kumpulan = list(dict.fromkeys(baru + dekat))
@@ -129,9 +155,14 @@ def acak(benih, baru, dekat, n=12):
 # Jilid 1: huruf berharakat fathah
 h1 = [h + F for h in HURUF]
 tambah(1, "Huruf baru", [h1[int(c)] for c in "010110001101001"], [(h1[0], LATIN[0]), (h1[1], LATIN[1])])
+MIRIP = {10: "ذز", 13: "سصشث", 16: "ذظزض", 18: "اعغخ", 21: "قك", 26: "حهخ"}  # yang sering tertukar
 for i in range(2, 28):
     tambah(1, "Huruf baru", acak(i, h1[i:i + 1], h1[max(0, i - 5):i], 15), [(h1[i], LATIN[i])])
-    if i in (6, 12, 18, 23, 27): tambah(1, "Ulangan", acak(100 + i, h1[max(0, i - 5):i + 1], h1[:i + 1], 15))
+    if i in MIRIP:
+        p = [h + F for h in MIRIP[i]]
+        tambah(1, "Bunyi mirip", acak(200 + i, p, p, 12), [(x, "") for x in p])
+    if i in (6, 12, 18, 23): tambah(1, "Ulangan", acak(100 + i, h1[max(0, i - 5):i + 1], h1[:i + 1], 15))
+tambah(1, "EBTA Jilid 1", random.Random(1).sample(h1, 28) + [h1[5], h1[17]])
 
 # Jilid 2: huruf sambung dan bacaan panjang
 for a, b in ((1, 4), (4, 7), (11, 15), (15, 19), (19, 23), (23, 28)):
@@ -141,12 +172,16 @@ for a, b in ((1, 4), (4, 7), (11, 15), (15, 19), (19, 23), (23, 28)):
 tambah(2, "Huruf yang tidak menyambung ke kiri", [b + F + h + F + b + F for h, b in zip("دذرزودذرزودذ", "بتسكلمنقفهيج")], [("بَدَ", "bada"), ("بَرَ", "bara")])
 tambah(2, "Hamzah dan ta marbuthah", ["أَ", "ءَ", "ئَ", "ؤَ", "ةَ", "تَ", "هَ", "ءَ", "أَ", "ةَ", "ؤَ", "ئَ"], [("ءَ أَ", "a"), ("ةَ", "ta")])
 pf = f"(?:{C}{F})+"
-tambah(2, "Membaca kata", pilih(pf, 12, maks=3)); tambah(2, "Membaca kata", pilih(pf, 12, maks=4)); ulangan(2)
+kata3 = pilih(pf, 12, maks=3)
+tambah(2, "Dari huruf ke kata", [x for w in map(rapi, kata3[:7]) for x in (" ".join(re.findall(f"{C}{F}", w)), w)], kolom=2)
+tambah(2, "Membaca kata", kata3); tambah(2, "Membaca kata", pilih(pf, 12, maks=4)); ulangan(2)
 pa = f"(?:{C}{F}ا?)+"
 tambah(2, "Bacaan panjang dengan alif", ["بَا", "بَ", "تَا", "سَا", "سَ", "مَا", "قَا", "كَا", "كَ", "نَا", "لَا", "يَا"], [("بَ", "ba"), ("بَا", "baa")])
 for m in (4, 5, 6): tambah(2, "Bacaan panjang dengan alif", pilih(pa, 12, F + "ا", m))
+T = F + KA
+tambah(2, "Fathah tegak", ["سَا", "س" + T, "سَ", "م" + T, "مَ", "مَا", "كَ", "كَا", "ك" + T, "ل" + T, "هَٰذَا", "وَهَٰذَا"], [("بَا", ""), ("ب" + T, "")])
 pm = f"(?:{C}{F}ا?)*{C}{F}ى"
-tambah(2, "Alif berbentuk ya", pilih(pm, 9, maks=5), [("عَلَى", "'alaa")]); ulangan(2); ulangan(2)
+tambah(2, "Alif berbentuk ya", pilih(pm, 9, maks=5), [("عَلَى", "'alaa")]); ulangan(2); ebta(2)
 
 # Jilid 3: kasrah dan dhammah
 def lanjut(w):  # benar bila di Al-Qur'an kata ini pernah diikuti huruf hidup, sehingga ha-nya panjang
@@ -156,6 +191,7 @@ def halaman_ha(judul, pola, tanda, contoh):
     assert len(ws) >= 9, ws
     tambah(3, judul, [panjang_ha(w) for w in ws[:12 if len(ws) == 12 else 9]], contoh)
     for w in ws: asal[panjang_ha(w)] = asal[w]
+pk = f"(?:{C}[{F}{K}]|(?<={F})ا|(?<={K})ي)+"
 for tanda, nama, v in ((K, "Kasrah", "i"), (D, "Dhammah", "u")):
     hv = [h + tanda for h in HURUF]; lv = [x[:-1] + v for x in LATIN]
     for i in range(0, 28, 7):
@@ -164,16 +200,16 @@ for tanda, nama, v in ((K, "Kasrah", "i"), (D, "Dhammah", "u")):
     ps = f"(?:{C}[{F}{K}{D if tanda == D else ''}]|{F}ا|(?<={F})ا)+"
     for m in (4, 5): tambah(3, f"Kata dengan {nama.lower()}", pilih(ps, 12, tanda, m))
     if tanda == K:
-        pk = f"(?:{C}[{F}{K}]|(?<={F})ا|(?<={K})ي)+"
         tambah(3, "Bacaan panjang dengan ya", ["بِي", "بِ", "فِي", "سِي", "سِ", "نِي", "لِي", "دِي", "دِ", "رِي", "قِي", "مِي"], [("بِ", "bi"), ("بِي", "bii")])
         for m in (5, 6): tambah(3, "Bacaan panjang dengan ya", pilih(pk, 12, K + "ي(?![\u064B-\u0652])", m))
+        halaman_ha("Hii: ha dibaca panjang", pk, K, [("بِهِ"[:-1] + "\u0656", "bihii")])
         ulangan(3)
 pv = f"(?:{C}[{F}{K}{D}]|(?<={F})ا|(?<={K})ي|(?<={D})و)+"
 tambah(3, "Bacaan panjang dengan wawu", ["بُو", "بُ", "نُو", "سُو", "سُ", "ذُو", "قُو", "كُو", "كُ", "رُو", "لُو", "مُو"], [("بُ", "bu"), ("بُو", "buu")])
 for m in (5, 6): tambah(3, "Bacaan panjang dengan wawu", pilih(pv, 12, D + "و(?![\u064B-\u0652])", m))
-halaman_ha("Hii: ha dibaca panjang", pv, K, [("بِهِ"[:-1] + "\u0656", "bihii")])
 halaman_ha("Huu: ha dibaca panjang", pv, D, [("لَهُ"[:-1] + "\u0657", "lahuu")])
-tambah(3, "Alif di akhir yang tidak dibaca", pilih(pv + "ا", 9, D + "وا$", 7), [("قَالُوا", "qaaluu")]); ulangan(3); ulangan(3)
+tambah(3, "Alif di akhir yang tidak dibaca", pilih(pv + "ا", 9, D + "وا$", 7), [("قَالُوا", "qaaluu")])
+tambah(3, "Fathah tegak", ["هَٰذَا", "ذَٰلِكَ", "هَٰذِهِ", "كَذَٰلِكَ", "أُولَٰئِكَ", "فَذَٰلِكَ", "هَٰؤُلَاءِ", "وَذَٰلِكَ", "وَهَٰذَا"], [("هَٰذَا", "")]); ulangan(3); ebta(3)
 
 # Jilid 4: tanwin, sukun, qalqalah
 pt = pv[:-2] + f")+(?:{C}[{DT}{KT}]|{C}{FT}[اى]?)" ; pt = f"(?:{C}[{F}{K}{D}]|(?<={F})ا|(?<={K})ي|(?<={D})و)+(?:{C}[{DT}{KT}]|{C}{FT}[اى]?)"
@@ -183,19 +219,20 @@ tambah(4, "Tanwin", pilih(pt, 12, maks=6)); ulangan(4)
 V = f"{C}[{F}{K}{D}]"
 ds = lambda S: f"(?:{V}|(?<={F})ا|(?<={K})ي|(?<={D})و|(?<=[{F}{K}{D}])[{S}]{SU})+(?:(?<={D}و)ا|{C}[{DT}{KT}]|{C}{FT}[اى]?)?"
 mati = lambda w: set(re.findall(f"(.){SU}", w))
-for S, k in (("لمن", ("مَنْ", "man")), ("سشصض", ("بَسْ", "bas")), ("ثحخذزظ", ("بَحْ", "baḥ")), ("تركفغ", ("بَرْ", "bar")), ("عهء", ("بَعْ", "ba'"))):
-    S2 = S + ("أؤئ" if "ء" in S else "")
-    # Nun sukun yang dibaca dengung/samar baru diajarkan di Jilid 6; di sini hanya yang jelas atau di akhir kata.
-    pakai = ds(S2)
-    saring = f"^(?!.*ن{SU}[^ءأإهعحغخ]).*[{S2}]{SU}"
-    tambah(4, "Huruf mati (sukun)", pilih(pakai, 12, saring, 6, mati), [k])
-SEM = "لمنسشصضثحخذزظتركفغعهءأؤئ"
-nj = f"^(?!.*ن{SU}[^ءأإهعحغخ])"
-tambah(4, "Fathah bertemu ya mati", pilih(ds(SEM + "ي"), 12, nj + f".*{F}ي{SU}", 6), [("بَيْ", "bai")])
-tambah(4, "Fathah bertemu wawu mati", pilih(ds(SEM + "و"), 12, nj + f".*{F}و{SU}", 6), [("بَوْ", "bau")]); ulangan(4)
-for S, k in (("قط", (("بَقْ", "baq"), ("بَطْ", "baṭ"))), ("بجد", (("بَبْ", "bab"), ("بَجْ", "baj"), ("بَدْ", "bad")))):
-    tambah(4, "Qalqalah: huruf mati yang memantul", pilih(ds(SEM + "يوقطبجد"), 12, nj + f".*[{S}]{SU}", 6, lambda w, S=S: mati(w) & set(S)), k)
-ulangan(4); ulangan(4)
+nj = f"^(?!.*ن{SU}[^ءأإهعحغخ])"  # nun mati yang dengung/samar baru diajarkan di Jilid 5-6
+sudah = "ي"
+tambah(4, "Fathah bertemu ya mati", pilih(ds(sudah), 12, f".*{F}ي{SU}", 6), [("بَيْ", "bai")]); sudah += "و"
+tambah(4, "Fathah bertemu wawu mati", pilih(ds(sudah), 12, f".*{F}و{SU}", 6), [("بَوْ", "bau")])
+def halaman_mati(judul, S, k):  # hanya memakai huruf mati yang sudah diajarkan
+    global sudah
+    sudah += S
+    tambah(4, judul, pilih(ds(sudah), 12, nj + f".*[{S}]{SU}", 6, lambda w: mati(w) & set(S)), k)
+halaman_mati("Huruf mati (sukun)", "م", [("لَمْ", "")]); halaman_mati("Huruf mati (sukun)", "ن", [("مَنْ", "")]); ulangan(4)
+halaman_mati("Qalqalah: huruf mati yang memantul", "قط", [("بَقْ", ""), ("بَطْ", "")])
+halaman_mati("Qalqalah: huruf mati yang memantul", "بجد", [("بَبْ", ""), ("بَجْ", ""), ("بَدْ", "")])
+halaman_mati("Huruf mati (sukun)", "سشصض", [("بَسْ", ""), ("بَصْ", "")]); halaman_mati("Huruf mati (sukun)", "لرتكفغ", [("بَلْ", ""), ("بَرْ", "")])
+halaman_mati("Huruf mati (sukun)", "ثحخذزظ", [("بَحْ", ""), ("بَخْ", "")]); halaman_mati("Huruf mati (sukun)", "عهءأؤئ", [("بَعْ", ""), ("بَأْ", "")])
+ulangan(4); ebta(4)
 
 # Jilid 5: tasydid, alif lam, waqaf
 SEMUA = HURUF[1:] + "ءأؤئ"
@@ -204,14 +241,11 @@ akhir = f"(?:(?<={D}و)ا|(?<={F})ى|{C}{SY}?[{DT}{KT}]|{C}{SY}?{FT}[اى]?)?"
 p5 = f"(?:{dasar})+{akhir}"
 syd = lambda w: set(re.findall(f"(.){SY}", w))
 tanpa_dengung = f"^(?!.*ن{SU}[^ءأإهعحغخ])(?!.*[نم]{SY})"
-for m in (5, 6): tambah(5, "Tasydid: huruf dobel", pilih(p5, 12, tanpa_dengung + f".*{SY}", m, syd), [("رَبَّ", "rabba")] if m == 5 else ())
-tambah(5, "Nun dan mim bertasydid: dengung", pilih(p5, 12, f"^(?!.*ن{SU}[^ءأإهعحغخ]).*[نم]{SY}", 6), [("إِنَّ", "inna"), ("ثُمَّ", "tsumma")]); ulangan(5)
-al = lambda isi: f"(?:[وف]{F}|ب{K})?ال{isi}(?:{dasar})*{akhir}"
-pq = f"(?:[وف]{F})?ال{SU}(?:{dasar})+{akhir}"; psy = f"(?:[وف]{F})?ال(?:[{SEMUA}]{SY}[{F}{K}{D}])(?:{dasar})*{akhir}"
-awal = lambda w: {re.sub("^[وف]", "", polos(w))[2]}
 nn = f"^(?!.*ن{SU}[^ءأإهعحغخ])"
-for m in (7, 8): tambah(5, "Alif lam dibaca jelas (qamariyah)", pilih(pq, 10, nn, m, awal), [("اَلْ", "al")] if m == 7 else (), 2)
-for m in (7, 8): tambah(5, "Alif lam melebur (syamsiyah)", pilih(psy, 10, nn, m, awal), [("اَلشَّ", "asy-sya")] if m == 7 else (), 2)
+dasar0 = f"{V}|(?<={F})ا|(?<={K})ي|(?<={D})و|(?<=[{F}{K}{D}])[{SEMUA}]{SU}"  # belum memakai tasydid
+akhir0 = f"(?:(?<={D}و)ا|(?<={F})ى|{C}[{DT}{KT}]|{C}{FT}[اى]?)?"
+pq = f"(?:[وف]{F})?ال{SU}(?:{dasar0})+{akhir0}"; psy = f"(?:[وف]{F})?ال(?:[{SEMUA}]{SY}[{F}{K}{D}])(?:{dasar})*{akhir}"
+awal = lambda w: {re.sub("^[وف]", "", polos(w))[2]}
 def cek(daftar):
     daftar = [rapi(f) for f in daftar]
     semua = " | ".join(ayat.values())
@@ -219,44 +253,67 @@ def cek(daftar):
         assert re.search(rf"(?:^|[ |]){re.escape(f)}(?:$|[ |])", semua), f
         if " " in f: f in frasa or frasa.setdefault(f, next(k for k, t in ayat.items() if f in t))
     return daftar
-tambah(5, "Lafaz Allah dibaca tebal", cek(["هُوَ اللَّهُ", "إِنَّ اللَّهَ", "نَصْرُ اللَّهِ", "رَسُولُ اللَّهِ", "عَبْدُ اللَّهِ", "خَلَقَ اللَّهُ", "سُبْحَانَ اللَّهِ", "نَاقَةَ اللَّهِ"]), [("هُوَ اللَّهُ", "huwallaahu")], 2)
-tambah(5, "Lafaz Allah dibaca tipis", cek(["بِسْمِ اللَّهِ", "بِاللَّهِ", "الْحَمْدُ لِلَّهِ", "دِينِ اللَّهِ", "سَبِيلِ اللَّهِ", "آيَاتِ اللَّهِ", "بِإِذْنِ اللَّهِ", "رَحْمَةِ اللَّهِ"]), [("بِسْمِ اللَّهِ", "bismillaahi")], 2)
-tambah(5, "Alif kecil di atas dibaca panjang", cek(["هَٰذَا", "هَٰذِهِ", "ذَٰلِكَ", "هَٰؤُلَاءِ", "أُولَٰئِكَ", "وَلَٰكِنْ", "وَلَٰكِنَّ", "كَذَٰلِكَ", "فَذَٰلِكَ", "الرَّحْمَٰنِ", "الرَّحْمَٰنُ", "وَذَٰلِكَ"]), [("هَٰذَا", "haadzaa")])
-p5m = f"(?:{dasar}|آ)+{akhir}"
-tambah(5, "Dibaca lebih panjang: bertemu hamzah", pilih(p5m, 12, nn + f".*(?:{F}ا|{K}ي|{D}و)[ءئؤأ]", 7), [("جَاءَ", "jaa-a")])
 def waqaf(w):
     if re.search(f"{FT}[اى]?$", w) and not w.endswith("ة" + FT): return re.sub(f"{FT}([اى]?)$", F + r"\1", w)
     return re.sub(f"ة[{F}{K}{D}{FT}{DT}{KT}]$", "ه" + SU, w) if "ة" in w[-2:] else re.sub(f"[{F}{K}{D}{DT}{KT}]$", SU, w)
-for judul, ws in (("Waqaf: huruf terakhir dibaca mati", ["الْعَالَمِينَ", "نَسْتَعِينُ", "الْفَلَقِ", "حَسَدَ"]),
-                  ("Waqaf: ta marbuthah dibaca ha", ["الْقَارِعَةُ", "الْقَيِّمَةِ", "الْبَرِيَّةِ", "رَاضِيَةً"]),
-                  ("Waqaf: tanwin fathah dibaca panjang", ["أَفْوَاجًا", "تَوَّابًا", "أَحَدًا", "يُسْرًا"])):
-    cek(ws); tambah(5, judul, [x for w in map(rapi, ws) for x in (w, waqaf(w))], [(ws[0], "bila lanjut"), (waqaf(rapi(ws[0])), "bila berhenti")], 2)
-ulangan(5); ulangan(5, 10, 2)
-
-# Jilid 6: nun mati, tanwin, mim mati, lalu surat pendek
+def halaman_waqaf(j, judul, ws):
+    cek(ws); tambah(j, judul, [x for w in map(rapi, ws) for x in (w, waqaf(w))], [(ws[0], "bila lanjut"), (waqaf(rapi(ws[0])), "bila berhenti")], 2)
 nunmati = lambda x: bool(re.search(f"(?:ن{SU}|[{DT}{KT}]|{FT}[اى]?)$", x))
 depan = lambda f: f.split(" ")[1][0]
-def aturan(judul, huruf, baru, kali=1):
+def aturan(j, judul, huruf, baru, kali=1):
+    # Di Jilid 5 belum ada ikhfa dan alif lam yang melebur.
+    boleh = lambda x, y: j == 6 or not re.search(f"ن{SU}[^ءأإهعحغخ]|ال.{SY}", x + " " + y)
     for i in range(kali):
-        tambah(6, judul, pilih_frasa(lambda x, y: nunmati(x) and y[0] in huruf, 8, depan), baru if i == 0 else (), 2)
-aturan("Izhar: nun mati dibaca jelas", "أإعحغخه", [("مَنْ آمَنَ", "man aamana")])
-aturan("Idgham dengan dengung", "ينمو", [("مَنْ يَقُولُ", "may yaquulu")], 2)
-aturan("Idgham tanpa dengung", "لر", [("مِنْ رَبِّهِمْ", "mir rabbihim")])
-aturan("Iqlab: nun mati menjadi mim", "ب", [("مِنْ بَعْدِ", "mim ba'di")]); ulangan(6, 8, 2)
-aturan("Ikhfa: nun mati dibaca samar", "تثجدذزسشصضطظفقك", [("مِنْ قَبْلِ", "ming qabli")], 2)
-tambah(6, "Ikhfa di tengah kata", pilih(p5, 12, f"ن{SU}[تثجدذزسشصضطظفقك]", 6, lambda w: set(re.findall(f"ن{SU}(.)", w))), [("أَنْتَ", "anta")])
+        tambah(j, judul, pilih_frasa(lambda x, y: nunmati(x) and y[0] in huruf and boleh(x, y), 8, depan), baru if i == 0 else (), 2)
+
+for m in (7, 8): tambah(5, "Alif lam dibaca jelas (qamariyah)", pilih(pq, 10, nn, m, awal), [("اَلْ", "")] if m == 7 else (), 2)
+halaman_waqaf(5, "Waqaf: huruf terakhir dibaca mati", ["الْعَالَمِينَ", "الْفَلَقِ", "حَسَدَ", "الْقَدْرِ"])
+halaman_waqaf(5, "Waqaf: ta marbuthah dibaca ha", ["الْقَارِعَةُ", "رَاضِيَةٍ", "حَامِيَةٌ", "الْآخِرَةَ"])
+halaman_waqaf(5, "Waqaf: tanwin fathah dibaca panjang", ["أَفْوَاجًا", "أَحَدًا", "يُسْرًا", "نَارًا"])
+tambah(5, "Dibaca lebih panjang: bertemu hamzah", pilih(f"(?:{dasar0}|آ)+{akhir0}", 12, nn + f".*(?:{F}ا|{K}ي|{D}و)[ءئؤأ]", 7), [("جَاءَ", "")]); ulangan(5, 10, 2)
+for m in (5, 6): tambah(5, "Tasydid: huruf dobel", pilih(p5, 12, tanpa_dengung + f".*{SY}", m, syd), [("رَبَّ", "")] if m == 5 else ())
+tambah(5, "Nun dan mim bertasydid: dengung", pilih(p5, 12, nn + f".*[نم]{SY}", 6), [("إِنَّ", ""), ("ثُمَّ", "")])
+aturan(5, "Izhar: nun mati dibaca jelas", "أإعحغخه", [("مَنْ آمَنَ", "")])
+aturan(5, "Idgham dengan dengung", "ينمو", [("مَنْ يَقُولُ", "")], 2)
+for m in (7, 8): tambah(5, "Alif lam melebur (syamsiyah)", pilih(psy, 10, nn, m, awal), [("اَلشَّ", "")] if m == 7 else (), 2)
+tambah(5, "Lafaz Allah dibaca tebal", cek(["هُوَ اللَّهُ", "إِنَّ اللَّهَ", "نَصْرُ اللَّهِ", "رَسُولُ اللَّهِ", "عَبْدُ اللَّهِ", "خَلَقَ اللَّهُ", "سُبْحَانَ اللَّهِ", "نَاقَةَ اللَّهِ"]), [("هُوَ اللَّهُ", "")], 2)
+tambah(5, "Lafaz Allah dibaca tipis", cek(["بِسْمِ اللَّهِ", "بِاللَّهِ", "الْحَمْدُ لِلَّهِ", "دِينِ اللَّهِ", "سَبِيلِ اللَّهِ", "آيَاتِ اللَّهِ", "بِإِذْنِ اللَّهِ", "رَحْمَةِ اللَّهِ"]), [("بِسْمِ اللَّهِ", "")], 2)
+aturan(5, "Idgham tanpa dengung", "لر", [("مِنْ رَبِّهِمْ", "")])
+tambah(5, "Dibaca sangat panjang", cek(["الضَّالِّينَ", "الْحَاقَّةُ", "الطَّامَّةُ", "الصَّاخَّةُ", "دَابَّةٍ", "كَافَّةً", "خَاصَّةً", "صَوَافَّ"]), [("الضَّالِّينَ", "")], 2)
+ulangan(5, 10, 2); ebta(5, 16, 2)
+
+# Jilid 6: iqlab, ikhfa, mim mati, waqaf, huruf pembuka surat, lalu surat pendek
+IKHFA = "تثجدذزسشصضطظفقك"
+aturan(6, "Iqlab: nun mati menjadi mim", "ب", [("مِنْ بَعْدِ", "")])
+aturan(6, "Ikhfa: nun mati dibaca samar", IKHFA, [("مِنْ قَبْلِ", "")], 2)
+tambah(6, "Ikhfa di tengah kata", pilih(p5, 12, f"ن{SU}[{IKHFA}]", 6, lambda w: set(re.findall(f"ن{SU}(.)", w))), [("أَنْتَ", "")])
+campur = [pilih_frasa(lambda x, y, H=H: nunmati(x) and y[0] in H, n, depan) for H, n in (("أإعحغخه", 2), ("ينمو", 2), ("لر", 2), ("ب", 1), (IKHFA, 3))]
+campur = [w for x in campur for w in x]; random.Random(66).shuffle(campur); tambah(6, "Nun mati: campuran", campur, kolom=2)
 mm = lambda x: x.endswith("م" + SU)
-for judul, syarat, b in (("Mim mati bertemu ba: samar", lambda x, y: mm(x) and y[0] == "ب", ("تَرْمِيهِمْ بِحِجَارَةٍ", "tarmiihim biḥijaaratin")),
-                         ("Mim mati bertemu mim: melebur", lambda x, y: mm(x) and y[0] == "م", ("لَهُمْ مَا", "lahum maa")),
-                         ("Mim mati bertemu huruf lain: jelas", lambda x, y: mm(x) and y[0] not in "بما", ("لَكُمْ دِينُكُمْ", "lakum diinukum"))):
-    cek([b[0]]); tambah(6, judul, pilih_frasa(syarat, 8, depan if "lain" in judul else (lambda f: f.split(" ")[0])), [b], 2)
-ulangan(6, 8, 2)
+for judul, syarat, b in (("Mim mati bertemu ba: samar", lambda x, y: mm(x) and y[0] == "ب", "تَرْمِيهِمْ بِحِجَارَةٍ"),
+                         ("Mim mati bertemu mim: melebur", lambda x, y: mm(x) and y[0] == "م", "لَهُمْ مَا"),
+                         ("Mim mati bertemu huruf lain: jelas", lambda x, y: mm(x) and y[0] not in "بما", "لَكُمْ دِينُكُمْ")):
+    cek([b]); tambah(6, judul, pilih_frasa(syarat, 8, depan if "lain" in judul else (lambda f: f.split(" ")[0])), [(b, "")], 2)
+ulangan(6, 10, 2)
+halaman_waqaf(6, "Waqaf: pantulan lebih kuat", ["الْفَلَقِ", "أَحَدٌ", "كَسَبَ", "الْبُرُوجِ"])
+bertanda = {(v["chapter"], v["verse"]): rapi(" ".join(v["text"].split())) for v in mentah}
+TANDA = (("م", "harus berhenti"), ("قلى", "sebaiknya berhenti"), ("ج", "boleh berhenti"), ("صلى", "sebaiknya lanjut"), ("لا", "jangan berhenti"))
+tambah(6, "Tanda waqaf", [bertanda[k] for k in AYAT_WAQAF], TANDA, 1)
+PEMBUKA = (("الٓمٓ", 2, "أَلِفْ لَامْ مِيمْ"), ("الٓر", 10, "أَلِفْ لَامْ رَا"), ("الٓمٓر", 13, "أَلِفْ لَامْ مِيمْ رَا"), ("الٓمٓصٓ", 7, "أَلِفْ لَامْ مِيمْ صَادْ"),
+           ("طه", 20, "طَا هَا"), ("يسٓ", 36, "يَا سِينْ"), ("حمٓ", 40, "حَا مِيمْ"), ("طسٓ", 27, "طَا سِينْ"), ("طسٓمٓ", 26, "طَا سِينْ مِيمْ"),
+           ("صٓ", 38, "صَادْ"), ("قٓ", 50, "قَافْ"), ("نٓ", 68, "نُونْ"), ("عٓسٓقٓ", 42, "عَيْنْ سِينْ قَافْ"), ("كٓهيعٓصٓ", 19, "كَافْ هَا يَا عَيْنْ صَادْ"))
+for i in (0, 7):
+    for tulisan, surat, _ in PEMBUKA[i:i + 7]: assert polos(ayat[surat, 2 if surat == 42 else 1]).split()[0] == tulisan.replace("\u0653", ""), tulisan
+    tambah(6, "Huruf pembuka surat", [x for t, _, b in PEMBUKA[i:i + 7] for x in (t, b)], kolom=2)
 for s, nama in ((1, "Al-Fatihah"), (114, "An-Nas"), (113, "Al-Falaq"), (112, "Al-Ikhlas"), (110, "An-Nashr"), (108, "Al-Kautsar"), (106, "Quraisy"), (103, "Al-'Ashr")):
     isi = [t for (x, _), t in sorted(ayat.items()) if x == s]
     tambah(6, f"Surat {nama}", isi if s == 1 else [BASMALAH] + isi, kolom=1)
+ebta(6, 16, 2)
 
+for h in jilid[5]:  # tanda waqaf menempel pada kata sebelumnya, tidak terpisah saat ganti baris
+    if h["judul"] == "Tanda waqaf": h["latihan"] = [re.sub(" ([ۘۗۚۖۙ])", "\u00a0\\1", x) for x in h["latihan"]]
 for h in (h for hal in jilid for h in hal):  # latin tidak ditampilkan; yang disimpan hanya keterangan cara membaca
-    h["baru"] = [(a, b if b.startswith("bila ") else "") for a, b in h["baru"]]
+    h["baru"] = [(a, b if b.startswith("bila ") or b.endswith((" berhenti", " lanjut")) else "") for a, b in h["baru"]]
 json.dump(jilid, open(sys.argv[2], "w"), ensure_ascii=False, separators=(",", ":"))
 with open(sys.argv[3], "w") as f:
     f.write("# Daftar periksa Jilid 1-6\n\nKata Jilid 2-6 diambil dari teks Al-Qur'an; angka di belakangnya adalah surat:ayat contoh tempat kata itu ada.\n")

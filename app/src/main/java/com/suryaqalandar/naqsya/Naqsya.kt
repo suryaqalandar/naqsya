@@ -33,6 +33,11 @@ object Naqsya {
     /** Nomor butir yang terakhir dibuka di tiap pelajaran; -1 bila belum pernah. */
     var terakhir by mutableStateOf(emptyMap<String, Int>()); private set
     val bacaan get() = Materi.halaman(jilid, halaman)
+    /** Kata yang ditandai keliru pada pertemuan ini, dan yang harus diulang dari pertemuan sebelumnya. */
+    var tanda by mutableStateOf(emptyList<String>()); private set
+    var ulang by mutableStateOf(emptyList<String>()); private set
+    /** Lebih dari sepertiga kata di halaman ini keliru: halamannya dibaca lagi, belum maju. */
+    val perluDiulang get() = bacaan.latihan.toSet().let { it.count { k -> k in tanda } * 3 > it.size }
 
     /** Benar sejak anak membuka aplikasi lain sampai kembali ke Naqsya. */
     @Volatile var sedangMain = false
@@ -52,6 +57,8 @@ object Naqsya {
         Materi.muat(app)
         java.io.File(app.filesDir, "buku").deleteRecursively()  // sisa fitur buku versi 0.4-0.5
         Materi.halaman(p.getInt("jilidBawaan", p.getInt("jilid", 1)), p.getInt("halamanBawaan", p.getInt("halaman", 1))).let { jilid = it.jilid; halaman = it.nomor }
+        fun kata(kunci: String) = p.getString(kunci, "")!!.split("\n").filter { it.isNotEmpty() }
+        tanda = kata("tanda"); ulang = kata("ulang")
         terakhir = Materi.pelajaran.associate { it.id to p.getInt("terakhir-${it.id}", -1) }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
@@ -83,9 +90,15 @@ object Naqsya {
 
     /** Orang tua mendampingi lalu menyetujui. Halaman jilid hanya maju bila tadi memang membaca jilid. */
     fun setujuiBacaan(dariJilid: Boolean = true) {
-        if (dariJilid) Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
+        if (dariJilid) {
+            if (!perluDiulang) Materi.sesudah(bacaan).let { pindahBacaan(it.jilid, it.nomor) }
+            ulang = tanda.takeLast(6); tanda = emptyList(); simpanTanda()
+        }
         simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI))
     }
+
+    fun tandai(kata: String) { tanda = if (kata in tanda) tanda - kata else tanda + kata; simpanTanda() }
+    private fun simpanTanda() = p.edit().putString("tanda", tanda.joinToString("\n")).putString("ulang", ulang.joinToString("\n")).apply()
 
     fun pindahBacaan(j: Int, n: Int) {
         Materi.halaman(j, n).let { jilid = it.jilid; halaman = it.nomor }
