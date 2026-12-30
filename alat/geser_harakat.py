@@ -43,6 +43,28 @@ def puncak(nama):
     x0, y0, x1, y1 = bentuk(nama).bounds; a = bentuk(nama).intersection(Polygon([(x0, y1 - 220), (x1, y1 - 220), (x1, y1), (x0, y1)])).bounds
     return (a[0] + a[2]) / 2
 
+def titik_bawah(nama):
+    """Pusat titik di bawah huruf, atau None."""
+    g = glyf[nama]
+    if not g.isComposite(): return None
+    for c in g.components[1:]:
+        k = glyf[c.glyphName]
+        if c.y + k.yMax < 50: return c.x + (k.xMin + k.xMax) / 2
+    return None
+
+def kepala(nama):
+    """Tengah kepala huruf: lubang terbesar pada shad, atau bagian teratas pada mim."""
+    if nama[3:7] == "0645":
+        x0, _, x1, y1 = bentuk(nama).bounds; a = bentuk(nama).intersection(Polygon([(x0, y1 - 260), (x1, y1 - 260), (x1, y1), (x0, y1)])).bounds
+        return (a[0] + a[2]) / 2
+    p = DecomposingRecordingPen(gs); gs[nama].draw(p); kontur, kini = [], []
+    for op, a in p.value:
+        if op == "moveTo": kini = [a[0]]
+        elif op in ("lineTo", "qCurveTo"): kini += [q for q in a if q]
+        elif op == "closePath" and len(kini) > 2: kontur.append(Polygon(kini).buffer(0))
+    badan = max(kontur, key=lambda k: k.area); lubang = max((k for k in kontur if k is not badan and badan.buffer(5).contains(k)), key=lambda k: k.area)
+    return (lubang.bounds[0] + lubang.bounds[2]) / 2
+
 def keluarga(nama):
     """Huruf itu sendiri dan semua huruf bertitik yang memakai badannya."""
     return [nama] + [n for n in glyf.keys() if n != nama and glyf[n].isComposite() and glyf[n].components[0].glyphName == nama]
@@ -65,6 +87,8 @@ def ruang(nama, kiri, kanan=0):
 
 # Alif, ra, zai, dan wawu tidak bersambung ke kiri: diberi ruang supaya harakat dan ekornya tidak menyentuh huruf berikutnya.
 ruang("uni0627", 120); ruang("uni0627.fina", 120); ruang("uni0631", 110, 70); ruang("uni0631.fina", 130); ruang("uni0648", 50, 30); ruang("uni0648.fina", 60)
+ruang("uni0644", 0, 90)  # kasrah lam berdiri sendiri tidak menyentuh ekor wawu sebelumnya: rasuulin
+t["hmtx"]["uni0629"] = (t["hmtx"]["uni0629"][0] + 50, t["hmtx"]["uni0629"][1])  # quwwatin
 
 # Alif pada lam-alif tidak bergambar (lihat pisah_lam_alif.py); ruangnya ditambah lewat lebarnya.
 for n in ("lamalif.alif", "lamalif.alif.fina"): t["hmtx"][n] = (t["hmtx"][n][0] + 100, 0); geser_titik(n, 100)
@@ -131,8 +155,17 @@ for c in "بتثجحخدذرزسشصضطظعغفقكلمنوهيىةئؤ":
         elif c == "ي" and akhir in (".init", ".medi"): x = titik_atas(U("ت") + akhir)
         elif c in "كيى": x = (x0 + x1) / 2
         elif c == "و": x = titik_atas(U("ؤ") + akhir) or (x0 + x1) / 2
-        else: continue  # mim dan ha sudah tepat
-        sasaran[n] = x
+        elif c == "م" and akhir in ("", ".fina"): x = kepala(n)
+        else: continue  # ha sudah tepat
+        sasaran[n] = kepala(n) if c == "ص" else x
+
+# Harakat bawah berada di bawah kepala hurufnya, segaris dengan harakat atas, bukan di bawah lengkungnya: fi, shi, qi, si, li.
+# Yang bertitik di bawah mengikuti titiknya.
+bawah = {}
+for n, x in sasaran.items():
+    c, akhir = chr(int(n[3:7], 16)), n[7:]
+    if c in "مكىئ" or c in "جي" and akhir in ("", ".fina"): continue  # sudah tepat
+    bawah[n] = titik_bawah(n) or (kepala(n) if c in "صض" else (bentuk(n).bounds[0] + bentuk(n).bounds[2]) / 2 if c in "طظ" else x)
 
 def tinggi(nama, tanda, ma, x, jarak):
     """Tinggi titik tempel terendah yang masih menyisakan jarak antara tanda dan huruf."""
@@ -142,6 +175,16 @@ def tinggi(nama, tanda, ma, x, jarak):
         km = m.intersection(LineString([(dx, -3000), (dx, 3000)])); kh = h.intersection(LineString([(x + dx - ma[0], -3000), (x + dx - ma[0], 3000)]))
         if not km.is_empty and not kh.is_empty: perlu = max(perlu, kh.bounds[3] + jarak - (km.bounds[1] - ma[1]))
     return perlu
+
+from functools import lru_cache
+from shapely.affinity import translate
+RENGGANG = 150; rupa = lru_cache(None)(bentuk)
+taruh = lambda m, ma, a: translate(rupa(m), a.XCoordinate - ma[1], a.YCoordinate - ma[2])
+jarak = lambda g, m, ma, a: taruh(m, ma, a).distance(rupa(g))
+def di_bawah(g, m, ma, a):
+    """Seluruh tanda lebih rendah daripada bagian huruf yang tepat di atasnya."""
+    k = taruh(m, ma, a); x0, y0, x1, y1 = k.bounds
+    return rupa(g).intersection(Polygon([(x0, y0 - 3000), (x1, y0 - 3000), (x1, (y0 + y1) / 2), (x0, (y0 + y1) / 2)])).is_empty
 
 for l in GPOS.LookupList.Lookup:
     for s in map(buka, l.SubTable):
@@ -157,9 +200,22 @@ for l in GPOS.LookupList.Lookup:
             perlu = max(tinggi(g, m, tanda[m][1:], x, JARAK) for m in ukur)
             a.XCoordinate, a.YCoordinate = round(x), round(perlu if tegak else max(perlu, a.YCoordinate)); r.BaseAnchor[kelas] = a
             if len(sys.argv) > 3 and not tegak: print(g, round(x), a.YCoordinate)
+            if not tegak:
+                while any(jarak(g, m, tanda[m], a) < RENGGANG for m in ukur): a.YCoordinate += 5
+        if not tegak:
+            kasrah = ("uni0650", "uni064D", "uni0656"); kb = tanda[kasrah[0]][0]
+            b = bentuk(kasrah[0]).bounds; geser = tanda[kasrah[0]][1] - (b[0] + b[2]) / 2
+            for g, r in zip(s.BaseCoverage.glyphs, s.BaseArray.BaseRecord):
+                pokok, akhir = g.split(".")[0], g.split(".")[-1] in (g, "fina")
+                if r.BaseAnchor[kb] is None or g not in bawah and not (pokok in ("uni0625", "uni0645", "uni062C", "uni062D", "uni062E") and akhir): continue
+                a = copy.copy(r.BaseAnchor[kb]); lama = a.YCoordinate
+                if g in bawah: a.XCoordinate = round(bawah[g] + geser + (70 if pokok in ("uni0633", "uni0634") and akhir else 0))  # sin: menjauh dari lengkungnya
+                # Pada shad dan sin, harakatnya naik mendekati kepala, di samping lengkungnya.
+                a.YCoordinate = lama + 700 if pokok in ("uni0633", "uni0634", "uni0635", "uni0636") and akhir else lama
+                while any(jarak(g, m, tanda[m], a) < RENGGANG or not di_bawah(g, m, tanda[m], a) for m in kasrah): a.YCoordinate -= 5
+                r.BaseAnchor[kb] = a
         # Ujung bawah fathah tegak runcing, jadi jaraknya diukur ke segala arah dan dibuat lebih lega: aghnaa, yakhsyaa, muusaa.
         if tegak:
-            from shapely.affinity import translate
             tk = bentuk("uni0670"); _, mx, my = tanda["uni0670"]
             for g, r in zip(s.BaseCoverage.glyphs, s.BaseArray.BaseRecord):
                 a = r.BaseAnchor[kelas]

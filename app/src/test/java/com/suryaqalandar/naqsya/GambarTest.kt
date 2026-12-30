@@ -88,6 +88,9 @@ class GambarTest {
     @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun maqshurahAbasa() = foto("69-abasa") { LayarBelajar(Tempat("surat", 35), {}, {}, {}, {}) }
     @Test fun maqshurahJilid() = foto("70-maqshurah", { Naqsya.pindahBacaan(2, 23) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun pembuka2() = foto("71-pembuka", { Naqsya.pindahBacaan(6, 20) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun kasrahJilid0() = foto("72-kasrah", { Naqsya.pindahBacaan(3, 3) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun kasrahJilid1() = foto("73-kasrah", { Naqsya.pindahBacaan(3, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun kasrahNas() = foto("74-nas") { LayarBelajar(Tempat("surat", 1), {}, {}, {}, {}) }
     @Test fun layarFatihah() = foto("56-layar-fatihah", { Naqsya.pindahBacaan(6, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarLatihan() = foto("57-layar-latihan", { Naqsya.pindahBacaan(5, 31) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarPembuka() = foto("58-layar-pembuka", { Naqsya.pindahBacaan(6, 19) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
