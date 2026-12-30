@@ -9,27 +9,30 @@ import org.json.JSONArray
 /** [cetak] adalah nomor yang tertulis di buku; [nomor] urutannya di dalam jilid. [gambar] terisi bila halaman berasal dari buku. */
 data class Halaman(
     val jilid: Int, val nomor: Int, val judul: String, val baru: List<Pair<String, String>>, val latihan: List<String>, val kolom: Int,
-    val cetak: Int = nomor, val gambar: File? = null,
+    val cetak: Int = nomor, val gambar: File? = null, val petunjuk: String = "",
 )
 
 /**
- * Bacaan mengaji. Bila orang tua sudah memasang berkas buku (zip berisi "jilid/halaman.webp"), hanya buku
- * itu yang dipakai. Bukunya tersimpan di HP dan tidak ikut di dalam APK maupun repositori.
+ * Bacaan mengaji. Orang tua bisa memasang berkas buku miliknya (zip berisi "jilid/halaman.webp") dan memilih
+ * memakai buku itu atau Jilid 1-6 bawaan. Bukunya tersimpan di HP dan tidak ikut di dalam APK maupun repositori.
  * Tanpa buku, dipakai Jilid 1-6 susunan sendiri dari assets/jilid.json (lihat alat/susun_jilid.py).
  */
 object Materi {
     const val JUMLAH = 6
     var jilid: List<List<Halaman>> = emptyList(); private set
     var dariBuku = false; private set
+    /** Benar bila berkas buku tersimpan di HP, walau sedang tidak dipakai. */
+    var adaBuku = false; private set
     private val nama = Regex("([1-6])/(\\d{1,3})\\.webp")
 
-    fun muat(c: Context) {
+    fun muat(c: Context, pakaiBuku: Boolean = true) {
         val buku = File(c.filesDir, "buku")
         val isi = (1..JUMLAH).map { j ->
             File(buku, "$j").listFiles().orEmpty().filter { it.extension == "webp" }.sortedBy { it.nameWithoutExtension.toInt() }
                 .mapIndexed { i, f -> Halaman(j, i + 1, "", emptyList(), emptyList(), 1, f.nameWithoutExtension.toInt(), f) }
         }
-        dariBuku = isi.any { it.isNotEmpty() }
+        adaBuku = isi.any { it.isNotEmpty() }
+        dariBuku = adaBuku && pakaiBuku
         jilid = if (dariBuku) isi else bawaan(c)
     }
 
@@ -58,7 +61,7 @@ object Materi {
                 val h = hal.getJSONObject(b); val baru = h.getJSONArray("baru"); val lat = h.getJSONArray("latihan")
                 Halaman(a + 1, b + 1, h.getString("judul"),
                     (0 until baru.length()).map { baru.getJSONArray(it).let { x -> x.getString(0) to x.getString(1) } },
-                    (0 until lat.length()).map { lat.getString(it) }, h.getInt("kolom"))
+                    (0 until lat.length()).map { lat.getString(it) }, h.getInt("kolom"), petunjuk = h.getString("petunjuk"))
             }
         }
     }

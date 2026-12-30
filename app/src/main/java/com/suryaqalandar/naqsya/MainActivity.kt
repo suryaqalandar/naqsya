@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
     /** Benar selama orang tua memilih Naqsya di Setelan layar utama. */
     private var menungguRumah = false
     private var buku by mutableStateOf("")
+    private var sumber by mutableStateOf<Boolean?>(null)
 
     private val izin = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
     private val pilihBuku = registerForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
@@ -98,7 +99,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun keteranganBuku() {
-        buku = if (!Materi.dariBuku) "Memakai Jilid 1-6 bawaan Naqsya. Pasang berkas buku supaya sama dengan yang dipakai di TPQ."
+        sumber = if (Materi.adaBuku) Materi.dariBuku else null
+        buku = if (!Materi.dariBuku) "Memakai Jilid 1-6 bawaan Naqsya, lengkap dengan petunjuk untuk pendamping."
         else "Buku terpasang: " + Materi.jilid.filter { it.isNotEmpty() }.joinToString("; ") { "Jilid ${it[0].jilid} hal. ${it.first().cetak}-${it.last().cetak}" } + "."
     }
 
@@ -138,7 +140,7 @@ class MainActivity : ComponentActivity() {
             ) { tujuan = Tujuan.ATUR }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI),
-                buku, { Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 5 * MENIT; pilihBuku.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, Naqsya::simpanAtur,
+                buku, sumber, { Naqsya.pilihSumber(it); keteranganBuku() }, { Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 5 * MENIT; pilihBuku.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, Naqsya::simpanAtur,
                 { Naqsya.tambahWaktu(15); dasar() }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar,
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.MENGAJI -> LayarMengaji(Naqsya.bacaan, Naqsya::pindahBacaan, null, dasar, orangTua)

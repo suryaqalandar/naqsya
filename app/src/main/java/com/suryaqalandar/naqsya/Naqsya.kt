@@ -47,8 +47,7 @@ object Naqsya {
         app = c.applicationContext
         siap = p.getBoolean("siap", false)
         modeAnak = p.getBoolean("modeAnak", false)
-        Materi.muat(app)
-        Materi.halaman(p.getInt("jilid", 1), p.getInt("halaman", 1)).let { jilid = it.jilid; halaman = it.nomor }
+        Materi.muat(app, p.getBoolean("pakaiBuku", true)); muatPosisi()
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
             p.getStringSet("izin", emptySet())!!.toSet(),
@@ -83,14 +82,23 @@ object Naqsya {
         simpanHari(hari.copy(bacaan = Bacaan.DISETUJUI))
     }
 
+    /** Buku dan bacaan bawaan mengingat halamannya sendiri-sendiri. */
+    private val kunciBacaan get() = if (Materi.dariBuku) "" else "Bawaan"
+    private fun muatPosisi() {
+        val j = p.getInt("jilid$kunciBacaan", p.getInt("jilid", 1)); val n = p.getInt("halaman$kunciBacaan", p.getInt("halaman", 1))
+        Materi.halaman(j, n).let { jilid = it.jilid; halaman = it.nomor }
+    }
+
+    fun pilihSumber(buku: Boolean) { p.edit().putBoolean("pakaiBuku", buku).apply(); Materi.muat(app, buku); muatPosisi() }
+
     fun pindahBacaan(j: Int, n: Int) {
         Materi.halaman(j, n).let { jilid = it.jilid; halaman = it.nomor }
-        p.edit().putInt("jilid", jilid).putInt("halaman", halaman).apply()
+        p.edit().putInt("jilid$kunciBacaan", jilid).putInt("halaman$kunciBacaan", halaman).apply()
     }
 
     fun tambahWaktu(menit: Int) = simpanHari(hari.tambah(menit * MENIT, batas))
 
-    fun pasangBuku(masuk: java.io.InputStream): Int = Materi.pasang(app, masuk)
+    fun pasangBuku(masuk: java.io.InputStream): Int = Materi.pasang(app, masuk).also { if (it > 0) p.edit().putBoolean("pakaiBuku", true).apply() else Materi.muat(app, p.getBoolean("pakaiBuku", true)) }
 
     // PIN
     fun simpanPin(pin: String) {

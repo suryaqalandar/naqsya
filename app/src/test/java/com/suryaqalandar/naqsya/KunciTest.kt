@@ -60,8 +60,19 @@ class KunciTest {
             Naqsya.pindahBacaan(1, 1); assertEquals(5, Naqsya.bacaan.cetak); Naqsya.setujuiBacaan(); assertEquals(6, Naqsya.bacaan.cetak)
             Naqsya.setujuiBacaan(); assertEquals(3 to 3, Naqsya.bacaan.jilid to Naqsya.bacaan.cetak); Naqsya.setujuiBacaan(); assertEquals(3, Naqsya.jilid)
             assertEquals(0, Naqsya.pasangBuku("bukan zip".byteInputStream())); assertTrue(Materi.dariBuku)
+            Naqsya.pilihSumber(false); assertFalse(Materi.dariBuku); assertTrue(Materi.adaBuku); Naqsya.pindahBacaan(4, 2)
+            Naqsya.pilihSumber(true); assertEquals("buku ingat halamannya sendiri", 3 to 3, Naqsya.bacaan.jilid to Naqsya.bacaan.cetak)
+            Naqsya.pilihSumber(false); Naqsya.muat(app); assertEquals(4 to 2, Naqsya.jilid to Naqsya.halaman)
         } finally { java.io.File(app.filesDir, "buku").deleteRecursively(); Materi.muat(app) }
         assertFalse(Materi.dariBuku)
+    }
+    @Test fun yaDanWawuMatiSelaluBersukun() {
+        val semua = Materi.jilid.flatten().flatMap { it.latihan + it.baru.map { b -> b.first } }
+        // Ya mati hanya boleh tanpa sukun bila sesudahnya hamzah wasal, karena di situ tidak dibaca panjang.
+        semua.forEach { t -> t.split(" ").zip(t.split(" ").drop(1) + "").forEach { (w, lanjut) ->
+            if (Regex("\u0650\u064A(?![\u064B-\u0652\u0670])").containsMatchIn(w)) assertTrue("$t: $w", lanjut.startsWith("\u0627")) } }
+        assertTrue(semua.none { Regex("\u0644\u0651\u064E\u0647[\u0656\u0657]").containsMatchIn(it) })
+        assertTrue(Materi.jilid.flatten().all { it.petunjuk.isNotBlank() })
     }
     @Test fun limaKaliSalahPinHarusMenunggu() {
         Naqsya.simpanPin("4821"); repeat(5) { assertFalse(Naqsya.periksaPin("0000")) }

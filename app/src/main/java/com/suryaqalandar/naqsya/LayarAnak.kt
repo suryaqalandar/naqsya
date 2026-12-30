@@ -48,6 +48,7 @@ fun KartuHalaman(hal: Halaman) = Column(
     verticalArrangement = Arrangement.spacedBy(6.dp),
 ) {
     Tulis(hal.judul, 16, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.2)
+    if (hal.petunjuk.isNotEmpty()) Tulis(hal.petunjuk, 14, Modifier.fillMaxWidth().padding(horizontal = 6.dp), W.Redup, rata = TextAlign.Center, baris = 1.3)
     val hurufTerpanjang = hal.latihan.maxOf { t -> t.count { it.isLetter() } }
     val ukuran = when {
         hal.kolom == 1 -> 29

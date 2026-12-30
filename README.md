@@ -4,9 +4,9 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.4.0
+## Isi versi 0.5.0
 
-- Mengaji Jilid 1-6 (113 halaman); jilid dan halaman bebas dipilih. Didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
+- Mengaji Jilid 1-6 (129 halaman); jilid dan halaman bebas dipilih. Didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
 - Hanya aplikasi pilihan orang tua yang tampil; Play Store ditolak, juga dari dalam game
 - Batas waktu bermain per hari (awal: 1 jam), peringatan 10 dan 5 menit
 - Tombol Home tidak membawa keluar. Satu-satunya jalan keluar: gerigi, PIN, **Keluar dari Naqsya**
@@ -23,9 +23,9 @@ Celah yang diketahui: bilah notifikasi masih bisa ditarik, dan mode aman mematik
 
 ## Bahan mengaji
 
-**Buku TPQ**: Pengaturan > Buku mengaji > Pasang buku, lalu pilih berkas zip berisi `jilid/halaman.webp` (mis. `1/05.webp`). Buku hanya disimpan di HP; jangan dimasukkan ke repositori atau APK karena hak ciptanya milik penyusunnya. Selama buku terpasang, hanya buku itu yang dipakai.
+**Buku TPQ**: Pengaturan > Buku mengaji > Pasang buku, lalu pilih berkas zip berisi `jilid/halaman.webp` (mis. `1/05.webp`). Buku hanya disimpan di HP; jangan dimasukkan ke repositori atau APK karena hak ciptanya milik penyusunnya. Sumber bacaan bisa ditukar kapan saja: Bawaan atau Buku saya.
 
-**Bawaan, bila belum ada buku**: Disusun `alat/susun_jilid.py` menjadi `app/src/main/assets/jilid.json`. Susunannya buatan sendiri, bukan salinan buku Iqro'. Kata Jilid 2-6 diambil dari teks Al-Qur'an edisi *quran-simple* (api.alquran.cloud, lewat fawazahmed0/quran-api). Daftar lengkap untuk diperiksa pengajar: [PERIKSA_JILID.md](PERIKSA_JILID.md).
+**Bawaan**: ya dan wawu mati pada bacaan panjang diberi sukun, ha panjang diberi kasrah tegak atau dhammah terbalik, dan tiap halaman berisi petunjuk untuk pendamping. Disusun `alat/susun_jilid.py` menjadi `app/src/main/assets/jilid.json`. Susunannya buatan sendiri, bukan salinan buku Iqro'. Kata Jilid 2-6 diambil dari teks Al-Qur'an edisi *quran-simple* (api.alquran.cloud, lewat fawazahmed0/quran-api). Daftar lengkap untuk diperiksa pengajar: [PERIKSA_JILID.md](PERIKSA_JILID.md).
 
 ## Peta kode
 

@@ -55,12 +55,12 @@ class GambarTest {
     @Test fun beranda() = foto("06-beranda") { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
     @Test fun habis() = foto("07-habis") { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
-    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai")), mainan, true, false, true, "Buku terpasang: Jilid 1 hal. 5-36; Jilid 2 hal. 3-32; Jilid 3 hal. 3-23.", {}, {}, {}, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai")), mainan, true, false, true, "Buku terpasang: Jilid 1 hal. 5-36; Jilid 2 hal. 3-32; Jilid 3 hal. 3-23.", true, {}, {}, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
     @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(false, false, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h2600dp-xhdpi") fun semuaBentuk() = foto("14-bentuk") {
-        androidx.compose.foundation.layout.Column { listOf(2 to 1, 3 to 19, 5 to 13, 6 to 3, 6 to 14).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
+        androidx.compose.foundation.layout.Column { listOf(1 to 4, 3 to 8, 3 to 20, 3 to 21, 6 to 17).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
     }
 
     @Test fun bulanHarusDiketukLimaKali() {
