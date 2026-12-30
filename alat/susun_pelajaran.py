@@ -137,6 +137,7 @@ def doa(judul, sub, sumber, *brs, cek=(), isi="", banding=None):
         no = re.search(r"QS .*: (\d+)-", sumber)
         arab = " ".join(f"{b[0]}\u00A0﴿{ANGKA(int(no[1]) + i)}﴾" for i, b in enumerate(brs)) if no else "، ".join(b[0] for b in brs).replace("حَنِيفًا، ", "حَنِيفًا ")
         brs = [(arab, "", " ".join(b[2] for b in brs))]
+    brs = [(*b[:2], re.sub(",$", ".", b[2]), *b[3:]) for b in brs]
     return dict(judul=judul, sub=sub, isi=isi, sumber=sumber, baris=[baris(*b) for b in brs])
 
 DOA = [
@@ -453,15 +454,15 @@ TAJWID = [
  tajwid("Ikhfa syafawi", "Mim mati bertemu ba", "Bibir hampir rapat, dibaca samar sambil berdengung.", "ب", ("تَرْمِيهِمْ بِحِجَارَةٍ", "Mim mati bertemu ba"), ("هُمْ بِالسَّاهِرَةِ", "Mim mati bertemu ba")),
  tajwid("Idgham mimi", "Mim mati bertemu mim", "Dua mim menjadi satu dengan dengung.", "م", ("عَلَيْهِمْ مُؤْصَدَةٌ", "Mim bertemu mim"), ("لَهُمْ مَا", "Mim bertemu mim")),
  tajwid("Izhar syafawi", "Mim mati dibaca jelas", "Mim mati bertemu huruf selain mim dan ba dibaca jelas. Hati-hati saat bertemu wawu dan fa.", "", ("لَكُمْ دِينُكُمْ", "Bertemu dal"), ("هُمْ فِيهَا", "Bertemu fa"), ("أَلَمْ تَرَ", "Bertemu ta")),
- tajwid("Alif lam qamariyah", "Bunyi l terdengar", "Alif lam bertemu empat belas huruf ini dibaca jelas.", "ا ب غ ح ج ك و خ ف ع ق ي م ه", ("الْقَمَرَ", "Al-qamar"), ("الْفَلَقِ", "Al-falaq"), ("الْكَوْثَرَ", "Al-kautsar")),
- tajwid("Alif lam syamsiyah", "Bunyi l melebur", "Alif lam bertemu empat belas huruf ini masuk ke huruf sesudahnya.", "ط ث ص ر ت ض ذ ن د س ظ ز ش ل", ("الشَّمْسُ", "Asy-syams"), ("النَّاسِ", "An-nas"), ("الصَّمَدُ", "Ash-shamad")),
+ tajwid("Alif lam qamariyah", "Bunyi l terdengar", "Alif lam bertemu empat belas huruf ini dibaca jelas.", "ا ب غ ح ج ك و خ ف ع ق ي م ه", ("الْقَمَرَ", "Bertemu qaf"), ("الْفَلَقِ", "Bertemu fa"), ("الْكَوْثَرَ", "Bertemu kaf")),
+ tajwid("Alif lam syamsiyah", "Bunyi l melebur", "Alif lam bertemu empat belas huruf ini masuk ke huruf sesudahnya.", "ط ث ص ر ت ض ذ ن د س ظ ز ش ل", ("الشَّمْسُ", "Bertemu syin"), ("النَّاسِ", "Bertemu nun"), ("الصَّمَدُ", "Bertemu shad")),
  tajwid("Qalqalah", "Huruf yang memantul", "Lima huruf ini dipantulkan saat mati. Pantulannya lebih kuat bila di akhir bacaan.", "ب ج د ط ق", ("يَجْعَلْ", "Di tengah: pantulan ringan"), ("أَطْعَمَهُمْ", "Di tengah: pantulan ringan"), ("الْفَلَقِ", "Saat berhenti: pantulan kuat"), ("أَحَدٌ", "Saat berhenti: pantulan kuat")),
  tajwid("Mad thabi'i", "Panjang dua ketukan", "Fathah diikuti alif, kasrah diikuti ya mati, dan dhammah diikuti wawu mati.", "ا ي و", ("قَالَ", "Panjang aa"), ("قِيلَ", "Panjang ii"), ("يَقُولُ", "Panjang uu")),
  tajwid("Mad wajib muttashil", "Bertemu hamzah dalam satu kata", "Ditarik empat atau lima ketukan.", "", ("جَاءَ", "Hamzah di kata yang sama"), ("السَّمَاءِ", "Hamzah di kata yang sama"), ("سِيءَ", "Hamzah di kata yang sama")),
  tajwid("Mad jaiz munfashil", "Bertemu hamzah di kata berikutnya", "Boleh ditarik dua, empat, atau lima ketukan, asalkan sama dari awal sampai akhir.", "", ("إِنَّا أَعْطَيْنَاكَ", "Hamzah di kata sesudahnya"), ("يَا أَيُّهَا", "Hamzah di kata sesudahnya"), ("وَمَا أَدْرَاكَ", "Hamzah di kata sesudahnya")),
  tajwid("Mad 'aridh lissukun", "Berhenti di akhir ayat", "Bacaan panjang yang hurufnya menjadi mati karena berhenti. Boleh dua, empat, atau enam ketukan.", "", ("الْعَالَمِينَ", "Saat berhenti"), ("نَسْتَعِينُ", "Saat berhenti"), ("الْمُفْلِحُونَ", "Saat berhenti")),
  tajwid("Mad lazim", "Panjang enam ketukan", "Bacaan panjang bertemu huruf mati atau bertasydid dalam satu kata.", "", ("الضَّالِّينَ", "Bertemu tasydid"), ("الْحَاقَّةُ", "Bertemu tasydid"), ("الطَّامَّةُ", "Bertemu tasydid")),
- tajwid("Mad 'iwadh", "Tanwin fathah saat berhenti", "Bunyi an berubah menjadi aa dua ketukan. Ta marbuthah tidak termasuk.", "", ("أَفْوَاجًا", "Berhenti: afwaajaa"), ("تَوَّابًا", "Berhenti: tawwaabaa")),
+ tajwid("Mad 'iwadh", "Tanwin fathah saat berhenti", "Bunyi an berubah menjadi aa dua ketukan. Ta marbuthah tidak termasuk.", "", ("أَفْوَاجًا", "Saat berhenti, akhirnya dibaca panjang"), ("تَوَّابًا", "Saat berhenti, akhirnya dibaca panjang")),
  tajwid("Lafaz Allah", "Tebal atau tipis", "Tebal sesudah fathah atau dhammah, tipis sesudah kasrah.", "", ("هُوَ اللَّهُ", "Tebal"), ("نَصْرُ اللَّهِ", "Tebal"), ("بِسْمِ اللَّهِ", "Tipis")),
  tajwid("Huruf ra", "Tebal atau tipis", "Ra berharakat fathah atau dhammah dibaca tebal. Ra berharakat kasrah dibaca tipis.", "ر", ("رَبِّ", "Tebal"), ("رُدُّوا", "Tebal"), ("رِجَالٌ", "Tipis")),
 ]

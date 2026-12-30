@@ -8,6 +8,8 @@ Pakai: python3 geser_harakat.py font-masuk.ttf font-hasil.ttf   (setelah pisah_l
 import copy, sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
@@ -41,29 +43,67 @@ def puncak(nama):
     x0, y0, x1, y1 = bentuk(nama).bounds; a = bentuk(nama).intersection(Polygon([(x0, y1 - 220), (x1, y1 - 220), (x1, y1), (x0, y1)])).bounds
     return (a[0] + a[2]) / 2
 
-def geser(nama, dx):
-    """Menggeser gambar huruf beserta semua titik tempelnya; huruf menjadi selebar itu juga."""
-    g = glyf[nama]
-    if g.isComposite():
-        for c in g.components: c.x += dx
-    else: g.coordinates.translate((dx, 0))
-    g.recalcBounds(glyf); a, l = t["hmtx"][nama]; t["hmtx"][nama] = (a + dx, l + dx)
+def keluarga(nama):
+    """Huruf itu sendiri dan semua huruf bertitik yang memakai badannya."""
+    return [nama] + [n for n in glyf.keys() if n != nama and glyf[n].isComposite() and glyf[n].components[0].glyphName == nama]
+
+def geser_titik(nama, dx):
     for l in GPOS.LookupList.Lookup:
         for s in map(buka, l.SubTable):
             if s.LookupType == 4 and nama in s.BaseCoverage.glyphs:
                 for x in s.BaseArray.BaseRecord[s.BaseCoverage.glyphs.index(nama)].BaseAnchor:
                     if x is not None: x.XCoordinate += dx
 
-# Alif diberi ruang di kirinya, supaya harakatnya tidak menempel pada harakat huruf berikutnya (ayyuha, annahum).
-for n in ("uni0627", "uni0627.fina"): geser(n, 90)
-# Ra dan zai di akhir sangat sempit; sambungannya dipanjangkan supaya harakatnya bisa tepat di atasnya (bara, yara).
-for n, panjang, turunan in (("uni0631.fina", 150, ("uni0632.fina",)), ("uni0648.fina", 90, ("uni0624.fina",))):
-    a = t["hmtx"][n][0]; g = glyf[n]
-    for i, p in enumerate(g.coordinates):
-        if p[0] > a - 60: g.coordinates[i] = (p[0] + panjang, p[1])  # hanya tepi kanan sambungannya yang ditarik
-    g.recalcBounds(glyf)
-    for m in (n, *turunan): t["hmtx"][m] = (t["hmtx"][m][0] + panjang, t["hmtx"][m][1])
-for n in ("uni0631", "uni0632"): geser(n, 80); t["hmtx"][n] = (t["hmtx"][n][0] + 70, t["hmtx"][n][1])
+def ruang(nama, kiri, kanan=0):
+    """Memberi ruang kosong di kiri dan kanan huruf yang tidak bersambung ke sisi itu."""
+    semua = keluarga(nama); glyf[nama].coordinates.translate((kiri, 0))
+    for n in semua:
+        if n != nama:
+            for c in glyf[n].components[1:]: c.x += kiri
+    for n in semua:
+        glyf[n].recalcBounds(glyf); t["hmtx"][n] = (t["hmtx"][n][0] + kiri + kanan, glyf[n].xMin); geser_titik(n, kiri)
+
+# Alif, ra, zai, dan wawu tidak bersambung ke kiri: diberi ruang supaya harakat dan ekornya tidak menyentuh huruf berikutnya.
+ruang("uni0627", 120); ruang("uni0627.fina", 120); ruang("uni0631", 110, 70); ruang("uni0631.fina", 130); ruang("uni0648", 50, 30); ruang("uni0648.fina", 60)
+
+# Alif pada lam-alif tidak bergambar (lihat pisah_lam_alif.py); ruangnya ditambah lewat lebarnya.
+for n in ("lamalif.alif", "lamalif.alif.fina"): t["hmtx"][n] = (t["hmtx"][n][0] + 100, 0); geser_titik(n, 100)
+# Huruf bersambung yang sempit dipanjangkan sambungannya (kiri, kanan), supaya tiap harakat punya ruang sendiri: an-niyyatu, rabbi, yara.
+LEBAR = {"uni066E.init": (260, 0), "uni066E.medi": (170, 170), "uni06A1.init": (200, 0), "uni06A1.medi": (80, 80), "uni0644.init": (260, 0),
+         "uni0644.medi": (140, 140), "uni0639.medi": (60, 60), "uni0645.init": (80, 0), "uni0631.fina": (0, 220), "uni0648.fina": (0, 200),
+         "uni06D5.fina": (0, 170), "uni0627.fina": (0, 80), "uni062F.fina": (0, 60)}
+UJUNG = [(239, 91), (239, 57), (225, 0), (181, 0), (0, 0), (-43, 0), (-58, 57), (-58, 91), (-58, 125), (-43, 181), (0, 181), (181, 181), (225, 181), (239, 125)]
+def panjangkan(nama, kiri, kanan):
+    """Menambah batang sambungan (bentuknya kashida font ini) di kiri dan kanan huruf, tanpa mengubah hurufnya."""
+    lama = t["hmtx"][nama][0]; semua = keluarga(nama)
+    pena = TTGlyphPen(None); glyf[nama].draw(TransformPen(pena, (1, 0, 0, 1, kiri, 0)), glyf)
+    for a, b in ((0, kiri), (kiri + lama, kiri + lama + kanan)):
+        if a == b: continue
+        # Ujungnya dilebihkan ke dalam huruf supaya menyatu.
+        a, b = (a, b + 60) if a == 0 else (a - 60, b); titik = [(x + a if x < 90 else x - 181 + b, y) for x, y in UJUNG]
+        asli = t["glyf"]["absAutoKashida"].flags; k = [i for i in range(len(titik)) if asli[i] & 1]
+        pena.moveTo(titik[k[0]])
+        for p, q in zip(k, k[1:] + [k[0]]):
+            antara = [titik[i % len(titik)] for i in range(p + 1, q if q > p else q + len(titik))]
+            pena.qCurveTo(*antara, titik[q]) if antara else pena.lineTo(titik[q])
+        pena.closePath()
+    glyf[nama] = pena.glyph(); glyf[nama].flags[0] |= 0x40  # bentuknya bertumpuk
+    for n in semua:
+        if n != nama:
+            for c in glyf[n].components[1:]: c.x += kiri
+        glyf[n].recalcBounds(glyf); t["hmtx"][n] = (t["hmtx"][n][0] + kiri + kanan, glyf[n].xMin)
+        geser_titik(n, kiri)
+for n, (a, b) in LEBAR.items(): panjangkan(n, a, b)
+
+# Tanda waqaf berdiri di spasi; digeser ke kiri supaya tidak menimpa kata sebelumnya.
+for l in GPOS.LookupList.Lookup:
+    for s in map(buka, l.SubTable):
+        if s.LookupType != 4: continue
+        for n in ("space", "uni00A0"):
+            if n in s.BaseCoverage.glyphs:
+                for x in s.BaseArray.BaseRecord[s.BaseCoverage.glyphs.index(n)].BaseAnchor:
+                    if x is not None: x.XCoordinate -= 330
+
 
 # Kasrah yang bertemu tasydid ditaruh di bawah huruf seperti mushaf Indonesia; di atas huruf anak bisa mengiranya fathah.
 lepas = 0

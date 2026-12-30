@@ -100,7 +100,7 @@ PETUNJUK = {
     "Huruf baru": "Contohkan bunyinya sekali, lalu biarkan anak membaca sendiri. Pendek saja.",
     "Ulangan": "Kata yang sudah benar tidak perlu diulang. Yang keliru, benarkan lalu ulang.",
     "Bentuk huruf saat disambung": "Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.",
-    "Huruf yang tidak menyambung ke kiri": "Huruf dal, dzal, ra, zai, dan wawu tidak disambung ke huruf sesudahnya.",
+    "Huruf yang tidak menyambung ke kiri": "Huruf alif, dal, dzal, ra, zai, dan wawu tidak disambung ke huruf sesudahnya.",
     "Hamzah dan ta marbuthah": "Semua bentuk hamzah berbunyi sama. Ta bulat berbunyi ta.",
     "Membaca kata": "Baca tiap huruf sama pendeknya, jangan ada yang ditarik.",
     "Bacaan panjang dengan alif": "Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.",
@@ -127,7 +127,7 @@ PETUNJUK = {
 }
 catatan, tanpa_tambahan = [], {"Bentuk huruf saat disambung"}
 def tambah(j, judul, latihan, baru=(), kolom=3):
-    jilid[j - 1].append(dict(judul=judul, baru=[[sukunkan(rapi(b[0])), b[1]] for b in baru], latihan=[sukunkan(rapi(x)) for x in latihan], kolom=kolom, petunjuk="Baca pelan, satu ayat satu napas bila mampu." if judul.startswith("Surat") else "Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya." if judul.startswith("EBTA") else PETUNJUK[judul]))
+    jilid[j - 1].append(dict(judul=judul, baru=[[sukunkan(rapi(b[0])), b[1]] for b in baru], latihan=[sukunkan(rapi(x)) for x in latihan], kolom=kolom, petunjuk="Baca pelan, satu ayat satu napas bila mampu." if judul.startswith("Surat") else ("Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, " + ("naik ke jilid berikutnya." if j < 6 else "lanjut membaca Al-Qur'an.")) if judul.startswith("EBTA") else PETUNJUK[judul]))
     asli.update({sukunkan(rapi(x)): rapi(x) for x in latihan})
     lagi = riwayat.pop(id(latihan), None)
     if lagi and judul not in tanpa_tambahan:

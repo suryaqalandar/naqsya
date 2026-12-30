@@ -4,6 +4,12 @@ import androidx.test.core.app.ApplicationProvider
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
@@ -114,4 +120,15 @@ class GambarTest {
         androidx.compose.foundation.layout.Column { listOf(5 to 2, 5 to 16, 5 to 17, 2 to 9, 5 to 2, 6 to 11, 6 to 12, 6 to 13).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
     }
 
+    /** Semua halaman dan pelajaran, untuk diperiksa mata. Dijalankan hanya bila diminta: LEMBAR=1. */
+    private fun lembar(nama: String, isi: List<@Composable () -> Unit>, perKolom: Int) {
+        org.junit.Assume.assumeTrue(System.getenv("LEMBAR") == "1")
+        var ke by mutableStateOf(0); val potong = isi.chunked(perKolom * 5)
+        r.setContent {
+            androidx.compose.foundation.layout.Row { potong[ke].chunked(perKolom).forEach { k -> androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.width(360.dp).padding(8.dp)) { k.forEach { it() } } } }
+        }
+        potong.indices.forEach { ke = it; r.waitForIdle(); r.onRoot().captureRoboImage("build/gambar/lembar/$nama-${it + 10}.png") }
+    }
+    @Test @Config(qualifiers = "w1800dp-h2800dp-mdpi") fun lembarJilid() = lembar("jilid", Materi.jilid.flatten().map { h -> { KartuHalaman(h) } }, 4)
+    @Test @Config(qualifiers = "w1800dp-h2800dp-mdpi") fun lembarPelajaran() = lembar("butir", Materi.pelajaran.filter { it.id !in setOf(Materi.JILID, "surat", "pilihan", "asma") }.flatMap { p -> p.isi.map { b -> { Tulis(b.judul + " | " + b.sub, 14); KartuButir(b) } } }, 4)
 }

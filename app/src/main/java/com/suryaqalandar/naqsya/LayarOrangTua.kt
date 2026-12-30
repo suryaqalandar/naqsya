@@ -120,9 +120,9 @@ fun LayarPengaturan(
     Kotak("Waktu bermain") {
         Tulis(if (a.wajibMengaji) "Jatah setiap selesai mengaji" else "Jatah setiap hari", 15, Modifier.fillMaxWidth().padding(top = 10.dp), W.Redup, 400, Inter, TextAlign.Center)
         Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Bulat("−", "Kurangi 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit - 15).coerceAtLeast(15))) }
+            Bulat(false, "Kurangi 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit - 15).coerceAtLeast(15))) }
             Tulis(lamaTeks(a.batasMenit), 26, tebal = 600, huruf = Inter)
-            Bulat("+", "Tambah 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit + 15).coerceAtMost(240))) }
+            Bulat(true, "Tambah 15 menit") { ubah(a.copy(batasMenit = (a.batasMenit + 15).coerceAtMost(240))) }
         }
         Tulis("Kalau habis, layar mati. Ingin bermain lagi, mengaji lagi.", 14, Modifier.fillMaxWidth().padding(bottom = 12.dp), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
     }
@@ -236,9 +236,9 @@ fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, unduh: (R
 }
 
 @Composable
-private fun Bulat(t: String, uraian: String, tekan: () -> Unit) = Box(
+private fun Bulat(tambah: Boolean, uraian: String, tekan: () -> Unit) = Box(
     Modifier.size(52.dp).clip(CircleShape).background(W.BiruMuda).clickable(role = Role.Button, onClick = tekan).semantics { contentDescription = uraian }, Alignment.Center,
-) { Tulis(t, 27, huruf = Inter, baris = 1.0) }
+) { Tanda(tambah, 18.dp, 2.5.dp) }
 
 @Composable
 fun LayarTerbuka(kunci: () -> Unit, atur: () -> Unit) = Layar(W.Kabut) {

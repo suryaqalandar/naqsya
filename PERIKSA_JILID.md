@@ -959,7 +959,7 @@ Petunjuk: Hurufnya sama, hanya bentuknya berubah. Perhatikan titiknya.
 
 **Halaman 7. Huruf yang tidak menyambung ke kiri** (contoh: بَدَ, بَرَ)
 
-Petunjuk: Huruf dal, dzal, ra, zai, dan wawu tidak disambung ke huruf sesudahnya.
+Petunjuk: Huruf alif, dal, dzal, ra, zai, dan wawu tidak disambung ke huruf sesudahnya.
 
 - بَدَبَ
 - تَذَتَ
@@ -1214,22 +1214,22 @@ Petunjuk: Yang diikuti alif dibaca dua ketukan, yang lain satu ketukan.
 - بَلَغَا (18:61)
 - وَذَا (38:48)
 
-**Halaman 22. Fathah tegak** (contoh: بَا, بَٰ)
+**Halaman 22. Fathah tegak** (contoh: بَا, بٰ)
 
 Petunjuk: Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.
 
 - سَا
-- سَٰ
+- سٰ
 - سَ
-- مَٰ
+- مٰ
 - مَ
 - مَا (113:2)
 - كَ
 - كَا
-- كَٰ
-- لَٰ
-- هَٰذَا (106:3)
-- وَهَٰذَا (95:3)
+- كٰ
+- لٰ
+- هٰذَا (106:3)
+- وَهٰذَا (95:3)
 
 **Halaman 23. Alif berbentuk ya** (contoh: عَلَى)
 
@@ -1825,19 +1825,19 @@ Petunjuk: Alif sesudah wawu di akhir kata hanya ditulis, tidak dibaca.
 - ذُوْقُوْا (54:48)
 - تَكُوْنُوْا (59:19)
 
-**Halaman 32. Fathah tegak** (contoh: هَٰذَا)
+**Halaman 32. Fathah tegak** (contoh: هٰذَا)
 
 Petunjuk: Garis tegak di atas huruf dibaca panjang, sama seperti ada alif.
 
-- هَٰذَا (106:3)
-- ذَٰلِكَ (100:7)
-- هَٰذِهِ (76:29)
-- كَذَٰلِكَ (77:44)
-- أُولَٰئِكَ (98:7)
-- فَذَٰلِكَ (107:2)
-- هَٰؤُلَاءِ (83:32)
-- وَذَٰلِكَ (98:5)
-- وَهَٰذَا (95:3)
+- هٰذَا (106:3)
+- ذٰلِكَ (100:7)
+- هٰذِهِ (76:29)
+- كَذٰلِكَ (77:44)
+- أُولٰئِكَ (98:7)
+- فَذٰلِكَ (107:2)
+- هٰؤُلَاءِ (83:32)
+- وَذٰلِكَ (98:5)
+- وَهٰذَا (95:3)
 
 **Halaman 33. Ulangan**
 
@@ -2931,7 +2931,7 @@ Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jil
 Petunjuk: Bunyi n menjadi m yang berdengung.
 
 - مِنْ بَعْدِ (98:4)
-- حِلٌّ بِهَٰذَا (90:2)
+- حِلٌّ بِهٰذَا (90:2)
 - كِرَامٍ بَرَرَةٍ (80:16)
 - هَنِيْئًا بِمَا
 - حَدِيْثٍ بَعْدَهُ (77:50)
@@ -3069,7 +3069,7 @@ Petunjuk: Bibir hampir rapat sambil berdengung.
 - وَجَزَاهُمْ بِمَا (76:12)
 - عَلَيْهِمْ بِآنِيَةٍ (76:15)
 - وَيُمْدِدْكُمْ بِأَمْوَالٍ (71:12)
-- أَيُّهُمْ بِذَٰلِكَ (68:40)
+- أَيُّهُمْ بِذٰلِكَ (68:40)
 - يَأْتِيْكُمْ بِمَاءٍ
 
 **Halaman 11. Mim mati bertemu ba: samar**
@@ -3179,7 +3179,7 @@ Petunjuk: Tunjuk tandanya, lalu berhenti atau lanjut sesuai artinya.
 - وَبِاللَّيْلِ ۗ أَفَلَا تَعْقِلُوْنَ
 - وَفِيْ أَنْفُسِكُمْ ۚ أَفَلَا تُبْصِرُوْنَ
 - وَقِفُوْهُمْ ۖ إِنَّهُمْ مَسْئُوْلُوْنَ
-- وَالَّذِيْ جَاءَ بِالصِّدْقِ وَصَدَّقَ بِهٖ ۙ أُولَٰئِكَ هُمُ الْمُتَّقُوْنَ
+- وَالَّذِيْ جَاءَ بِالصِّدْقِ وَصَدَّقَ بِهٖ ۙ أُولٰئِكَ هُمُ الْمُتَّقُوْنَ
 
 **Halaman 19. Huruf pembuka surat**
 
@@ -3223,9 +3223,9 @@ Petunjuk: Kanan yang tertulis, kiri cara membacanya. Huruf bertanda layar ditari
 
 Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
-- بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيْمِ
+- بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ
-- الرَّحْمَٰنِ الرَّحِيْمِ
+- الرَّحْمٰنِ الرَّحِيْمِ
 - مَالِكِ يَوْمِ الدِّيْنِ
 - إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ
 - اهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ
@@ -3235,10 +3235,10 @@ Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
 Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
-- بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيْمِ
+- بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - قُلْ أَعُوْذُ بِرَبِّ النَّاسِ
 - مَلِكِ النَّاسِ
-- إِلَٰهِ النَّاسِ
+- إِلٰهِ النَّاسِ
 - مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ
 - الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ
 - مِنَ الْجِنَّةِ وَالنَّاسِ
@@ -3247,7 +3247,7 @@ Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
 Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
-- بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيْمِ
+- بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - قُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ
 - مِنْ شَرِّ مَا خَلَقَ
 - وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ
@@ -3258,7 +3258,7 @@ Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
 Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
-- بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيْمِ
+- بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - قُلْ هُوَ اللّٰهُ أَحَدٌ
 - اللّٰهُ الصَّمَدُ
 - لَمْ يَلِدْ وَلَمْ يُوْلَدْ
@@ -3268,7 +3268,7 @@ Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
 Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
-- بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيْمِ
+- بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - إِذَا جَاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ
 - وَرَأَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ أَفْوَاجًا
 - فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهٗ كَانَ تَوَّابًا
@@ -3277,7 +3277,7 @@ Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
 Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
-- بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيْمِ
+- بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ
 - فَصَلِّ لِرَبِّكَ وَانْحَرْ
 - إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ
@@ -3286,24 +3286,24 @@ Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
 Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
-- بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيْمِ
+- بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - لِإِيْلَافِ قُرَيْشٍ
 - إِيْلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ
-- فَلْيَعْبُدُوْا رَبَّ هَٰذَا الْبَيْتِ
+- فَلْيَعْبُدُوْا رَبَّ هٰذَا الْبَيْتِ
 - الَّذِيْ أَطْعَمَهُمْ مِنْ جُوْعٍ وَآمَنَهُمْ مِنْ خَوْفٍ
 
 **Halaman 28. Surat Al-'Ashr**
 
 Petunjuk: Baca pelan, satu ayat satu napas bila mampu.
 
-- بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيْمِ
+- بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - وَالْعَصْرِ
 - إِنَّ الْإِنْسَانَ لَفِيْ خُسْرٍ
 - إِلَّا الَّذِيْنَ آمَنُوْا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ
 
 **Halaman 29. EBTA Jilid 6**
 
-Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jilid berikutnya.
+Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, lanjut membaca Al-Qur'an.
 
 - ضَالًّا فَهَدَىٰ (93:7)
 - عَائِلًا فَأَغْنَىٰ (93:8)
@@ -3319,5 +3319,5 @@ Petunjuk: Ujian akhir jilid. Simak saja tanpa menuntun; bila lancar, naik ke jil
 - فَجَعَلَهُمْ كَعَصْفٍ (105:5)
 - وَهُمْ مُسْتَكْبِرُوْنَ
 - يَأْتِيْكُمْ بِمَاءٍ
-- حِلٌّ بِهَٰذَا (90:2)
+- حِلٌّ بِهٰذَا (90:2)
 - شَرَابًا طَهُوْرًا

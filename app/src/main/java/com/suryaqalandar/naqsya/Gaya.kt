@@ -96,6 +96,14 @@ fun Panah(kanan: Boolean, warna: Color = W.Tua) = Canvas(Modifier.size(20.dp)) {
         style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
 }
 
+/** Tanda kurang atau tambah. Digambar, bukan ditulis: tanda dari font duduk di garis huruf sehingga tidak pernah tepat di tengah. */
+@Composable
+fun Tanda(tambah: Boolean, ukuran: Dp, tebal: Dp, warna: Color = W.Tua) = Canvas(Modifier.size(ukuran)) {
+    val t = tebal.toPx(); val m = size.width / 2
+    drawLine(warna, Offset(t / 2, m), Offset(size.width - t / 2, m), t, StrokeCap.Round)
+    if (tambah) drawLine(warna, Offset(m, t / 2), Offset(m, size.height - t / 2), t, StrokeCap.Round)
+}
+
 /** Tanda bahwa tombol ini membuka atau menutup daftar di bawahnya. */
 @Composable
 fun PanahBawah(terbuka: Boolean, warna: Color = W.Tua) = Canvas(Modifier.size(14.dp)) {
