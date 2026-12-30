@@ -41,12 +41,12 @@ class GambarTest {
     @Test fun kode() = foto("03-kode") { LayarKode("48210937") {} }
     @Test @Config(qualifiers = "w360dp-h1300dp-xhdpi") fun menuPenuh() = foto("40-menu") { LayarBelajar(Tempat(), {}, {}, {}, {}) }
     @Test fun tajwid() = foto("41-tajwid") { LayarBelajar(Tempat("tajwid", 4), {}, {}, {}, {}) }
-    @Test fun aqidah() = foto("42-aqidah") { LayarBelajar(Tempat("aqidah", 3), {}, {}, {}, {}) }
-    @Test fun nabi() = foto("43-nabi") { LayarBelajar(Tempat("aqidah", 8), {}, {}, {}, {}) }
-    @Test fun hadits() = foto("44-hadits") { LayarBelajar(Tempat("hadits", 2), {}, {}, {}, {}) }
-    @Test fun dzikir() = foto("45-dzikir") { LayarBelajar(Tempat("dzikir", 5), {}, {}, {}, {}) }
+    @Test fun aqidah() = foto("42-aqidah") { LayarBelajar(Tempat("aqidah", 7), {}, {}, {}, {}) }
+    @Test fun nabi() = foto("43-nabi") { LayarBelajar(Tempat("aqidah", 6), {}, {}, {}, {}) }
+    @Test fun hadits() = foto("44-hadits") { LayarBelajar(Tempat("shalat", 11), {}, {}, {}, {}) }
+    @Test fun dzikir() = foto("45-dzikir") { LayarBelajar(Tempat("dzikir", 9), {}, {}, {}, {}) }
     @Test fun yasin() = foto("46-yasin") { LayarBelajar(Tempat("pilihan", 2), {}, {}, {}, {}) }
-    @Test fun rukunIslam() = foto("47-rukun") { LayarBelajar(Tempat("aqidah", 0), {}, {}, {}, {}) }
+    @Test fun rukunIslam() = foto("47-rukun") { LayarBelajar(Tempat("aqidah", 17), {}, {}, {}, {}) }
     @Test fun baca() = foto("04-baca", { Naqsya.pindahBacaan(1, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun ujian() = foto("07-ujian", { Naqsya.pindahBacaan(5, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid", { Naqsya.pindahBacaan(6, 2) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }

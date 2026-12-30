@@ -45,7 +45,7 @@ def cocokkan(teks, k, no):
 
 def seragam(t):  # penulisan disamakan dengan teks Al-Qur'an yang dipakai di surat pendek
     t = rapi(t).replace("۞ ", "")
-    for a, b in (("لاَّ", "لَّا"), ("لاّ", "لَّا"), ("لاَ", "لَا"), ("لاً", "لًا"), ("شَىْء", "شَيْء"), ("ىَ", "يَ"), ("هَذ", "هَٰذ"), ("ذَلِك", "ذَٰلِك"),
+    for a, b in (("لاَّ", "لَّا"), ("لاّ", "لَّا"), ("لاَ", "لَا"), ("لاً", "لًا"), ("شَىْء", "شَيْء"), ("ىَ", "يَ"), ("ىَّ", "يَّ"), ("هَذ", "هَٰذ"), ("ذَلِك", "ذَٰلِك"),
                  ("إِلَهَ", "إِلَٰهَ"), ("السَّمَو", "السَّمَٰو")): t = t.replace(rapi(a), rapi(b))
     return re.sub("ال(?=[أإآ])", "الْ", t)
 def cocokkan_nu(judul, teks, nu):
@@ -133,6 +133,10 @@ PILIHAN = [
 def doa(judul, sub, sumber, *brs, cek=(), isi="", nu=None):
     for (k, no), b in zip(cek, brs): cocokkan(b[0], k, no)
     if nu: cocokkan_nu(judul, " ".join(b[0] for b in brs), nu)
+    if len(brs) > 1 and all(len(b) < 4 for b in brs):  # satu bacaan: teks Arab utuh dulu, baru artinya
+        no = re.search(r"QS .*: (\d+)-", sumber)
+        arab = " ".join(f"{b[0]}\u00A0﴿{ANGKA(int(no[1]) + i)}﴾" for i, b in enumerate(brs)) if no else "، ".join(b[0] for b in brs).replace("حَنِيفًا، ", "حَنِيفًا ")
+        brs = [(arab, "", " ".join(b[2] for b in brs))]
     return dict(judul=judul, sub=sub, isi=isi, sumber=sumber, baris=[baris(*b) for b in brs])
 
 DOA = [
@@ -216,7 +220,6 @@ DOA += [
  doa("Supaya lancar berbicara", "Doa Nabi Musa", "QS Thaha (20): 25-28",
   (qs(20, 25, "رَبِّ"), "", "Ya Tuhanku, lapangkanlah dadaku,"), (qs(20, 26), "", "mudahkanlah urusanku,"),
   (qs(20, 27), "", "dan lepaskanlah kekakuan lidahku,"), (qs(20, 28), "", "supaya mereka mengerti perkataanku.")),
- doa("Sayang kepada orang tua", ALQ, "QS Al-Isra' (17): 24", (qs(17, 24, "رَبِّ ارْحَمْهُمَا"), "", "Ya Tuhanku, sayangilah keduanya sebagaimana mereka mendidikku waktu kecil.")),
  doa("Memohon ampun", "Doa Nabi Adam", "QS Al-A'raf (7): 23", (qs(7, 23, "رَبَّنَا"), "", "Ya Tuhan kami, kami telah menzalimi diri sendiri. Jika Engkau tidak mengampuni dan menyayangi kami, pasti kami termasuk orang yang rugi.")),
  doa("Saat susah", "Doa Nabi Yunus", "QS Al-Anbiya' (21): 87", (qs(21, 87, "لَا إِلَٰهَ", "الظَّالِمِينَ"), "", "Tidak ada tuhan selain Engkau. Mahasuci Engkau. Sungguh, aku termasuk orang yang zalim.")),
  doa("Supaya rajin shalat", "Doa Nabi Ibrahim", "QS Ibrahim (14): 40", (qs(14, 40), "", "Ya Tuhanku, jadikanlah aku dan anak cucuku orang yang tetap mendirikan shalat. Ya Tuhan kami, kabulkanlah doaku.")),
@@ -474,15 +477,30 @@ nabi = [(a.replace("_", " "), "Nabi " + b) for a, b in (x.split(" ") for x in NA
 teks_quran = " ".join(dasar(t) for t in ayat.values())
 for a, b in nabi: assert dasar(a).replace("ذو ", "") in teks_quran, b
 X = True  # nama yang memang tidak ada di matan rujukannya
+GHAZALI = "تَعَالَى عَنْ أَنْ يَحْوِيَهُ مَكَانٌ كَمَا تَقَدَّسَ عَنْ أَنْ يَحُدَّهُ زَمَانٌ بَلْ كَانَ قَبْلَ أَنْ خَلَقَ الزَّمَانَ وَالْمَكَانَ وَهُوَ الْآنَ عَلَى مَا عَلَيْهِ كَانَ"
+assert dasar(GHAZALI) in isi_kitab("ihya")
+# Aqidah Ahlussunnah wal Jama'ah An-Nahdliyah: Asy'ariyah dan Maturidiyah, lewat Aqaid Lima Puluh.
 AQIDAH = [
  aqidah("Rukun Islam", "Lima", "safinah", ("شَهَادَةُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ", "Mengucapkan dua kalimat syahadat", X), ("إِقَامُ الصَّلَاةِ", "Mendirikan shalat"), ("إِيتَاءُ الزَّكَاةِ", "Menunaikan zakat"), ("صَوْمُ رَمَضَانَ", "Berpuasa Ramadhan"), ("حَجُّ الْبَيْتِ", "Berhaji ke Baitullah bagi yang mampu"), sumber="Safinatun Najah"),
  aqidah("Rukun iman", "Enam", None, ("الْإِيمَانُ بِاللَّهِ", "Beriman kepada Allah"), ("وَمَلَائِكَتِهِ", "Beriman kepada malaikat-Nya"), ("وَكُتُبِهِ", "Beriman kepada kitab-kitab-Nya"), ("وَرُسُلِهِ", "Beriman kepada rasul-rasul-Nya"), ("وَالْيَوْمِ الْآخِرِ", "Beriman kepada hari akhir"), ("وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ", "Beriman kepada takdir baik dan buruk"), sumber="Safinatun Najah; HR Muslim"),
  doa("Dua kalimat syahadat", "Pintu masuk Islam", "Safinatun Najah", TAHIYAT[3], isi="Arti la ilaha illallah: tidak ada yang berhak disembah kecuali Allah."),
- aqidah("Sifat wajib Allah (1)", "Nomor 1 sampai 6", "sanusiyya", ("الْوُجُودُ", "Allah ada"), ("الْقِدَمُ", "Tidak ada permulaannya"), ("الْبَقَاءُ", "Kekal, tidak akan berakhir"), ("الْمُخَالَفَةُ لِلْحَوَادِثِ", "Berbeda dengan semua makhluk", X), ("الْقِيَامُ بِالنَّفْسِ", "Berdiri sendiri, tidak butuh siapa pun", X), ("الْوَحْدَانِيَّةُ", "Esa")),
- aqidah("Sifat wajib Allah (2)", "Nomor 7 sampai 13", "sanusiyya", ("الْقُدْرَةُ", "Berkuasa"), ("الْإِرَادَةُ", "Berkehendak"), ("الْعِلْمُ", "Mengetahui"), ("الْحَيَاةُ", "Hidup"), ("السَّمْعُ", "Mendengar"), ("الْبَصَرُ", "Melihat"), ("الْكَلَامُ", "Berfirman"), nomor=7),
- aqidah("Sifat wajib Allah (3)", "Nomor 14 sampai 20", "sanusiyya", ("كَوْنُهُ قَادِرًا", "Allah Mahakuasa", X), ("كَوْنُهُ مُرِيدًا", "Allah Maha Berkehendak", X), ("كَوْنُهُ عَالِمًا", "Allah Maha Mengetahui", X), ("كَوْنُهُ حَيًّا", "Allah Mahahidup", X), ("كَوْنُهُ سَمِيعًا", "Allah Maha Mendengar", X), ("كَوْنُهُ بَصِيرًا", "Allah Maha Melihat", X), ("كَوْنُهُ مُتَكَلِّمًا", "Allah Maha Berfirman", X), nomor=14),
+ aqidah("Imam aqidah kita", "Ahlussunnah wal Jama'ah An-Nahdliyah", None, ("الْإِمَامُ أَبُو الْحَسَنِ الْأَشْعَرِيُّ", "Imam Abul Hasan al-Asy'ari"), ("الْإِمَامُ أَبُو مَنْصُورٍ الْمَاتُرِيدِيُّ", "Imam Abu Manshur al-Maturidi"), isi="Dalam aqidah, warga NU mengikuti dua imam ini.", sumber="NU Online"),
+ aqidah("Empat madzhab fiqih", "Kita bermadzhab Syafi'i", None, ("الْإِمَامُ أَبُو حَنِيفَةَ", "Imam Abu Hanifah"), ("الْإِمَامُ مَالِكٌ", "Imam Malik"), ("الْإِمَامُ الشَّافِعِيُّ", "Imam asy-Syafi'i"), ("الْإِمَامُ أَحْمَدُ بْنُ حَنْبَلٍ", "Imam Ahmad bin Hanbal"), isi="Dalam fiqih, warga NU mengikuti salah satu dari empat madzhab.", sumber="NU Online"),
+ aqidah("Imam tasawuf", "Belajar membersihkan hati", None, ("الْإِمَامُ الْجُنَيْدُ الْبَغْدَادِيُّ", "Imam al-Junaid al-Baghdadi"), ("الْإِمَامُ الْغَزَالِيُّ", "Imam al-Ghazali"), isi="Dalam tasawuf, warga NU mengikuti dua imam ini.", sumber="NU Online"),
+ aqidah("Sikap Aswaja", "Empat", None, ("التَّوَسُّطُ", "Tengah-tengah, tidak berlebihan"), ("الِاعْتِدَالُ", "Tegak lurus dan adil"), ("التَّسَامُحُ", "Menghargai perbedaan"), ("التَّوَازُنُ", "Seimbang"), sumber="NU Online"),
+*[aqidah(f"Sifat wajib Allah ({n})", f"Nomor {a} sampai {b}", "sanusiyya", *isi, nomor=a) for n, a, b, isi in (
+  (1, 1, 6, [("الْوُجُودُ", "Ada, tanpa tempat dan tanpa arah"), ("الْقِدَمُ", "Tidak ada permulaannya"), ("الْبَقَاءُ", "Kekal, tidak akan berakhir"), ("الْمُخَالَفَةُ لِلْحَوَادِثِ", "Tidak serupa dengan makhluk", X), ("الْقِيَامُ بِالنَّفْسِ", "Berdiri sendiri, tidak butuh siapa pun", X), ("الْوَحْدَانِيَّةُ", "Esa")]),
+  (2, 7, 13, [("الْقُدْرَةُ", "Berkuasa"), ("الْإِرَادَةُ", "Berkehendak"), ("الْعِلْمُ", "Mengetahui segala sesuatu"), ("الْحَيَاةُ", "Hidup, tidak seperti hidupnya makhluk"), ("السَّمْعُ", "Mendengar tanpa telinga"), ("الْبَصَرُ", "Melihat tanpa mata"), ("الْكَلَامُ", "Berfirman, tanpa huruf dan suara")]),
+  (3, 14, 20, [("كَوْنُهُ قَادِرًا", "Allah Mahakuasa", X), ("كَوْنُهُ مُرِيدًا", "Allah Maha Berkehendak", X), ("كَوْنُهُ عَالِمًا", "Allah Maha Mengetahui", X), ("كَوْنُهُ حَيًّا", "Allah Mahahidup", X), ("كَوْنُهُ سَمِيعًا", "Allah Maha Mendengar", X), ("كَوْنُهُ بَصِيرًا", "Allah Maha Melihat", X), ("كَوْنُهُ مُتَكَلِّمًا", "Allah Maha Berfirman", X)]))],
+ *[aqidah(f"Sifat mustahil Allah ({n})", f"Nomor {a} sampai {b}", None, *isi, nomor=a, isi="Sifat-sifat ini tidak mungkin ada pada Allah.") for n, a, b, isi in (
+  (1, 1, 6, [("الْعَدَمُ", "Tidak ada"), ("الْحُدُوثُ", "Ada permulaannya"), ("الْفَنَاءُ", "Binasa"), ("الْمُمَاثَلَةُ لِلْحَوَادِثِ", "Serupa dengan makhluk"), ("الِاحْتِيَاجُ إِلَى الْغَيْرِ", "Butuh kepada yang lain"), ("التَّعَدُّدُ", "Berbilang")]),
+  (2, 7, 13, [("الْعَجْزُ", "Lemah"), ("الْكَرَاهَةُ", "Terpaksa"), ("الْجَهْلُ", "Tidak tahu"), ("الْمَوْتُ", "Mati"), ("الصَّمَمُ", "Tuli"), ("الْعَمَى", "Buta"), ("الْبَكَمُ", "Bisu")]),
+  (3, 14, 20, [("كَوْنُهُ عَاجِزًا", "Keadaan lemah"), ("كَوْنُهُ مُكْرَهًا", "Keadaan terpaksa"), ("كَوْنُهُ جَاهِلًا", "Keadaan tidak tahu"), ("كَوْنُهُ مَيِّتًا", "Keadaan mati"), ("كَوْنُهُ أَصَمَّ", "Keadaan tuli"), ("كَوْنُهُ أَعْمَى", "Keadaan buta"), ("كَوْنُهُ أَبْكَمَ", "Keadaan bisu")]))],
  aqidah("Sifat jaiz Allah", "Satu", "sanusiyya", ("فِعْلُ كُلِّ مُمْكِنٍ أَوْ تَرْكُهُ", "Allah bebas berbuat atau tidak berbuat sesuatu yang mungkin")),
  aqidah("Sifat wajib rasul", "Empat", None, ("الصِّدْقُ", "Jujur"), ("الْأَمَانَةُ", "Dapat dipercaya"), ("التَّبْلِيغُ", "Menyampaikan wahyu"), ("الْفَطَانَةُ", "Cerdas")),
+ aqidah("Sifat mustahil rasul", "Empat", None, ("الْكَذِبُ", "Dusta"), ("الْخِيَانَةُ", "Khianat"), ("الْكِتْمَانُ", "Menyembunyikan wahyu"), ("الْبَلَادَةُ", "Bodoh"), isi="Sifat-sifat ini tidak mungkin ada pada para rasul."),
+ aqidah("Sifat jaiz rasul", "Satu", "sanusiyya", ("الْأَعْرَاضُ الْبَشَرِيَّةُ", "Mengalami hal manusiawi yang tidak mengurangi kemuliaannya, seperti makan, tidur, dan sakit"), isi="Dua puluh sifat wajib, dua puluh mustahil, dan satu jaiz bagi Allah, ditambah empat wajib, empat mustahil, dan satu jaiz bagi rasul, disebut Aqaid Lima Puluh."),
+ doa("Allah ada tanpa tempat", "Imam al-Ghazali, Ihya' Ulumiddin", "Ihya' Ulumiddin, Qawa'id al-'Aqa'id", (GHAZALI, "", "Mahatinggi Allah dari diliputi tempat, sebagaimana Mahasuci Allah dari dibatasi waktu. Allah sudah ada sebelum menciptakan waktu dan tempat, dan Dia sekarang tetap sebagaimana semula."), isi="Allah tidak serupa dengan makhluk, jadi Allah tidak membutuhkan tempat."),
  aqidah("Sepuluh malaikat", "Nama dan tugasnya", None, ("جِبْرِيلُ", "Menyampaikan wahyu"), ("مِيكَائِيلُ", "Mengatur hujan dan rezeki"), ("إِسْرَافِيلُ", "Meniup sangkakala"), ("عِزْرَائِيلُ", "Mencabut nyawa"), ("مُنْكَرٌ", "Bertanya di alam kubur"), ("نَكِيرٌ", "Bertanya di alam kubur"), ("رَقِيبٌ", "Mencatat amal baik"), ("عَتِيدٌ", "Mencatat amal buruk"), ("مَالِكٌ", "Menjaga neraka"), ("رِضْوَانُ", "Menjaga surga"), sumber="Pelajaran aqidah"),
  aqidah("Empat kitab", "Kitab dan rasulnya", None, ("التَّوْرَاةُ", "Taurat, Nabi Musa"), ("الزَّبُورُ", "Zabur, Nabi Dawud"), ("الْإِنْجِيلُ", "Injil, Nabi Isa"), ("الْقُرْآنُ", "Al-Qur'an, Nabi Muhammad"), sumber="Pelajaran aqidah"),
  aqidah("Nabi dan rasul (1)", "Nomor 1 sampai 13", None, *nabi[:13], sumber="Nama-nama dalam Al-Qur'an"), aqidah("Nabi dan rasul (2)", "Nomor 14 sampai 25", None, *nabi[13:], nomor=14, sumber="Nama-nama dalam Al-Qur'an"),
@@ -491,6 +509,7 @@ AQIDAH = [
  aqidah("Putra-putri Nabi", "Tujuh", None, ("الْقَاسِمُ", "Qasim"), ("زَيْنَبُ", "Zainab"), ("رُقَيَّةُ", "Ruqayyah"), ("أُمُّ كُلْثُومٍ", "Ummu Kultsum"), ("فَاطِمَةُ", "Fathimah"), ("عَبْدُ اللَّهِ", "Abdullah"), ("إِبْرَاهِيمُ", "Ibrahim"), sumber="Sirah Nabi"),
  aqidah("Khulafaur Rasyidin", "Empat sahabat pengganti Nabi", None, ("أَبُو بَكْرٍ الصِّدِّيقُ", "Abu Bakar ash-Shiddiq"), ("عُمَرُ بْنُ الْخَطَّابِ", "Umar bin Khattab"), ("عُثْمَانُ بْنُ عَفَّانَ", "Utsman bin Affan"), ("عَلِيُّ بْنُ أَبِي طَالِبٍ", "Ali bin Abi Thalib"), sumber="Sirah Nabi"),
 ]
+for b in "العدم الحدوث المماثله العجز الجهل الموت الصمم العمي البكم الكذب الخيانه".split(): assert dasar(b)[2:] in isi_kitab("sanusiyya"), b
 for b in "قادرا مريدا عالما حيا سميعا بصيرا متكلما".split(): assert b in isi_kitab("sanusiyya"), b
 
 # ---------- Hadits pendek ----------
@@ -531,7 +550,7 @@ P = [
  dict(id="dzikir", judul="Dzikir dan shalawat", ket=f"{len(DZIKIR)} bacaan", isi=DZIKIR, ulama=ulama("adzkar", *ULAMA_DZIKIR)),
  dict(id="shalat", judul="Wudhu dan shalat", ket="Dari niat sampai salam", isi=SHALAT, ulama=ulama("safinah",
   "النِّيَّةُ قَصْدُ الشَّيْءِ مُقْتَرِنًا بِفِعْلِهِ وَمَحَلُّهَا الْقَلْبُ وَالتَّلَفُّظُ بِهَا سُنَّةٌ", "Niat adalah menyengaja sesuatu bersamaan dengan mengerjakannya. Tempatnya di hati, dan melafalkannya sunnah.", "Syekh Salim bin Sumair al-Hadhrami, Safinatun Najah")),
- dict(id="aqidah", judul="Aqidah", ket="Rukun iman dan sifat Allah", isi=AQIDAH, ulama=ulama("sanusiyya",
+ dict(id="aqidah", judul="Aqidah", ket="Aswaja An-Nahdliyah", isi=AQIDAH, ulama=ulama("sanusiyya",
   "وَيَجِبُ عَلَى كُلِّ مُكَلَّفٍ شَرْعًا أَنْ يَعْرِفَ مَا يَجِبُ فِي حَقِّ مَوْلَانَا جَلَّ وَعَزَّ وَمَا يَسْتَحِيلُ وَمَا يَجُوزُ", "Setiap mukalaf wajib menurut syariat mengetahui apa yang wajib, mustahil, dan boleh bagi Allah.", "Imam as-Sanusi, Matan Sanusiyyah")),
  dict(id="hadits", judul="Hadits pendek", ket=f"{len(HADITS)} hadits akhlak", isi=HADITS, ulama=ulama("arbain", *ULAMA_HADITS)),
  dict(id="asma", judul="Asmaul Husna", ket="99 nama Allah", isi=ASMA, ulama=ulama("adzkar",
