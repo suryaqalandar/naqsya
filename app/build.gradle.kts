@@ -11,8 +11,8 @@ android {
         applicationId = "com.suryaqalandar.naqsya"
         minSdk = 28
         targetSdk = 35
-        versionCode = 13
-        versionName = "0.8.0"
+        versionCode = 14
+        versionName = "0.9.0"
     }
     // Kunci tanda tangan UJI yang tetap. Pengelola HP hanya bisa diperbarui oleh APK
     // bertanda tangan sama; bila berganti, HP anak harus direset. Rilis umum wajib memakai

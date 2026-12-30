@@ -1,6 +1,7 @@
 package com.suryaqalandar.naqsya
 
 import android.app.AppOpsManager
+import android.app.KeyguardManager
 import android.app.admin.DeviceAdminReceiver
 import android.app.admin.DevicePolicyManager
 import android.app.role.RoleManager
@@ -8,6 +9,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Process
 import android.provider.Settings
@@ -47,6 +49,18 @@ class Kunci(private val c: Context) {
     /** Pertanyaan resmi Android "Jadikan Naqsya layar utama?", atau null bila tidak tersedia. */
     fun niatJadiRumah(): Intent? = if (Build.VERSION.SDK_INT < 29) null else
         c.getSystemService(RoleManager::class.java)?.takeIf { it.isRoleAvailable(RoleManager.ROLE_HOME) }?.createRequestRoleIntent(RoleManager.ROLE_HOME)
+
+    /** HP punya PIN, pola, atau sandi sendiri, sehingga lupa PIN Naqsya cukup dibuka dengan itu. */
+    val hpBerkunci: Boolean get() = c.getSystemService(KeyguardManager::class.java).isDeviceSecure
+
+    @Suppress("DEPRECATION")
+    fun niatBukaKunciHp(): Intent? = c.getSystemService(KeyguardManager::class.java)
+        .createConfirmDeviceCredentialIntent("Lupa PIN Naqsya", "Buka dengan kunci layar HP ini, lalu buat PIN baru.")
+
+    fun lepasMatikanLayar() { if (matikanLayarBoleh) dpm.removeActiveAdmin(admin) }
+
+    /** Pertanyaan resmi Android "Copot pemasangan Naqsya?". */
+    fun niatCopot(): Intent = Intent(Intent.ACTION_DELETE, Uri.parse("package:${c.packageName}"))
 
     fun niatMatikanLayar(): Intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
         .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin)

@@ -115,6 +115,8 @@ object Naqsya {
         p.edit().putString("garam", g).putString("pin", Sandi.acak(pin, g)).putInt("salah", 0).commit()
     }
 
+    val adaPemulihan get() = p.contains("pulih")
+
     fun buatPemulihan(): String {
         val kode = Sandi.kodePemulihan(); val g = Sandi.garam()
         p.edit().putString("garamPulih", g).putString("pulih", Sandi.acak(kode, g)).commit()

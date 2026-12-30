@@ -72,10 +72,12 @@ class GambarTest {
     @Test fun beranda() = foto("06-beranda") { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
     @Test fun habis() = foto("07-habis") { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
-    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai")), mainan, true, false, true, {}, {}, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai")), mainan, true, false, false, true, {}, {}, {}, {}, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {
+        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, false, {}, {}, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
-    @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(false, false, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(true, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h2600dp-xhdpi") fun semuaBentuk() = foto("14-bentuk") {
         androidx.compose.foundation.layout.Column { listOf(1 to 21, 2 to 9, 5 to 2, 6 to 11, 6 to 12, 6 to 13).forEach { KartuHalaman(Materi.halaman(it.first, it.second)) } }
     }

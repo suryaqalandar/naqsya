@@ -4,7 +4,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.8.0
+## Isi versi 0.9.0
 
 - Menu belajar: Jilid 1-6 (144 halaman), 23 surat pendek, 23 doa harian, wudhu dan shalat (14 bagian), Asmaul Husna
 - Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
@@ -14,11 +14,24 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 Semua data hanya disimpan di HP. Aplikasi tidak meminta izin internet, mikrofon, atau telepon.
 
+## Memasang
+
+1. Ketuk berkas APK, lalu **Instal**. Bila diminta, izinkan pemasangan dari aplikasi ini.
+2. Buka Naqsya, tekan **Mulai**, buat PIN dua kali.
+3. Tekan **Beri izin**, nyalakan sakelar Naqsya.
+4. Pilih aplikasi yang boleh dibuka anak, lalu **Kunci untuk anak**.
+
+Kode pemulihan hanya diminta bila HP tidak punya kunci layar. Bila punya, lupa PIN dibuka dengan kunci layar HP.
+
+## Mencopot
+
+Gerigi, PIN, **Copot Naqsya dari HP ini**, lalu **OK**. Kunci, layar utama, dan izin admin dilepas otomatis.
+
 ## Cara penguncian bekerja
 
 1. Saat **Kunci untuk anak** ditekan, Naqsya menjadi layar utama HP, jadi tombol Home selalu kembali ke Naqsya. Saat keluar, layar utama bawaan dipakai lagi.
 2. Dengan izin *Data penggunaan aplikasi*, penjaga memeriksa aplikasi yang tampil dua kali per detik dan mengembalikan anak dari aplikasi yang tidak diizinkan.
-3. Izin admin perangkat (boleh dilewati) hanya untuk mematikan layar saat waktu habis.
+3. Izin admin perangkat (sakelar di Pengaturan, awalnya mati) hanya untuk mematikan layar saat waktu habis.
 
 Celah yang diketahui: bilah notifikasi masih bisa ditarik, dan mode aman mematikan penjaga.
 

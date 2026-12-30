@@ -32,7 +32,7 @@ class AlurTest {
             .setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_IGNORED)
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
             tekan("Mulai"); pin("4821"); ada("Ulangi PIN"); pin("1111"); ada("PIN tadi tidak sama. Buat lagi dari awal."); pin("4821"); pin("4821")
-            tekan("Sudah saya tulis"); ada("Tombolnya abu-abu?"); tekan("Nanti saja"); ada("Play Store belum ditolak")
+            tekan("Sudah saya tulis"); ada("Satu izin lagi"); r.onNodeWithText("Sakelarnya abu-abu?").assertDoesNotExist(); tekan("Beri izin"); ada("Sakelarnya abu-abu?"); tekan("Nanti saja"); ada("Play Store belum ditolak")
             assertFalse(Naqsya.modeAnak); tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak); assertTrue(Kunci(app).layarUtama)
         }
         assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.hasCategory(Intent.CATEGORY_HOME) })
@@ -55,6 +55,28 @@ class AlurTest {
             gerigi(); pin("4821"); tekan("Tambah waktu 15 menit"); ada("menit lagi")
             gerigi(); pin("4821"); tekan("Keluar dari Naqsya")
             assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama)
+        }
+    }
+
+    /** HP orang tua biasanya sudah punya kunci layar: kode pemulihan dilewati, lupa PIN dibuka dengan kunci HP. */
+    @Test fun hpBerkunciTanpaKodeLaluDicopot() {
+        app.getSharedPreferences("naqsya", Context.MODE_PRIVATE).edit().clear().commit(); Naqsya.muat(app)
+        shadowOf(app.getSystemService(android.app.KeyguardManager::class.java)).setIsDeviceSecure(true)
+        shadowOf(app.getSystemService(android.app.AppOpsManager::class.java))
+            .setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), app.packageName, android.app.AppOpsManager.MODE_ALLOWED)
+        val dpm = app.getSystemService(android.app.admin.DevicePolicyManager::class.java)
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use {
+            tekan("Mulai"); pin("4821"); pin("4821"); ada("Pengaturan"); assertFalse(Naqsya.adaPemulihan)
+            tekan("Kunci untuk anak"); assertTrue(Naqsya.modeAnak)
+        }
+        shadowOf(dpm).setActiveAdmin(android.content.ComponentName(app, KunciAdmin::class.java)); assertTrue(Kunci(app).matikanLayarBoleh)
+        generateSequence { shadowOf(app).nextStartedActivity }.toList()
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use {
+            tekan("Assalamu'alaikum!"); gerigi(); pin("4821"); tekan("Copot Naqsya dari HP ini"); r.waitForIdle()
+            shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3))
+            assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama); assertFalse(Kunci(app).matikanLayarBoleh)
+            val i = generateSequence { shadowOf(app).nextStartedActivity }.toList().last { it.action == Intent.ACTION_DELETE }
+            assertEquals("package:${app.packageName}", i.dataString)
         }
     }
 }

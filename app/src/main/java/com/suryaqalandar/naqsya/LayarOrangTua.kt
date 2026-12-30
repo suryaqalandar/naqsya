@@ -108,8 +108,8 @@ fun lamaTeks(menit: Int): String = listOfNotNull(
 
 @Composable
 fun LayarPengaturan(
-    a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, bolehTambah: Boolean,
-    ubah: (Pengaturan) -> Unit, tambah: () -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, selesai: () -> Unit,
+    a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, layarMati: Boolean, bolehTambah: Boolean,
+    ubah: (Pengaturan) -> Unit, tambah: () -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, ubahLayarMati: (Boolean) -> Unit, selesai: () -> Unit,
 ) = Layar(W.Kabut, 26.dp) {
     Tulis("Pengaturan", 26, tebal = 600, huruf = Inter)
     if (terkunci) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -133,40 +133,49 @@ fun LayarPengaturan(
         Saklar("Mengaji dulu", "Didampingi dan disetujui orang tua sebelum bermain", a.wajibMengaji) { ubah(a.copy(wajibMengaji = it)) }
         Pemisah()
         Saklar("Peringatan waktu", "10 dan 5 menit sebelum habis", a.ingatkan) { ubah(a.copy(ingatkan = it)) }
+        Pemisah()
+        Saklar("Matikan layar saat waktu habis", "Android akan meminta izin admin perangkat", layarMati, ganti = ubahLayarMati)
     }
     Kotak("Aplikasi yang diizinkan") {
-        semua.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, "", m.paket in a.izin, m) { ya -> ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
+        // HP orang tua bisa berisi ratusan aplikasi; daftar dipendekkan supaya tombol di bawahnya mudah dicapai.
+        var buka by remember { mutableStateOf(false) }
+        val pendek = semua.size > 8 && !buka
+        val tampil = if (pendek) semua.filterIndexed { i, m -> i < 6 || m.paket in a.izin } else semua
+        tampil.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, "", m.paket in a.izin, m) { ya -> ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
+        if (pendek) { Pemisah(); Tombol("Tampilkan semua (${semua.size})", Modifier.fillMaxWidth(), Color.Transparent, W.Biru, Inter) { buka = true } }
         if (semua.isEmpty()) Tulis("Belum ada aplikasi lain di HP ini.", 15, Modifier.padding(vertical = 12.dp), huruf = Inter)
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (menjaga) Tombol("Izin aplikasi", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, izin)
         Tombol("Ganti PIN", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, gantiPin)
         if (!terkunci) Tombol("Kunci untuk anak", Modifier.fillMaxWidth(), huruf = Inter, tekan = selesai)
     }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Tombol("Copot Naqsya dari HP ini", Modifier.fillMaxWidth(), Color.Transparent, W.Merah, Inter, copot)
+        Tulis("Kunci dilepas, lalu Android bertanya sekali lagi. PIN dan catatan belajar di Naqsya ikut terhapus; aplikasi lain tidak berubah.", 14, Modifier.fillMaxWidth(), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
+    }
 }
 
+/** Satu-satunya izin saat pemasangan. Bantuan setelan terbatas baru muncul bila percobaan pertama belum berhasil. */
 @Composable
-private fun Langkah(judul: String, ket: String, sudah: Boolean, beri: () -> Unit) = Column(
-    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(10.dp),
-) {
-    Tulis(judul, 17, tebal = 600, huruf = Inter)
-    Tulis(ket, 15, tebal = 400, huruf = Inter, warna = W.Redup, baris = 1.45)
-    if (sudah) Tulis("Sudah diizinkan", 16, warna = W.Hijau, tebal = 600, huruf = Inter)
-    else Tombol("Izinkan", Modifier.fillMaxWidth(), huruf = Inter, tekan = beri)
-}
-
-@Composable
-fun LayarIzin(lihat: Boolean, layar: Boolean, beriLihat: () -> Unit, beriLayar: () -> Unit, info: () -> Unit, lanjut: () -> Unit) = Layar(W.Kabut, 16.dp) {
-    Tulis("Izin aplikasi", 26, tebal = 600, huruf = Inter)
-    Langkah("Data penggunaan aplikasi", "Untuk menolak Play Store dan aplikasi lain yang tidak diizinkan. Pilih Naqsya di daftar, lalu nyalakan.", lihat, beriLihat)
-    if (!lihat) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFE9AE)).padding(16.dp), Arrangement.spacedBy(10.dp)) {
-        Tulis("Tombolnya abu-abu?", 16, tebal = 600, huruf = Inter)
-        Tulis("Bila tertulis \"Dikontrol oleh Setelan Terbatas\": buka Info aplikasi, ketuk titik tiga di kanan atas, pilih Izinkan setelan terbatas. Lalu kembali ke sini dan tekan Izinkan lagi.", 15, tebal = 400, huruf = Inter, baris = 1.45)
+fun LayarIzin(dicoba: Boolean, beri: () -> Unit, info: () -> Unit, lanjut: () -> Unit) = Layar(W.Kabut, 16.dp) {
+    Tulis("Satu izin lagi", 26, tebal = 600, huruf = Inter)
+    Tulis("Supaya Play Store dan aplikasi yang tidak Anda pilih bisa ditolak.", 16, tebal = 400, huruf = Inter, baris = 1.5)
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(12.dp)) {
+        listOf("Tekan tombol di bawah.", "Bila yang muncul daftar aplikasi, pilih Naqsya.", "Nyalakan sakelarnya.").forEachIndexed { i, t ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(30.dp).clip(CircleShape).background(W.BiruMuda), Alignment.Center) { Tulis("${i + 1}", 15, tebal = 600, huruf = Inter, baris = 1.0) }
+                Tulis(t, 16, Modifier.weight(1f), tebal = 400, huruf = Inter, baris = 1.35)
+            }
+        }
+    }
+    if (dicoba) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFE9AE)).padding(16.dp), Arrangement.spacedBy(10.dp)) {
+        Tulis("Sakelarnya abu-abu?", 16, tebal = 600, huruf = Inter)
+        Tulis("Buka Info aplikasi, ketuk titik tiga di kanan atas, pilih Izinkan setelan terbatas. Lalu kembali ke sini dan coba lagi.", 15, tebal = 400, huruf = Inter, baris = 1.45)
         Tombol("Buka Info aplikasi", Modifier.fillMaxWidth(), W.Putih, W.Tua, Inter, info)
     }
-    Langkah("Mematikan layar (boleh dilewati)", "Untuk mematikan layar saat waktu bermain habis.", layar, beriLayar)
     Spacer(Modifier.weight(1f))
-    Tombol(if (lihat) "Lanjut" else "Nanti saja", Modifier.fillMaxWidth(), if (lihat) W.Tua else W.BiruMuda, if (lihat) W.Putih else W.Tua, Inter, lanjut)
+    Tombol("Beri izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = beri)
+    Tombol("Nanti saja", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, lanjut)
 }
 
 @Composable
