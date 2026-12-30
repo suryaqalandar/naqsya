@@ -369,7 +369,7 @@ Allah tidak meninggalkan Nabi. Sayangi anak yatim, jangan bentak orang yang memi
 
 ### Sebelum makan
 
-Baca bismillah, lalu doa ini. Sumber: Al-Muwaththa' Imam Malik; al-Adzkar, Imam an-Nawawi
+Baca bismillah, lalu doa ini. Sumber: NU Online, dari al-Adzkar Imam an-Nawawi
 
 - اللَّهُمَّ بَارِكْ لَنَا فِيْمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ  
   Allahumma baarik lanaa fiimaa razaqtanaa wa qinaa 'adzaaban naar  
@@ -377,23 +377,23 @@ Baca bismillah, lalu doa ini. Sumber: Al-Muwaththa' Imam Malik; al-Adzkar, Imam 
 
 ### Sesudah makan
 
-Bersyukur setelah kenyang. Sumber: HR Abu Dawud, at-Tirmidzi, dan Ibnu Majah
+Bersyukur setelah kenyang. Sumber: NU Online, dari Maslakul Akhyar Sayid Utsman bin Yahya
 
-- الْحَمْدُ لِلَّهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِيْنَ  
-  Alhamdu lillaahil ladzii ath'amanaa wa saqaanaa wa ja'alanaa muslimiin  
-  Segala puji bagi Allah yang memberi kami makan dan minum, dan menjadikan kami muslim.
+- الْحَمْدُ لِلَّهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ  
+  Alhamdu lillaahil ladzii ath'amanaa wa saqaanaa wa ja'alanaa minal muslimiin  
+  Segala puji bagi Allah yang memberi kami makan dan minum, dan menjadikan kami termasuk orang muslim.
 
 ### Sebelum tidur
 
-Berwudhu dulu, lalu berbaring. Sumber: HR al-Bukhari
+Berwudhu dulu, lalu berbaring. Sumber: NU Online, dari al-Adzkar Imam an-Nawawi
 
-- بِاسْمِكَ اللَّهُمَّ أَمُوْتُ وَأَحْيَا  
-  Bismikallaahumma amuutu wa ahyaa  
-  Dengan nama-Mu, ya Allah, aku mati dan aku hidup.
+- بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوْتُ  
+  Bismikallaahumma ahyaa wa amuut  
+  Dengan nama-Mu, ya Allah, aku hidup dan aku mati.
 
 ### Bangun tidur
 
-Begitu mata terbuka. Sumber: HR al-Bukhari
+Begitu mata terbuka. Sumber: NU Online, dari HR al-Bukhari
 
 - الْحَمْدُ لِلَّهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ  
   Alhamdu lillaahil ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur  
@@ -401,15 +401,18 @@ Begitu mata terbuka. Sumber: HR al-Bukhari
 
 ### Masuk kamar mandi
 
-Dibaca di luar, masuk dengan kaki kiri. Sumber: HR al-Bukhari dan Muslim
+Dibaca di luar, masuk dengan kaki kiri. Sumber: NU Online, dari HR al-Bukhari dan Muslim
 
+- بِسْمِ اللَّهِ  
+  Bismillaah  
+  Dengan nama Allah.
 - اللَّهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ  
   Allahumma innii a'uudzu bika minal khubutsi wal khabaa-its  
   Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.
 
 ### Keluar kamar mandi
 
-Keluar dengan kaki kanan. Sumber: HR Abu Dawud, at-Tirmidzi, dan Ibnu Majah
+Keluar dengan kaki kanan. Sumber: NU Online, dari HR at-Tirmidzi dan Ibnu Majah
 
 - غُفْرَانَكَ  
   Ghufraanak  
@@ -420,26 +423,26 @@ Keluar dengan kaki kanan. Sumber: HR Abu Dawud, at-Tirmidzi, dan Ibnu Majah
 
 ### Masuk rumah
 
-Lalu ucapkan salam. Sumber: HR Abu Dawud
+Lalu ucapkan salam. Sumber: NU Online, dari al-Adzkar Imam an-Nawawi
 
-- اللَّهُمَّ إِنِّيْ أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ  
-  Allahumma innii as-aluka khairal mauliji wa khairal makhraj  
-  Ya Allah, aku meminta kepada-Mu kebaikan saat masuk dan kebaikan saat keluar.
+- اللَّهُمَّ إِنِّيْ أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ  
+  Allahumma innii as-aluka khairal maulaji wa khairal makhraj  
+  Ya Allah, aku meminta kepada-Mu tempat masuk yang baik dan tempat keluar yang baik.
 - بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا  
   Bismillaahi walajnaa wa bismillaahi kharajnaa wa 'alallaahi rabbinaa tawakkalnaa  
   Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah, Tuhan kami, kami berserah diri.
 
 ### Keluar rumah
 
-Sebelum sekolah atau bermain. Sumber: HR Abu Dawud dan at-Tirmidzi
+Sebelum sekolah atau bermain. Sumber: NU Online
 
-- بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ  
-  Bismillaahi tawakkaltu 'alallaah, laa haula wa laa quwwata illaa billaah  
+- بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ  
+  Bismillaahi tawakkaltu 'alallaahi wa laa haula wa laa quwwata illaa billaah  
   Dengan nama Allah, aku berserah diri kepada Allah. Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah.
 
 ### Masuk masjid
 
-Masuk dengan kaki kanan. Sumber: HR Muslim
+Masuk dengan kaki kanan. Sumber: NU Online, dari HR Muslim
 
 - اللَّهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ  
   Allahummaftah lii abwaaba rahmatik  
@@ -447,7 +450,7 @@ Masuk dengan kaki kanan. Sumber: HR Muslim
 
 ### Keluar masjid
 
-Keluar dengan kaki kiri. Sumber: HR Muslim
+Keluar dengan kaki kiri. Sumber: NU Online, dari HR Muslim
 
 - اللَّهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ  
   Allahumma innii as-aluka min fadhlik  
@@ -455,26 +458,26 @@ Keluar dengan kaki kiri. Sumber: HR Muslim
 
 ### Sebelum belajar
 
-Meminta tambahan ilmu. Sumber: QS Thaha (20): 114
+Meminta paham dan hafal. Sumber: NU Online, ijazah KH Ma'shum Lasem dan KH Abdullah Faqih Langitan
 
-- رَبِّ زِدْنِيْ عِلْمًا  
-  Rabbi zidnii 'ilmaa  
-  Ya Tuhanku, tambahkanlah ilmu kepadaku.
+- اللَّهُمَّ ارْزُقْنَا فَهْمَ النَّبِيِّيْنَ وَحِفْظَ الْمُرْسَلِيْنَ  
+  Allahummarzuqnaa fahman nabiyyiina wa hifzhal mursaliin  
+  Ya Allah, berilah kami pemahaman seperti para nabi, hafalan seperti para rasul,
+- وَإِلْهَامَ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ  
+  wa ilhaamal malaa-ikatil muqarrabiin, birahmatika yaa arhamar raahimiin  
+  dan ilham seperti para malaikat yang dekat dengan-Mu, dengan rahmat-Mu, wahai Yang Maha Penyayang.
 
 ### Untuk Ayah dan Ibu
 
-Dibaca setiap selesai shalat. Sumber: QS Nuh (71): 28 dan QS Al-Isra' (17): 24
+Dibaca setiap selesai shalat. Sumber: NU Online
 
-- رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ  
-  Rabbighfir lii wa liwaalidayya  
-  Ya Tuhanku, ampunilah aku dan kedua orang tuaku.
-- رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا  
-  Rabbirhamhumaa kamaa rabbayaanii shaghiiraa  
-  Ya Tuhanku, sayangilah keduanya sebagaimana mereka mendidikku waktu kecil.
+- رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا  
+  Rabbighfir lii wa liwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa  
+  Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka mendidikku waktu kecil.
 
 ### Kebaikan dunia akhirat
 
-Doa sapu jagat. Sumber: QS Al-Baqarah (2): 201
+Doa sapu jagat. Sumber: NU Online, dari QS Al-Baqarah (2): 201
 
 - رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ  
   Rabbanaa aatinaa fid dun-yaa hasanah, wa fil aakhirati hasanah, wa qinaa 'adzaaban naar  
@@ -482,7 +485,7 @@ Doa sapu jagat. Sumber: QS Al-Baqarah (2): 201
 
 ### Naik kendaraan
 
-Setelah duduk di kendaraan. Sumber: QS Az-Zukhruf (43): 13-14
+Baca bismillah, lalu doa ini. Sumber: NU Online, dari QS Az-Zukhruf (43): 13-14
 
 - سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهٗ مُقْرِنِيْنَ  
   Subhaanal ladzii sakhkhara lanaa haadzaa wa maa kunnaa lahuu muqriniin  
@@ -493,15 +496,18 @@ Setelah duduk di kendaraan. Sumber: QS Az-Zukhruf (43): 13-14
 
 ### Memakai baju
 
-Mulai dari tangan kanan. Sumber: HR Abu Dawud
+Mulai dari tangan kanan. Sumber: NU Online, dari al-Adzkar Imam an-Nawawi
 
-- الْحَمْدُ لِلَّهِ الَّذِيْ كَسَانِيْ هَٰذَا الثَّوْبَ وَرَزَقَنِيْهِ مِنْ غَيْرِ حَوْلٍ مِنِّيْ وَلَا قُوَّةٍ  
-  Alhamdu lillaahil ladzii kasaanii haadzats tsauba wa razaqaniihi min ghairi haulin minnii wa laa quwwah  
-  Segala puji bagi Allah yang memberiku baju ini sebagai rezeki, tanpa daya dan kekuatan dariku.
+- اللَّهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ خَيْرِهٖ وَخَيْرِ مَا هُوَ لَهُ  
+  Allahumma innii as-aluka min khairihii wa khairi maa huwa lah  
+  Ya Allah, aku meminta kepada-Mu kebaikan baju ini dan kebaikan kegunaannya.
+- وَأَعُوْذُ بِكَ مِنْ شَرِّهٖ وَشَرِّ مَا هُوَ لَهُ  
+  Wa a'uudzu bika min syarrihii wa syarri maa huwa lah  
+  Aku berlindung kepada-Mu dari keburukan baju ini dan keburukan kegunaannya.
 
 ### Bercermin
 
-Meminta akhlak yang baik. Sumber: Al-Adzkar, Imam an-Nawawi
+Meminta akhlak yang baik. Sumber: NU Online, dari Maslakul Akhyar Sayid Utsman bin Yahya
 
 - اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِيْ فَحَسِّنْ خُلُقِيْ  
   Allahumma kamaa hassanta khalqii fahassin khuluqii  
@@ -509,7 +515,7 @@ Meminta akhlak yang baik. Sumber: Al-Adzkar, Imam an-Nawawi
 
 ### Bersin
 
-Saling mendoakan. Sumber: HR al-Bukhari
+Saling mendoakan. Sumber: NU Online, dari HR al-Bukhari
 
 - Yang bersin. الْحَمْدُ لِلَّهِ  
   Alhamdu lillaah  
@@ -523,40 +529,40 @@ Saling mendoakan. Sumber: HR al-Bukhari
 
 ### Turun hujan
 
-Hujan adalah rahmat. Sumber: HR al-Bukhari; al-Adzkar, Imam an-Nawawi
+Hujan adalah rahmat. Sumber: NU Online, dari HR al-Bukhari
 
 - اللَّهُمَّ صَيِّبًا نَافِعًا  
   Allahumma shayyiban naafi'aa  
-  Ya Allah, jadikanlah hujan ini bermanfaat.
+  Ya Allah, turunkanlah hujan yang bermanfaat.
 
 ### Menjenguk orang sakit
 
-Mendoakan kesembuhan. Sumber: HR al-Bukhari
+Mendoakan kesembuhan. Sumber: NU Online, dari HR at-Tirmidzi
 
-- اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ  
-  Allahumma rabban naasi adzhibil baas  
-  Ya Allah, Tuhan manusia, hilangkanlah penyakit ini.
-- اشْفِهٖ وَأَنْتَ الشَّافِيْ  
-  Isyfihii wa antasy syaafii  
-  Sembuhkanlah dia, Engkaulah Yang Maha Menyembuhkan.
+- اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ وَاشْفِ أَنْتَ الشَّافِيْ  
+  Allahumma rabban naasi adzhibil ba'sa wasyfi antasy syaafii  
+  Ya Allah, Tuhan manusia, hilangkanlah penyakit ini dan sembuhkanlah. Engkaulah Yang Maha Menyembuhkan.
 - لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا  
-  Laa syifaa-a illaa syifaa-uk, syifaa-an laa yughaadiru saqamaa  
+  Laa syifaa-a illaa syifaa-uka syifaa-al laa yughaadiru saqamaa  
   Tidak ada kesembuhan kecuali dari-Mu, kesembuhan yang tidak menyisakan sakit.
 
 ### Sesudah adzan
 
-Setelah menjawab adzan. Sumber: HR al-Bukhari
+Setelah menjawab adzan dan bershalawat. Sumber: NU Online
 
 - اللَّهُمَّ رَبَّ هَٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ  
   Allahumma rabba haadzihid da'watit taammah, wash shalaatil qaa-imah  
   Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan,
-- آتِ مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدْتَهُ  
-  aati muhammadanil wasiilata wal fadhiilah, wab'atshu maqaamam mahmuudanil ladzii wa'adtah  
-  berilah Nabi Muhammad wasilah dan keutamaan, dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan.
+- آتِ سَيِّدَنَا مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالدَّرَجَةَ الرَّفِيْعَةَ  
+  aati sayyidanaa muhammadanil wasiilata wal fadhiilah, wad darajatar rafii'ah  
+  berilah junjungan kami Nabi Muhammad wasilah, keutamaan, dan derajat yang tinggi,
+- وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدْتَهٗ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ  
+  wab'atshu maqaamam mahmuudanil ladzii wa'adtah, innaka laa tukhliful mii'aad  
+  dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji.
 
 ### Berbuka puasa
 
-Saat adzan Maghrib. Sumber: HR Abu Dawud
+Dibaca sesudah berbuka. Sumber: NU Online, dari HR Abu Dawud
 
 - اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ  
   Allahumma laka shumtu wa 'alaa rizqika afthart  
@@ -564,7 +570,7 @@ Saat adzan Maghrib. Sumber: HR Abu Dawud
 
 ### Pagi dan sore
 
-Meminta perlindungan, dibaca 3 kali. Sumber: HR Abu Dawud dan at-Tirmidzi
+Meminta perlindungan, dibaca 3 kali. Sumber: NU Online, dari HR Abu Dawud dan at-Tirmidzi
 
 - بِسْمِ اللَّهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهٖ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ  
   Bismillaahil ladzii laa yadhurru ma'asmihii syai-un fil ardhi wa laa fis samaa-i wa huwas samii'ul 'aliim  
@@ -572,10 +578,10 @@ Meminta perlindungan, dibaca 3 kali. Sumber: HR Abu Dawud dan at-Tirmidzi
 
 ### Penutup majelis
 
-Selesai belajar atau berkumpul. Sumber: HR at-Tirmidzi dan Abu Dawud
+Selesai belajar atau berkumpul. Sumber: NU Online, dari HR at-Tirmidzi
 
 - سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ  
-  Subhaanakallaahumma wa bihamdik, asyhadu allaa ilaaha illaa anta, astaghfiruka wa atuubu ilaik  
+  Subhaanakallaahumma wa bihamdika asyhadu allaa ilaaha illaa anta, astaghfiruka wa atuubu ilaik  
   Mahasuci Engkau, ya Allah, dan segala puji bagi-Mu. Aku bersaksi tidak ada tuhan selain Engkau. Aku memohon ampun dan bertobat kepada-Mu.
 
 ## Wudhu dan shalat

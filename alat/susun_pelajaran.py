@@ -2,8 +2,8 @@
 
 python3 susun_pelajaran.py ara-quransimple.json FOLDER_HADIS FOLDER_KITAB pelajaran.json PERIKSA_PELAJARAN.md
 
-Ayat diambil langsung dari teks Al-Qur'an. Setiap doa dicari di kitab hadis yang disebut sebagai sumbernya; harakatnya
-ikut dibandingkan. Penyusunan berhenti bila ada teks yang tidak ditemukan. Arti dan keterangan ditulis sendiri.
+Ayat diambil langsung dari teks Al-Qur'an. Doa harian harus sama dengan bacaan di NU Online; bila
+ada di kitab hadis yang tersedia, huruf dan harakatnya juga dibandingkan ke sana. Penyusunan berhenti bila ada teks yang tidak ditemukan. Arti dan keterangan ditulis sendiri.
 """
 import json, re, sys
 from rasm import *
@@ -48,6 +48,13 @@ def seragam(t):  # penulisan disamakan dengan teks Al-Qur'an yang dipakai di sur
     for a, b in (("لاَّ", "لَّا"), ("لاّ", "لَّا"), ("لاَ", "لَا"), ("لاً", "لًا"), ("شَىْء", "شَيْء"), ("ىَ", "يَ"), ("هَذ", "هَٰذ"), ("ذَلِك", "ذَٰلِك"),
                  ("إِلَهَ", "إِلَٰهَ"), ("السَّمَو", "السَّمَٰو")): t = t.replace(rapi(a), rapi(b))
     return re.sub("ال(?=[أإآ])", "الْ", t)
+def cocokkan_nu(judul, teks, nu):
+    """Bacaan harus sama huruf dan harakatnya dengan yang dimuat NU Online."""
+    d = lambda t: dasar(t).replace("باسم الله", "بسم الله").replace(" ", "")
+    if d(teks) != d(nu): sys.exit(f"BEDA dengan NU Online: {judul}\n{d(teks)}\n{d(nu)}")
+    a, b = ([x for x in huruf_vokal(t.replace("بِاسْمِ ال", "بِسْمِ ال")) if x[0] not in "اء"] for t in (teks, nu))  # alif dan hamzah ditulis berbeda-beda
+    beda = [(x, y) for x, y in zip(a, b) if x[1] and y[1] and x[1] != y[1]]
+    if len(a) != len(b) or beda: catatan.append(f"harakat beda dengan NU Online: {judul} {len(a)}/{len(b)} {beda[:4]}")
 def tulis(t): t = seragam(t); return rapi(sukunkan(rapi(t)))
 def baris(arab, latin="", arti="", label=""): return dict(arab=tulis(arab), latin=latin, arti=arti, label=label)
 
@@ -95,68 +102,89 @@ def qs(s, a, awal=None, akhir=None):
     return t
 
 # ---------- Doa harian ----------
-def doa(judul, sub, sumber, *brs, cek=(), isi=""):
+def doa(judul, sub, sumber, *brs, cek=(), isi="", nu=None):
     for (k, no), b in zip(cek, brs): cocokkan(b[0], k, no)
+    if nu: cocokkan_nu(judul, " ".join(b[0] for b in brs), nu)
     return dict(judul=judul, sub=sub, isi=isi, sumber=sumber, baris=[baris(*b) for b in brs])
 
 DOA = [
- doa("Sebelum makan", "Baca bismillah, lalu doa ini", "Al-Muwaththa' Imam Malik; al-Adzkar, Imam an-Nawawi",
-  ("اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ", "Allahumma baarik lanaa fiimaa razaqtanaa wa qinaa 'adzaaban naar", "Ya Allah, berkahilah rezeki yang Engkau berikan kepada kami, dan jagalah kami dari siksa neraka."), cek=[("malik", 1705)]),
- doa("Sesudah makan", "Bersyukur setelah kenyang", "HR Abu Dawud, at-Tirmidzi, dan Ibnu Majah",
-  ("الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ", "Alhamdu lillaahil ladzii ath'amanaa wa saqaanaa wa ja'alanaa muslimiin", "Segala puji bagi Allah yang memberi kami makan dan minum, dan menjadikan kami muslim."), cek=[("tirmidhi", 3457)]),
- doa("Sebelum tidur", "Berwudhu dulu, lalu berbaring", "HR al-Bukhari",
-  ("بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "Bismikallaahumma amuutu wa ahyaa", "Dengan nama-Mu, ya Allah, aku mati dan aku hidup."), cek=[("bukhari", 6324)]),
- doa("Bangun tidur", "Begitu mata terbuka", "HR al-Bukhari",
-  ("الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "Alhamdu lillaahil ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur", "Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami. Kepada-Nya kami dibangkitkan."), cek=[("bukhari", 6312)]),
- doa("Masuk kamar mandi", "Dibaca di luar, masuk dengan kaki kiri", "HR al-Bukhari dan Muslim",
-  ("اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", "Allahumma innii a'uudzu bika minal khubutsi wal khabaa-its", "Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan."), cek=[("bukhari", 142)]),
- doa("Keluar kamar mandi", "Keluar dengan kaki kanan", "HR Abu Dawud, at-Tirmidzi, dan Ibnu Majah",
+ doa("Sebelum makan", "Baca bismillah, lalu doa ini", "NU Online, dari al-Adzkar Imam an-Nawawi",
+  ("اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ", "Allahumma baarik lanaa fiimaa razaqtanaa wa qinaa 'adzaaban naar", "Ya Allah, berkahilah rezeki yang Engkau berikan kepada kami, dan jagalah kami dari siksa neraka."),
+  cek=[("malik", 1705)], nu="اَللّٰهُمَّ بَارِكْ لَنَا فِيْمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ"),
+ doa("Sesudah makan", "Bersyukur setelah kenyang", "NU Online, dari Maslakul Akhyar Sayid Utsman bin Yahya",
+  ("الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ", "Alhamdu lillaahil ladzii ath'amanaa wa saqaanaa wa ja'alanaa minal muslimiin", "Segala puji bagi Allah yang memberi kami makan dan minum, dan menjadikan kami termasuk orang muslim."),
+  nu="اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَــــانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ"),
+ doa("Sebelum tidur", "Berwudhu dulu, lalu berbaring", "NU Online, dari al-Adzkar Imam an-Nawawi",
+  ("بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ", "Bismikallaahumma ahyaa wa amuut", "Dengan nama-Mu, ya Allah, aku hidup dan aku mati."), nu="بِاسْمِكَ اللهُمَّ أَحْيَا وَأَمُوْتُ"),
+ doa("Bangun tidur", "Begitu mata terbuka", "NU Online, dari HR al-Bukhari",
+  ("الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "Alhamdu lillaahil ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur", "Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami. Kepada-Nya kami dibangkitkan."),
+  cek=[("bukhari", 6312)], nu="اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ"),
+ doa("Masuk kamar mandi", "Dibaca di luar, masuk dengan kaki kiri", "NU Online, dari HR al-Bukhari dan Muslim",
+  ("بِسْمِ اللَّهِ", "Bismillaah", "Dengan nama Allah."),
+  ("اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", "Allahumma innii a'uudzu bika minal khubutsi wal khabaa-its", "Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan."),
+  nu="بِسْمِ اللهِ اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ"),
+ doa("Keluar kamar mandi", "Keluar dengan kaki kanan", "NU Online, dari HR at-Tirmidzi dan Ibnu Majah",
   ("غُفْرَانَكَ", "Ghufraanak", "Aku memohon ampunan-Mu."),
-  ("الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنِّي الأَذَى وَعَافَانِي", "Alhamdu lillaahil ladzii adzhaba 'annil adzaa wa 'aafaanii", "Segala puji bagi Allah yang menghilangkan kotoran dariku dan menyehatkanku."), cek=[("tirmidhi", 7), ("ibnmajah", 301)]),
- doa("Masuk rumah", "Lalu ucapkan salam", "HR Abu Dawud",
-  ("اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ", "Allahumma innii as-aluka khairal mauliji wa khairal makhraj", "Ya Allah, aku meminta kepada-Mu kebaikan saat masuk dan kebaikan saat keluar."),
-  ("بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا", "Bismillaahi walajnaa wa bismillaahi kharajnaa wa 'alallaahi rabbinaa tawakkalnaa", "Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah, Tuhan kami, kami berserah diri."), cek=[("abudawud", 5096)] * 2),
- doa("Keluar rumah", "Sebelum sekolah atau bermain", "HR Abu Dawud dan at-Tirmidzi",
-  ("بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ", "Bismillaahi tawakkaltu 'alallaah, laa haula wa laa quwwata illaa billaah", "Dengan nama Allah, aku berserah diri kepada Allah. Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah."), cek=[("abudawud", 5095)]),
- doa("Masuk masjid", "Masuk dengan kaki kanan", "HR Muslim",
-  ("اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", "Allahummaftah lii abwaaba rahmatik", "Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu."), cek=[("muslim", 1652)]),
- doa("Keluar masjid", "Keluar dengan kaki kiri", "HR Muslim",
-  ("اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", "Allahumma innii as-aluka min fadhlik", "Ya Allah, aku meminta kepada-Mu sebagian karunia-Mu."), cek=[("muslim", 1652)]),
- doa("Sebelum belajar", "Meminta tambahan ilmu", "QS Thaha (20): 114", (qs(20, 114, "رَبِّ زِدْنِي"), "Rabbi zidnii 'ilmaa", "Ya Tuhanku, tambahkanlah ilmu kepadaku.")),
- doa("Untuk Ayah dan Ibu", "Dibaca setiap selesai shalat", "QS Nuh (71): 28 dan QS Al-Isra' (17): 24",
-  (qs(71, 28, akhir="وَلِوَالِدَيَّ"), "Rabbighfir lii wa liwaalidayya", "Ya Tuhanku, ampunilah aku dan kedua orang tuaku."),
-  (qs(17, 24, "رَبِّ ارْحَمْهُمَا"), "Rabbirhamhumaa kamaa rabbayaanii shaghiiraa", "Ya Tuhanku, sayangilah keduanya sebagaimana mereka mendidikku waktu kecil.")),
- doa("Kebaikan dunia akhirat", "Doa sapu jagat", "QS Al-Baqarah (2): 201",
-  (qs(2, 201, "رَبَّنَا"), "Rabbanaa aatinaa fid dun-yaa hasanah, wa fil aakhirati hasanah, wa qinaa 'adzaaban naar", "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan jagalah kami dari siksa neraka.")),
- doa("Naik kendaraan", "Setelah duduk di kendaraan", "QS Az-Zukhruf (43): 13-14",
+  ("الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنِّي الأَذَى وَعَافَانِي", "Alhamdu lillaahil ladzii adzhaba 'annil adzaa wa 'aafaanii", "Segala puji bagi Allah yang menghilangkan kotoran dariku dan menyehatkanku."),
+  cek=[("tirmidhi", 7), ("ibnmajah", 301)], nu="غُفْرَانَكَ الْحَمْدُ لِلّٰهِ الَّذِيْ أَذْهَبَ عَنِّيْ الْأَذَى وَعَافَانِيْ"),
+ doa("Masuk rumah", "Lalu ucapkan salam", "NU Online, dari al-Adzkar Imam an-Nawawi",
+  ("اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ", "Allahumma innii as-aluka khairal maulaji wa khairal makhraj", "Ya Allah, aku meminta kepada-Mu tempat masuk yang baik dan tempat keluar yang baik."),
+  ("بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا", "Bismillaahi walajnaa wa bismillaahi kharajnaa wa 'alallaahi rabbinaa tawakkalnaa", "Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah, Tuhan kami, kami berserah diri."),
+  nu="اَللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ بِاسْمِ اللهِ وَلَجْنَا، وبِاسْمِ اللهِ خَرَجْنَا، وَعَلَى اللهِ رَبِّنَا تَوَكَّلْنَا"),
+ doa("Keluar rumah", "Sebelum sekolah atau bermain", "NU Online",
+  ("بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "Bismillaahi tawakkaltu 'alallaahi wa laa haula wa laa quwwata illaa billaah", "Dengan nama Allah, aku berserah diri kepada Allah. Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah."),
+  nu="بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ"),
+ doa("Masuk masjid", "Masuk dengan kaki kanan", "NU Online, dari HR Muslim",
+  ("اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", "Allahummaftah lii abwaaba rahmatik", "Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu."), cek=[("muslim", 1652)], nu="اَللّٰهُمَّ افْتَحْ لِيْ اَبْوَابَ رَحْمَتِكَ"),
+ doa("Keluar masjid", "Keluar dengan kaki kiri", "NU Online, dari HR Muslim",
+  ("اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", "Allahumma innii as-aluka min fadhlik", "Ya Allah, aku meminta kepada-Mu sebagian karunia-Mu."), cek=[("muslim", 1652)], nu="اَللّٰهُمَّ اِنِّى اَسْأَلُكَ مِنْ فَضْلِكَ"),
+ doa("Sebelum belajar", "Meminta paham dan hafal", "NU Online, ijazah KH Ma'shum Lasem dan KH Abdullah Faqih Langitan",
+  ("اللَّهُمَّ ارْزُقْنَا فَهْمَ النَّبِيِّينَ وَحِفْظَ الْمُرْسَلِينَ", "Allahummarzuqnaa fahman nabiyyiina wa hifzhal mursaliin", "Ya Allah, berilah kami pemahaman seperti para nabi, hafalan seperti para rasul,"),
+  ("وَإِلْهَامَ الْمَلَائِكَةِ الْمُقَرَّبِينَ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ", "wa ilhaamal malaa-ikatil muqarrabiin, birahmatika yaa arhamar raahimiin", "dan ilham seperti para malaikat yang dekat dengan-Mu, dengan rahmat-Mu, wahai Yang Maha Penyayang."),
+  nu="اَللّٰهُمَّ ارْزُقْنَا فَهْمَ النَّبِيِّيْنَ وَحِفْظَ الْمُرْسَلِيْنَ وَإِلْهَامَ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ"),
+ doa("Untuk Ayah dan Ibu", "Dibaca setiap selesai shalat", "NU Online",
+  ("رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "Rabbighfir lii wa liwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa", "Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka mendidikku waktu kecil."),
+  nu="رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا"),
+ doa("Kebaikan dunia akhirat", "Doa sapu jagat", "NU Online, dari QS Al-Baqarah (2): 201",
+  (qs(2, 201, "رَبَّنَا"), "Rabbanaa aatinaa fid dun-yaa hasanah, wa fil aakhirati hasanah, wa qinaa 'adzaaban naar", "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan jagalah kami dari siksa neraka."),
+  nu="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"),
+ doa("Naik kendaraan", "Baca bismillah, lalu doa ini", "NU Online, dari QS Az-Zukhruf (43): 13-14",
   (qs(43, 13, "سُبْحَانَ"), "Subhaanal ladzii sakhkhara lanaa haadzaa wa maa kunnaa lahuu muqriniin", "Mahasuci Allah yang menundukkan kendaraan ini untuk kami, padahal kami tidak mampu menguasainya."),
-  (qs(43, 14), "Wa innaa ilaa rabbinaa lamunqalibuun", "Dan sungguh, kepada Tuhan kami, kami akan kembali.")),
- doa("Memakai baju", "Mulai dari tangan kanan", "HR Abu Dawud",
-  ("الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ", "Alhamdu lillaahil ladzii kasaanii haadzats tsauba wa razaqaniihi min ghairi haulin minnii wa laa quwwah", "Segala puji bagi Allah yang memberiku baju ini sebagai rezeki, tanpa daya dan kekuatan dariku."), cek=[("abudawud", 4023)]),
- doa("Bercermin", "Meminta akhlak yang baik", "Al-Adzkar, Imam an-Nawawi",
-  ("اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي", "Allahumma kamaa hassanta khalqii fahassin khuluqii", "Ya Allah, sebagaimana Engkau membaguskan rupaku, baguskanlah akhlakku.")),
- doa("Bersin", "Saling mendoakan", "HR al-Bukhari",
+  (qs(43, 14), "Wa innaa ilaa rabbinaa lamunqalibuun", "Dan sungguh, kepada Tuhan kami, kami akan kembali."),
+  nu="سُبْحَانَ الَّذِى سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ"),
+ doa("Memakai baju", "Mulai dari tangan kanan", "NU Online, dari al-Adzkar Imam an-Nawawi",
+  ("اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا هُوَ لَهُ", "Allahumma innii as-aluka min khairihii wa khairi maa huwa lah", "Ya Allah, aku meminta kepada-Mu kebaikan baju ini dan kebaikan kegunaannya."),
+  ("وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا هُوَ لَهُ", "Wa a'uudzu bika min syarrihii wa syarri maa huwa lah", "Aku berlindung kepada-Mu dari keburukan baju ini dan keburukan kegunaannya."),
+  nu="اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا هُوَ لَهُ ، وَأَعُوْذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا هُوَ لَهُ"),
+ doa("Bercermin", "Meminta akhlak yang baik", "NU Online, dari Maslakul Akhyar Sayid Utsman bin Yahya",
+  ("اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي", "Allahumma kamaa hassanta khalqii fahassin khuluqii", "Ya Allah, sebagaimana Engkau membaguskan rupaku, baguskanlah akhlakku."), nu="اَللّٰهُمَّ كَمَا حَسَّنْتَ خَلْقِيْ فَحَسِّنْ خُلُقِيْ"),
+ doa("Bersin", "Saling mendoakan", "NU Online, dari HR al-Bukhari",
   ("الْحَمْدُ لِلَّهِ", "Alhamdu lillaah", "Segala puji bagi Allah.", "Yang bersin"),
   ("يَرْحَمُكَ اللَّهُ", "Yarhamukallaah", "Semoga Allah menyayangimu.", "Yang mendengar"),
-  ("يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ", "Yahdiikumullaahu wa yushlihu baalakum", "Semoga Allah memberi kalian petunjuk dan memperbaiki keadaan kalian.", "Yang bersin menjawab"), cek=[("bukhari", 6224)] * 3),
- doa("Turun hujan", "Hujan adalah rahmat", "HR al-Bukhari; al-Adzkar, Imam an-Nawawi", ("اللَّهُمَّ صَيِّبًا نَافِعًا", "Allahumma shayyiban naafi'aa", "Ya Allah, jadikanlah hujan ini bermanfaat.")),
- doa("Menjenguk orang sakit", "Mendoakan kesembuhan", "HR al-Bukhari",
-  ("اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ", "Allahumma rabban naasi adzhibil baas", "Ya Allah, Tuhan manusia, hilangkanlah penyakit ini."),
-  ("اشْفِهِ وَأَنْتَ الشَّافِي", "Isyfihii wa antasy syaafii", "Sembuhkanlah dia, Engkaulah Yang Maha Menyembuhkan."),
-  ("لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ شِفَاءً لاَ يُغَادِرُ سَقَمًا", "Laa syifaa-a illaa syifaa-uk, syifaa-an laa yughaadiru saqamaa", "Tidak ada kesembuhan kecuali dari-Mu, kesembuhan yang tidak menyisakan sakit."), cek=[("bukhari", 5743)] * 3),
- doa("Sesudah adzan", "Setelah menjawab adzan", "HR al-Bukhari",
-  ("اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلاَةِ الْقَائِمَةِ", "Allahumma rabba haadzihid da'watit taammah, wash shalaatil qaa-imah", "Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan,"),
-  ("آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ", "aati muhammadanil wasiilata wal fadhiilah, wab'atshu maqaamam mahmuudanil ladzii wa'adtah", "berilah Nabi Muhammad wasilah dan keutamaan, dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan."), cek=[("bukhari", 614)] * 2),
- doa("Berbuka puasa", "Saat adzan Maghrib", "HR Abu Dawud",
-  ("اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ", "Allahumma laka shumtu wa 'alaa rizqika afthart", "Ya Allah, untuk-Mu aku berpuasa, dan dengan rezeki-Mu aku berbuka."), cek=[("abudawud", 2358)]),
- doa("Pagi dan sore", "Meminta perlindungan, dibaca 3 kali", "HR Abu Dawud dan at-Tirmidzi",
-  ("بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "Bismillaahil ladzii laa yadhurru ma'asmihii syai-un fil ardhi wa laa fis samaa-i wa huwas samii'ul 'aliim", "Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang membahayakan. Dialah Yang Maha Mendengar, Maha Mengetahui."), cek=[("abudawud", 5088)]),
- doa("Penutup majelis", "Selesai belajar atau berkumpul", "HR at-Tirmidzi dan Abu Dawud",
-  ("سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ", "Subhaanakallaahumma wa bihamdik, asyhadu allaa ilaaha illaa anta, astaghfiruka wa atuubu ilaik", "Mahasuci Engkau, ya Allah, dan segala puji bagi-Mu. Aku bersaksi tidak ada tuhan selain Engkau. Aku memohon ampun dan bertobat kepada-Mu."), cek=[("tirmidhi", 3433)]),
+  ("يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ", "Yahdiikumullaahu wa yushlihu baalakum", "Semoga Allah memberi kalian petunjuk dan memperbaiki keadaan kalian.", "Yang bersin menjawab"),
+  cek=[("bukhari", 6224)] * 3, nu="الْحَمْدُ لِلهِ يَرْحَمُكَ اللهُ يَهْدِيْكُمُ اللهُ وَيُصْلِحُ بَالَكُمْ"),
+ doa("Turun hujan", "Hujan adalah rahmat", "NU Online, dari HR al-Bukhari", ("اللَّهُمَّ صَيِّبًا نَافِعًا", "Allahumma shayyiban naafi'aa", "Ya Allah, turunkanlah hujan yang bermanfaat."), nu="اَللّٰهُمَّ صَيِّبًا نَافِعًا"),
+ doa("Menjenguk orang sakit", "Mendoakan kesembuhan", "NU Online, dari HR at-Tirmidzi",
+  ("اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ وَاشْفِ أَنْتَ الشَّافِي", "Allahumma rabban naasi adzhibil ba'sa wasyfi antasy syaafii", "Ya Allah, Tuhan manusia, hilangkanlah penyakit ini dan sembuhkanlah. Engkaulah Yang Maha Menyembuhkan."),
+  ("لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا", "Laa syifaa-a illaa syifaa-uka syifaa-al laa yughaadiru saqamaa", "Tidak ada kesembuhan kecuali dari-Mu, kesembuhan yang tidak menyisakan sakit."),
+  nu="اَللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، وَاشْفِ أَنْتَ الشَّافِيْ، لَاشِفَاءَ إِلَّا شِفَاؤُكَ شِفَـــاءً لَا يُغَادِرُ سَقَمًا"),
+ doa("Sesudah adzan", "Setelah menjawab adzan dan bershalawat", "NU Online",
+  ("اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ", "Allahumma rabba haadzihid da'watit taammah, wash shalaatil qaa-imah", "Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan,"),
+  ("آتِ سَيِّدَنَا مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيعَةَ", "aati sayyidanaa muhammadanil wasiilata wal fadhiilah, wad darajatar rafii'ah", "berilah junjungan kami Nabi Muhammad wasilah, keutamaan, dan derajat yang tinggi,"),
+  ("وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ", "wab'atshu maqaamam mahmuudanil ladzii wa'adtah, innaka laa tukhliful mii'aad", "dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji."),
+  nu="اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ اٰتِ سَيِّدَنَـا مُحَمَّـدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالدَّرَجَةَ الرَّفِيْعَةَ وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ"),
+ doa("Berbuka puasa", "Dibaca sesudah berbuka", "NU Online, dari HR Abu Dawud",
+  ("اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ", "Allahumma laka shumtu wa 'alaa rizqika afthart", "Ya Allah, untuk-Mu aku berpuasa, dan dengan rezeki-Mu aku berbuka."), cek=[("abudawud", 2358)], nu="اللَّهُمَّ لَكَ صُمْتُ، وَعَلَى رِزْقِكَ أَفْطَرْتُ"),
+ doa("Pagi dan sore", "Meminta perlindungan, dibaca 3 kali", "NU Online, dari HR Abu Dawud dan at-Tirmidzi",
+  ("بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "Bismillaahil ladzii laa yadhurru ma'asmihii syai-un fil ardhi wa laa fis samaa-i wa huwas samii'ul 'aliim", "Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang membahayakan. Dialah Yang Maha Mendengar, Maha Mengetahui."),
+  cek=[("abudawud", 5088)], nu="بِسْمِ اللهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ"),
+ doa("Penutup majelis", "Selesai belajar atau berkumpul", "NU Online, dari HR at-Tirmidzi",
+  ("سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ", "Subhaanakallaahumma wa bihamdika asyhadu allaa ilaaha illaa anta, astaghfiruka wa atuubu ilaik", "Mahasuci Engkau, ya Allah, dan segala puji bagi-Mu. Aku bersaksi tidak ada tuhan selain Engkau. Aku memohon ampun dan bertobat kepada-Mu."),
+  cek=[("tirmidhi", 3433)], nu="سُبْحانَكَ اللَّهُمَّ وبِحَمْدِكَ أشْهَدُ أنْ لا إِلهَ إِلاَّ أنْتَ أسْتَغْفِرُكَ وأتُوبُ إِلَيْكَ"),
 ]
 for d in DOA:
     if "Adzkar" in d["sumber"]:
-        for b in d["baris"]: assert dasar(re.sub("[\u0656\u0657]", "", b["arab"])) in isi_kitab("adzkar"), d["judul"]
+        for b in d["baris"]: assert dasar(re.sub("[\u0656\u0657]", "", b["arab"])) in isi_kitab("adzkar").replace("باسم الله", "بسم الله"), d["judul"]
 
 # ---------- Wudhu dan shalat (madzhab Syafi'i) ----------
 def safinah(*brs):
