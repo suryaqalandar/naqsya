@@ -93,12 +93,19 @@ class MainActivity : ComponentActivity() {
         if (i.getBooleanExtra(KUNCI, false) && Naqsya.siap && !Naqsya.modeAnak) kunciNanti = true
     }
 
+    /** Dipanggil Android saat Home ditekan dari Naqsya, tidak saat layar mati. Membuka permainan atau setelan bukan meninggalkan. */
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (Naqsya.modeAnak && !Naqsya.sedangMain && Naqsya.jedaSampai == 0L) PenjagaWaktu.hidup?.ditinggal()
+    }
+
     override fun onPause() { super.onPause(); Naqsya.diDepan = false }
 
     override fun onResume() {
         super.onResume()
         if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime()) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
+        PenjagaWaktu.hidup?.tirai?.buka(150)
         if (!kunci.pakaiRumah) { kunci.tawarkanRumah(false); syarat = syaratXiaomi() }
         lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
         tungguIzin?.cancel(); tungguIzin = null
@@ -222,7 +229,7 @@ class MainActivity : ComponentActivity() {
                 SaringIklan.atur(this@MainActivity, true)
                 repeat(30) { if (!SaringIklan.aktif && !SaringIklan.gagal) delay(50) }  // aplikasi baru dibuka setelah penyaringnya siap
             }
-            try { startActivity(i); Naqsya.sedangMain = true } catch (e: Exception) { kabar("${m.nama} tidak bisa dibuka") }
+            try { Naqsya.sedangMain = true; startActivity(i) } catch (e: Exception) { Naqsya.sedangMain = false; kabar("${m.nama} tidak bisa dibuka") }
         }
     }
 

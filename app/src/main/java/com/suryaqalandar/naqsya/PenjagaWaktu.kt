@@ -10,6 +10,7 @@ import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.media.AudioManager
 import android.os.Build
@@ -31,7 +32,41 @@ class PenjagaWaktu : Service() {
     private var iklanPada = -10_000L
     private var dicegatPada = -10_000L
     private val detak = object : Runnable {
-        override fun run() { periksa(); h.postDelayed(this, if (kunci.pakaiRumah) 500 else 300) }
+        // Tanpa menjadi layar utama, keluarnya anak harus ketahuan lebih cepat; di dalam Naqsya sendiri tidak perlu.
+        override fun run() { periksa(); h.postDelayed(this, if (kunci.pakaiRumah || Naqsya.diDepan) 500 else 200) }
+    }
+    val tirai by lazy { Tirai(this) { kembali() } }
+
+    /** Android mengumumkan tombol Home dan daftar aplikasi terakhir saat ditekan, sebelum layar HP sempat tampil. */
+    private val tombolHome = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            val sebab = i.getStringExtra("reason")?.lowercase() ?: return
+            if ("home" in sebab || "recent" in sebab || "gesture" in sebab) ditinggal()
+        }
+    }
+
+    /** Anak meninggalkan Naqsya atau permainannya: tirai dulu, lalu Naqsya dimunculkan, diulang sampai benar-benar tampil. */
+    fun ditinggal() {
+        if (kunci.pakaiRumah || !Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) return
+        tirai.tutup(); Naqsya.sedangMain = false
+        h.removeCallbacks(ulangi); percobaan = 0; h.post(ulangi)
+    }
+    private var percobaan = 0
+    private val ulangi = object : Runnable {
+        override fun run() {
+            // Percobaan pertama bisa kalah cepat dari layar HP, jadi yang berikutnya tetap dijalankan walau Naqsya tampak di depan.
+            if (percobaan > 0 && Naqsya.diDepan || !Naqsya.modeAnak || sedangMenelepon()) return
+            kembali()
+            if (++percobaan < JEDA_ULANG.size) h.postDelayed(this, JEDA_ULANG[percobaan])
+        }
+    }
+
+    private fun sedangMenelepon() = getSystemService(AudioManager::class.java).mode.let { it == AudioManager.MODE_IN_CALL || it == AudioManager.MODE_RINGTONE }
+
+    override fun onCreate() {
+        super.onCreate(); hidup = this
+        val saring = IntentFilter(@Suppress("DEPRECATION") Intent.ACTION_CLOSE_SYSTEM_DIALOGS)
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(tombolHome, saring, RECEIVER_EXPORTED) else registerReceiver(tombolHome, saring)
     }
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -54,10 +89,9 @@ class PenjagaWaktu : Service() {
         val lama = kini - terakhir
         terakhir = kini
         Naqsya.segarkanHari()
-        val menelepon = getSystemService(AudioManager::class.java).mode.let {
-            it == AudioManager.MODE_IN_CALL || it == AudioManager.MODE_RINGTONE
-        }
-        if (!Naqsya.modeAnak || !getSystemService(PowerManager::class.java).isInteractive) return
+        val menelepon = sedangMenelepon()
+        if (!Naqsya.modeAnak || !getSystemService(PowerManager::class.java).isInteractive) { tirai.buka(); return }
+        if (menelepon) tirai.buka()
         val lihat = kunci.lihatAplikasi
         if (lihat) perbaruiDepan()
         val bermain = !Naqsya.diDepan && (if (lihat) depan in Naqsya.atur.izin else Naqsya.sedangMain)
@@ -99,17 +133,18 @@ class PenjagaWaktu : Service() {
 
     /** Mengembalikan anak ke Naqsya bila ia keluar atau membuka aplikasi yang tidak diizinkan. */
     private fun cegat(kini: Long, menelepon: Boolean) {
-        if (Naqsya.diDepan || kini < Naqsya.jedaSampai || kini - dicegatPada < 1500) return
+        if (Naqsya.diDepan || kini < Naqsya.jedaSampai || kini - dicegatPada < (if (tirai.tampil) 600 else 1500)) return
         val telepon = if (menelepon) kunci.paketTelepon else emptySet()
         if (!harusDicegat(depan, packageName, Naqsya.atur.izin, Naqsya.bolehMain, telepon)) return
         dicegatPada = kini
+        if (!kunci.pakaiRumah) tirai.tutup()
         kembali(depan == Kunci.PLAY && Naqsya.bolehMain)
     }
 
     /** Sebagai layar utama HP, Naqsya boleh tampil sendiri dari latar belakang. */
     private fun kembali(pintu: Boolean = false) = startActivity(
         (if (kunci.layarUtama) Kunci.niatRumah().setPackage(packageName) else Intent(this, MainActivity::class.java))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(MainActivity.PINTU, pintu))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION).putExtra(MainActivity.PINTU, pintu))
 
     private fun habis() {
         Naqsya.sedangMain = false
@@ -124,10 +159,18 @@ class PenjagaWaktu : Service() {
         .setSmallIcon(R.drawable.ikon_kecil).setContentTitle("Naqsya").setContentText(isi)
         .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
 
-    override fun onDestroy() { h.removeCallbacks(detak); super.onDestroy() }
+    /** Tugasnya diusap dari daftar aplikasi: penjaga tetap ada dan Naqsya dimunculkan lagi. */
+    override fun onTaskRemoved(i: Intent?) { super.onTaskRemoved(i); if (Naqsya.modeAnak && !kunci.pakaiRumah) ditinggal() }
+
+    override fun onDestroy() {
+        hidup = null; h.removeCallbacksAndMessages(null); tirai.buka(); unregisterReceiver(tombolHome); super.onDestroy()
+    }
 
     companion object {
         const val HABIS = 2
+        private val JEDA_ULANG = longArrayOf(0, 150, 300, 500, 900, 1500)
+        /** Penjaga yang sedang berjalan, atau null. */
+        var hidup: PenjagaWaktu? = null; private set
         const val DIBUKA = 3
         /** Setelah orang tua keluar: satu ketukan untuk mengunci lagi sebelum HP dikembalikan kepada anak. */
         fun kabarDibuka(c: Context) {
