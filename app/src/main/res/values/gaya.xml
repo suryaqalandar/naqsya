@@ -1,0 +1,6 @@
+<resources>
+    <color name="tua">#14304A</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/tua</item>
+    </style>
+</resources>

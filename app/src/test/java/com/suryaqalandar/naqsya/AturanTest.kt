@@ -1,0 +1,48 @@
+package com.suryaqalandar.naqsya
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class AturanTest {
+    private val jam = 60 * MENIT
+
+    @Test fun waktuHabisTepatSatuJam() {
+        var h = Hari("2026-12-30")
+        repeat(3599) { h = h.pakai(1000) }
+        assertEquals(1000, h.sisa(jam)); assertEquals(0, h.pakai(1000).sisa(jam)); assertEquals(0, h.pakai(9000).sisa(jam))
+    }
+    @Test fun hariBaruMengulangTetapiJamMundurTidak() {
+        val h = Hari("2026-12-30", terpakai = jam, bacaan = Bacaan.DISETUJUI)
+        assertEquals(Hari("2026-12-31"), h.untuk("2026-12-31"))
+        assertEquals(h, h.untuk("2026-12-30")); assertEquals(h, h.untuk("2026-12-29"))
+    }
+    @Test fun tambahLimaBelasMenitSelaluUtuh() {
+        assertEquals(15 * MENIT, Hari("a", terpakai = jam).tambah(15 * MENIT, jam).sisa(jam))
+        // batas diperkecil setelah waktu terpakai lebih banyak
+        assertEquals(15 * MENIT, Hari("a", terpakai = jam).tambah(15 * MENIT, 30 * MENIT).sisa(30 * MENIT))
+        assertEquals(25 * MENIT, Hari("a", terpakai = 50 * MENIT).tambah(15 * MENIT, jam).sisa(jam))
+    }
+    @Test fun peringatanMunculSekali() {
+        assertEquals(10, peringatan(10 * MENIT + 500, 10 * MENIT - 500)); assertNull(peringatan(10 * MENIT - 500, 10 * MENIT - 1500))
+        assertEquals(5, peringatan(5 * MENIT + 1, 5 * MENIT)); assertNull(peringatan(500, 0))
+    }
+    @Test fun pinTidakDisimpanApaAdanya() {
+        val g = Sandi.garam(); val s = Sandi.acak("1234", g)
+        assertFalse(s.contains("1234")); assertTrue(Sandi.cocok("1234", g, s)); assertFalse(Sandi.cocok("1235", g, s)); assertFalse(Sandi.cocok("", g, ""))
+        assertEquals(8, Sandi.kodePemulihan().length)
+    }
+    @Test fun salahPinMakinLama() {
+        assertEquals(0, Sandi.tunggu(4)); assertEquals(MENIT, Sandi.tunggu(5)); assertEquals(2 * MENIT, Sandi.tunggu(6)); assertEquals(60 * MENIT, Sandi.tunggu(99))
+    }
+    @Test fun jilidSatuLengkap() {
+        val h = Jilid1.halaman
+        assertEquals(28, h.flatMap { it.baru }.map { it.teks }.distinct().size)
+        assertEquals((1..h.size).toList(), h.map { it.nomor })
+        val dikenal = mutableSetOf<String>()
+        h.forEach { x ->
+            dikenal += x.baru.map { it.teks }
+            assertEquals(12, x.latihan.size); assertTrue(dikenal.containsAll(x.latihan))
+            assertTrue("hal ${x.nomor}", x.baru.all { it.teks in x.latihan })
+        }
+    }
+}
