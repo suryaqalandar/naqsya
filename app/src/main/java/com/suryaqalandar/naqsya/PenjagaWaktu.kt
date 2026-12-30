@@ -114,7 +114,7 @@ class PenjagaWaktu : Service() {
 
     private fun pesan(saluran: String, isi: String): Notification = pembuat(saluran, isi).build()
     private fun pembuat(saluran: String, isi: String) = Notification.Builder(this, saluran)
-        .setSmallIcon(R.drawable.ikon).setContentTitle("Naqsya").setContentText(isi)
+        .setSmallIcon(R.drawable.ikon_kecil).setContentTitle("Naqsya").setContentText(isi)
         .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
 
     override fun onDestroy() { h.removeCallbacks(detak); super.onDestroy() }
@@ -127,7 +127,7 @@ class PenjagaWaktu : Service() {
             val nm = c.getSystemService(NotificationManager::class.java)
             nm.createNotificationChannel(NotificationChannel("dibuka", "Naqsya sedang ditutup", NotificationManager.IMPORTANCE_LOW))
             val i = Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(MainActivity.KUNCI, true)
-            nm.notify(DIBUKA, Notification.Builder(c, "dibuka").setSmallIcon(R.drawable.ikon).setContentTitle("Naqsya sedang ditutup")
+            nm.notify(DIBUKA, Notification.Builder(c, "dibuka").setSmallIcon(R.drawable.ikon_kecil).setContentTitle("Naqsya sedang ditutup")
                 .setContentText("Ketuk untuk mengunci lagi untuk anak").setAutoCancel(true)
                 .setContentIntent(PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_IMMUTABLE)).build())
         }

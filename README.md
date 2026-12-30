@@ -4,7 +4,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.15.0
+## Isi versi 0.16.0
 
 - Menu belajar: Jilid 1-6 (196 halaman), Juz 'Amma dan Al-Fatihah, surat pilihan, tajwid (20), doa harian (34), dzikir dan shalawat (10), wudhu dan shalat (14), aqidah Ahlussunnah wal Jama'ah An-Nahdliyah (26), hadits pendek (20), Asmaul Husna
 - Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
@@ -45,6 +45,8 @@ Celah yang diketahui: bilah notifikasi masih bisa ditarik, dan mode aman mematik
 **Pelajaran lain**: disusun `alat/susun_pelajaran.py` menjadi `app/src/main/assets/pelajaran.json`. Ayat diambil dari teks Al-Qur'an yang sama. Doa harian mengikuti bacaan di NU Online; yang juga ada di kitab hadis dibandingkan ke sana (fawazahmed0/hadith-api); perkataan ulama dan rukun dicocokkan dengan naskah digital *al-Adzkar*, *at-Tibyan*, *Ihya'*, *Safinatun Najah*, *Matan Sanusiyyah*, *Tuhfatul Athfal*, dan *al-Arba'in an-Nawawiyyah* (OpenITI). Niat, shalawat Ibrahimiyah, dan penutup qunut mengikuti bacaan di NU Online dan tidak dicocokkan otomatis. Arti dan isi surat ditulis sendiri. Aplikasi tidak menampilkan latin. Daftar untuk diperiksa: [PERIKSA_PELAJARAN.md](PERIKSA_PELAJARAN.md).
 
 Font Arab adalah Scheherazade New (SIL, lisensi OFL) yang lam-alifnya dipecah dengan `alat/pisah_lam_alif.py`, supaya harakatnya tidak menumpuk di sebagian HP.
+
+Logo "Nun Qalam" (`alat/logo.svg`): huruf nun dari kata *naqsy*, dengan titik belah ketupat seperti goresan qalam.
 
 ## Peta kode
 

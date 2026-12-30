@@ -1,6 +1,7 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:strokeColor="#FFC93C" android:strokeWidth="4.500" android:strokeLineJoin="round"
-        android:pathData="M54,29L61.300,36.300H71.700V46.700L79,54L71.700,61.300V71.700H61.300L54,79L46.700,71.700H36.300V61.300L29,54L36.300,46.700V36.300H46.700Z" />
-    <path android:fillColor="#FFC93C" android:pathData="M54,44L64,54L54,64L44,54Z" />
+<!-- Logo "Nun Qalam": huruf nun dari kata naqsy, titiknya nuqthah belah ketupat. Sumber: alat/logo.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:scaleX="0.07877" android:scaleY="0.07877" android:translateX="14.613" android:translateY="14.849">
+    <path android:pathData="M222 410 C186 480 190 565 216 625 C262 735 366 803 490 803 C662 803 798 655 798 480 C798 440 792 400 782 362 L705 303 C712 370 712 432 702 492 C684 602 600 681 490 681 C360 681 262 590 262 480 C262 455 268 437 268 417 C268 383 234 381 222 410 Z" android:fillColor="#FFF7EA"/>
+    <path android:pathData="M500 206 L602 308 L500 410 L398 308 Z" android:fillColor="#FFC93C"/>
+  </group>
 </vector>

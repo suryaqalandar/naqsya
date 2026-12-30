@@ -1,0 +1,7 @@
+<!-- Logo "Nun Qalam": huruf nun dari kata naqsy, titiknya nuqthah belah ketupat. Sumber: alat/logo.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <group android:scaleX="0.03477" android:scaleY="0.03477" android:translateX="-5.280" android:translateY="-5.523">
+    <path android:pathData="M222 410 C186 480 190 565 216 625 C262 735 366 803 490 803 C662 803 798 655 798 480 C798 440 792 400 782 362 L705 303 C712 370 712 432 702 492 C684 602 600 681 490 681 C360 681 262 590 262 480 C262 455 268 437 268 417 C268 383 234 381 222 410 Z" android:fillColor="#FFFFFF"/>
+    <path android:pathData="M500 206 L602 308 L500 410 L398 308 Z" android:fillColor="#FFFFFF"/>
+  </group>
+</vector>
