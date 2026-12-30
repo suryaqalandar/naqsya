@@ -78,6 +78,12 @@ class GambarTest {
     @Test fun layarTipis() = foto("59-layar-tipis", { Naqsya.pindahBacaan(5, 8) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun layarKafirun() = foto("60-layar-kafirun") { LayarBelajar(Tempat("surat", 6), {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun layarBayyinah() = foto("61-layar-bayyinah") { LayarBelajar(Tempat("surat", 17), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun doaLengkap1() = foto("62-adzan") { LayarBelajar(Tempat("doa", 19), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun doaLengkap2() = foto("63-berbuka") { LayarBelajar(Tempat("doa", 20), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun doaLengkap3() = foto("64-ilmu") { LayarBelajar(Tempat("doa", 23), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun doaLengkap4() = foto("65-salam") { LayarBelajar(Tempat("dzikir", 1), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun doaLengkap5() = foto("66-wudhu") { LayarBelajar(Tempat("shalat", 2), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun doaLengkap6() = foto("67-iftitah") { LayarBelajar(Tempat("shalat", 5), {}, {}, {}, {}) }
     @Test fun layarFatihah() = foto("56-layar-fatihah", { Naqsya.pindahBacaan(6, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarLatihan() = foto("57-layar-latihan", { Naqsya.pindahBacaan(5, 31) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarPembuka() = foto("58-layar-pembuka", { Naqsya.pindahBacaan(6, 19) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }

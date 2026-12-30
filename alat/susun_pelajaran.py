@@ -131,7 +131,8 @@ PILIHAN = [
 
 # ---------- Doa harian ----------
 def doa(judul, sub, sumber, *brs, cek=(), isi="", banding=None):
-    for (k, no), b in zip(cek, brs): cocokkan(b[0], k, no)
+    for c, b in zip(cek, brs):
+        if c: cocokkan(b[0], *c)
     if banding: cocokkan_bacaan(judul, " ".join(b[0] for b in brs), banding)
     if len(brs) > 1 and all(len(b) < 4 for b in brs):  # satu bacaan: teks Arab utuh dulu, baru artinya
         no = re.search(r"QS .*: (\d+)-", sumber)
@@ -206,8 +207,8 @@ DOA = [
   ("آتِ سَيِّدَنَا مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيعَةَ", "aati sayyidanaa muhammadanil wasiilata wal fadhiilah, wad darajatar rafii'ah", "berilah junjungan kami Nabi Muhammad wasilah, keutamaan, dan derajat yang tinggi,"),
   ("وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ", "wab'atshu maqaamam mahmuudanil ladzii wa'adtah, innaka laa tukhliful mii'aad", "dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji."),
   banding="اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ اٰتِ سَيِّدَنَـا مُحَمَّـدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالدَّرَجَةَ الرَّفِيْعَةَ وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ"),
- doa("Berbuka puasa", "Dibaca sesudah berbuka", "HR Abu Dawud",
-  ("اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ", "Allahumma laka shumtu wa 'alaa rizqika afthart", "Ya Allah, untuk-Mu aku berpuasa, dan dengan rezeki-Mu aku berbuka."), cek=[("abudawud", 2358)], banding="اللَّهُمَّ لَكَ صُمْتُ، وَعَلَى رِزْقِكَ أَفْطَرْتُ"),
+ doa("Berbuka puasa", "Dibaca sesudah berbuka", "HR Abu Dawud, dengan tambahan yang masyhur",
+  ("اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ", "", "Ya Allah, untuk-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka, dengan rahmat-Mu, wahai Yang Maha Penyayang di antara semua penyayang."), banding="اَللّٰهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَا اَرْحَمَ الرَّاحِمِيْنَ"),
  doa("Pagi dan sore", "Meminta perlindungan, dibaca 3 kali", "HR Abu Dawud dan at-Tirmidzi",
   ("بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "Bismillaahil ladzii laa yadhurru ma'asmihii syai-un fil ardhi wa laa fis samaa-i wa huwas samii'ul 'aliim", "Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang membahayakan. Dialah Yang Maha Mendengar, Maha Mengetahui."),
   cek=[("abudawud", 5088)], banding="بِسْمِ اللهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ"),
@@ -217,7 +218,7 @@ DOA = [
 ]
 ALQ = "Doa dari Al-Qur'an"
 DOA += [
- doa("Minta tambahan ilmu", ALQ, "QS Thaha (20): 114", (qs(20, 114, "رَبِّ زِدْنِي"), "", "Ya Tuhanku, tambahkanlah ilmu kepadaku.")),
+ doa("Minta tambahan ilmu", "Sebelum belajar", "QS Thaha (20) ayat 114, dengan tambahan yang masyhur", (qs(20, 114, "رَبِّ زِدْنِي") + " وَارْزُقْنِي فَهْمًا وَاجْعَلْنِي مِنْ عِبَادِكَ الصَّالِحِينَ", "", "Ya Tuhanku, tambahkanlah ilmu kepadaku, berilah aku pemahaman, dan jadikanlah aku termasuk hamba-hamba-Mu yang saleh.")),
  doa("Supaya lancar berbicara", "Doa Nabi Musa", "QS Thaha (20): 25-28",
   (qs(20, 25, "رَبِّ"), "", "Ya Tuhanku, lapangkanlah dadaku,"), (qs(20, 26), "", "mudahkanlah urusanku,"),
   (qs(20, 27), "", "dan lepaskanlah kekakuan lidahku,"), (qs(20, 28), "", "supaya mereka mengerti perkataanku.")),
@@ -259,7 +260,7 @@ SHALAT = [
   ("مَسْحُ شَيْءٍ مِنَ الرَّأْسِ", "Mas-hu syai-im minar ra's", "Mengusap sebagian kepala", "4"), ("غَسْلُ الرِّجْلَيْنِ مَعَ الْكَعْبَيْنِ", "Ghaslur rijlaini ma'al ka'bain", "Membasuh kedua kaki sampai mata kaki", "5"), ("التَّرْتِيبُ", "At-tartiib", "Berurutan", "6"))),
  doa("Sesudah wudhu", "Menghadap kiblat, tangan diangkat", "HR at-Tirmidzi",
   ("أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "Asyhadu allaa ilaaha illallaahu wahdahuu laa syariika lah, wa asyhadu anna muhammadan 'abduhuu wa rasuuluh", "Aku bersaksi tidak ada tuhan selain Allah, Yang Esa, tidak ada sekutu bagi-Nya. Aku bersaksi Nabi Muhammad hamba dan utusan-Nya."),
-  ("اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ", "Allahummaj'alnii minat tawwaabiin, waj'alnii minal mutathahhiriin", "Ya Allah, jadikanlah aku termasuk orang yang bertobat dan orang yang bersuci."), cek=[("tirmidhi", 55)] * 2),
+  ("اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ وَاجْعَلْنِي مِنْ عِبَادِكَ الصَّالِحِينَ", "", "Ya Allah, jadikanlah aku termasuk orang yang bertobat, orang yang bersuci, dan hamba-hamba-Mu yang saleh."), cek=[("tirmidhi", 55)]),
  doa("Rukun shalat", "Tujuh belas", "Safinatun Najah, Syekh Salim bin Sumair al-Hadhrami", *safinah(
   ("النِّيَّةُ", "", "Niat", "1"), ("تَكْبِيرَةُ الْإِحْرَامِ", "", "Takbiratul ihram", "2"), ("الْقِيَامُ عَلَى الْقَادِرِ فِي الْفَرْضِ", "", "Berdiri bagi yang mampu, dalam shalat fardhu", "3"), ("قِرَاءَةُ الْفَاتِحَةِ", "", "Membaca Al-Fatihah", "4"),
   ("الرُّكُوعُ", "", "Rukuk", "5"), ("الطُّمَأْنِينَةُ", "", "Tenang sejenak dalam rukuk", "6"), ("الِاعْتِدَالُ", "", "I'tidal", "7"), ("الطُّمَأْنِينَةُ", "", "Tenang sejenak dalam i'tidal", "8"),
@@ -269,11 +270,11 @@ SHALAT = [
   *[(f"أُصَلِّي فَرْضَ {a} مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى", f"Ushallii fardha{l} mustaqbilal qiblati adaa-al lillaahi ta'aalaa", f"Aku niat shalat fardhu {n} {r} rakaat, menghadap kiblat, pada waktunya, karena Allah Ta'ala.", n) for n, a, l, r in NIAT]),
  doa("Takbir dan iftitah", "Rakaat pertama, sebelum Al-Fatihah", "HR Muslim",
   ("اللَّهُ أَكْبَرُ كَبِيرًا وَالْحَمْدُ لِلَّهِ كَثِيرًا وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً", "Allaahu akbaru kabiiraa, wal hamdu lillaahi katsiiraa, wa subhaanallaahi bukrataw wa ashiilaa", "Allah Mahabesar dengan segala kebesaran, segala puji yang banyak bagi Allah, Mahasuci Allah pagi dan petang."),
-  ("وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَوَاتِ وَالأَرْضَ حَنِيفًا", "Wajjahtu wajhiya lilladzii fatharas samaawaati wal ardha haniifaa", "Kuhadapkan wajahku kepada Allah yang menciptakan langit dan bumi, dengan lurus,"),
+  ("إِنِّي وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَوَاتِ وَالأَرْضَ حَنِيفًا", "Inni wajjahtu wajhiya lilladzii fatharas samaawaati wal ardha haniifaa", "Sungguh, kuhadapkan wajahku kepada Allah yang menciptakan langit dan bumi, dengan lurus,"),
   ("مُسْلِمًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ", "muslimaw wa maa ana minal musyrikiin", "sebagai muslim, dan aku bukan orang yang menyekutukan Allah."),
   ("إِنَّ صَلاَتِي وَنُسُكِي وَمَحْيَاىَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ", "Inna shalaatii wa nusukii wa mahyaaya wa mamaatii lillaahi rabbil 'aalamiin", "Sungguh shalatku, ibadahku, hidupku, dan matiku hanya untuk Allah, Tuhan semesta alam."),
   ("لاَ شَرِيكَ لَهُ وَبِذَلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِينَ", "Laa syariika lahuu wa bidzaalika umirtu wa ana minal muslimiin", "Tidak ada sekutu bagi-Nya. Untuk itulah aku diperintah, dan aku termasuk orang muslim."),
-  cek=[("muslim", 1358), ("muslim", 1812), ("abudawud", 760), ("muslim", 1812), ("muslim", 1812)], isi="Sesudah iftitah, baca ta'awudz, Al-Fatihah, lalu surat pendek."),
+  cek=[("muslim", 1358), None, ("abudawud", 760), ("muslim", 1812), ("muslim", 1812)], isi="Sesudah iftitah, baca ta'awudz, Al-Fatihah, lalu surat pendek."),
  doa("Rukuk", "Dibaca 3 kali", "HR Abu Dawud", ("سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ", "Subhaana rabbiyal 'azhiimi wa bihamdih", "Mahasuci Tuhanku Yang Mahaagung, dan segala puji bagi-Nya."), cek=[("abudawud", 870)]),
  doa("I'tidal", "Bangun dari rukuk", "HR Muslim",
   ("سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ", "Sami'allaahu liman hamidah", "Allah mendengar orang yang memuji-Nya.", "Saat bangun"),
@@ -416,7 +417,7 @@ def ulama(kunci, arab, arti, sumber):
 # ---------- Dzikir dan shalawat ----------
 DZIKIR = [
  doa("Istighfar", "Sesudah shalat, 3 kali", "HR at-Tirmidzi", ("أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَىَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ", "", "Aku memohon ampun kepada Allah Yang Mahaagung, yang tidak ada tuhan selain Dia, Yang Mahahidup lagi Maha Berdiri Sendiri, dan aku bertobat kepada-Nya."), cek=[("tirmidhi", 3397)]),
- doa("Memohon keselamatan", "Sesudah istighfar", "HR Muslim", ("اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ", "", "Ya Allah, Engkau Mahasejahtera dan dari-Mu kesejahteraan. Mahasuci Engkau, Pemilik keagungan dan kemuliaan."), cek=[("muslim", 1335)]),
+ doa("Memohon keselamatan", "Sesudah istighfar", "HR Muslim, dengan tambahan yang masyhur (sebagiannya di Ihya' Ulumiddin)", ("اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ وَإِلَيْكَ يَعُودُ السَّلَامُ فَحَيِّنَا رَبَّنَا بِالسَّلَامِ وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", "", "Ya Allah, Engkau Mahasejahtera, dari-Mu kesejahteraan, dan kepada-Mu kesejahteraan kembali. Hidupkanlah kami, ya Tuhan kami, dengan kesejahteraan, dan masukkanlah kami ke surga, negeri kesejahteraan. Mahasuci dan Mahatinggi Engkau, ya Tuhan kami, wahai Pemilik keagungan dan kemuliaan.")),
  doa("Tasbih, tahmid, takbir", "Masing-masing 33 kali", "HR Muslim",
   ("سُبْحَانَ اللَّهِ", "", "Mahasuci Allah.", "33 kali"), ("الْحَمْدُ لِلَّهِ", "", "Segala puji bagi Allah.", "33 kali"), ("اللَّهُ أَكْبَرُ", "", "Allah Mahabesar.", "33 kali")),
  doa("Penutup tasbih", "Menggenapkan seratus", "HR Muslim", ("لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ", "", "Tidak ada tuhan selain Allah Yang Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji. Dia Mahakuasa atas segala sesuatu."), cek=[("muslim", 1352)]),

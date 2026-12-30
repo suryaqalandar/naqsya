@@ -1568,15 +1568,15 @@ Mendoakan kesembuhan. Sumber: HR at-Tirmidzi
 
 Dibaca setelah bershalawat. Sumber: Bacaan masyhur
 
-- اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّآمَّةِ وَالصَّلَاةِ الْقَاۤئِمَةِ، اٰتِ سَيِّدَنَا مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالدَّرَجَةَ الرَّفِيْعَةَ، وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدْتَهٗۤ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ  
+- اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّآمَّةِ وَالصَّلَاةِ الْقَاۤئِمَةِ، اٰتِ سَيِّدَنَا مُحَمَّدًا اࣙلْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالدَّرَجَةَ الرَّفِيْعَةَ، وَابْعَثْهُ مَقَامًا مَحْمُوْدًا اࣙلَّذِيْ وَعَدْتَهٗۤ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ  
   Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan, berilah junjungan kami Nabi Muhammad wasilah, keutamaan, dan derajat yang tinggi, dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji.
 
 ### Berbuka puasa
 
-Dibaca sesudah berbuka. Sumber: HR Abu Dawud
+Dibaca sesudah berbuka. Sumber: HR Abu Dawud, dengan tambahan yang masyhur
 
-- اللّٰهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ  
-  Ya Allah, untuk-Mu aku berpuasa, dan dengan rezeki-Mu aku berbuka.
+- اللّٰهُمَّ لَكَ صُمْتُ وَبِكَ اٰمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَاۤ أَرْحَمَ الرَّاحِمِيْنَ  
+  Ya Allah, untuk-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka, dengan rahmat-Mu, wahai Yang Maha Penyayang di antara semua penyayang.
 
 ### Pagi dan sore
 
@@ -1594,10 +1594,10 @@ Selesai belajar atau berkumpul. Sumber: HR at-Tirmidzi
 
 ### Minta tambahan ilmu
 
-Doa dari Al-Qur'an. Sumber: QS Thaha (20): 114
+Sebelum belajar. Sumber: QS Thaha (20) ayat 114, dengan tambahan yang masyhur
 
-- رَبِّ زِدْنِيْ عِلْمًا  
-  Ya Tuhanku, tambahkanlah ilmu kepadaku.
+- رَبِّ زِدْنِيْ عِلْمًا وَارْزُقْنِيْ فَهْمًا وَاجْعَلْنِيْ مِنْ عِبَادِكَ الصَّالِحِيْنَ  
+  Ya Tuhanku, tambahkanlah ilmu kepadaku, berilah aku pemahaman, dan jadikanlah aku termasuk hamba-hamba-Mu yang saleh.
 
 ### Supaya lancar berbicara
 
@@ -1684,10 +1684,10 @@ Sesudah shalat, 3 kali. Sumber: HR at-Tirmidzi
 
 ### Memohon keselamatan
 
-Sesudah istighfar. Sumber: HR Muslim
+Sesudah istighfar. Sumber: HR Muslim, dengan tambahan yang masyhur (sebagiannya di Ihya' Ulumiddin)
 
-- اللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ ذَا الْجَلَالِ وَالْإِكْرَامِ  
-  Ya Allah, Engkau Mahasejahtera dan dari-Mu kesejahteraan. Mahasuci Engkau, Pemilik keagungan dan kemuliaan.
+- اللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ وَإِلَيْكَ يَعُوْدُ السَّلَامُ فَحَيِّنَا رَبَّنَا بِالسَّلَامِ وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ  
+  Ya Allah, Engkau Mahasejahtera, dari-Mu kesejahteraan, dan kepada-Mu kesejahteraan kembali. Hidupkanlah kami, ya Tuhan kami, dengan kesejahteraan, dan masukkanlah kami ke surga, negeri kesejahteraan. Mahasuci dan Mahatinggi Engkau, ya Tuhan kami, wahai Pemilik keagungan dan kemuliaan.
 
 ### Tasbih, tahmid, takbir
 
@@ -1793,8 +1793,8 @@ Enam, harus berurutan. Sumber: Safinatun Najah, Syekh Salim bin Sumair al-Hadhra
 
 Menghadap kiblat, tangan diangkat. Sumber: HR at-Tirmidzi
 
-- أَشْهَدُ أَنْ لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهُ، اللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ  
-  Aku bersaksi tidak ada tuhan selain Allah, Yang Esa, tidak ada sekutu bagi-Nya. Aku bersaksi Nabi Muhammad hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang yang bertobat dan orang yang bersuci.
+- أَشْهَدُ أَنْ لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهُ، اللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ وَاجْعَلْنِيْ مِنْ عِبَادِكَ الصَّالِحِيْنَ  
+  Aku bersaksi tidak ada tuhan selain Allah, Yang Esa, tidak ada sekutu bagi-Nya. Aku bersaksi Nabi Muhammad hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang yang bertobat, orang yang bersuci, dan hamba-hamba-Mu yang saleh.
 
 ### Rukun shalat
 
@@ -1856,8 +1856,8 @@ Rakaat pertama, sebelum Al-Fatihah. Sumber: HR Muslim
 
 Sesudah iftitah, baca ta'awudz, Al-Fatihah, lalu surat pendek.
 
-- اللّٰهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا، وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمٰوَاتِ وَالْأَرْضَ حَنِيْفًا مُسْلِمًا وَمَاۤ أَنَا مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهٗ وَبِذٰلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِيْنَ  
-  Allah Mahabesar dengan segala kebesaran, segala puji yang banyak bagi Allah, Mahasuci Allah pagi dan petang. Kuhadapkan wajahku kepada Allah yang menciptakan langit dan bumi, dengan lurus, sebagai muslim, dan aku bukan orang yang menyekutukan Allah. Sungguh shalatku, ibadahku, hidupku, dan matiku hanya untuk Allah, Tuhan semesta alam. Tidak ada sekutu bagi-Nya. Untuk itulah aku diperintah, dan aku termasuk orang muslim.
+- اللّٰهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا، إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمٰوَاتِ وَالْأَرْضَ حَنِيْفًا مُسْلِمًا وَمَاۤ أَنَا مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهٗ وَبِذٰلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِيْنَ  
+  Allah Mahabesar dengan segala kebesaran, segala puji yang banyak bagi Allah, Mahasuci Allah pagi dan petang. Sungguh, kuhadapkan wajahku kepada Allah yang menciptakan langit dan bumi, dengan lurus, sebagai muslim, dan aku bukan orang yang menyekutukan Allah. Sungguh shalatku, ibadahku, hidupku, dan matiku hanya untuk Allah, Tuhan semesta alam. Tidak ada sekutu bagi-Nya. Untuk itulah aku diperintah, dan aku termasuk orang muslim.
 
 ### Rukuk
 
@@ -1907,7 +1907,7 @@ Rakaat terakhir. Sumber: HR Muslim dari Ibnu Abbas; shalawat Ibrahimiyah yang ma
 
 I'tidal rakaat kedua shalat Subuh. Sumber: HR Abu Dawud dan at-Tirmidzi; bacaan lengkap yang masyhur
 
-- اللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ وَبَارِكْ لِيْ فِيْمَاۤ أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ فَإِنَّكَ تَقْضِيْ وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهٗ لَا يَذِلُّ مَنْ وَالَيْتَ وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللّٰهُ عَلَى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَىۤ اٰلِهٖ وَصَحْبِهٖ وَبَارَكَ وَسَلَّمَ  
+- اللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ وَبَارِكْ لِيْ فِيْمَاۤ أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ فَإِنَّكَ تَقْضِيْ وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهٗ لَا يَذِلُّ مَنْ وَالَيْتَ وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللّٰهُ عَلَى سَيِّدِنَا مُحَمَّدٍ اࣙلنَّبِيِّ الْأُمِّيِّ وَعَلَىۤ اٰلِهٖ وَصَحْبِهٖ وَبَارَكَ وَسَلَّمَ  
   Ya Allah, tunjukilah aku bersama orang yang Engkau tunjuki, sehatkanlah aku bersama orang yang Engkau sehatkan, lindungilah aku bersama orang yang Engkau lindungi, berkahilah apa yang Engkau berikan kepadaku, jagalah aku dari buruknya ketetapan-Mu. Engkaulah yang menetapkan, dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau tolong, dan tidak akan mulia orang yang Engkau musuhi. Mahaberkah Engkau, ya Tuhan kami, dan Mahatinggi. Segala puji bagi-Mu atas apa yang Engkau tetapkan. Aku memohon ampun dan bertobat kepada-Mu. Semoga Allah melimpahkan rahmat, berkah, dan keselamatan kepada junjungan kami Nabi Muhammad, Nabi yang ummi, keluarga, dan sahabatnya.
 
 ### Salam
@@ -1972,7 +1972,7 @@ Dalam aqidah, kita mengikuti dua imam ini.
 
 - 1. الْإِمَامُ أَبُو الْحَسَنِ الْأَشْعَرِيُّ  
   Imam Abul Hasan al-Asy'ari
-- 2. الْإِمَامُ أَبُوْ مَنْصُوْرٍ الْمَاتُرِيْدِيُّ  
+- 2. الْإِمَامُ أَبُوْ مَنْصُوْرٍ اࣙلْمَاتُرِيْدِيُّ  
   Imam Abu Manshur al-Maturidi
 
 ### Empat madzhab fiqih
@@ -2336,7 +2336,7 @@ Tujuh. Sumber: Sirah Nabi
 
 Empat sahabat pengganti Nabi. Sumber: Sirah Nabi
 
-- 1. أَبُوْ بَكْرٍ الصِّدِّيْقُ  
+- 1. أَبُوْ بَكْرٍ اࣙلصِّدِّيْقُ  
   Abu Bakar ash-Shiddiq
 - 2. عُمَرُ بْنُ الْخَطَّابِ  
   Umar bin Khattab

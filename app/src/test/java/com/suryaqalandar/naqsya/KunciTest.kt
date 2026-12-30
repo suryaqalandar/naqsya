@@ -102,6 +102,25 @@ class KunciTest {
         // Tanda baru muncul di jilid setelah diajarkan.
         val awal = Materi.jilid.take(4).flatten().flatMap { it.latihan }; assertTrue(awal.none { '\u06E4' in it || '\u0653' in it })
     }
+    /** Tanwin yang bertemu hamzah wasal selalu bernun kecil, dan nun kecil tidak muncul di tempat lain. */
+    @Test fun nunKecilSetelahTanwin() {
+        val semua = Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }
+        semua.forEach { t ->
+            assertFalse(t, Regex("[\u064B-\u064D][\u0627\u0649]?[ \u00A0]+\u0627[\u0621-\u064A]").containsMatchIn(t))
+            assertEquals(t, t.count { it == '\u08D9' }, Regex("[\u064B-\u064D][\u0627\u0649]?[ \u00A0]+\u0627\u08D9").findAll(t).count())
+        }
+        assertEquals(2, semua.first { "وَابْعَثْهُ" in it }.count { it == '\u08D9' })
+    }
+    /** Bacaan yang diminta orang tua, dibandingkan tanpa harakat. */
+    @Test fun doaVersiLengkap() {
+        fun polos(t: String) = t.replace(Regex("[\u064B-\u0670\u06D6-\u06ED\u08D9،]"), "").replace(Regex(" +"), " ")
+        fun isi(p: String, j: String) = polos(Materi.pelajaran.first { it.id == p }.isi.first { it.judul == j }.baris.joinToString(" ") { it.arab })
+        assertEquals("اللهم لك صمت وبك امنت وعلى رزقك أفطرت برحمتك يا أرحم الراحمين", isi("doa", "Berbuka puasa"))
+        assertEquals("رب زدني علما وارزقني فهما واجعلني من عبادك الصالحين", isi("doa", "Minta tambahan ilmu"))
+        assertEquals("اللهم أنت السلام ومنك السلام وإليك يعود السلام فحينا ربنا بالسلام وأدخلنا الجنة دار السلام تباركت ربنا وتعاليت يا ذا الجلال والإكرام", isi("dzikir", "Memohon keselamatan"))
+        assertTrue(isi("shalat", "Sesudah wudhu").endsWith("واجعلني من المتطهرين واجعلني من عبادك الصالحين"))
+        assertTrue(Materi.pelajaran.first { it.id == "shalat" }.isi.any { b -> b.baris.any { "إني وجهت وجهي للذي" in polos(it.arab) } })
+    }
     @Test fun tanpaLatin() {
         assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") || it.second.endsWith(" berhenti") || it.second.endsWith(" lanjut") })
         assertFalse(app.assets.open("pelajaran.json").bufferedReader().use { it.readText() }.contains("latin"))

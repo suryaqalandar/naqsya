@@ -24,7 +24,7 @@ def lafaz(s, tipis=True):
     """Lam pada lafaz Allah (juga lillah, billah, Allahumma) diberi fathah tegak karena dibaca panjang. Kata seperti al-lahab tidak ikut."""
     s = re.sub(f"(ل[{K}]?ل{SY}){F}(ه[{F}{K}{D}{SU}])(?![ء-ي]|{SY})|(ل[{K}]?ل{SY}){F}(ه{D}م{SY})", lambda m: (m[1] or m[3]) + KA + (m[2] or m[4]), s)
     # Fathah tegak menggantikan fathah, tidak ditulis bersama: satu tanda untuk satu bunyi, seperti mushaf Indonesia.
-    return layar(s.replace(F + KA, KA), tipis)
+    return layar(nun_kecil(s.replace(F + KA, KA)) if tipis else s.replace(F + KA, KA), tipis)
 
 # Dua tanda panjang, supaya anak langsung tahu lamanya: layar tebal enam ketukan, layar tipis empat atau lima ketukan.
 TEBAL, TIPIS = "\u0653", "\u06E4"
@@ -48,3 +48,8 @@ def layar(s, tipis=True):
     jeda = "[ \u00A0]+(?:[\u06D6-\u06DB][ \u00A0]+)?"
     ana = f"(?<![ء-\u0652\u0670])[وف]?{F}?أ{F}ن"
     return re.sub(f"({ana})?({MAD})(ا?)(?={jeda}(?:[{HAMZAH}]|ا{KA}))", lambda m: m[0] if m[1] and m[2] == F + "ا" or m[3] and "و" not in m[2] else (m[1] or "") + m[2] + TIPIS + m[3], s)
+
+NUN = "\u08D9"
+def nun_kecil(s):
+    """Tanwin yang bertemu hamzah wasal dibaca "ni" saat disambung: diberi nun kecil berkasrah di bawah alif wasalnya."""
+    return re.sub(f"([{FT}{DT}{KT}][اى]?[ \u00A0]+(?:[\u06D6-\u06DB][ \u00A0]+)?ا)(?=[ء-ي])", rf"\1{NUN}", s)

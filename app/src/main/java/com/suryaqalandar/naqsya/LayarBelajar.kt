@@ -212,15 +212,17 @@ private fun muat(teks: List<String>, mau: Int, lebar: Dp): Int {
 
 private const val LAYAR_TEBAL = '\u0653'
 private const val LAYAR_TIPIS = '\u06E4'
+private const val NUN_KECIL = '\u08D9'
 
-/** Arti tanda layar, hanya untuk tanda yang memang ada di halaman ini. */
+/** Arti tanda layar dan nun kecil, hanya untuk tanda yang memang ada di halaman ini. */
 @Composable
 private fun KeteranganLayar(teks: List<String>, petunjuk: String = "") {
     val ada = remember(teks) {
-        listOf(LAYAR_TIPIS to "Layar tipis: tarik empat atau lima ketukan.", LAYAR_TEBAL to "Layar tebal: tarik enam ketukan.").filter { (t, _) -> teks.any { t in it } }
+        listOf(LAYAR_TIPIS to "Layar tipis: tarik empat atau lima ketukan.", LAYAR_TEBAL to "Layar tebal: tarik enam ketukan.",
+            NUN_KECIL to "Nun kecil: kalau disambung, dibaca ni.").filter { (t, _) -> teks.any { t in it } }
     }.filterNot { (_, k) -> k.substringBefore(':').lowercase() in petunjuk.lowercase().replace("berlayar", "layar") }
     if (ada.isNotEmpty()) CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFFFF1C9)).padding(14.dp, 4.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFFFF1C9)).padding(14.dp, 4.dp, 14.dp, if (ada.last().first == NUN_KECIL) 12.dp else 4.dp)) {
             ada.forEach { (t, k) ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tulis("ا$t", 28, Modifier.width(34.dp), huruf = Naskh, rata = TextAlign.Center, baris = 1.7); Tulis(k, 15, Modifier.weight(1f), baris = 1.35)
