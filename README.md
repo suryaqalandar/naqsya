@@ -4,7 +4,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.3.0
+## Isi versi 0.4.0
 
 - Mengaji Jilid 1-6 (113 halaman); jilid dan halaman bebas dipilih. Didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
 - Hanya aplikasi pilihan orang tua yang tampil; Play Store ditolak, juga dari dalam game
@@ -23,7 +23,9 @@ Celah yang diketahui: bilah notifikasi masih bisa ditarik, dan mode aman mematik
 
 ## Bahan mengaji
 
-Disusun `alat/susun_jilid.py` menjadi `app/src/main/assets/jilid.json`. Susunannya buatan sendiri, bukan salinan buku Iqro'. Kata Jilid 2-6 diambil dari teks Al-Qur'an edisi *quran-simple* (api.alquran.cloud, lewat fawazahmed0/quran-api). Daftar lengkap untuk diperiksa pengajar: [PERIKSA_JILID.md](PERIKSA_JILID.md).
+**Buku TPQ**: Pengaturan > Buku mengaji > Pasang buku, lalu pilih berkas zip berisi `jilid/halaman.webp` (mis. `1/05.webp`). Buku hanya disimpan di HP; jangan dimasukkan ke repositori atau APK karena hak ciptanya milik penyusunnya. Selama buku terpasang, hanya buku itu yang dipakai.
+
+**Bawaan, bila belum ada buku**: Disusun `alat/susun_jilid.py` menjadi `app/src/main/assets/jilid.json`. Susunannya buatan sendiri, bukan salinan buku Iqro'. Kata Jilid 2-6 diambil dari teks Al-Qur'an edisi *quran-simple* (api.alquran.cloud, lewat fawazahmed0/quran-api). Daftar lengkap untuk diperiksa pengajar: [PERIKSA_JILID.md](PERIKSA_JILID.md).
 
 ## Peta kode
 

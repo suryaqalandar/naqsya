@@ -90,6 +90,8 @@ object Naqsya {
 
     fun tambahWaktu(menit: Int) = simpanHari(hari.tambah(menit * MENIT, batas))
 
+    fun pasangBuku(masuk: java.io.InputStream): Int = Materi.pasang(app, masuk)
+
     // PIN
     fun simpanPin(pin: String) {
         val g = Sandi.garam()

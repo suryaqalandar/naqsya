@@ -37,6 +37,17 @@ class GambarTest {
     @Test fun kode() = foto("03-kode") { LayarKode("48210937") {} }
     @Test fun baca() = foto("04-baca") { LayarMengaji(Materi.halaman(1, 2), { _, _ -> }, {}, {}, {}) }
     @Test fun bacaTajwid() = foto("05-tajwid") { LayarMengaji(Materi.halaman(6, 2), { _, _ -> }, {}, {}, {}) }
+    /** Hanya berjalan di komputer yang menyimpan berkas bukunya. */
+    @Test fun buku() {
+        val f = java.io.File("/home/claude/Buku-Iqro-Naqsya.zip"); org.junit.Assume.assumeTrue(f.exists())
+        val c = ApplicationProvider.getApplicationContext<Application>()
+        try {
+            assertEquals(83, Materi.pasang(c, f.inputStream()))
+            r.setContent { LayarMengaji(Materi.halaman(2, 14), { _, _ -> }, {}, {}, {}) }
+            r.waitUntil(10_000) { r.onAllNodes(hasContentDescription("Jilid 2 halaman 16")).fetchSemanticsNodes().isNotEmpty() }
+            r.onRoot().captureRoboImage("build/gambar/16-buku.png")
+        } finally { java.io.File(c.filesDir, "buku").deleteRecursively(); Materi.muat(c) }
+    }
     @Test fun pilihHalaman() {
         r.setContent { LayarMengaji(Materi.halaman(6, 20), { _, _ -> }, null, {}, {}) }
         r.onNode(hasContentDescription("Pilih halaman")).performClick(); r.waitForIdle(); r.onRoot().captureRoboImage("build/gambar/15-pilih.png")
@@ -44,7 +55,7 @@ class GambarTest {
     @Test fun beranda() = foto("06-beranda") { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
     @Test fun habis() = foto("07-habis") { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
-    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai")), mainan, true, false, true, {}, {}, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai")), mainan, true, false, true, "Buku terpasang: Jilid 1 hal. 5-36; Jilid 2 hal. 3-32; Jilid 3 hal. 3-23.", {}, {}, {}, {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
     @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun izin() = foto("13-izin") { LayarIzin(false, false, {}, {}, {}, {}) }

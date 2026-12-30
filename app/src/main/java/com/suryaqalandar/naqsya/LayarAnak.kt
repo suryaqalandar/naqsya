@@ -1,5 +1,6 @@
 package com.suryaqalandar.naqsya
 
+import android.graphics.BitmapFactory
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -13,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -20,6 +22,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -28,6 +31,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.ceil
 import kotlin.math.cos
@@ -75,25 +80,40 @@ fun KartuHalaman(hal: Halaman) = Column(
 @Composable
 fun PilihBacaan(kini: Halaman, redup: Color, pindah: (Int, Int) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     var buka by remember { mutableStateOf(false) }
-    val jumlah = Materi.jilid[kini.jilid - 1].size
+    val isi = Materi.jilid[kini.jilid - 1]
+    val jumlah = isi.size
     @Composable fun Kotak(teks: String, uraian: String, dipilih: Boolean, m: Modifier, tekan: () -> Unit) = Box(
         m.height(48.dp).clip(RoundedCornerShape(16.dp)).background(if (dipilih) W.Tua else redup)
             .clickable(role = Role.Button, onClick = tekan).semantics { contentDescription = uraian }, Alignment.Center,
     ) { Tulis(teks, if (teks in "‹›") 30 else 19, tebal = 600, baris = 1.0, warna = if (dipilih) W.Putih else W.Tua) }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Tulis("Jilid", 17, tebal = 600)
-        for (x in 1..Materi.jilid.size) Kotak("$x", "Jilid $x", x == kini.jilid, Modifier.weight(1f)) { if (x != kini.jilid) pindah(x, 1) }
+        for (x in 1..Materi.JUMLAH) {
+            val ada = Materi.jilid[x - 1].isNotEmpty()
+            Kotak("$x", if (ada) "Jilid $x" else "Jilid $x belum ada", x == kini.jilid, Modifier.weight(1f).alpha(if (ada) 1f else .35f)) { if (ada && x != kini.jilid) pindah(x, 1) }
+        }
     }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
         Kotak("‹", "Halaman sebelumnya", false, Modifier.width(56.dp)) { if (kini.nomor > 1) pindah(kini.jilid, kini.nomor - 1) }
-        Kotak(if (buka) "Tutup daftar" else "Halaman ${kini.nomor} dari $jumlah", "Pilih halaman", false, Modifier.weight(1f)) { buka = !buka }
+        Kotak(if (buka) "Tutup daftar" else "Halaman ${kini.cetak}", "Pilih halaman", false, Modifier.weight(1f)) { buka = !buka }
         Kotak("›", "Halaman berikutnya", false, Modifier.width(56.dp)) { if (kini.nomor < jumlah) pindah(kini.jilid, kini.nomor + 1) }
     }
     if (buka) (1..jumlah).chunked(6).forEach { baris ->
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-            baris.forEach { x -> Kotak("$x", "Buka halaman $x", x == kini.nomor, Modifier.weight(1f)) { pindah(kini.jilid, x); buka = false } }
+            baris.forEach { x -> val c = isi[x - 1].cetak; Kotak("$c", "Buka halaman $c", x == kini.nomor, Modifier.weight(1f)) { pindah(kini.jilid, x); buka = false } }
             repeat(6 - baris.size) { Spacer(Modifier.weight(1f)) }
         }
+    }
+}
+
+/** Satu halaman buku, selebar layar. */
+@Composable
+fun GambarHalaman(hal: Halaman) {
+    val gambar by produceState<ImageBitmap?>(null, hal) {
+        value = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(hal.gambar!!.path)?.asImageBitmap() }
+    }
+    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(W.Putih).padding(4.dp).heightIn(min = 300.dp), Alignment.Center) {
+        gambar?.let { Image(it, "Jilid ${hal.jilid} halaman ${hal.cetak}", Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth) }
     }
 }
 
@@ -102,7 +122,7 @@ fun PilihBacaan(kini: Halaman, redup: Color, pindah: (Int, Int) -> Unit) = Colum
 fun LayarMengaji(hal: Halaman, pindah: (Int, Int) -> Unit, minta: (() -> Unit)?, kembali: () -> Unit, orangTua: () -> Unit) =
     Column(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(
-            Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp, 14.dp, 20.dp, 8.dp),
+            Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(if (hal.gambar != null) 10.dp else 20.dp, 14.dp, if (hal.gambar != null) 10.dp else 20.dp, 8.dp),
             Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -115,7 +135,7 @@ fun LayarMengaji(hal: Halaman, pindah: (Int, Int) -> Unit, minta: (() -> Unit)?,
                 TombolAtur(Modifier.align(Alignment.Top), tekan = orangTua)
             }
             PilihBacaan(hal, W.Putih, pindah)
-            KartuHalaman(hal)
+            if (hal.gambar != null) GambarHalaman(hal) else KartuHalaman(hal)
         }
         // Tetap terlihat di bawah walau halamannya panjang dan digulir.
         Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 8.dp, 20.dp, 14.dp)) {

@@ -51,6 +51,18 @@ class KunciTest {
         Materi.jilid[0].forEach { x -> sebelum += x.baru.map { it.first }; assertTrue(sebelum.containsAll(x.latihan)) }
         assertEquals(28, sebelum.size)
     }
+    @Test fun bukuDariZipMenggantikanBawaan() {
+        val b = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(b).use { z -> listOf("1/05.webp", "1/06.webp", "3/03.webp", "../jahat.webp", "2/x.webp", "7/01.webp").forEach { z.putNextEntry(java.util.zip.ZipEntry(it)); z.write(1); z.closeEntry() } }
+        try {
+            assertEquals(3, Naqsya.pasangBuku(b.toByteArray().inputStream())); assertTrue(Materi.dariBuku)
+            assertEquals(listOf(2, 0, 1, 0, 0, 0), Materi.jilid.map { it.size })
+            Naqsya.pindahBacaan(1, 1); assertEquals(5, Naqsya.bacaan.cetak); Naqsya.setujuiBacaan(); assertEquals(6, Naqsya.bacaan.cetak)
+            Naqsya.setujuiBacaan(); assertEquals(3 to 3, Naqsya.bacaan.jilid to Naqsya.bacaan.cetak); Naqsya.setujuiBacaan(); assertEquals(3, Naqsya.jilid)
+            assertEquals(0, Naqsya.pasangBuku("bukan zip".byteInputStream())); assertTrue(Materi.dariBuku)
+        } finally { java.io.File(app.filesDir, "buku").deleteRecursively(); Materi.muat(app) }
+        assertFalse(Materi.dariBuku)
+    }
     @Test fun limaKaliSalahPinHarusMenunggu() {
         Naqsya.simpanPin("4821"); repeat(5) { assertFalse(Naqsya.periksaPin("0000")) }
         assertTrue(Naqsya.tungguPin() > 0); assertFalse("PIN benar pun ditolak selama menunggu", Naqsya.periksaPin("4821"))

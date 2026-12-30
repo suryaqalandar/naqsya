@@ -33,8 +33,16 @@ class MainActivity : ComponentActivity() {
     private var mainanTerakhir: Mainan? = null
     /** Benar selama orang tua memilih Naqsya di Setelan layar utama. */
     private var menungguRumah = false
+    private var buku by mutableStateOf("")
 
     private val izin = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    private val pilihBuku = registerForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
+        if (u != null) lifecycleScope.launch {
+            val n = withContext(Dispatchers.IO) { try { contentResolver.openInputStream(u)?.use(Naqsya::pasangBuku) ?: 0 } catch (e: java.io.IOException) { 0 } }
+            if (n > 0) { Naqsya.pindahBacaan(1, 1); keteranganBuku(); kabar("Buku terpasang: $n halaman") }
+            else kabar("Berkas ini bukan buku untuk Naqsya")
+        }
+    }
     private val jadiRumah = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (kunci.layarUtama) mulaiKunci() else bukaSetelanRumah()
     }
@@ -58,7 +66,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
         lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh
-        Naqsya.segarkanHari()
+        Naqsya.segarkanHari(); keteranganBuku()
         muatAplikasi()
         getSystemService(NotificationManager::class.java).cancel(PenjagaWaktu.HABIS)
         if (menungguRumah) {
@@ -87,6 +95,11 @@ class MainActivity : ComponentActivity() {
             Tujuan.ATUR -> if (Naqsya.siap) Tujuan.DASAR else Tujuan.ATUR
             else -> Tujuan.DASAR
         }
+    }
+
+    private fun keteranganBuku() {
+        buku = if (!Materi.dariBuku) "Memakai Jilid 1-6 bawaan Naqsya. Pasang berkas buku supaya sama dengan yang dipakai di TPQ."
+        else "Buku terpasang: " + Materi.jilid.filter { it.isNotEmpty() }.joinToString("; ") { "Jilid ${it[0].jilid} hal. ${it.first().cetak}-${it.last().cetak}" } + "."
     }
 
     private fun muatAplikasi() = lifecycleScope.launch {
@@ -124,7 +137,8 @@ class MainActivity : ComponentActivity() {
                 { setelan(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) },
             ) { tujuan = Tujuan.ATUR }
             Tujuan.ATUR -> LayarPengaturan(
-                a, semua, Naqsya.modeAnak, lihat, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI), Naqsya::simpanAtur,
+                a, semua, Naqsya.modeAnak, lihat, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI),
+                buku, { Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 5 * MENIT; pilihBuku.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, Naqsya::simpanAtur,
                 { Naqsya.tambahWaktu(15); dasar() }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar,
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.MENGAJI -> LayarMengaji(Naqsya.bacaan, Naqsya::pindahBacaan, null, dasar, orangTua)

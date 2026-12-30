@@ -4,3 +4,8 @@ local.properties
 .idea/
 *.iml
 .kotlin/
+
+# Buku berhak cipta tidak disimpan di sini
+*.zip
+*.webp
+*.pdf

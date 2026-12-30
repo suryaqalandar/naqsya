@@ -39,9 +39,9 @@ class AlurTest {
 
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use { s ->
             ada("Ayo mengaji bersama Ahmad!")
-            r.onNodeWithContentDescription("Jilid 3").performClick(); r.waitForIdle(); ada("Halaman 1 dari 22")
+            r.onNodeWithContentDescription("Jilid 3").performClick(); r.waitForIdle(); ada("Halaman 1")
             r.onNodeWithContentDescription("Pilih halaman").performClick(); r.waitForIdle()
-            r.onNodeWithContentDescription("Buka halaman 17").performClick(); r.waitForIdle(); ada("Halaman 17 dari 22")
+            r.onNodeWithContentDescription("Buka halaman 17").performClick(); r.waitForIdle(); ada("Halaman 17")
             tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertFalse(Naqsya.bolehMain)
             pin("4821"); ada("menit lagi"); assertTrue(Naqsya.bolehMain); assertEquals(3 to 18, Naqsya.jilid to Naqsya.halaman)
 
