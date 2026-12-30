@@ -19,3 +19,7 @@ def sukunkan(t):
         hasil.append(x)
     return " ".join(hasil)
 panjang_ha = lambda w: w[:-1] + ("\u0656" if w[-1] == K else "\u0657")
+
+def lafaz(s):
+    """Lam pada lafaz Allah (juga lillah, billah, Allahumma) diberi fathah tegak karena dibaca panjang. Kata seperti al-lahab tidak ikut."""
+    return re.sub(f"(ل[{K}]?ل{SY}){F}(ه[{F}{K}{D}{SU}])(?![ء-ي]|{SY})|(ل[{K}]?ل{SY}){F}(ه{D}م{SY})", lambda m: (m[1] or m[3]) + KA + (m[2] or m[4]), s)

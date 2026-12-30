@@ -64,6 +64,15 @@
                 android:value="Menghitung sisa waktu bermain anak" />
         </service>
 
+        <!-- Menolak iklan: VPN lokal di dalam HP, tidak mengirim apa pun ke server Naqsya. -->
+        <service
+            android:name=".SaringIklan"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter><action android:name="android.net.VpnService" /></intent-filter>
+            <meta-data android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON" android:value="false" />
+        </service>
+
         <receiver android:name=".SaatMenyala" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
         </receiver>

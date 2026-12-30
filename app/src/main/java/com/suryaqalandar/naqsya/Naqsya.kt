@@ -17,6 +17,9 @@ data class Pengaturan(
     val wajibMengaji: Boolean = true,
     val ingatkan: Boolean = true,
     val izin: Set<String> = emptySet(),
+    val tolakIklan: Boolean = true,
+    /** Aplikasi yang tetap boleh memakai internet (disaring). Yang lain dibuka tanpa internet. */
+    val internet: Set<String> = emptySet(),
 )
 
 /** Satu-satunya tempat keadaan aplikasi. Semua layar membaca dari sini. */
@@ -62,7 +65,9 @@ object Naqsya {
         terakhir = Materi.pelajaran.associate { it.id to p.getInt("terakhir-${it.id}", -1) }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
-            p.getStringSet("izin", emptySet())!!.toSet(),
+            p.getStringSet("izin", emptySet())!!.toSet(), p.getBoolean("tolakIklan", true),
+            // Dari versi sebelum 0.10: game tanpa internet, aplikasi lain tetap dengan internet yang disaring.
+            p.getStringSet("internet", null)?.toSet() ?: p.getStringSet("izin", emptySet())!!.filterNot(::game).toSet(),
         )
         hari = Hari(
             p.getString("tanggal", "")!!, p.getLong("terpakai", 0), p.getLong("tambahan", 0),
@@ -70,6 +75,16 @@ object Naqsya {
         )
         segarkanHari()
     }
+
+    fun game(paket: String) = try {
+        app.packageManager.getApplicationInfo(paket, 0).category == android.content.pm.ApplicationInfo.CATEGORY_GAME
+    } catch (e: android.content.pm.PackageManager.NameNotFoundException) { false }
+
+    /** Mengizinkan atau mencabut satu aplikasi. Game baru dibuka tanpa internet, yang lain dengan internet yang disaring. */
+    fun izinkan(paket: String, ya: Boolean) = simpanAtur(atur.copy(
+        izin = if (ya) atur.izin + paket else atur.izin - paket,
+        internet = if (ya && !game(paket)) atur.internet + paket else atur.internet - paket,
+    ))
 
     fun segarkanHari() { val b = hari.untuk(LocalDate.now().toString()); if (b != hari) simpanHari(b) }
 
@@ -82,7 +97,8 @@ object Naqsya {
     fun simpanAtur(a: Pengaturan) {
         atur = a
         p.edit().putInt("batas", a.batasMenit).putBoolean("wajib", a.wajibMengaji).putBoolean("ingat", a.ingatkan)
-            .putStringSet("izin", a.izin).apply()
+            .putStringSet("izin", a.izin)
+            .putBoolean("tolakIklan", a.tolakIklan).putStringSet("internet", a.internet).apply()
     }
 
     fun ubahModeAnak(aktif: Boolean) { modeAnak = aktif; p.edit().putBoolean("modeAnak", aktif).apply() }

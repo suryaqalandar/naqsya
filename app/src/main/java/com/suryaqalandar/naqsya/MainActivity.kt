@@ -32,6 +32,8 @@ class MainActivity : ComponentActivity() {
     private var semua by mutableStateOf<List<Mainan>>(emptyList())
     private var lihat by mutableStateOf(false)
     private var layar by mutableStateOf(false)
+    /** Android sudah mengizinkan Naqsya memasang penolak iklan. */
+    private var iklan by mutableStateOf(false)
     private var kode by mutableStateOf("")
     private var mainanTerakhir: Mainan? = null
     /** Benar selama orang tua memilih Naqsya di Setelan layar utama. */
@@ -46,6 +48,14 @@ class MainActivity : ComponentActivity() {
     }
     /** Orang tua sudah pernah membuka setelan izin tetapi belum menyala: baru tampilkan bantuannya. */
     private var dicoba by mutableStateOf(false)
+    private var kunciSesudahIklan = false
+    private val izinIklan = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        Naqsya.jedaSampai = 0
+        iklan = SaringIklan.siap(this)
+        Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = iklan))
+        if (!iklan) kabar("Iklan belum ditolak. Bisa dinyalakan lagi di Pengaturan.")
+        if (kunciSesudahIklan) { kunciSesudahIklan = false; jadikanRumah() }
+    }
     private val jadiRumah = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (kunci.layarUtama) mulaiKunci() else bukaSetelanRumah()
     }
@@ -72,7 +82,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
-        lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh
+        lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
         if (tujuan == Tujuan.IZIN && lihat) tujuan = Tujuan.ATUR
         Naqsya.segarkanHari()
         muatAplikasi()
@@ -139,7 +149,8 @@ class MainActivity : ComponentActivity() {
             ) { tujuan = Tujuan.ATUR }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, layar, Naqsya.modeAnak && (!a.wajibMengaji || Naqsya.hari.bacaan == Bacaan.DISETUJUI),
-                Naqsya::simpanAtur,
+                { SaringIklan.atur(this, null); Naqsya.simpanAtur(it) }, { m, ya -> SaringIklan.atur(this, null); Naqsya.izinkan(m, ya) },
+                iklan, { if (it && !iklan) mintaIklan(false) else { SaringIklan.atur(this, null); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
                 { Naqsya.tambahWaktu(15); dasar() }, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, ::copot,
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
@@ -171,7 +182,14 @@ class MainActivity : ComponentActivity() {
     private fun main(m: Mainan) {
         val i = packageManager.getLaunchIntentForPackage(m.paket) ?: return
         mainanTerakhir = m
-        try { startActivity(i); Naqsya.sedangMain = true } catch (e: Exception) { kabar("${m.nama} tidak bisa dibuka") }
+        lifecycleScope.launch {
+            val j = jalurUntuk(m.paket, Naqsya.atur)
+            if (j != null && SaringIklan.siap(this@MainActivity)) {
+                SaringIklan.atur(this@MainActivity, j)
+                repeat(30) { if (SaringIklan.aktif != j) delay(50) }  // aplikasi baru dibuka setelah iklannya tertutup
+            }
+            try { startActivity(i); Naqsya.sedangMain = true } catch (e: Exception) { kabar("${m.nama} tidak bisa dibuka") }
+        }
     }
 
     /** Kode pemulihan hanya perlu bila HP tidak punya kunci layar. Yang lain langsung ke langkah berikutnya. */
@@ -213,6 +231,21 @@ class MainActivity : ComponentActivity() {
     /** Terkunci hanya bila Naqsya menjadi layar utama; tanpa itu tombol Home masih bisa dipakai keluar. */
     private fun kunciUntukAnak() {
         Naqsya.selesaiSiap()
+        if (Naqsya.atur.tolakIklan && Naqsya.atur.izin.isNotEmpty() && !SaringIklan.siap(this)) mintaIklan(true) else jadikanRumah()
+    }
+
+    /** Pertanyaan resmi Android "Permintaan sambungan"; cukup disetujui sekali. */
+    private fun mintaIklan(laluKunci: Boolean) {
+        val i = android.net.VpnService.prepare(this)
+        kunciSesudahIklan = laluKunci
+        Naqsya.jedaSampai = SystemClock.elapsedRealtime() + MENIT
+        try { if (i != null) { izinIklan.launch(i); return } } catch (e: Exception) { kabar("HP ini tidak mendukung penolak iklan") }
+        Naqsya.jedaSampai = 0; kunciSesudahIklan = false; iklan = i == null
+        Naqsya.simpanAtur(Naqsya.atur.copy(tolakIklan = iklan))
+        if (laluKunci) jadikanRumah()
+    }
+
+    private fun jadikanRumah() {
         kunci.tawarkanRumah(true)
         val i = kunci.niatJadiRumah()
         if (kunci.layarUtama) mulaiKunci() else if (i != null) jadiRumah.launch(i) else bukaSetelanRumah()
@@ -240,7 +273,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun lepas() {
-        Naqsya.ubahModeAnak(false); PenjagaWaktu.hentikan(this); tujuan = Tujuan.DASAR
+        Naqsya.ubahModeAnak(false); PenjagaWaktu.hentikan(this); SaringIklan.atur(this, null); tujuan = Tujuan.DASAR
         kunci.tawarkanRumah(false)
     }
 

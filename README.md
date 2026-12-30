@@ -4,11 +4,12 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-## Isi versi 0.9.0
+## Isi versi 0.10.0
 
 - Menu belajar: Jilid 1-6 (144 halaman), 23 surat pendek, 23 doa harian, wudhu dan shalat (14 bagian), Asmaul Husna
 - Sebelum bermain, anak belajar satu pelajaran pilihannya, didampingi orang tua, lalu disetujui dengan PIN. Tanpa rekaman.
 - Hanya aplikasi pilihan orang tua yang tampil; Play Store ditolak, juga dari dalam game
+- Iklan ditolak: game dibuka tanpa internet, aplikasi lain lewat DNS keluarga AdGuard; bisa diatur per aplikasi
 - Batas waktu bermain per hari (awal: 1 jam), peringatan 10 dan 5 menit
 - Tombol Home tidak membawa keluar. Satu-satunya jalan keluar: gerigi, PIN, **Keluar dari Naqsya**
 
@@ -34,6 +35,8 @@ Gerigi, PIN, **Copot Naqsya dari HP ini**, lalu **OK**. Kunci, layar utama, dan 
 3. Izin admin perangkat (sakelar di Pengaturan, awalnya mati) hanya untuk mematikan layar saat waktu habis.
 
 Celah yang diketahui: bilah notifikasi masih bisa ditarik, dan mode aman mematikan penjaga.
+
+**Penolak iklan** (`SaringIklan.kt`) memakai VPN lokal di dalam HP, hanya untuk aplikasi pilihan orang tua dan hanya selama HP dikunci. Untuk aplikasi yang internetnya dinyalakan, nama situs yang dibuka ditanyakan ke AdGuard DNS "Family protection". Iklan yang dikirim dari server yang sama dengan isinya (misalnya di YouTube) tidak bisa disaring dengan cara ini, dan iklan yang tertanam di dalam game tetap ada. VPN lain di HP terputus selama dikunci.
 
 ## Bahan belajar
 

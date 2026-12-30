@@ -207,8 +207,8 @@ private fun DaftarKata(kata: List<String>, kolom: Int, tanda: List<String>, tand
         Row(Modifier.fillMaxWidth()) {
             baris.forEach { k ->
                 val keliru = k in tanda
-                val m = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(if (keliru) W.Matahari.copy(alpha = .55f) else Color.Transparent)
-                Tulis(k, ukuran, if (tandai == null) m else m.clickable { tandai(k) }.semantics { selected = keliru }, huruf = Naskh, rata = TextAlign.Center, baris = 1.75)
+                val m = Modifier.weight(1f).background(if (keliru) W.Matahari.copy(alpha = .55f) else Color.Transparent, RoundedCornerShape(14.dp))  // tanpa clip, supaya harakat bawah tidak terpotong
+                Tulis(k, ukuran, if (tandai == null) m else m.clickable(null, null) { tandai(k) }.semantics { selected = keliru }, huruf = Naskh, rata = TextAlign.Center, baris = 1.75)
             }
             repeat(kolom - baris.size) { Spacer(Modifier.weight(1f)) }
         }

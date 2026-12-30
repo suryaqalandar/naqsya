@@ -109,7 +109,7 @@ fun lamaTeks(menit: Int): String = listOfNotNull(
 @Composable
 fun LayarPengaturan(
     a: Pengaturan, semua: List<Mainan>, terkunci: Boolean, menjaga: Boolean, layarMati: Boolean, bolehTambah: Boolean,
-    ubah: (Pengaturan) -> Unit, tambah: () -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, ubahLayarMati: (Boolean) -> Unit, selesai: () -> Unit,
+    ubah: (Pengaturan) -> Unit, izinkan: (String, Boolean) -> Unit, iklan: Boolean, ubahIklan: (Boolean) -> Unit, tambah: () -> Unit, izin: () -> Unit, gantiPin: () -> Unit, keluar: () -> Unit, copot: () -> Unit, ubahLayarMati: (Boolean) -> Unit, selesai: () -> Unit,
 ) = Layar(W.Kabut, 26.dp) {
     Tulis("Pengaturan", 26, tebal = 600, huruf = Inter)
     if (terkunci) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -141,9 +141,18 @@ fun LayarPengaturan(
         var buka by remember { mutableStateOf(false) }
         val pendek = semua.size > 8 && !buka
         val tampil = if (pendek) semua.filterIndexed { i, m -> i < 6 || m.paket in a.izin } else semua
-        tampil.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, "", m.paket in a.izin, m) { ya -> ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
+        tampil.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, "", m.paket in a.izin, m) { ya -> izinkan(m.paket, ya) } }
         if (pendek) { Pemisah(); Tombol("Tampilkan semua (${semua.size})", Modifier.fillMaxWidth(), Color.Transparent, W.Biru, Inter) { buka = true } }
         if (semua.isEmpty()) Tulis("Belum ada aplikasi lain di HP ini.", 15, Modifier.padding(vertical = 12.dp), huruf = Inter)
+    }
+    val tolak = a.tolakIklan && iklan
+    Kotak("Iklan") {
+        Saklar("Tolak iklan", if (tolak) "Berlaku selama HP dikunci untuk anak" else "Android akan meminta izin sambungan sekali", tolak, ganti = ubahIklan)
+        if (tolak) semua.filter { it.paket in a.izin }.forEach { m ->
+            val pakai = m.paket in a.internet
+            Pemisah()
+            Saklar(m.nama, if (pakai) "Pakai internet, iklannya disaring" else "Tanpa internet, jadi iklan tidak bisa dimuat", pakai, m) { ya -> ubah(a.copy(internet = if (ya) a.internet + m.paket else a.internet - m.paket)) }
+        }
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Tombol("Ganti PIN", Modifier.fillMaxWidth(), W.BiruMuda, W.Tua, Inter, gantiPin)

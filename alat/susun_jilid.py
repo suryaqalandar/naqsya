@@ -115,7 +115,7 @@ PETUNJUK = {
     "Qalqalah: huruf mati yang memantul": "Ba, jim, dal, tha, dan qaf yang mati dipantulkan sedikit.",
     "Tasydid: huruf dobel": "Tahan sebentar pada huruf bertasydid.", "Nun dan mim bertasydid: dengung": "Dengungkan sekitar dua ketukan.",
     "Alif lam dibaca jelas (qamariyah)": "Bunyi l terdengar jelas.", "Alif lam melebur (syamsiyah)": "Bunyi l hilang, masuk ke huruf bertasydid sesudahnya.",
-    "Lafaz Allah dibaca tebal": "Sesudah fathah atau dhammah, lam dibaca tebal.", "Lafaz Allah dibaca tipis": "Sesudah kasrah, lam dibaca tipis.",
+    "Lafaz Allah dibaca tebal": "Sesudah fathah atau dhammah, lam dibaca tebal dan panjang dua ketukan.", "Lafaz Allah dibaca tipis": "Sesudah kasrah, lam dibaca tipis dan panjang dua ketukan.",
     "Alif kecil di atas dibaca panjang": "Fathah tegak dibaca panjang aa.", "Dibaca lebih panjang: bertemu hamzah": "Bacaan panjang yang diikuti hamzah ditarik lebih lama.",
     "Waqaf: huruf terakhir dibaca mati": "Kanan bila dilanjutkan, kiri bila berhenti.", "Waqaf: ta marbuthah dibaca ha": "Saat berhenti, ta bulat berbunyi h.", "Waqaf: tanwin fathah dibaca panjang": "Saat berhenti, an menjadi aa.",
     "Izhar: nun mati dibaca jelas": "Bunyi n jelas, tanpa dengung.", "Idgham dengan dengung": "Bunyi n masuk ke huruf berikutnya sambil berdengung.", "Idgham tanpa dengung": "Bunyi n hilang ke lam atau ra, tanpa dengung.",
@@ -314,7 +314,7 @@ for h in jilid[5]:  # tanda waqaf menempel pada kata sebelumnya, tidak terpisah 
     if h["judul"] == "Tanda waqaf": h["latihan"] = [re.sub(" ([ۘۗۚۖۙ])", "\u00a0\\1", x) for x in h["latihan"]]
 for h in (h for hal in jilid for h in hal):  # latin tidak ditampilkan; yang disimpan hanya keterangan cara membaca
     h["baru"] = [(a, b if b.startswith("bila ") or b.endswith((" berhenti", " lanjut")) else "") for a, b in h["baru"]]
-json.dump(jilid, open(sys.argv[2], "w"), ensure_ascii=False, separators=(",", ":"))
+open(sys.argv[2], "w").write(lafaz(json.dumps(jilid, ensure_ascii=False, separators=(",", ":"))))
 with open(sys.argv[3], "w") as f:
     f.write("# Daftar periksa Jilid 1-6\n\nKata Jilid 2-6 diambil dari teks Al-Qur'an; angka di belakangnya adalah surat:ayat contoh tempat kata itu ada.\n")
     for j, hal in enumerate(jilid, 1):
@@ -326,3 +326,4 @@ with open(sys.argv[3], "w") as f:
                 x0 = asli.get(x, x); k = frasa.get(x0) if " " in x else asal.get(x0) or asal.get(x)
                 f.write(f"- {x}" + (f" ({k[0]}:{k[1]})" if k and not h["judul"].startswith("Surat") and j > 1 else "") + "\n")
 print([len(h) for h in jilid], sum(map(len, jilid)))
+daftar = open(sys.argv[3]).read(); open(sys.argv[3], "w").write(lafaz(daftar))

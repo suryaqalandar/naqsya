@@ -87,12 +87,30 @@ class KunciTest {
         // Ya mati hanya boleh tanpa sukun bila sesudahnya hamzah wasal, karena di situ tidak dibaca panjang.
         semua.forEach { t -> t.split(" ").zip(t.split(" ").drop(1) + "").forEach { (w, lanjut) ->
             if (Regex("\u0650\u064A(?![\u064B-\u0652\u0670])").containsMatchIn(w)) assertTrue("$t: $w", lanjut.startsWith("\u0627")) } }
-        assertTrue(semua.none { Regex("\u0644\u0651\u064E\u0647[\u0656\u0657]").containsMatchIn(it) })
+        assertTrue(semua.none { Regex("\u0644\u0651\u064E\u0647[\u064E-\u0650\u0656\u0657]").containsMatchIn(it.replace("\u0644\u0651\u064E\u0647\u064E\u0628", "")) })
+        assertTrue("lafaz Allah berfathah tegak", semua.any { "\u0644\u0651\u0670\u0647\u064F" in it })
         assertTrue(Materi.jilid.flatten().all { it.petunjuk.isNotBlank() })
     }
     @Test fun tanpaLatin() {
         assertTrue(Materi.jilid.flatten().flatMap { it.baru }.all { it.second.isEmpty() || it.second.startsWith("bila ") || it.second.endsWith(" berhenti") || it.second.endsWith(" lanjut") })
         assertFalse(app.assets.open("pelajaran.json").bufferedReader().use { it.readText() }.contains("latin"))
+    }
+    @Test fun gameTanpaInternetAplikasiLainDisaring() {
+        val pm = org.robolectric.Shadows.shadowOf(app.packageManager)
+        fun pasang(n: String, k: Int) = pm.installPackage(android.content.pm.PackageInfo().apply { packageName = n; applicationInfo = android.content.pm.ApplicationInfo().apply { packageName = n; category = k } })
+        pasang("game", android.content.pm.ApplicationInfo.CATEGORY_GAME); pasang("murattal", android.content.pm.ApplicationInfo.CATEGORY_AUDIO)
+        p.edit().putStringSet("izin", setOf("game", "murattal")).commit(); Naqsya.muat(app)
+        assertEquals(Jalur.TUTUP, jalurUntuk("game", Naqsya.atur)); assertEquals(Jalur.SARING, jalurUntuk("murattal", Naqsya.atur)); assertNull(jalurUntuk("lain", Naqsya.atur))
+        Naqsya.izinkan("game", false); Naqsya.izinkan("game", true); Naqsya.muat(app); assertEquals(setOf("murattal"), Naqsya.atur.internet)
+        assertNull(jalurUntuk("game", Naqsya.atur.copy(tolakIklan = false)))
+    }
+    @Test fun pertanyaanDnsLangsungDitolak() {
+        val dns = byteArrayOf(0x12, 0x34, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 97, 0, 0, 1, 0, 1)
+        val b = byteArrayOf(0x45, 0, 0, 47, 0, 1, 0, 0, 64, 17, 9, 9, 10, 111, 0, 1, 10, 111, 0, 2, 0x30, 0x39, 0, 53, 0, 27, 7, 7) + dns
+        val r = tolakDns(b, b.size)!!
+        assertArrayEquals(byteArrayOf(10, 111, 0, 2, 10, 111, 0, 1, 0, 53, 0x30, 0x39), r.copyOfRange(12, 24)); assertEquals(0x1234, r[28] * 256 + r[29])
+        assertEquals(0x81, r[30].toInt() and 0xFF); assertEquals(3, r[31].toInt() and 0xF); assertEquals(b.size, r.size)
+        b[23] = 80; assertNull(tolakDns(b, b.size)); assertNull(tolakDns(ByteArray(10), 10))
     }
     @Test fun limaKaliSalahPinHarusMenunggu() {
         Naqsya.simpanPin("4821"); repeat(5) { assertFalse(Naqsya.periksaPin("0000")) }

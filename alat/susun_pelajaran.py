@@ -371,7 +371,7 @@ P = [
  dict(id="asma", judul="Asmaul Husna", ket="99 nama Allah", isi=ASMA, ulama=ulama("adzkar",
   "وَمَعْنَى أَحْصَاهَا حَفِظَهَا هَكَذَا فَسَّرَهُ الْبُخَارِيُّ وَالْأَكْثَرُونَ", "Arti \"menghitungnya\" adalah menghafalnya. Begitulah al-Bukhari dan kebanyakan ulama menafsirkannya.", "Imam an-Nawawi, al-Adzkar")),
 ]
-json.dump(P, open(keluar, "w"), ensure_ascii=False, separators=(",", ":"))
+open(keluar, "w").write(lafaz(json.dumps(P, ensure_ascii=False, separators=(",", ":"))))
 with open(periksa, "w") as f:
     f.write("# Daftar periksa pelajaran\n\nDisusun otomatis oleh `alat/susun_pelajaran.py`. Tandai bila ada tulisan atau arti yang perlu diperbaiki.\n")
     for p in P:
@@ -380,3 +380,4 @@ with open(periksa, "w") as f:
             f.write(f"\n### {x['judul']}\n\n{x['sub']}. Sumber: {x['sumber']}\n" + (f"\n{x['isi']}\n" if x["isi"] else "") + "\n")
             for b in x["baris"]: f.write("- " + "  \n  ".join(filter(None, [(b["label"] + ". " if b["label"] else "") + b["arab"], b["arti"]])) + "\n")
 print({p["id"]: len(p["isi"]) for p in P}, *catatan, sep="\n")
+daftar = open(periksa).read(); open(periksa, "w").write(lafaz(daftar))

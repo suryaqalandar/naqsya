@@ -27,6 +27,7 @@ class PenjagaWaktu : Service() {
     private val kunci by lazy { Kunci(this) }
     private var depan: String? = null
     private var ditanyaSampai = 0L
+    private var iklanPada = -10_000L
     private var dicegatPada = -10_000L
     private val detak = object : Runnable {
         override fun run() { periksa(); h.postDelayed(this, 500) }
@@ -59,7 +60,15 @@ class PenjagaWaktu : Service() {
         if (lihat) perbaruiDepan()
         val bermain = !Naqsya.diDepan && (if (lihat) depan in Naqsya.atur.izin else Naqsya.sedangMain)
         if (bermain && !menelepon) hitung(lama)
+        if (bermain && lihat) jagaIklan(kini)
         if (lihat) cegat(kini, menelepon)
+    }
+
+    /** Memasang lagi penolak iklan bila anak berpindah aplikasi lewat daftar aplikasi terbaru, atau bila jalurnya terputus. */
+    private fun jagaIklan(kini: Long) {
+        val j = jalurUntuk(depan, Naqsya.atur)
+        if (j == SaringIklan.aktif || kini - iklanPada < 3000 || (j != null && !SaringIklan.siap(this))) return
+        iklanPada = kini; SaringIklan.atur(this, j)
     }
 
     private fun hitung(lama: Long) {
