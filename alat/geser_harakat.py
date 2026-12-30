@@ -209,9 +209,16 @@ for l in GPOS.LookupList.Lookup:
                 pokok, akhir = g.split(".")[0], g.split(".")[-1] in (g, "fina")
                 if r.BaseAnchor[kb] is None or g not in bawah and not (pokok in ("uni0625", "uni0645", "uni062C", "uni062D", "uni062E") and akhir): continue
                 a = copy.copy(r.BaseAnchor[kb]); lama = a.YCoordinate
-                if pokok == "uni0645":  # mim: di bawah kepalanya, di sebelah kanan ekornya
-                    h = rupa(g); ekor = h.intersection(Polygon([(-999, -2000), (3000, -2000), (3000, -150), (-999, -150)])).bounds[2]
-                    a.XCoordinate = round(ekor + RENGGANG + (b[2] - b[0]) / 2 + geser); a.YCoordinate = lama = lama + 900
+                if pokok == "uni0645":  # mim: tepat di bawah kepalanya, di antara kepala dan ekor, supaya tidak dikira milik huruf sebelumnya
+                    h = rupa(g); iris = h.intersection(Polygon([(-999, -110), (3000, -110), (3000, -90), (-999, -90)]))
+                    tengah = max(getattr(iris, "geoms", [iris]), key=lambda k: k.bounds[2]).bounds if g.endswith("fina") else None
+                    x = (tengah[0] + tengah[2]) / 2 if tengah else kepala(g)
+                    def cocok():
+                        for dx in range(0, 400, 5):
+                            for y in range(lama + (790 if tengah else 900), lama + 650, -5):
+                                a.XCoordinate, a.YCoordinate = round(x + dx + geser), y
+                                if all(jarak(g, m, tanda[m], a) >= 95 and di_bawah(g, m, tanda[m], a) for m in kasrah[:2]): return
+                    cocok(); r.BaseAnchor[kb] = a; continue
                 if g in bawah: a.XCoordinate = round(bawah[g] + geser + (70 if pokok in ("uni0633", "uni0634") and akhir else 0))  # sin: menjauh dari lengkungnya
                 # Pada shad dan sin, harakatnya naik mendekati kepala, di samping lengkungnya.
                 a.YCoordinate = lama + 700 if pokok in ("uni0633", "uni0634", "uni0635", "uni0636") and akhir else lama

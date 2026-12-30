@@ -95,6 +95,7 @@ class GambarTest {
         val p = Materi.pelajaran.first { it.id == "pilihan" }.isi
         KartuButir(Butir("", "", "", "", listOf(p.first { it.judul == "Yasin" }.baris[52], p.first { it.judul == "Al-Mulk" }.baris[13])))
     }
+    @Test @Config(qualifiers = "w360dp-h1150dp-xhdpi") fun kasrahMim() = foto("76-fatihah", { Naqsya.ubahUkuran("surat", 4) }) { LayarBelajar(Tempat("surat", 0), {}, {}, {}, {}) }
     @Test fun layarFatihah() = foto("56-layar-fatihah", { Naqsya.pindahBacaan(6, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarLatihan() = foto("57-layar-latihan", { Naqsya.pindahBacaan(5, 31) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test fun layarPembuka() = foto("58-layar-pembuka", { Naqsya.pindahBacaan(6, 19) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
