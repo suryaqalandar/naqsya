@@ -27,8 +27,8 @@ Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md) dan [pel
 3. Tekan **Beri izin**, lalu nyalakan sakelar Naqsya.
 4. Pilih aplikasi untuk anak, tekan **Kunci untuk anak**, dan setujui pertanyaan Android.
 
-**Memperbarui:** Pengaturan, **Cek pembaruan**. PIN dan catatan belajar tetap ada.
-**Mencopot:** Pengaturan, **Copot Naqsya dari HP ini**.
+- **Memperbarui:** Pengaturan, **Cek pembaruan**. PIN dan catatan belajar tetap ada.
+- **Mencopot:** Pengaturan, **Copot Naqsya dari HP ini**.
 
 ## Privasi
 
