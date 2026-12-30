@@ -34,8 +34,6 @@ class AturanTest {
         assertFalse(s.contains("1234")); assertTrue(Sandi.cocok("1234", g, s)); assertFalse(Sandi.cocok("1235", g, s)); assertFalse(Sandi.cocok("", g, ""))
         assertEquals(8, Sandi.kodePemulihan().length)
     }
-    @Test fun salahPinMakinLama() {
-    }
     @Test fun yangTidakDiizinkanSelaluDicegat() {
         val izin = setOf("game.a", Kunci.PLAY)
         fun c(p: String?, main: Boolean = true, tel: Set<String> = emptySet()) = harusDicegat(p, "kita", izin, main, tel)

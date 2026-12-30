@@ -18,6 +18,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
+import android.util.Log
 import android.widget.Toast
 
 /** Menghitung waktu hanya saat anak memakai aplikasi lain, layar menyala, dan tidak sedang menelepon. */
@@ -60,20 +61,24 @@ class PenjagaWaktu : Service() {
         val lihat = kunci.lihatAplikasi
         if (lihat) perbaruiDepan()
         val bermain = !Naqsya.diDepan && (if (lihat) depan in Naqsya.atur.izin else Naqsya.sedangMain)
-        if (bermain && !menelepon) hitung(lama)
+        if (bermain && !menelepon) {
+            if (Naqsya.bolehMain) hitung(lama)
+            // Hari berganti saat bermain: jatahnya masih utuh, anak hanya perlu mengaji dulu. Bila izin lihat ada, [cegat] yang mengembalikan.
+            else if (!lihat) { Naqsya.sedangMain = false; kembali() }
+        }
         if (bermain) jagaIklan(kini)
         if (lihat) cegat(kini, menelepon)
     }
 
     /** Memasang lagi penolak iklan bila terputus, misalnya setelah HP dinyalakan ulang. */
     private fun jagaIklan(kini: Long) {
-        if (SaringIklan.aktif || !Naqsya.atur.tolakIklan || kini - iklanPada < 3000 || !SaringIklan.siap(this)) return
+        if (SaringIklan.aktif || !Naqsya.atur.tolakIklan || kini - iklanPada < MENIT || !SaringIklan.siap(this)) return
         iklanPada = kini; SaringIklan.atur(this, true)
     }
 
     private fun hitung(lama: Long) {
         val sebelum = Naqsya.sisa
-        if (sebelum > 0) Naqsya.simpanHari(Naqsya.hari.pakai(lama))
+        Naqsya.simpanHari(Naqsya.hari.pakai(lama))
         val sesudah = Naqsya.sisa
         if (Naqsya.atur.ingatkan) peringatan(sebelum, sesudah)?.let {
             Toast.makeText(this, "Tinggal $it menit lagi, ya", Toast.LENGTH_LONG).show()
@@ -84,7 +89,8 @@ class PenjagaWaktu : Service() {
     /** Aplikasi yang terakhir tampil di layar, dari catatan pemakaian Android. */
     private fun perbaruiDepan() {
         val kini = System.currentTimeMillis()
-        val dari = if (ditanyaSampai == 0L) kini - 10 * MENIT else ditanyaSampai - 2000
+        // Jam HP bisa mundur (zona waktu, penyesuaian otomatis); mulai lagi supaya catatannya tetap terbaca.
+        val dari = if (ditanyaSampai == 0L || ditanyaSampai > kini) kini - 10 * MENIT else ditanyaSampai - 2000
         val e = getSystemService(UsageStatsManager::class.java).queryEvents(dari, kini) ?: return
         val x = UsageEvents.Event()
         while (e.hasNextEvent()) { e.getNextEvent(x); if (x.eventType == UsageEvents.Event.ACTIVITY_RESUMED) depan = x.packageName }
@@ -131,7 +137,10 @@ class PenjagaWaktu : Service() {
                 .setContentText("Ketuk untuk mengunci lagi untuk anak").setAutoCancel(true)
                 .setContentIntent(PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_IMMUTABLE)).build())
         }
-        fun jalankan(c: Context) { c.startForegroundService(Intent(c, PenjagaWaktu::class.java)) }
+        /** Bila Android menolak, tidak apa-apa: penjaga dijalankan lagi begitu Naqsya tampil sebagai layar utama. */
+        fun jalankan(c: Context) {
+            try { c.startForegroundService(Intent(c, PenjagaWaktu::class.java)) } catch (e: IllegalStateException) { Log.w("Naqsya", "Penjaga belum bisa dimulai", e) }
+        }
         fun hentikan(c: Context) { c.stopService(Intent(c, PenjagaWaktu::class.java)) }
     }
 }

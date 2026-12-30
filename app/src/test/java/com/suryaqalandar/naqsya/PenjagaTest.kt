@@ -55,4 +55,15 @@ class PenjagaTest {
         Naqsya.diDepan = true; tunggu(60); assertEquals(0, Naqsya.hari.terpakai); assertNull(dibuka())
         Naqsya.diDepan = false; Naqsya.ubahModeAnak(false); tampil("peluncur"); tunggu(5); assertNull(dibuka())
     }
+    /** Lewat tengah malam: diajak mengaji lagi, tanpa kabar "waktu habis". */
+    @Test fun hariBergantiSaatBermain() {
+        val nm = shadowOf(app.getSystemService(android.app.NotificationManager::class.java))
+        fun besok() = Naqsya.simpanHari(Hari(java.time.LocalDate.now().toString()))
+        tampil("game.a"); tunggu(5); besok(); tunggu(2)
+        assertNotNull(dibuka()); assertNull(nm.getNotification(PenjagaWaktu.HABIS)); assertEquals(Naqsya.batas, Naqsya.sisa)
+        shadowOf(app.getSystemService(AppOpsManager::class.java)).setMode(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), app.packageName, AppOpsManager.MODE_IGNORED)
+        while (dibuka() != null) { }
+        Naqsya.sedangMain = true; tunggu(2)
+        assertNotNull("tanpa izin lihat pun anak dikembalikan", dibuka()); assertNull(nm.getNotification(PenjagaWaktu.HABIS))
+    }
 }

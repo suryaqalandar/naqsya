@@ -11,6 +11,7 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -64,6 +65,13 @@ class AlurTest {
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)).use {
             tekan("Assalamu'alaikum!"); tekan("Keluar"); ada("PIN untuk keluar"); repeat(8) { pin("1234") }; assertTrue(Naqsya.modeAnak); pin("4821")
             assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).layarUtama)
+        }
+        // Pemberitahuan Keluar saat layar pembuka tampil dan jeda setelan sudah lewat: langsung ke PIN.
+        Kunci(app).tawarkanRumah(true); Naqsya.ubahModeAnak(true); assertTrue(Kunci(app).layarUtama)
+        Robolectric.buildActivity(MainActivity::class.java, Intent(app, MainActivity::class.java)).setup().also { c ->
+            r.waitForIdle(); ada("Assalamu'alaikum!"); c.pause(); Naqsya.jedaSampai = 1
+            c.newIntent(Intent(app, MainActivity::class.java).putExtra(MainActivity.KELUAR, true)).resume(); r.waitForIdle(); ada("PIN untuk keluar")
+            pin("4821"); assertFalse(Naqsya.modeAnak); c.pause().stop().destroy()
         }
         // Pengaturan yang tertinggal terbuka tertutup sendiri saat aplikasi ditinggalkan.
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->

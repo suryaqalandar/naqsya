@@ -68,7 +68,7 @@ class Kunci(private val c: Context) {
 
     /** Panggilan masuk tetap boleh tampil. */
     val paketTelepon: Set<String> get() = setOfNotNull(
-        "com.android.server.telecom", "com.android.phone", "com.samsung.android.incallui",
+        "com.android.server.telecom", "com.android.phone", "com.samsung.android.incallui", "com.android.incallui",
         c.getSystemService(TelecomManager::class.java)?.defaultDialerPackage,
     )
 

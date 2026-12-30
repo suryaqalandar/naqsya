@@ -17,6 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,6 +41,10 @@ class MainActivity : ComponentActivity() {
     private var menungguRumah = false
     /** Orang tua mengetuk pemberitahuan "Kunci lagi untuk anak". */
     private var kunciNanti = false
+    /** Menunggu orang tua menyalakan izin di Setelan; berhenti begitu Naqsya tampil lagi. */
+    private var tungguIzin: Job? = null
+    /** Sakelar matikan layar ditekan, tetapi izin adminnya belum tentu diberikan. */
+    private var layarMatiNanti = false
     /** Pelajaran yang sedang dibuka, tetap diingat saat orang tua memasukkan PIN. */
     private var tempat by mutableStateOf(Tempat())
 
@@ -83,8 +88,9 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); bacaNiat(i) }
 
     private fun bacaNiat(i: Intent) {
-        if (i.getBooleanExtra(PINTU, false) && Naqsya.modeAnak) tujuan = Tujuan.PINTU
-        if (i.getBooleanExtra(KELUAR, false) && Naqsya.modeAnak) tujuan = Tujuan.KELUAR
+        val t = when { !Naqsya.modeAnak -> null; i.getBooleanExtra(KELUAR, false) -> Tujuan.KELUAR; i.getBooleanExtra(PINTU, false) -> Tujuan.PINTU; else -> null }
+        // onResume berjalan sesudah ini; jeda yang sudah lewat tidak boleh menimpa tujuan yang baru diminta.
+        if (t != null) { tujuan = t; pembuka = false; Naqsya.jedaSampai = 0 }
         if (i.getBooleanExtra(KUNCI, false) && Naqsya.siap && !Naqsya.modeAnak) kunciNanti = true
     }
 
@@ -95,6 +101,8 @@ class MainActivity : ComponentActivity() {
         if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime()) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
         lihat = kunci.lihatAplikasi; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
+        tungguIzin?.cancel(); tungguIzin = null
+        if (layarMatiNanti) { layarMatiNanti = false; if (layar) Naqsya.simpanAtur(Naqsya.atur.copy(matikanLayar = true)) }
         if (tujuan == Tujuan.IZIN && lihat) tujuan = Tujuan.ATUR
         Naqsya.segarkanHari()
         muatAplikasi()
@@ -172,8 +180,8 @@ class MainActivity : ComponentActivity() {
                 { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) },
                 iklan, { if (it && !iklan) mintaIklan(false) else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
                 Naqsya.sisa, Naqsya::ubahWaktuHariIni, { tujuan = Tujuan.IZIN }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
-                { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
-                { Naqsya.simpanAtur(a.copy(matikanLayar = it)); if (it && !layar) setelan(kunci.niatMatikanLayar()) },
+                { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false; Naqsya.simpanAtur(a.copy(matikanLayar = false)) } },
+                { if (it && !layar) { layarMatiNanti = true; setelan(kunci.niatMatikanLayar()) } else Naqsya.simpanAtur(a.copy(matikanLayar = it)) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.MENGAJI -> LayarBelajar(tempat, { tempat = it }, null, dasar, orangTua, mintaKeluar)
             Tujuan.PINTU -> LayarPintu(mintaKeluar) { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
@@ -206,7 +214,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             if (Naqsya.atur.tolakIklan && SaringIklan.siap(this@MainActivity)) {
                 SaringIklan.atur(this@MainActivity, true)
-                repeat(30) { if (!SaringIklan.aktif) delay(50) }  // aplikasi baru dibuka setelah penyaringnya siap
+                repeat(30) { if (!SaringIklan.aktif && !SaringIklan.gagal) delay(50) }  // aplikasi baru dibuka setelah penyaringnya siap
             }
             try { startActivity(i); Naqsya.sedangMain = true } catch (e: Exception) { kabar("${m.nama} tidak bisa dibuka") }
         }
@@ -229,11 +237,12 @@ class MainActivity : ComponentActivity() {
     /** Membuka langsung sakelar Naqsya bila HP mendukung, lalu kembali sendiri begitu izinnya menyala. */
     private fun mintaLihat() {
         dicoba = true
-        Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 5 * MENIT
+        Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 2 * MENIT
         val umum = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
         try { startActivity(Intent(umum).setData(Uri.parse("package:$packageName"))) } catch (e: Exception) { setelan(umum) }
-        lifecycleScope.launch {
-            repeat(600) {
+        tungguIzin?.cancel()
+        tungguIzin = lifecycleScope.launch {
+            repeat(240) {
                 delay(500)
                 if (kunci.lihatAplikasi) {
                     if (!Naqsya.diDepan) startActivity(Intent(this@MainActivity, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
@@ -244,7 +253,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun setelan(i: Intent) {
-        Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 5 * MENIT
+        Naqsya.jedaSampai = SystemClock.elapsedRealtime() + 2 * MENIT
         try { startActivity(i) } catch (e: Exception) { Naqsya.jedaSampai = 0; kabar("Setelan ini tidak ada di HP ini") }
     }
 
