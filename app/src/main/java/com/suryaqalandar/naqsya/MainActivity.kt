@@ -29,7 +29,7 @@ enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, SIAP,
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
-    /** Layar pembuka, hanya saat Naqsya baru dibuka; tidak tampil bila anak dikembalikan dari Play Store. */
+    /** Layar pembuka, hanya saat Naqsya baru dibuka; tidak tampil bila anak dikembalikan dari aplikasi lain. */
     private var pembuka by mutableStateOf(false)
     private var tujuan by mutableStateOf(Tujuan.DASAR)
     private var semua by mutableStateOf<List<Mainan>>(emptyList())
@@ -153,8 +153,11 @@ class MainActivity : ComponentActivity() {
     private fun muatAplikasi() = lifecycleScope.launch {
         semua = withContext(Dispatchers.IO) {
             val browser = packageManager.queryIntentActivities(Intent(Intent.ACTION_VIEW, Uri.parse("http://contoh.id")).addCategory(Intent.CATEGORY_BROWSABLE), PackageManager.MATCH_ALL).map { it.activityInfo.packageName }.toSet()
+            // Toko aplikasi mana pun tidak ditawarkan: dari sana anak bisa memasang aplikasi sendiri.
+            val toko = packageManager.queryIntentActivities(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")), 0).map { it.activityInfo.packageName }.toSet() - browser
+            if (Naqsya.atur.izin.any { it in toko }) withContext(Dispatchers.Main) { Naqsya.simpanAtur(Naqsya.atur.copy(izin = Naqsya.atur.izin - toko)) }
             packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
-                .filter { it.activityInfo.packageName !in setOf(packageName, Kunci.PLAY) }
+                .filter { it.activityInfo.packageName != packageName && it.activityInfo.packageName !in toko }
                 .distinctBy { it.activityInfo.packageName }
                 .map { Mainan(it.activityInfo.packageName, it.loadLabel(packageManager).toString(), it.loadIcon(packageManager).gambar(), bahaya(it.activityInfo.packageName, browser)) }
                 .sortedWith(compareBy({ it.paket !in Naqsya.atur.izin }, { it.nama.lowercase() }))
@@ -207,7 +210,12 @@ class MainActivity : ComponentActivity() {
                 { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.MENGAJI -> { TetapMenyala(); LayarBelajar(tempat, { tempat = it }, if (Naqsya.perluDisetujui) ({ tujuan = Tujuan.SETUJU }) else null, dasar, orangTua, mintaKeluar, bisaKembali = true) }
-            Tujuan.PINTU -> LayarPintu(mintaKeluar) { dasar(); if (Naqsya.bolehMain) mainanTerakhir?.let(::main) }
+            Tujuan.PINTU -> LayarPintu(mintaKeluar) {
+                dasar()
+                // Dalam waktu dekat dibawa keluar lagi: halaman iklannya masih menumpuk di atas permainan, jadi dibersihkan dulu.
+                val lagi = SystemClock.elapsedRealtime() - pintuPada < 15_000; pintuPada = SystemClock.elapsedRealtime()
+                if (Naqsya.bolehMain) mainanTerakhir?.let { main(it, lagi) }
+            }
             Tujuan.DASAR -> when {
                 !Naqsya.siap -> LayarSambutan { tujuan = Tujuan.PIN_BARU }
                 !Naqsya.modeAnak -> LayarTerbuka(::kunciUntukAnak, orangTua)
@@ -235,8 +243,10 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun main(m: Mainan) {
+    private var pintuPada = -15_000L
+    private fun main(m: Mainan, bersihkan: Boolean = false) {
         val i = packageManager.getLaunchIntentForPackage(m.paket) ?: return
+        if (bersihkan) i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         mainanTerakhir = m
         lifecycleScope.launch {
             if (Naqsya.atur.tolakIklan && SaringIklan.siap(this@MainActivity)) {

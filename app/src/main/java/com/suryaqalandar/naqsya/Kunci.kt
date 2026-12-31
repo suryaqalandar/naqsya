@@ -83,7 +83,6 @@ class Kunci(private val c: Context) {
 
     companion object {
         private const val PENGELOLA = "com.miui.securitycenter"
-        const val PLAY = "com.android.vending"
         fun niatRumah(): Intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         fun setelanTampil(p: String) = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$p"))
         fun setelanMuncul(p: String) = Intent("miui.intent.action.APP_PERM_EDITOR")

@@ -12,7 +12,7 @@ Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ah
 2. Orang tua menyetujui dengan PIN, lalu waktu bermain terbuka (awalnya 1 jam, bisa diatur mulai 5 menit).
 3. Waktu habis, layar mati. Ingin bermain lagi? Mengaji lagi, dibuka dengan PIN orang tua.
 
-Hanya aplikasi pilihan orang tua yang bisa dibuka. Play Store ditolak, iklan dan situs dewasa disaring, dan tombol Home tetap kembali ke Naqsya. Orang tua bisa keluar kapan saja lewat tombol **Keluar** dan PIN.
+Hanya aplikasi pilihan orang tua yang bisa dibuka. Aplikasi lain ditolak, juga bila dibuka oleh iklan; iklan dan situs dewasa disaring, dan tombol Home tetap kembali ke Naqsya. Orang tua bisa keluar kapan saja lewat tombol **Keluar** dan PIN.
 
 ## Pelajaran
 

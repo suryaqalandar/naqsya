@@ -43,16 +43,16 @@ class AturanTest {
         assertEquals(8, Sandi.kodePemulihan().length)
     }
     @Test fun yangTidakDiizinkanSelaluDicegat() {
-        val izin = setOf("game.a", Kunci.PLAY)
+        val izin = setOf("game.a")
         fun c(p: String?, main: Boolean = true, tel: Set<String> = emptySet()) = harusDicegat(p, "kita", izin, main, tel)
-        assertTrue(c("peluncur")); assertTrue(c("com.android.settings")); assertTrue("Play Store ditolak walau tercentang", c(Kunci.PLAY))
+        assertTrue(c("peluncur")); assertTrue(c("com.android.settings")); listOf("com.android.vending", "com.shopee.id", "toko.lain").forEach { assertTrue(it, c(it)) }
         assertFalse(c("game.a")); assertTrue(c("game.a", main = false)); assertFalse(c("kita", main = false)); assertFalse(c(null))
         assertTrue(c("telepon")); assertFalse(c("telepon", tel = setOf("telepon")))
     }
     @Test fun aplikasiBerisikoDikenali() {
         val b = setOf("com.android.chrome", "com.mi.globalbrowser")
         assertEquals(Bahaya.VIDEO, bahaya("com.ss.android.ugc.trill", b)); assertEquals(Bahaya.VIDEO, bahaya("com.google.android.youtube", b)); assertEquals(Bahaya.MEDSOS, bahaya("com.instagram.android", b))
-        assertEquals(Bahaya.BROWSER, bahaya("com.mi.globalbrowser", b)); assertNull("YouTube Kids aman", bahaya("com.google.android.apps.youtube.kids", b)); assertNull(bahaya("com.mewarnai", b)); assertEquals("bisa membuka situs walau bukan browser", Bahaya.BROWSER, bahaya("com.google.android.googlequicksearchbox", b))
+        assertEquals(Bahaya.BROWSER, bahaya("com.mi.globalbrowser", b)); assertNull("YouTube Kids aman", bahaya("com.google.android.apps.youtube.kids", b)); assertNull(bahaya("com.mewarnai", b)); assertEquals(Bahaya.BELANJA, bahaya("com.shopee.id", b)); assertEquals("bisa membuka situs walau bukan browser", Bahaya.BROWSER, bahaya("com.google.android.googlequicksearchbox", b))
         assertEquals(listOf("2,5 MB", "20 MB", "3 MB", "0,1 MB"), listOf(2_458_350L, 19_939_270L, 3_000_000L, 90_000L).map(::ukuranTeks))
     }
 }

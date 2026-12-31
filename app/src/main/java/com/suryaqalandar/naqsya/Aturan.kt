@@ -72,29 +72,35 @@ object Sandi {
 fun harusDicegat(paket: String?, kita: String, izin: Set<String>, bolehMain: Boolean, telepon: Set<String>): Boolean = when (paket) {
     null, kita, "android" -> false
     in telepon -> false
-    Kunci.PLAY -> true
     in izin -> !bolehMain
     else -> true
 }
 
 /** Aplikasi yang isinya tidak bisa disaring Naqsya, beserta alasan dan pengganti yang lebih aman untuk orang tua. */
-enum class Bahaya(val alasan: String, val saran: String) {
+enum class Bahaya(val alasan: String, val saran: String, val singkat: String = "Isinya tidak bisa disaring") {
     VIDEO("Videonya terus berganti dan bisa diunggah siapa saja. Ucapan, tulisan, komentar, dan iklan di dalamnya tidak bisa disaring Naqsya.",
         "YouTube Kids dengan setelan Hanya konten yang disetujui, atau video yang sudah Anda unduh sendiri."),
     MEDSOS("Orang yang tidak dikenal bisa mengirim pesan dan komentar. Kata-kata, gambar, dan iklan di dalamnya tidak bisa disaring Naqsya.",
         "Tidak perlu diizinkan. Kalau ada yang ingin dilihat, buka bersama di HP Anda."),
     BROWSER("Dari aplikasi ini, anak bisa membuka hampir semua situs. Penyaring hanya menolak sebagian situs dewasa dan iklan.",
         "Tidak perlu diizinkan. Buka bersama anak saat memang diperlukan."),
+    BELANJA("Anak bisa memesan atau membayar tanpa sengaja. Iklan di dalam permainan juga bisa langsung membukanya.",
+        "Tidak perlu diizinkan. Buka sendiri saat HP sedang Anda pegang.", "Anak bisa memesan atau membayar"),
 }
 
 private val VIDEO = setOf("com.zhiliaoapp.musically", "com.ss.android.ugc.trill", "com.zhiliaoapp.musically.go", "com.tiktok.lite.go", "com.google.android.youtube", "com.kwai.bulldog", "com.kwai.video")
 private val MEDSOS = setOf("com.instagram.android", "com.instagram.lite", "com.instagram.barcelona", "com.facebook.katana", "com.facebook.lite", "com.twitter.android", "com.twitter.android.lite", "com.snapchat.android")
 
+private val BELANJA = setOf(
+    "com.shopee.id", "com.tokopedia.tkpd", "com.lazada.android", "com.bukalapak.android", "blibli.mobile.commerce", "com.alibaba.aliexpresshd", "com.einnovation.temu", "com.zzkko",
+    "com.gojek.app", "com.grabtaxi.passenger", "ovo.id", "id.dana",
+)
+
 /** Aplikasi pencari yang bisa membuka situs dan umpan berita, tetapi tidak mengaku sebagai browser. */
 private val PENCARI = setOf("com.google.android.googlequicksearchbox", "com.google.android.apps.searchlite")
 
 /** [browser]: aplikasi yang mengaku bisa membuka situs mana pun. */
-fun bahaya(paket: String, browser: Set<String>): Bahaya? = when (paket) { in VIDEO -> Bahaya.VIDEO; in MEDSOS -> Bahaya.MEDSOS; in browser, in PENCARI -> Bahaya.BROWSER; else -> null }
+fun bahaya(paket: String, browser: Set<String>): Bahaya? = when (paket) { in VIDEO -> Bahaya.VIDEO; in MEDSOS -> Bahaya.MEDSOS; in BELANJA -> Bahaya.BELANJA; in browser, in PENCARI -> Bahaya.BROWSER; else -> null }
 
 /** Ukuran unduhan untuk dibaca orang tua: 2,5 MB, tetapi 20 MB tanpa koma. */
 fun ukuranTeks(bita: Long): String {

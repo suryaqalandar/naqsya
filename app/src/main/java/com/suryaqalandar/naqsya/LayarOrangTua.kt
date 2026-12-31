@@ -153,7 +153,7 @@ fun LayarPengaturan(
         var tanya by remember { mutableStateOf<Mainan?>(null) }
         val pendek = semua.size > 8 && !buka
         val tampil = if (pendek) semua.filterIndexed { i, m -> i < 6 || m.paket in a.izin } else semua
-        tampil.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, if (m.bahaya != null) "Isinya tidak bisa disaring" else "", m.paket in a.izin, m) { ya -> if (ya && m.bahaya != null) tanya = m else ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
+        tampil.forEachIndexed { i, m -> if (i > 0) Pemisah(); Saklar(m.nama, m.bahaya?.singkat ?: "", m.paket in a.izin, m) { ya -> if (ya && m.bahaya != null) tanya = m else ubah(a.copy(izin = if (ya) a.izin + m.paket else a.izin - m.paket)) } }
         tanya?.let { m ->
             Dialog({ tanya = null }) { PeringatanAplikasi(m, { tanya = null }) { tanya = null; ubah(a.copy(izin = a.izin + m.paket)) } }
         }

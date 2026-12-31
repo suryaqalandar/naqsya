@@ -237,7 +237,7 @@ fun LayarPintu(keluar: () -> Unit = {}, kembali: () -> Unit) = Layar(W.Biru, ata
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(20.dp, 24.dp), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
         if (!layarPendek) Ahmad(minOf(170.dp, Jendela.current.height * .23f), latar = W.Langit)
         Tulis("Pintu ini terkunci", 31, tebal = 600, rata = TextAlign.Center, baris = 1.1)
-        Tulis("Game ini ingin membuka Play Store. Kalau ingin aplikasi baru, bilang ke Ayah atau Ibu, ya.", 18, rata = TextAlign.Center)
+        Tulis("Tadi ada yang ingin membuka aplikasi lain. Kalau kamu ingin membukanya, bilang ke Ayah atau Ibu, ya.", 18, rata = TextAlign.Center)
         Tombol("Kembali bermain", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = kembali)
     }
     Spacer(Modifier.weight(1f))

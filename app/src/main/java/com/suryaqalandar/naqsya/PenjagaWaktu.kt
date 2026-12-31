@@ -179,7 +179,12 @@ class PenjagaWaktu : Service() {
         if (!harusDicegat(depan, packageName, Naqsya.atur.izin, Naqsya.bolehMain, telepon)) return
         dicegatPada = kini
         tirai.tutup()
-        kembali(depan == Kunci.PLAY && Naqsya.bolehMain)
+        kembali(Naqsya.bolehMain && Naqsya.sedangMain && depan !in layarUtama)
+    }
+
+    /** Ke sini berarti anak menekan Home atau Recent, bukan dibawa iklan atau tautan ke aplikasi lain. */
+    private val layarUtama by lazy {
+        packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0).map { it.activityInfo.packageName }.toSet() - "com.android.settings" + "com.android.systemui"
     }
 
     /** Izin tampil di atas aplikasi lain membuat Naqsya boleh muncul sendiri dari latar belakang. */

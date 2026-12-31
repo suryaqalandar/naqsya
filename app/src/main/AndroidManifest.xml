@@ -28,7 +28,6 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <package android:name="com.android.vending" />
         <!-- Sebagian HP punya halaman izin tambahan; hanya dicek ada atau tidaknya. -->
         <package android:name="com.miui.securitycenter" />
     </queries>

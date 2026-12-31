@@ -67,6 +67,7 @@ class GambarTest {
         androidx.compose.foundation.layout.Column { KartuHalaman(Materi.halaman(1, 14)); KartuHalaman(Materi.halaman(6, 17)) }
     }
     @Test fun asmaDikecilkan() = foto("54-asma-kecil", { Naqsya.ubahUkuran("asma", 0) }) { LayarBelajar(Tempat("asma", 0), {}, null, {}, {}) }
+    @Test fun peringatanBelanja() = foto("55-belanja") { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(20.dp)) { PeringatanAplikasi(mainan[0].copy(nama = "Shopee", bahaya = Bahaya.BELANJA), {}) {} } }
     @Test fun peringatanTiktok() = foto("55-peringatan") { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(20.dp)) { PeringatanAplikasi(mainan[0].copy(nama = "TikTok", bahaya = Bahaya.VIDEO), {}) {} } }
     @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun izinkanAplikasiBerisikoHarusDipastikan() {
         var a by mutableStateOf(Pengaturan()); val m = mainan[0].copy(paket = "tt", nama = "TikTok", bahaya = Bahaya.VIDEO)

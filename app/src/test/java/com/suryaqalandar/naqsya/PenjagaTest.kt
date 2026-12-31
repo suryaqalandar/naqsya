@@ -41,8 +41,18 @@ class PenjagaTest {
     @Test fun keluarKeLayarUtamaDikembalikan() {
         tampil("peluncur"); tunggu(1); val i = dibuka(); assertEquals(MainActivity::class.java.name, i.component?.className); assertFalse(i.hasCategory(android.content.Intent.CATEGORY_HOME))
     }
-    @Test fun playStoreMenampilkanPintuTerkunci() {
-        tampil(Kunci.PLAY); tunggu(1); assertTrue(dibuka().getBooleanExtra(MainActivity.PINTU, false))
+    /** Iklan bisa membuka toko, aplikasi belanja, atau browser; perlakuannya sama untuk semua. */
+    @Test fun aplikasiApaPunYangDibukaPermainanMenampilkanPintuTerkunci() {
+        listOf("com.android.vending", "com.shopee.id", "com.android.chrome", "apa.saja").forEach {
+            Naqsya.sedangMain = true; tampil("game.a"); tunggu(2); generateSequence { dibuka() }.count()
+            tampil(it); tunggu(1); assertTrue(it, dibuka().getBooleanExtra(MainActivity.PINTU, false)); generateSequence { dibuka() }.count()
+        }
+    }
+    /** Anak sendiri yang menekan Home saat bermain: kembali tanpa pintu terkunci. */
+    @Test fun homeSaatBermainTanpaPintuTerkunci() {
+        shadowOf(app.packageManager).addResolveInfoForIntent(android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_HOME),
+            android.content.pm.ResolveInfo().apply { activityInfo = android.content.pm.ActivityInfo().apply { packageName = "peluncur"; name = "Utama"; applicationInfo = android.content.pm.ApplicationInfo().apply { packageName = "peluncur" } } })
+        Naqsya.sedangMain = true; tampil("game.a"); tunggu(2); assertNull(dibuka()); tampil("peluncur"); tunggu(1); assertFalse(dibuka().getBooleanExtra(MainActivity.PINTU, true))
     }
     @Test fun gameBolehDanWaktunyaBerjalanLaluHabis() {
         tampil("game.a"); tunggu(120); assertNull(dibuka())
