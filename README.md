@@ -1,6 +1,6 @@
 <p align="center"><img src="gambar/sampul.png" alt="Naqsya. Mengaji dulu, baru bermain." width="100%"></p>
 
-<p align="center"><a href="https://github.com/suryaqalandar/naqsya/releases/download/v1.5.0/Naqsya-1.5.0.apk"><img src="gambar/unduh.png" alt="Unduh Naqsya, gratis untuk Android 9 ke atas" width="480"></a></p>
+<p align="center"><a href="https://github.com/suryaqalandar/naqsya/releases/download/v1.6.0/Naqsya-1.6.0.apk"><img src="gambar/unduh.png" alt="Unduh Naqsya, gratis untuk Android 9 ke atas" width="480"></a></p>
 
 <p align="center"><a href="#memasang">Cara memasang</a> · <a href="https://github.com/suryaqalandar/naqsya/releases">Semua versi</a> · <a href="https://github.com/suryaqalandar/naqsya/issues">Laporkan kesalahan</a></p>
 
