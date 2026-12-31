@@ -47,7 +47,7 @@ Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md) dan [pel
 Sesudah terpasang:
 
 - **Memperbarui:** Pengaturan, **Cek pembaruan**. PIN dan catatan belajar tetap ada.
-- **Mencopot:** Pengaturan, **Copot Naqsya dari HP ini**.
+- **Mencopot:** Pengaturan, **Copot Naqsya**.
 
 ## Privasi
 

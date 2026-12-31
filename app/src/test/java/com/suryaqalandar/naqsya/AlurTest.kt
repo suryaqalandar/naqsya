@@ -82,7 +82,7 @@ class AlurTest {
             }
             gerigi(); pin("4821"); ada("1 jam"); ketuk("Kurangi waktu"); ada("55 menit"); ketuk("Tambah waktu"); ada("1 jam"); r.onNodeWithText("Sisa saat ini").assertDoesNotExist()
             tekan("Kembali ke layar anak"); ada("Waktunya istirahat")
-            gerigi(); pin("4821"); tekan("Keluar dari Naqsya")
+            gerigi(); pin("4821"); tekan("Keluar")
             assertFalse(Naqsya.modeAnak)
         }
         // Pemberitahuan "Kunci lagi untuk anak", lalu tombol Keluar yang langsung menutup.
@@ -100,7 +100,7 @@ class AlurTest {
         }
         // Pengaturan yang tertinggal terbuka tertutup sendiri saat aplikasi ditinggalkan.
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
-            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("Jatah setiap selesai mengaji")
+            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("setiap selesai mengaji")
             s.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle(); ada("Naqsya sedang ditutup")
         }
     }
@@ -114,13 +114,13 @@ class AlurTest {
             // Yang sudah menyala tidak ditanyakan lagi; pemasangan selesai sebelum mengunci.
             tekan("Mulai"); pin("4821"); pin("4821"); ada("Langkah 1 dari 3"); ada("Tetap berjalan"); assertFalse(Naqsya.adaPemulihan); tekan("Lewati"); ada("Hanya Anda yang bisa mencopot"); tekan("Buka sekarang")
             assertTrue(generateSequence { shadowOf(app).nextStartedActivity }.toList().any { it.action == android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN }); admin()
-            s.moveToState(androidx.lifecycle.Lifecycle.State.STARTED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle(); ada("Langkah 3 dari 3"); ada("Tolak iklan"); tekan("Lewati"); ada("Naqsya sudah siap"); tekan("Pilih aplikasi"); ada("Pengaturan")
+            s.moveToState(androidx.lifecycle.Lifecycle.State.STARTED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle(); ada("Langkah 3 dari 3"); ada("Tolak iklan"); tekan("Lewati"); ada("Naqsya sudah siap"); tekan("Pilih aplikasi"); ada("Aplikasi anak"); tekan("Selesai"); ada("Pengaturan"); ada("HP belum dikunci")
             tekan("Kunci untuk anak"); assertTrue("langsung mengunci", Naqsya.modeAnak)
         }
         assertTrue(Kunci(app).matikanLayarBoleh)
         generateSequence { shadowOf(app).nextStartedActivity }.toList()
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use {
-            tekan("Assalamu'alaikum!"); gerigi(); pin("4821"); tekan("Copot Naqsya dari HP ini"); ada("PIN untuk mencopot"); pin("0000"); ada("PIN salah"); assertTrue(Naqsya.modeAnak); pin("4821"); r.waitForIdle()
+            tekan("Assalamu'alaikum!"); gerigi(); pin("4821"); tekan("Copot Naqsya"); ada("PIN untuk mencopot"); pin("0000"); ada("PIN salah"); assertTrue(Naqsya.modeAnak); pin("4821"); r.waitForIdle()
             shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3))
             assertFalse(Naqsya.modeAnak); assertFalse(Kunci(app).matikanLayarBoleh)
             val i = generateSequence { shadowOf(app).nextStartedActivity }.toList().last { it.action == Intent.ACTION_DELETE }

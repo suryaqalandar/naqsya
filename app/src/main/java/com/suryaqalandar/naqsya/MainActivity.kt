@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, SIAP, SELESAI, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, SIAP, SELESAI, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR, APLIKASI }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -140,7 +140,7 @@ class MainActivity : ComponentActivity() {
             Tujuan.PULIH -> Tujuan.PIN
             Tujuan.IZIN -> if (laluKunci) Tujuan.DASAR else Tujuan.ATUR
             Tujuan.SIAP -> Tujuan.ATUR
-            Tujuan.COPOT -> Tujuan.ATUR
+            Tujuan.COPOT, Tujuan.APLIKASI -> Tujuan.ATUR
             Tujuan.KODE -> Tujuan.KODE
             Tujuan.PIN_BARU -> if (Naqsya.siap) Tujuan.ATUR else Tujuan.DASAR
             Tujuan.ATUR -> if (Naqsya.siap) Tujuan.DASAR else Tujuan.ATUR
@@ -180,7 +180,7 @@ class MainActivity : ComponentActivity() {
             Tujuan.KELUAR -> LayarPin("PIN untuk keluar", ket = "Khusus Ayah dan Ibu. HP langsung kembali ke layar biasa.", lupa = ::lupaPin, batal = dasar) {
                 if (Naqsya.periksaPin(it)) { keluar(); null } else "PIN salah"
             }
-            Tujuan.COPOT -> LayarPin("PIN untuk mencopot", ket = "Naqsya akan dihapus dari HP ini.", batal = ::mundur) {
+            Tujuan.COPOT -> LayarPin("PIN untuk mencopot", ket = "Naqsya, PIN, dan catatan belajarnya dihapus dari HP ini. Aplikasi lain tidak berubah.", batal = ::mundur) {
                 if (Naqsya.periksaPin(it)) { copot(); null } else "PIN salah"
             }
             Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN." + if (Naqsya.sisa <= 0) " Waktu bermain terisi lagi ${lamaTeks(a.batasMenit)}." else "", batal = ::mundur) {
@@ -201,7 +201,7 @@ class MainActivity : ComponentActivity() {
             Tujuan.IZIN -> panduan.getOrNull(posisi)?.let { l -> LayarPanduan(posisi + 1, panduan.size, l, dicoba, { bukaLangkah(l) }, { setelan(infoAplikasi) }) { if (l.wajib && nyala(l) == false) mundur() else lewati(l) } }
             Tujuan.SIAP -> LayarSiap {
                 if (Build.VERSION.SDK_INT >= 33) izin.launch(Manifest.permission.POST_NOTIFICATIONS)
-                tujuan = Tujuan.ATUR
+                tujuan = Tujuan.APLIKASI
             }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, layar,
@@ -210,7 +210,9 @@ class MainActivity : ComponentActivity() {
                 { mulaiPanduan(false) }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
                 { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
+                Naqsya.sisa, Naqsya.batas, a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI, { tujuan = Tujuan.APLIKASI },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
+            Tujuan.APLIKASI -> LayarAplikasi(a, semua, { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) }, ::mundur)
             Tujuan.MENGAJI -> { TetapMenyala(); LayarBelajar(tempat, { tempat = it }, if (Naqsya.perluDisetujui) ({ tujuan = Tujuan.SETUJU }) else null, dasar, orangTua, mintaKeluar, bisaKembali = true) }
             Tujuan.PINTU -> LayarPintu(mintaKeluar) {
                 dasar()
@@ -371,7 +373,7 @@ class MainActivity : ComponentActivity() {
         kunci.sembunyiDariTerakhir(true)
     }
 
-    /** Jalan keluar: tombol Keluar lalu PIN, atau gerigi, PIN, lalu Keluar dari Naqsya. */
+    /** Jalan keluar: tombol Keluar lalu PIN, atau gerigi, PIN, lalu Keluar. */
     private fun keluar() {
         lepas(); PenjagaWaktu.kabarDibuka(this)
         startActivity(Kunci.niatRumah().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

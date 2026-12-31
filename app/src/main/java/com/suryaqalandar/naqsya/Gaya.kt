@@ -17,6 +17,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -73,12 +76,13 @@ fun Tulis(
     huruf: FontFamily = Baloo, rata: TextAlign? = null, baris: Double = 1.3, maks: Int = Int.MAX_VALUE,
 ) {
     val jumlah = remember { intArrayOf(1) }
-    val tinggi = with(LocalDensity.current) { (ukuran * baris).sp.toPx() }
+    // Huruf sistem yang dibesarkan tidak naik sebanding: 22 sp lebih sedikit naiknya daripada 17 sp. Jarak baris mengikuti ukuran hurufnya, sama seperti di Compose.
+    val besar = with(LocalDensity.current) { ukuran.sp.toPx() }; val tinggi = (besar * baris).toFloat()
     Text(isi, modifier.layout { m, c ->
         val p = m.measure(c.copy(minHeight = 0))
         val h = (jumlah[0] * tinggi).roundToInt().coerceIn(c.minHeight, maxOf(c.minHeight, c.maxHeight))
         // Garis dasar baris pertama selalu di tempat yang sama, apa pun hurufnya.
-        val dasar = tinggi / 2 + (ukuran * naikTurun(huruf)).sp.toPx() / 2
+        val dasar = tinggi / 2 + besar * naikTurun(huruf) / 2
         layout(p.width, h) { p.place(0, (dasar - p[FirstBaseline]).roundToInt()) }
     }, warna, maxLines = maks, overflow = TextOverflow.Ellipsis, onTextLayout = { jumlah[0] = it.lineCount }, style = TextStyle(
         fontFamily = huruf, fontSize = ukuran.sp, lineHeight = (ukuran * baris).sp,
@@ -176,21 +180,47 @@ fun DuaTombol(pertama: @Composable (Modifier) -> Unit, kedua: @Composable (Modif
     if (layarPendek && Jendela.current.width >= 480.dp) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { if (keduaDiKiri) kedua(Modifier.weight(1f)); pertama(Modifier.weight(1f)); if (!keduaDiKiri) kedua(Modifier.weight(1f)) }
     else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { pertama(Modifier.fillMaxWidth()); kedua(Modifier.fillMaxWidth()) }
 
+/** Tepi atas dan bawah memudar selama masih ada isi di baliknya, sehingga tulisan tidak tampak terpotong. */
+fun Modifier.tepiPudar(latar: Color, atas: () -> Boolean, bawah: () -> Boolean) = drawWithContent {
+    drawContent()
+    val a = 18.dp.toPx(); val b = 30.dp.toPx()
+    if (atas()) drawRect(Brush.verticalGradient(listOf(latar, latar.copy(alpha = 0f)), 0f, a), size = Size(size.width, a))
+    if (bawah()) drawRect(Brush.verticalGradient(listOf(latar.copy(alpha = 0f), latar), size.height - b, size.height), Offset(0f, size.height - b), Size(size.width, b))
+}
+
+/** Goresan ikon pengaturan pada bidang 24 x 24. */
+object Gores {
+    const val BUKU = "M12 6.5C10 5 7 4.6 3.5 5V18C7 17.6 10 18 12 19.5C14 18 17 17.6 20.5 18V5C17 4.6 14 5 12 6.5ZM12 6.5V19.5"
+    const val JAM = "M3.5 12A8.5 8.5 0 1 0 20.5 12A8.5 8.5 0 1 0 3.5 12M12 7.5V12L15 14"
+    const val PERISAI = "M12 3.5L19 6V11.5C19 15.8 16.1 19 12 20.5C7.9 19 5 15.8 5 11.5V6ZM9 12L11.2 14.2L15.2 10"
+    const val GEMBOK = "M8 10.5H16A3 3 0 0 1 19 13.5V17A3 3 0 0 1 16 20H8A3 3 0 0 1 5 17V13.5A3 3 0 0 1 8 10.5ZM8.5 10.5V8A3.5 3.5 0 0 1 15.5 8V10.5"
+    const val KUNCI = "M4 12A4 4 0 1 0 12 12A4 4 0 1 0 4 12M12 12H20.5M17.5 12V15.2"
+    const val UNDUH = "M12 4.5V15M7.5 10.5L12 15L16.5 10.5M5 19.5H19"
+    const val SAMPAH = "M5 7H19M9.5 7V4.5H14.5V7M7 7L7.8 19.5H16.2L17 7"
+    const val KELUAR = "M10 4.5H6.5A2 2 0 0 0 4.5 6.5V17.5A2 2 0 0 0 6.5 19.5H10M14.5 8L18.5 12L14.5 16M18 12H9.5"
+    const val CARI = "M4.5 11A6.5 6.5 0 1 0 17.5 11A6.5 6.5 0 1 0 4.5 11M16 16L20 20"
+    const val SILANG = "M6 6L18 18M18 6L6 18"
+    const val KOTAK = "M4.5 4.5H10V10H4.5ZM14 4.5H19.5V10H14ZM4.5 14H10V19.5H4.5ZM16.8 14V19.5M14 16.8H19.5"
+}
+
+@Composable
+fun Gambar(gores: String, ukuran: Dp, warna: Color = W.Tua) {
+    val jalur = remember(gores) { androidx.compose.ui.graphics.vector.PathParser().parsePathString(gores).toPath() }
+    Canvas(Modifier.size(ukuran)) { scale(size.width / 24f, Offset.Zero) { drawPath(jalur, warna, style = Stroke(2f, cap = StrokeCap.Round, join = StrokeJoin.Round)) } }
+}
+
 /** Kerangka layar: lebar dibatasi agar rapi di tablet, dan bisa digulir bila layar pendek. */
 @Composable
 fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, bawah: (@Composable () -> Unit)? = null, isi: @Composable ColumnScope.() -> Unit) = Column(Modifier.fillMaxSize().background(latar).systemBarsPadding().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
     IkonBilah(latar); val gulung = rememberScrollState()
-    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), Alignment.TopCenter) {
+    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().tepiPudar(latar, { gulung.canScrollBackward }, { gulung.canScrollForward }), Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(gulung)
                 .heightIn(min = maxHeight).padding(20.dp, atas, 20.dp, 14.dp),
             verticalArrangement = Arrangement.spacedBy(jarak), content = isi,
         )
     }
-    if (bawah != null) {
-        // Garisnya hanya tampil bila masih ada isi di bawah tombol.
-        Box(Modifier.fillMaxWidth().height(1.dp).background(if (gulung.canScrollForward) W.Redup.copy(alpha = .3f) else Color.Transparent)); Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 10.dp, 20.dp, 14.dp)) { bawah() }
-    }
+    if (bawah != null) Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 10.dp, 20.dp, 14.dp)) { bawah() }
 }
 
 /** Tombol gerigi menuju PIN orang tua; selalu ada di layar anak. */

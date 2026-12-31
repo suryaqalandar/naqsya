@@ -71,11 +71,26 @@ class GambarTest {
     @Test fun peringatanTiktok() = foto("55-peringatan") { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(20.dp)) { PeringatanAplikasi(mainan[0].copy(nama = "TikTok", bahaya = Bahaya.VIDEO), {}) {} } }
     @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun izinkanAplikasiBerisikoHarusDipastikan() {
         var a by mutableStateOf(Pengaturan()); val m = mainan[0].copy(paket = "tt", nama = "TikTok", bahaya = Bahaya.VIDEO)
-        r.setContent { LayarPengaturan(a, listOf(m, mainan[2]), true, true, true, { a = it }, true, {}, {}, {}, {}, {}, {}) {} }
+        r.setContent { LayarAplikasi(a, listOf(m, mainan[2]), { a = it }) {} }
         fun tekan(t: String) { r.onNodeWithText(t).performClick(); r.waitForIdle() }
         tekan("TikTok"); assertEquals(emptySet<String>(), a.izin); tekan("Jangan izinkan"); assertEquals(emptySet<String>(), a.izin)
         tekan("TikTok"); tekan("Tetap izinkan"); assertEquals(setOf("tt"), a.izin); tekan("Mewarnai"); assertEquals(setOf("tt", "Mewarnai"), a.izin); tekan("TikTok"); assertEquals(setOf("Mewarnai"), a.izin)
     }
+    /** Baris tidak berpindah saat dinyalakan, dan pencarian tidak membedakan huruf besar. */
+    @Test @Config(qualifiers = "w360dp-h800dp-xhdpi") fun cariDanPilihAplikasi() {
+        var a by mutableStateOf(Pengaturan(izin = setOf("app30"))); val banyak = List(200) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }
+        r.setContent { LayarAplikasi(a, banyak, { a = it }) {} }
+        val y = r.onNodeWithText("Aplikasi 0").fetchSemanticsNode().positionInRoot; r.onNodeWithText("Aplikasi 0").performClick(); r.waitForIdle()
+        assertEquals(setOf("app30", "app0"), a.izin); assertEquals(y, r.onNodeWithText("Aplikasi 0").fetchSemanticsNode().positionInRoot); r.onNodeWithText("2").assertExists()
+        r.onRoot().captureRoboImage("build/gambar/98-aplikasi.png")
+        r.onNodeWithContentDescription("Cari aplikasi").performTextInput("aplikasi 19"); r.waitForIdle(); r.onNodeWithText("Aplikasi 190").assertExists(); r.onNodeWithText("Aplikasi 0").assertDoesNotExist()
+        r.onNodeWithText("Aplikasi 190").performClick(); r.waitForIdle(); assertEquals(setOf("app30", "app0", "app190"), a.izin)
+        r.onNodeWithContentDescription("Cari aplikasi").performTextInput("zz"); r.waitForIdle(); r.onNodeWithText("Tidak ada aplikasi bernama", substring = true).assertExists()
+        r.onNodeWithContentDescription("Hapus pencarian").performClick(); r.waitForIdle(); r.onNodeWithText("Aplikasi 0").assertExists()
+    }
+    private val lengkap: @androidx.compose.runtime.Composable () -> Unit = { LayarPengaturan(Pengaturan(izin = mainan.map { it.paket }.toSet()), mainan, true, true, true, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("1.6.1", StatusPembaruan.Diam, {}, {}, {}) }, 42 * MENIT, 60 * MENIT) {} }
+    @Test @Config(qualifiers = "w380dp-h845dp-xhdpi") fun aturBaru() = foto("99-atur-baru") { lengkap() }
+    @Test @Config(qualifiers = "w380dp-h1250dp-xhdpi") fun aturBaruPenuh() = foto("99-atur-penuh") { lengkap() }
     @Test fun layarTipis() = foto("59-layar-tipis", { Naqsya.pindahBacaan(5, 8) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun layarKafirun() = foto("60-layar-kafirun") { LayarBelajar(Tempat("surat", 6), {}, {}, {}, {}) }
     @Test @Config(qualifiers = "w360dp-h1500dp-xhdpi") fun layarBayyinah() = foto("61-layar-bayyinah") { LayarBelajar(Tempat("surat", 17), {}, {}, {}, {}) }
