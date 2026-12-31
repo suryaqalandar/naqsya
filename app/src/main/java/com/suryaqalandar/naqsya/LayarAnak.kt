@@ -73,7 +73,7 @@ fun LayarPembuka(lanjut: () -> Unit) = Box(Modifier.fillMaxSize().background(W.L
 
 @Composable
 fun LayarBeranda(
-    sisa: Long, batas: Long, mainan: List<Mainan>, buka: (Mainan) -> Unit, mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {}, ragam: () -> Unit = {},
+    sisa: Long, batas: Long, mainan: List<Mainan>, buka: (Mainan) -> Unit, mengaji: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {},
 ) = BoxWithConstraints(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), Alignment.TopCenter) {
     IkonBilah(W.Langit)
     val pendek = layarPendek; val langit = if (pendek) 150.dp else 270.dp
@@ -105,9 +105,14 @@ fun LayarBeranda(
             Modifier.fillMaxWidth().heightIn(min = sisaTinggi).background(W.Daun).padding(20.dp, 8.dp, 20.dp, 24.dp),
             Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally,
         ) {
-            KartuBelajar("Belajar lagi", "Waktu bermain tetap utuh", W.Matahari, mengaji) { Ahmad(58.dp) }
-            KartuBelajar("Angka dan huruf", "Berhitung dan membaca", W.Putih, ragam) {
-                Box(Modifier.size(58.dp).clip(CircleShape).background(W.Matahari), Alignment.Center) { Tulis("123", 22, tebal = 600, baris = 1.0) }
+            Row(
+                Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Matahari)
+                    .clickable(role = Role.Button, onClick = mengaji).padding(16.dp, 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Ahmad(58.dp); Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis("Belajar lagi", 21, tebal = 600, baris = 1.2); Tulis("Waktu bermain tetap utuh", 15, baris = 1.25) }
+                Panah(true)
             }
             BintangPekan()
             if (mainan.isNotEmpty()) BoxWithConstraints(Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih.copy(alpha = .4f)).padding(8.dp, 16.dp)) {
@@ -132,16 +137,6 @@ fun LayarBeranda(
             if (mainan.isEmpty()) Tulis("Belum ada aplikasi. Minta Ayah atau Ibu memilihkan, ya.", 18, rata = TextAlign.Center)
         }
     }
-}
-
-@Composable
-private fun KartuBelajar(judul: String, ket: String, latar: Color, tekan: () -> Unit, gambar: @Composable () -> Unit) = Row(
-    Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(latar).clickable(role = Role.Button, onClick = tekan).padding(16.dp, 12.dp),
-    verticalAlignment = Alignment.CenterVertically,
-) {
-    gambar(); Spacer(Modifier.width(16.dp))
-    Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis(judul, 21, tebal = 600, baris = 1.2); Tulis(ket, 15, baris = 1.25) }
-    Panah(true)
 }
 
 /** Sesaat setelah orang tua menyetujui; ketuk untuk melewati. Di layar yang melebar, Ahmad berdiri di samping tulisannya. */

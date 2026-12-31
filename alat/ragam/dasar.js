@@ -28,16 +28,34 @@ function layar(judul, ket, isi, kaki, kembali, titik = '') {
   app.innerHTML = `<header><button class="bulat" data-ke aria-label="Kembali">${PK}</button><div class="jdl"><h1>${judul}</h1><p>${ket}</p></div>${titik}</header><main>${isi}</main>${kaki === null ? '' : `<footer>${kaki}</footer>`}`;
   $('[data-ke]').onclick = () => balik(); pas();
 }
-/* Di layar yang pendek atau sempit, judul dan isi kartu mengecil sampai muat, sehingga pilihan jawabannya tidak pernah tersembunyi. */
+/*
+ * Isi kartu dibesarkan sampai mengisi ruangnya, atau dikecilkan sampai muat, sehingga selalu sebesar mungkin tanpa ada yang terpotong.
+ * Ukuran di dalam kartu dikalikan --z; perkaliannya ditambahkan ke ragam.css oleh susun.py.
+ */
+const luber = e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2;
 function pas() {
   const h = $('header h1'), m = $('main'), k = $('main>.isi');
-  if (h) { h.style.fontSize = ''; for (let u = 22; h.scrollWidth > h.clientWidth && u > 13; u--) h.style.fontSize = u + 'px' }
-  if (k) { k.style.zoom = ''; for (let z = .95; z > .5 && (m.scrollHeight > m.clientHeight + 1 || k.scrollHeight > k.clientHeight + 2); z -= .05) k.style.zoom = z }
+  if (h) { h.style.fontSize = ''; for (let u = 25; h.scrollWidth > h.clientWidth && u > 13; u--) h.style.fontSize = u + 'px' }
+  $$('.pilih,.kotak2,.deret,.menu,.saklar').forEach(g => { g.style.setProperty('--z', 1); for (let z = .95; z > .5 && $$('button,b', g).some(e => e.tagName === 'B' ? e.scrollWidth > e.clientWidth + 1 : luber(e)); z -= .05) g.style.setProperty('--z', z) });
+  if (!k || k.matches('.tiru')) return;
+  const penuh = () => {
+    if (m.scrollHeight > m.clientHeight + 1 || k.scrollHeight > k.clientHeight + 1) return true;
+    const r = k.getBoundingClientRect(), t = parseFloat(getComputedStyle(k).paddingLeft) - 1;
+    return $$('*', k).some(e => {
+      if (e.closest('svg') && e.tagName !== 'svg' || e.tagName === 'EM') return false;
+      const q = e.getBoundingClientRect(); if (!q.width) return false;
+      if (e.matches('.benda') && parseFloat(getComputedStyle(e).maxWidth) > e.parentNode.clientWidth - (e.parentNode === k ? 2 * t : 0) + 1) return true;
+      return q.left < r.left + t || q.right > r.right - t || q.top < r.top + 6 || q.bottom > r.bottom - 6 || (e.matches('button,.kel,.kos,u,.lawan div') && !e.matches('.b') && luber(e));
+    });
+  };
+  k.classList.add('ukur'); let z = k.querySelector('.kalimat,.petunjuk,.cerita button') || k.matches('.cerita') ? 1.4 : 1.8;
+  for (k.style.setProperty('--z', z); z > .45 && penuh();) { z -= .05; k.style.setProperty('--z', z.toFixed(2)) }
+  k.classList.remove('ukur');
 }
 addEventListener('resize', () => requestAnimationFrame(pas));
 const kata = t => `<div class="kata" role="status"><img src="${WAJAH}" alt=""><span id="kata">${t}</span></div>`;
 const bilang = t => { const k = $('#kata'); if (k) k.textContent = t };
-/* Tombol Kembali di HP. Di menu utama, anak kembali ke halaman depan Naqsya. */
+/* Tombol Kembali di HP. Dari halaman pertama sebuah pelajaran, anak kembali ke menu belajar Naqsya. */
 self.naqsyaMundur = () => balik ? balik() : tutup();
 const tutup = () => { if (HP) HP.tutup() };
 
@@ -114,16 +132,16 @@ function tamat(lagi, kembali, s) {
 function istirahat(lanjut) {
   baru(); const ya = () => { belajar = 0; lanjut() }; balik = ya;
   app.innerHTML = `<div class="akhir"><h2 class="tny2">Istirahat sebentar?</h2><p>Kita sudah belajar 15 menit. Mata dan badan boleh istirahat dulu, ya.</p>${ahmad()}<div class="tbl"><button class="t p">Lanjut belajar</button><button class="t">Istirahat dulu</button></div></div>`;
-  const [a, b] = $$('.t'); a.onclick = ya; b.onclick = () => { belajar = 0; menu(); tutup() };
+  const [a, b] = $$('.t'); a.onclick = ya; b.onclick = () => { belajar = 0; menu() };
 }
 
 /* Benda yang dihitung: tiap ketukan memberi nomor. Lima sebaris, supaya jumlahnya mudah dilihat. */
-const benda = (j, n, u, o = '') => Array.from({ length: n }, (_, i) => `<button class="b masuk ${o}" aria-label="${j}" style="width:${u}px;height:${u}px;animation-delay:${i * 45}ms">${G$(j)}<em></em></button>`).join('');
+const benda = (j, n, u, o = '') => Array.from({ length: n }, (_, i) => `<button class="b masuk ${o}" aria-label="${j}" style="--b:${u}px;animation-delay:${i * 45}ms">${G$(j)}<em></em></button>`).join('');
 const ruang = () => { const pendek = innerHeight < 520; return [(pendek ? innerWidth * .52 : Math.min(innerWidth, 560)) - 76, (pendek ? innerHeight - 190 : innerHeight * .34)] };
 const lajur = n => n === 4 ? 2 : n <= 6 ? 3 : 5;
 const ukur = (n, tinggi = 1) => { const [w, h] = ruang(), l = Math.min(n, lajur(n)), b = Math.ceil(n / lajur(n)); return Math.floor(Math.max(26, Math.min(n === 1 ? 170 : 96, w / l - 10, h * tinggi / b - 8))) };
-const lebar = (n, u) => lajur(n) * (u + 8) + 2;
-const kumpul = (j, n, tinggi) => { const u = ukur(n, tinggi); return `<div class="benda" style="max-width:${lebar(n, u)}px">${benda(j, n, u)}</div>` };
+const lebar = (n, u) => Math.min(n, lajur(n)) * (u + 6) - 5;
+const kumpul = (j, n, tinggi) => { const u = ukur(n, tinggi); return `<div class="benda" style="--l:${lebar(n, u)}px">${benda(j, n, u)}</div>` };
 function bisaHitung(e, f) { let n = 0; $$('.b', e).forEach(b => b.onclick = () => { if (b.classList.contains('hit')) return; b.classList.remove('masuk'); b.classList.add('hit'); $('em', b).textContent = ++n; getar(12); f && f(n) }) }
 let hitungKe = 0;
 async function hitungkan(e, g) {
@@ -132,23 +150,44 @@ async function hitungkan(e, g) {
   for (let i = 0; i < s.length; i++) { await tunggu(420); if (!terus()) return; $('em', s[i]).textContent = i + 1; s[i].classList.add('hit'); bilang(nama(i + 1) + (i === s.length - 1 ? '!' : ' ...')) }
 }
 
-/* Meniru dengan jari: goresannya disusuri dari awal, dan jalan yang sudah dilalui terisi warna. */
-function goresan(judul, garis, w, tinggi, bagus, lagi, usai, kembali, bantu) {
+/*
+ * Meniru dengan jari. Warnanya berhenti tepat di titik goresan yang paling dekat dengan jari, tidak mendahului.
+ * Semua titik sentuh di antara dua gambar layar ikut dihitung, sehingga jari yang cepat pun tidak tertinggal.
+ */
+const JARI = 30, JARI_LAYAR = 30;                 // sejauh ini jari boleh meleset dari garis: dalam satuan bidang gambar, dan paling sedikit sekian piksel di layar
+function goresan(judul, garis, bagus, lagi, usai, kembali, bantu) {
   baru(); let kini = 0;
-  layar(judul, 'Mulai dari bulatan hijau', `<div class="kartu isi tiru"><svg viewBox="0 0 ${w} ${tinggi}" role="img" aria-label="${judul}">${bantu ? '<path d="M10 30H190M10 210H190" stroke="#C9DBE6" stroke-width="2"/><path d="M10 100H190" stroke="#C9DBE6" stroke-width="2" stroke-dasharray="6 7"/>' : ''}${garis.map((s, i) => `<g transform="translate(${s.x} 0)"><path d="${s.p}" class="jln" stroke="#E3EDF3"/><path data-w="${i}" d="${s.p}" class="jln" stroke="#FFC93C"/><path d="${s.p}" fill="none" stroke="#14304A" stroke-width="3.5" stroke-dasharray="0 10" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}<circle id="ujung" r="15" fill="#23704F"/><path id="arah" d="M-4-6L4 0L-4 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>${kata('Ikuti titik-titiknya, ya.')}`,
+  layar(judul, 'Mulai dari bulatan hijau', `<div class="kartu isi tiru"><svg role="img" aria-label="${judul}">${bantu ? '<path d="M-200 30H400M-200 210H400" stroke="#C9DBE6" stroke-width="2"/><path d="M-200 100H400" stroke="#C9DBE6" stroke-width="2" stroke-dasharray="6 7"/>' : ''}<g id="glf">${garis.map((s, i) => `<g transform="translate(${s.x} 0)"><path d="${s.p}" class="jln" stroke="#E3EDF3"/><path data-w="${i}" d="${s.p}" class="jln" stroke="#FFC93C"/><path d="${s.p}" class="ttk"/></g>`).join('')}</g><g id="ujung"><circle r="25" fill="#23704F" opacity=".18"/><circle r="16" fill="#23704F"/><path id="arah" d="M-4-6.500L4.500 0L-4 6.500" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>${kata('Ikuti titik-titiknya, ya.')}`,
     `<button class="t p" data-u>Ulangi</button><button class="t" data-s>${usai[0]}</button>`, kembali);
-  const S = $('.tiru svg'), W = garis.map((s, i) => { const e = $(`[data-w="${i}"]`), L = e.getTotalLength(); e.style.strokeDasharray = `0 ${L * 2}`; e.style.visibility = 'hidden'; return { e, L, x: s.x, t: 0 } }), U = $('#ujung'), A = $('#arah');
-  const letak = () => { const s = W[kini]; if (!s) { U.style.display = A.style.display = 'none'; return } const a = s.e.getPointAtLength(s.t), c = s.t + 6 > s.L ? s.e.getPointAtLength(s.L - 6) : a, b = s.e.getPointAtLength(Math.min(s.L, s.t + 6)), r = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI; U.setAttribute('transform', `translate(${a.x + s.x} ${a.y})`); A.setAttribute('transform', `translate(${a.x + s.x} ${a.y}) rotate(${r})`) };
-  letak(); let tekan = false;
-  const gerak = v => {
-    const s = W[kini]; if (!tekan || !s) return; const q = new DOMPoint(v.clientX, v.clientY).matrixTransform(S.getScreenCTM().inverse()); let jadi = s.t;
-    for (let t = s.t; t <= Math.min(s.L, s.t + 46); t += 2) { const p = s.e.getPointAtLength(t); if (Math.hypot(p.x + s.x - q.x, p.y - q.y) < 26) jadi = t }
-    if (jadi > s.t) {
-      s.t = s.L - jadi < 9 ? s.L : jadi; s.e.style.visibility = 'visible'; s.e.style.strokeDasharray = `${s.t} ${s.L * 2}`;
-      if (s.t === s.L) { getar(18); kini++; tekan = false; if (kini === W.length) { W.forEach(x => x.e.style.stroke = '#80C08F'); bilang(bagus) } else bilang('Lanjut ke goresan berikutnya.') } letak();
-    }
+  const S = $('.tiru svg'), b = $('#glf').getBBox(), t = 24;
+  S.setAttribute('viewBox', [b.x - t, b.y - t, b.width + 2 * t, b.height + 2 * t].map(x => x.toFixed(1)).join(' '));
+  const W = garis.map((s, i) => {
+    const e = $(`[data-w="${i}"]`), L = e.getTotalLength(), n = Math.max(1, Math.round(L / 2)), P = [];
+    for (let k = 0; k <= n; k++) { const q = e.getPointAtLength(L * k / n); P.push([q.x + s.x, q.y]) }
+    e.style.strokeDasharray = `0 ${L * 2}`; e.style.visibility = 'hidden'; return { e, L, P, n, t: 0 };
+  }), U = $('#ujung'), A = $('#arah');
+  const letak = () => { const s = W[kini]; if (!s) { U.style.display = 'none'; return } const a = s.P[s.t], c = s.P[Math.max(0, Math.min(s.t, s.n - 3))], d = s.P[Math.min(s.n, Math.min(s.t, s.n - 3) + 3)] || a; U.setAttribute('transform', `translate(${a[0]} ${a[1]})`); A.setAttribute('transform', `rotate(${Math.atan2(d[1] - c[1], d[0] - c[0]) * 180 / Math.PI || 0})`) };
+  const isiWarna = s => { s.e.style.visibility = 'visible'; s.e.style.strokeDasharray = `${Math.max(.1, s.L * s.t / s.n)} ${s.L * 2}` };
+  letak(); let tekan = false, akhir = null, M = null, batas = JARI;
+  const titik = (x, y) => {
+    const s = W[kini]; if (!s) return; let dekat = Infinity, di = s.t;
+    for (let k = s.t; k <= Math.min(s.n, s.t + 24); k++) { const d = Math.hypot(s.P[k][0] - x, s.P[k][1] - y); if (d < dekat) { dekat = d; di = k } }
+    if (dekat > batas) return;
+    if (s.n - di <= 5) di = s.n;                  // sepuluh satuan terakhir dianggap sampai
+    if (di <= s.t && s.n > 5) return;
+    s.t = di; isiWarna(s);
+    if (di === s.n) { getar(18); kini++; if (kini === W.length) { W.forEach(q => q.e.style.stroke = '#80C08F'); bilang(bagus) } else bilang('Lanjut ke goresan berikutnya.') }
   };
-  S.onpointerdown = v => { v.preventDefault(); try { S.setPointerCapture(v.pointerId) } catch (e) { } tekan = true; gerak(v) }; S.onpointermove = gerak; S.onpointerup = S.onpointercancel = () => tekan = false;
+  const gerak = v => {
+    if (!tekan) return; const semua = v.getCoalescedEvents ? v.getCoalescedEvents() : []; if (!semua.length) semua.push(v);
+    for (const p of semua) {
+      const q = new DOMPoint(p.clientX, p.clientY).matrixTransform(M), a = akhir || q, n = Math.max(1, Math.ceil(Math.hypot(q.x - a.x, q.y - a.y) / 4));
+      for (let k = 1; k <= n; k++) titik(a.x + (q.x - a.x) * k / n, a.y + (q.y - a.y) * k / n); akhir = q;
+    }
+    letak();
+  };
+  S.onpointerdown = v => { v.preventDefault(); try { S.setPointerCapture(v.pointerId) } catch (e) { } M = S.getScreenCTM().inverse(); batas = Math.min(48, Math.max(JARI, JARI_LAYAR * M.a)); tekan = true; akhir = null; gerak(v) };
+  S.onpointermove = gerak; S.onpointerup = S.onpointercancel = () => { tekan = false };
   $('[data-u]').onclick = lagi; $('[data-s]').onclick = usai[1];
 }
 

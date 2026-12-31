@@ -45,7 +45,7 @@ class GambarTest {
     @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun pembukaKecil() = foto("00-pembuka-kecil") { LayarPembuka {} }
     @Test fun pin() = foto("02-pin") { LayarPin("PIN orang tua", lupa = {}, batal = {}) { null } }
     @Test fun kode() = foto("03-kode") { LayarKode("48210937") {} }
-    @Test @Config(qualifiers = "w360dp-h1300dp-xhdpi") fun menuPenuh() = foto("40-menu", { Naqsya.ingatButir("surat", 2) }) { LayarBelajar(Tempat(), {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "w360dp-h2300dp-xhdpi") fun menuPenuh() = foto("40-menu", { Naqsya.ingatButir("surat", 2) }) { LayarBelajar(Tempat(), {}, {}, {}, {}) }
     @Test fun tajwid() = foto("41-tajwid") { LayarBelajar(Tempat("tajwid", 4), {}, {}, {}, {}) }
     @Test fun aqidah() = foto("42-aqidah") { LayarBelajar(Tempat("aqidah", 7), {}, {}, {}, {}) }
     @Test fun nabi() = foto("43-nabi") { LayarBelajar(Tempat("aqidah", 6), {}, {}, {}, {}) }

@@ -40,6 +40,28 @@ def gambar(p):
         hasil[n] = [' '.join(f'{x:.2f}'.rstrip('0').rstrip('.') for x in ((a + e - s) / 2, (b + f - s) / 2, s, s)), d]
     return hasil
 
+DALAM = 'benda b gbr gc besar dua2 nama rdp ktr kosong0 puluh jumlah kel gabung kotak10 soal wadah agk contoh ab an pas petak ejaan kosong suku kataeja slot rapat kalimat cerita noda diam pola lawan tny petunjuk alur jam tarik pilih kotak2 deret menu lgk saklar baris tiga dua'.split()
+SIFAT = 'font-size line-height width height min-width min-height max-width max-height gap padding padding-left padding-right --u --b --l'.split()
+def pecah(v):
+    """Memecah nilai CSS di spasi terluar saja."""
+    out, d, k = [], 0, ''
+    for ch in v:
+        d += (ch == '(') - (ch == ')')
+        if ch == ' ' and d == 0: out.append(k); k = ''
+        else: k += ch
+    return out + [k]
+def berskala(css):
+    """Ukuran di dalam kartu dan di tombol jawaban dikalikan --z, yang diatur oleh pas() di dasar.js."""
+    def aturan(m):
+        sel, isi = m.group(1), m.group(2)
+        if sel.startswith('@') or not any(re.search(r'\.' + k + r'(?![\w-])', sel) for k in DALAM) or '.lama' in sel or 'header' in sel or '.kata ' in sel: return m.group(0)
+        def nilai(d):
+            n, _, v = d.partition(':')
+            if n not in SIFAT or 'var(--z' in v: return d
+            return n + ':' + ' '.join(f'calc(({x})*var(--z,1))' if re.search(r'\dpx|vh|vw|var\(--[bl]\)', x) and x != 'var(--u)' else x for x in pecah(v))
+        return sel + '{' + ';'.join(nilai(d) for d in isi.split(';')) + '}'
+    return re.sub(r'([^{}]+)\{([^{}]*)\}', aturan, css)
+
 def susun():
     with sync_playwright() as pw:
         p = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome')); G = gambar(p); p.close()
@@ -47,8 +69,20 @@ def susun():
     latin = [*range(0x20, 0x7F), 0x2212, *range(0x2018, 0x201E), 0x2026, 0x2013]; arab = [0x20, *range(0x621, 0x653), *range(0x660, 0x66A), 0x670, 0x671, 0xFDFA]
     js = '\n'.join(baca(n) for n in ('dasar.js', 'angka.js', 'huruf.js', 'sekitar.js', 'menu.js'))
     dipakai = G
-    css = baca('ragam.css').replace('%%BALOO%%', huruf('baloo_600.ttf', latin, .304, 1.3)).replace('%%NASKH%%', huruf('syahrazad.ttf', arab, .218, 2.04))
+    css = berskala(baca('ragam.css')).replace('%%BALOO%%', huruf('baloo_600.ttf', latin, .304, 1.3)).replace('%%NASKH%%', huruf('syahrazad.ttf', arab, .218, 2.04))
     kepala = f"const WAJAH='{data('ahmad_wajah.svg')}',BADAN='{data('ahmad_badan.svg')}',LAMBAI='{data('ahmad_lambai.svg')}',GBR={json.dumps(dipakai, ensure_ascii=False, separators=(',', ':'))};\nconst G$=n=>`<svg viewBox=\"${{GBR[n][0]}}\" aria-hidden=\"true\">${{GBR[n][1]}}</svg>`;"
     h = f'<!DOCTYPE html>\n<html lang="id"><head><meta charset="utf-8"><title>Belajar bersama Ahmad</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body><div id="app"></div><script>{{\n{kepala}\n{js}\n}}</script></body></html>\n'
     k = AKAR / 'app/src/main/assets/ragam.html'; k.write_text(h); print(k, len(h) // 1024, 'KB', len(dipakai), 'gambar')
-if __name__ == '__main__': susun()
+LAMBANG = 'angka hitung banding tambah kurang arab huruf eja membaca warna sekitar waktu'.split()
+def lambang():
+    """Lambang bulat tiap pelajaran untuk menu belajar di aplikasi, dari menu contoh di berkas yang sama."""
+    from PIL import Image
+    with sync_playwright() as pw:
+        p = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome')); g = p.new_page(viewport={'width': 400, 'height': 1200}, device_scale_factor=4)
+        g.goto((AKAR / 'app/src/main/assets/ragam.html').as_uri()); g.wait_for_timeout(300)
+        for n, e in zip(LAMBANG, g.query_selector_all('.lgk'), strict=True):
+            b = Image.open(io.BytesIO(e.screenshot())).convert('RGBA'); k = Image.new('L', (b.width * 4,) * 2, 0)
+            from PIL import ImageDraw; ImageDraw.Draw(k).ellipse((2, 2, k.width - 3, k.height - 3), fill=255); b.putalpha(k.resize((b.width, b.height)))
+            b.resize((192, 192), Image.LANCZOS).save(AKAR / f'app/src/main/res/drawable-nodpi/ragam_{n}.webp', quality=88, method=6)
+        p.close()
+if __name__ == '__main__': susun(); lambang()

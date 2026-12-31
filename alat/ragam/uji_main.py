@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 H = Path(__file__).parent.parent.parent / 'app/src/main/assets/ragam.html'; HARI = 'Senin Selasa Rabu Kamis Jumat Sabtu Ahad'.split()
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome')); g = b.new_page(viewport={'width': 393, 'height': 800}); err = []; g.on('pageerror', lambda e: err.append(str(e)))
-    g.add_init_script("self.CTT=[];self.HP={baca:()=>self.SIMPANAN||'',simpan:s=>{self.SIMPANAN=s},getar(){},tutup(){CTT.push('tutup')},keluar(){CTT.push('keluar')},atur(){CTT.push('atur')}}"); g.goto(H.as_uri()); e = g.evaluate
+    g.add_init_script("self.CTT=[];self.HP={baca:()=>self.SIMPANAN||'',simpan:s=>{self.SIMPANAN=s},getar(){},tutup(){CTT.push('tutup')},keluar(){CTT.push('keluar')},atur(){CTT.push('atur')}}"); g.goto(H.as_uri()); e = g.evaluate; e("naqsyaBuka('angka')")
     kata = lambda: e("(document.querySelector('#kata')||{}).textContent||''"); D = lambda s: e("s=>[...document.querySelectorAll(s)].map(x=>x.dataset.x)", s)
     klik = lambda s, x: e("([s,x])=>[...document.querySelectorAll(s)].find(q=>q.dataset.x==x&&!q.disabled).click()", [s, str(x)])
     def coba(s, ok, salah=True):
@@ -22,6 +22,19 @@ with sync_playwright() as pw:
     for h in 'abcdefghijklmnopqrstuvwxyz':
         for B in (1, 0): e(f"UJI.layar.tiruHuruf('{h}',{B})"); gores()
     e("UJI.layar.tiru(8)"); B = g.query_selector('.tiru svg').bounding_box(); g.mouse.move(B['x'] + 20, B['y'] + B['height'] - 20); g.mouse.down(); g.mouse.move(B['x'] + B['width'] / 2, B['y'] + B['height'] / 2); g.mouse.up(); assert 'Bagus' not in kata()
+    # Jari anak: meleset sampai 14 piksel, dan cepat (hanya sedikit titik sentuh). Warnanya tidak boleh mendahului jari.
+    import random; random.seed(7)
+    def jari(kode, langkah, goyang):
+        e(kode); beda = []
+        for i in range(e("document.querySelectorAll('[data-w]').length")):
+            P = e(f"(()=>{{const e=document.querySelector('[data-w=\"{i}\"]'),m=e.getScreenCTM(),L=e.getTotalLength(),o=[];for(let t=0;t<L;t+={langkah})o.push(t);o.push(L);return o.map(t=>{{const q=e.getPointAtLength(t).matrixTransform(m);return[q.x,q.y]}})}})()")
+            for k, (x, y) in enumerate(P):
+                a, r = random.uniform(0, 6.28), random.uniform(0, goyang) if 0 < k < len(P) - 1 else 0; g.mouse.move(x + r * math.cos(a), y + r * math.sin(a)); k or g.mouse.down()
+                u = e("(()=>{const u=document.querySelector('#ujung');if(u.style.display==='none')return null;const c=u.querySelector('circle').getBoundingClientRect();return[c.x+c.width/2,c.y+c.height/2]})()")
+                if u and k < len(P) - 1 - 14 // langkah - 1: beda.append(math.hypot(u[0] - x, u[1] - y))
+            g.mouse.up()
+        assert 'Bagus' in kata(), (kode, langkah, kata()); return max(beda)
+    jauh = max(jari(f"UJI.layar.tiru({n})", s, 14) for n in range(10) for s in (12, 40)); jauh2 = max(jari(f"UJI.layar.tiruHuruf('{h}',{B})", 30, 12) for h in 'abcdefghijklmnopqrstuvwxyz' for B in (0, 1)); print('jarak terjauh warna dari jari', round(jauh), round(jauh2), 'piksel'); assert jauh < 34
     jml = {}
     def main(id, f, jawab, kali=6):
         for t in (1, 2, 3):
@@ -86,7 +99,8 @@ with sync_playwright() as pw:
     for _ in range(40): e("UJI.TK.hitung=1;UJI.layar.hitung()"); n += ada() == 4; e("UJI.layar.menu()")
     assert n >= 12, n
     # Tawaran istirahat dan tombol Kembali
-    e("UJI.lewat15();UJI.layar.menu()"); assert 'Istirahat sebentar' in g.inner_text('#app'); g.click('text=Lanjut belajar'); assert 'Belajar bersama Ahmad' in g.inner_text('#app') and e("CTT") == []
+    e("naqsyaBuka('huruf');CTT=[];UJI.lewat15();UJI.layar.huruf()"); assert 'Istirahat sebentar' in g.inner_text('#app'); g.click('text=Lanjut belajar'); assert 'Kenali huruf' in g.inner_text('#app') and e("CTT") == []
     e("UJI.lewat15();UJI.layar.huruf()"); g.click('button:has-text("Istirahat dulu")'); assert e("CTT") == ['tutup']; e("CTT=[]")
-    e("UJI.layar.kenalHuruf()"); [e("naqsyaMundur()") for _ in range(2)]; assert 'Belajar bersama Ahmad' in g.inner_text('#app'); e("naqsyaMundur()"); g.click('text=Keluar'); g.click('.ger'); assert e("CTT") == ['tutup', 'keluar', 'atur']
+    for id in e("Object.keys(UJI.PELAJARAN)"): e(f"naqsyaBuka('{id}')"); assert g.inner_text('header h1'); e("naqsyaMundur()"); assert e("CTT") == ['tutup'], id; e("CTT=[]")
+    e("UJI.layar.kenalHuruf()"); e("naqsyaMundur()"); assert 'Kenali huruf' in g.inner_text('main') and e("CTT") == []; assert e("naqsyaBuka('tidakada')") is False
     assert '"tk"' in e("SIMPANAN"); print(jml, 'galat', err); assert not err; b.close()

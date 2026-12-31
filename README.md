@@ -35,7 +35,7 @@
 | Surat pilihan | Wudhu dan shalat | Asmaul Husna |
 | Tajwid | | |
 
-Sesudah mengaji, anak juga bisa belajar **angka, huruf, dan mengenal sekitar** sambil bermain. Pelajaran ini tidak menambah dan tidak mengurangi waktu bermain.
+Di menu yang sama ada pelajaran **angka, huruf, dan mengenal sekitar** sambil bermain. Pelajaran ini boleh dibuka kapan saja, tetapi waktu bermain tetap dibuka lewat mengaji.
 
 Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md), [pelajaran agama](PERIKSA_PELAJARAN.md), dan [angka dan huruf](PERIKSA_RAGAM.md). Bila menemukan kesalahan, silakan [laporkan](https://github.com/suryaqalandar/naqsya/issues).
 

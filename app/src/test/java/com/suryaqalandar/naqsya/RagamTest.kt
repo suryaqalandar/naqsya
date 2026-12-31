@@ -16,7 +16,7 @@ class RagamTest {
     private val isi = app.assets.open("ragam.html").bufferedReader().use { it.readText() }
 
     @Test fun halamanLengkapTanpaInternet() {
-        listOf("naqsyaMundur", "naqsyaLebar", "HP.baca", "HP.simpan", "HP.tutup", "HP.keluar", "HP.atur", "HP.getar").forEach { assertTrue(it, it in isi) }
+        listOf("naqsyaBuka", "naqsyaMundur", "naqsyaLebar", "HP.baca", "HP.simpan", "HP.tutup", "HP.getar").forEach { assertTrue(it, it in isi) }
         assertEquals("hanya nama ruang SVG", setOf("http://www.w3.org/2000/svg"), Regex("https?://[^\\s\"'`)]+").findAll(isi).map { it.value }.toSet())
         assertFalse("masih ada bagian yang belum terisi", "%%" in isi)
     }
@@ -25,8 +25,13 @@ class RagamTest {
         val naskah = isi.substringAfter("/* Kerangka semua pelajaran umum").replace(Regex("/\\*.*?\\*/", RegexOption.DOT_MATCHES_ALL), "")
         assertFalse(Regex("\\bAllah\\b|اللّٰه|اللَّه|malaikat|Malaikat").containsMatchIn(naskah))
     }
+    /** Setiap petak di menu belajar harus dikenal halamannya. */
+    @Test fun semuaPetakAdaPelajarannya() {
+        val dikenal = isi.substringAfter("const PELAJARAN = {").substringBefore("}").split(',').map { it.trim() }.toSet()
+        assertEquals(dikenal, KELOMPOK_UMUM.flatMap { it.second }.map { it.id }.toSet() + "pendamping")
+    }
     @Test fun catatanDisimpan() {
-        val j = JembatanRagam(app, {}, {}, {}) {}
+        val j = JembatanRagam(app, {}) {}
         assertEquals("", j.baca()); j.simpan("{\"tk\":{}}"); assertEquals("{\"tk\":{}}", j.baca()); j.simpan("x".repeat(60_000)); assertEquals("{\"tk\":{}}", j.baca())
     }
 }

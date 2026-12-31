@@ -9,7 +9,7 @@ UKURAN = [(320,480),(320,568),(360,640),(360,740),(393,820),(412,870),(480,980),
 if len(sys.argv) > 1: UKURAN = [tuple(map(int, x.split('x'))) for x in sys.argv[1].split(',')]
 K = lambda id, t, f: f"UJI.TK['{id}']={t};UJI.layar.{f}()"
 def P(id, n, f): return f"UJI.POS['{id}']={n};UJI.layar.{f}()"
-L = [('menu','UJI.layar.menu()'),('pendamping','UJI.layar.pendamping()'),('angka','UJI.layar.angka()')] + [(f'kenal{n}',P('angka',n,'kenal')) for n in (0,1,2,4,6,10,20,28)] + [('tabel','UJI.layar.tabel()'),('tiru5','UJI.layar.tiru(5)'),('tiru100','UJI.layar.tiru(100)')]
+L = [('pendamping','UJI.layar.pendamping()'),('angka','UJI.layar.angka()')] + [(f'kenal{n}',P('angka',n,'kenal')) for n in (0,1,2,4,6,10,20,28)] + [('tabel','UJI.layar.tabel()'),('tiru5','UJI.layar.tiru(5)'),('tiru100','UJI.layar.tiru(100)')]
 for f in ('hitung','tambah','kurang','banding'): L += [(f'{f}{t}.{i}',K(f,t,f)) for t in (1,2,3) for i in range(3)]
 L += [('arab3',P('arab',3,'arab')),('arab10',P('arab',10,'arab')),('pasangArab','UJI.layar.pasangArab()'),('huruf','UJI.layar.huruf()')] + [(f'huruf{n}',P('huruf',n,'kenalHuruf')) for n in (0,4,6,12,16,22)] + [('tiruB',"UJI.layar.tiruHuruf('b',1)"),('tirug',"UJI.layar.tiruHuruf('g',0)")]
 L += [(f'hrf{t}',K('hrf',t,'mainHuruf')) for t in (1,2,3)] + [('pasangHuruf','UJI.layar.pasangHuruf()'),('eja','UJI.layar.eja()'),('eja0',P('eja',0,'bacaEja')),('eja3',P('eja',3,'bacaEja'))] + [(f'panjang{n}',P('panjang',n,'bacaPanjang')) for n in (0,4,5,8)] + [(f'susun{t}.{i}',K('susun',t,'susun')) for t in (1,2,3) for i in range(3)]

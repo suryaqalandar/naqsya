@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +18,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -37,11 +40,14 @@ data class Tempat(val id: String? = null, val butir: Int? = null)
 /** Menu belajar. [minta] null berarti belajar bebas yang tidak perlu persetujuan. */
 @Composable
 fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kembali: () -> Unit, orangTua: () -> Unit, keluar: () -> Unit = {}, bisaKembali: Boolean = minta == null) {
-    BackHandler(t.id != null) { pindah(if (t.butir != null) Tempat(t.id) else Tempat()) }
+    BackHandler(t.id != null && !t.id.startsWith(RAGAM)) { pindah(if (t.butir != null) Tempat(t.id) else Tempat()) }
+    val gulungMenu = rememberScrollState()  // sekembalinya dari satu pelajaran, menu tetap di tempat yang tadi
+    val umum = t.id?.takeIf { it.startsWith(RAGAM) }
     val p = Materi.pelajaran.firstOrNull { it.id == t.id }
     val naik = { pindah(Tempat()) }
     when {
-        p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", if (bisaKembali) kembali else null, orangTua, keluar, null, sambut = true) {
+        umum != null -> LayarRagam(umum.removePrefix(RAGAM), naik)
+        p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", if (bisaKembali) kembali else null, orangTua, keluar, null, sambut = true, gulungan = gulungMenu) {
             KartuLanjutkan(pindah)
             KELOMPOK.forEach { (nama, isi) ->
                 Tulis(nama, 17, Modifier.padding(top = 6.dp), tebal = 600, baris = 1.2)
@@ -50,7 +56,15 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
                     isi.filter { it != Materi.JILID }.forEach { id -> val i = Materi.pelajaran.indexOfFirst { it.id == id }; Petak(i, dua, Modifier.weight(1f)) { pindah(Tempat(id)) } }
                 } }
             }
+            if (minta != null) Tulis("Waktu bermain dibuka lewat pelajaran di atas. Yang di bawah ini boleh dipelajari kapan saja.", 15, Modifier.padding(top = 6.dp), W.Redup, baris = 1.35)
+            KELOMPOK_UMUM.forEach { (nama, isi) ->
+                Tulis(nama, 17, Modifier.padding(top = 6.dp), tebal = 600, baris = 1.2)
+                BoxWithConstraints { val dua = maxWidth < 420.dp; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    isi.chunked(3).forEach { b -> Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) { b.forEach { u -> PetakMenu(u.judul, dua, Modifier.weight(1f), { Image(painterResource(u.lambang), null, Modifier.size(56.dp)) }) { pindah(Tempat(RAGAM + u.id)) } } } }
+                } }
+            }
             UntukPendamping(Materi.pelajaran[0].ulama)
+            Kartu("Mendampingi belajar", "Nasihat ulama untuk Ayah dan Ibu", { Ahmad(56.dp) }) { pindah(Tempat(RAGAM + "pendamping")) }
         }
         p.id == Materi.JILID -> {
             var pilih by remember { mutableStateOf(false) }
@@ -108,10 +122,10 @@ private val WARNA = listOf(W.Matahari, Color(0xFFA9DDB5), Color(0xFF9FD8D8), Col
 /** Judul di atas, isi yang bisa digulir, dan [bawah] yang tetap terlihat. Gulungan kembali ke atas tiap [kunci] berganti. */
 @Composable
 private fun Kerangka(
-    kunci: Any, judul: String, ket: String, naik: (() -> Unit)?, orangTua: () -> Unit, keluar: () -> Unit, bawah: (@Composable () -> Unit)?, sambut: Boolean = false, kepala: (@Composable () -> Unit)? = null, isi: @Composable ColumnScope.() -> Unit,
+    kunci: Any, judul: String, ket: String, naik: (() -> Unit)?, orangTua: () -> Unit, keluar: () -> Unit, bawah: (@Composable () -> Unit)?, sambut: Boolean = false, gulungan: ScrollState? = null, kepala: (@Composable () -> Unit)? = null, isi: @Composable ColumnScope.() -> Unit,
 ) = Column(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
     IkonBilah(W.Langit)
-    val gulung = key(kunci) { rememberScrollState() }
+    val gulung = gulungan ?: key(kunci) { rememberScrollState() }
     // Di HP yang dimiringkan judulnya naik ke baris tombol, supaya bacaannya tetap mendapat tempat.
     val naikkan = layarPendek && Jendela.current.width >= 520.dp
     @Composable fun Judul() {
@@ -147,16 +161,31 @@ private fun Lambang(latar: Color, ukuran: Int, isi: @Composable () -> Unit) = Bo
 @Composable
 private fun LambangPelajaran(i: Int, ukuran: Int) = Lambang(WARNA[i], ukuran) { HurufTengah("جسيتدذصعحا"[i].toString(), 27, Modifier.fillMaxSize()) }
 
+/** Awalan [Tempat.id] untuk pelajaran umum, yang isinya ada di halaman bawaan ragam.html. */
+const val RAGAM = "ragam:"
+class PelajaranUmum(val id: String, val judul: String, val lambang: Int)
+/** Tidak membuka dan tidak mengurangi waktu bermain. Nama [PelajaranUmum.id] sama dengan PELAJARAN di alat/ragam/menu.js. */
+val KELOMPOK_UMUM = listOf(
+    "Angka dan berhitung" to listOf(
+        PelajaranUmum("angka", "Mengenal angka", R.drawable.ragam_angka), PelajaranUmum("hitung", "Menghitung", R.drawable.ragam_hitung), PelajaranUmum("banding", "Bandingkan", R.drawable.ragam_banding),
+        PelajaranUmum("tambah", "Tambah", R.drawable.ragam_tambah), PelajaranUmum("kurang", "Kurang", R.drawable.ragam_kurang), PelajaranUmum("arab", "Angka Arab", R.drawable.ragam_arab)),
+    "Huruf dan membaca" to listOf(PelajaranUmum("huruf", "Huruf A-Z", R.drawable.ragam_huruf), PelajaranUmum("eja", "Mengeja", R.drawable.ragam_eja), PelajaranUmum("membaca", "Membaca", R.drawable.ragam_membaca)),
+    "Mengenal sekitar" to listOf(PelajaranUmum("warna", "Warna dan bentuk", R.drawable.ragam_warna), PelajaranUmum("sekitar", "Di sekitar kita", R.drawable.ragam_sekitar), PelajaranUmum("waktu", "Waktu", R.drawable.ragam_waktu)),
+)
+
 /** Susunan menu; tiap pelajaran muncul sekali. */
 private val KELOMPOK = listOf("Mengaji" to listOf(Materi.JILID, "surat", "pilihan", "tajwid"), "Doa dan ibadah" to listOf("doa", "dzikir", "shalat"), "Aqidah dan akhlak" to listOf("aqidah", "hadits", "asma"))
 
 @Composable
-private fun Petak(i: Int, dua: Boolean, m: Modifier, tekan: () -> Unit) = Column(
+private fun Petak(i: Int, dua: Boolean, m: Modifier, tekan: () -> Unit) = PetakMenu(Materi.pelajaran[i].judul, dua, m, { LambangPelajaran(i, 56) }, tekan)
+
+@Composable
+private fun PetakMenu(judul: String, dua: Boolean, m: Modifier, lambang: @Composable () -> Unit, tekan: () -> Unit) = Column(
     m.clip(RoundedCornerShape(24.dp)).background(W.Putih).clickable(role = Role.Button, onClick = tekan).padding(6.dp, 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
 ) {
-    LambangPelajaran(i, 56)
+    lambang()
     // Di HP ruang judul selalu dua baris, sehingga petak yang berdampingan sama tinggi.
-    Box(Modifier.heightIn(min = if (dua) with(LocalDensity.current) { 38.4.sp.toDp() } else 0.dp), Alignment.Center) { TulisKata(Materi.pelajaran[i].judul, 16) }
+    Box(Modifier.heightIn(min = if (dua) with(LocalDensity.current) { 38.4.sp.toDp() } else 0.dp), Alignment.Center) { TulisKata(judul, 16) }
 }
 
 @Composable

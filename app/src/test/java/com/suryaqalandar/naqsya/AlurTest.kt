@@ -65,8 +65,9 @@ class AlurTest {
             tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertFalse(Naqsya.bolehMain)
             pin("4821"); ada("Alhamdulillah!"); tekan("Alhamdulillah!"); ada("menit lagi"); assertTrue(Naqsya.bolehMain); assertEquals(3 to 18, Naqsya.jilid to Naqsya.halaman)
             tekan("Belajar lagi"); tekan("Juz 'Amma"); tekan("Al-Ikhlas"); ketuk("Ukuran tulisan"); ketuk("Perbesar tulisan"); assertEquals(UKURAN_AWAL + 1, Naqsya.ukuran("surat")); assertEquals(UKURAN.lastIndex, Naqsya.ukuran(Materi.JILID)); ketuk("Kembali"); ketuk("Kembali"); ketuk("Kembali"); ada("menit lagi")
-            // Pelajaran umum: tidak menyentuh waktu bermain, dan Kembali selalu berujung di halaman depan.
-            val sisa = Naqsya.sisa; tekan("Angka dan huruf"); r.onNodeWithText("menit lagi").assertDoesNotExist(); s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("menit lagi"); assertEquals(sisa, Naqsya.sisa)
+            // Pelajaran umum ada di menu yang sama, tidak menyentuh waktu bermain, dan Kembali berujung di menu itu.
+            val sisa = Naqsya.sisa; r.onNodeWithText("Menghitung").assertDoesNotExist(); tekan("Belajar lagi"); tekan("Menghitung"); r.onNodeWithText("Mengaji").assertDoesNotExist()
+            s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Menghitung"); ketuk("Kembali"); ada("menit lagi"); assertEquals(sisa, Naqsya.sisa)
 
             s.onActivity { it.onBackPressedDispatcher.onBackPressed(); assertFalse("tombol kembali tidak menutup Naqsya", it.isFinishing) }
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
