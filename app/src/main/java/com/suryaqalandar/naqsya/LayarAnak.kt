@@ -141,14 +141,14 @@ fun LayarBeranda(
 
 /** Sesaat setelah orang tua menyetujui; ketuk untuk melewati. Di layar yang melebar, Ahmad berdiri di samping tulisannya. */
 @Composable
-fun LayarSelesai(menit: Int, lanjut: () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize().background(W.Langit).clickable(remember { MutableInteractionSource() }, null, onClickLabel = "Lanjut", onClick = lanjut)) {
+fun LayarSelesai(menit: Int, lagi: Boolean = false, lanjut: () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize().background(W.Langit).clickable(remember { MutableInteractionSource() }, null, onClickLabel = "Lanjut", onClick = lanjut)) {
     IkonBilah(W.Langit)
     val melebar = maxWidth >= maxHeight
     Canvas(Modifier.fillMaxSize()) {
         val w = size.width; val h = size.height; val y = h * if (melebar) .8f else .66f
         drawPath(Path().apply { moveTo(0f, y); quadraticTo(w * .5f, y - h * .07f, w, y); lineTo(w, h); lineTo(0f, h); close() }, W.Daun)
     }
-    @Composable fun Judul() { TulisKata("Alhamdulillah!", 40, baris = 1.1); Tulis("Kamu sudah mengaji hari ini.", 19, rata = TextAlign.Center) }
+    @Composable fun Judul() { TulisKata("Alhamdulillah!", 40, baris = 1.1); Tulis(if (lagi) "Kamu sudah mengaji lagi." else "Kamu sudah mengaji hari ini.", 19, rata = TextAlign.Center) }
     @Composable fun Waktu() = Tulis("Waktu bermain ${lamaTeks(menit)}", 21, Modifier.padding(top = 6.dp), tebal = 600, rata = TextAlign.Center)
     val m = Modifier.fillMaxSize().systemBarsPadding().padding(20.dp)
     if (melebar) Row(m, Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {

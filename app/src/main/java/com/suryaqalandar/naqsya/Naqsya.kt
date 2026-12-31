@@ -55,6 +55,9 @@ object Naqsya {
 
     val batas get() = atur.batasMenit * MENIT
     val sisa get() = hari.sisa(batas)
+    /** Jatah yang sedang dipakai, dan yang akan didapat bila mengaji lagi. */
+    val jatahKini get() = jatah(batas, hari.isiUlang)
+    val jatahBerikut get() = jatahMenit(atur.batasMenit, hari.isiUlang + 1)
     val bolehMain get() = modeAnak && sisa > 0 && (!atur.wajibMengaji || hari.bacaan == Bacaan.DISETUJUI)
 
     /** Benar bila belajar kali ini membuka waktu bermain: yang pertama hari ini, atau setelah waktunya habis. */
@@ -77,6 +80,7 @@ object Naqsya {
         hari = Hari(
             p.getString("tanggal", "")!!, p.getLong("terpakai", 0), p.getLong("tambahan", 0),
             if (p.getString("bacaan", "") == Bacaan.DISETUJUI.name) Bacaan.DISETUJUI else Bacaan.BELUM,
+            p.getInt("isiUlang", if (p.getLong("tambahan", 0) > 0) 1 else 0),
         )
         // Sebelum 0.17 pelajaran terakhir belum dicatat; yang sudah maju di jilid ditawari melanjutkan jilid.
         pelajaranAkhir = p.getString("pelajaranAkhir", null) ?: Materi.JILID.takeIf { jilid to halaman != 1 to 1 }
@@ -90,7 +94,7 @@ object Naqsya {
     fun simpanHari(h: Hari) {
         hari = h
         p.edit().putString("tanggal", h.tanggal).putLong("terpakai", h.terpakai)
-            .putLong("tambahan", h.tambahan).putString("bacaan", h.bacaan.name).apply()
+            .putLong("tambahan", h.tambahan).putString("bacaan", h.bacaan.name).putInt("isiUlang", h.isiUlang).apply()
     }
 
     fun simpanAtur(a: Pengaturan) {

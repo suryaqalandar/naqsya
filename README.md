@@ -16,7 +16,7 @@
 ## Cara kerjanya
 
 1. **Mengaji.** Anak belajar satu pelajaran, didampingi orang tua.
-2. **Bermain.** Orang tua menyetujui dengan PIN, lalu waktu bermain terbuka. Awalnya 1 jam, bisa diatur mulai 5 menit.
+2. **Bermain.** Orang tua menyetujui dengan PIN, lalu waktu bermain terbuka. Awalnya 1 jam, bisa diatur mulai 5 menit. Kalau habis dan anak mengaji lagi, tambahannya 30 menit, lalu 15 menit, dan orang tua ditanya dulu.
 3. **Istirahat.** Waktu habis, layar mati. Ingin bermain lagi? Mengaji lagi, dibuka dengan PIN orang tua.
 
 ## Yang dijaga

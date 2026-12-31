@@ -38,6 +38,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /** Papan angka. [periksa] mengembalikan pesan kesalahan, atau null bila diterima. */
 @Composable
@@ -170,19 +171,21 @@ fun LayarPengaturan(
             Tombol("Lengkapi izin", Modifier.fillMaxWidth(), huruf = Inter, tekan = izin)
         }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        Kotak("Waktu bermain") {
-            Row(Modifier.fillMaxWidth().padding(18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                Bulat(false, "Kurangi waktu") { ubah(a.copy(batasMenit = waktuSebelum(a.batasMenit))) }
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    // Tinggi tetap satu baris, sehingga tombolnya tidak bergeser saat waktunya diubah.
-                    TulisKata(lamaTeks(a.batasMenit), 29, Modifier.fillMaxWidth().height(with(LocalDensity.current) { 35.sp.toDp() }), huruf = Inter, sebaris = true)
-                    Tulis(if (a.wajibMengaji) "setiap selesai mengaji" else "setiap hari", 14, warna = W.Redup, tebal = 400, huruf = Inter, rata = TextAlign.Center)
-                }
-                Bulat(true, "Tambah waktu") { ubah(a.copy(batasMenit = waktuSesudah(a.batasMenit))) }
+    Kotak("Waktu bermain") {
+        Row(Modifier.fillMaxWidth().padding(18.dp, 18.dp, 18.dp, 15.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            Bulat(false, "Kurangi waktu") { ubah(a.copy(batasMenit = waktuSebelum(a.batasMenit))) }
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                // Tinggi tetap satu baris, sehingga tombolnya tidak bergeser saat waktunya diubah.
+                TulisKata(lamaTeks(a.batasMenit), 29, Modifier.fillMaxWidth().height(with(LocalDensity.current) { 35.sp.toDp() }), huruf = Inter, sebaris = true)
+                Tulis("setiap hari", 14, warna = W.Redup, tebal = 400, huruf = Inter, rata = TextAlign.Center)
             }
+            Bulat(true, "Tambah waktu") { ubah(a.copy(batasMenit = waktuSesudah(a.batasMenit))) }
         }
-        Tulis("Saat habis, layar mati sampai mengaji lagi.", 14, Modifier.fillMaxWidth(), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
+        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(1.dp).background(Color(0xFFE8EFF4)))
+        FlowRow(Modifier.fillMaxWidth().padding(12.dp, 12.dp), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+            Tulis("Tambahan", 14, warna = W.Redup, tebal = 400, huruf = Inter); Lencana(lamaTeks(jatahMenit(a.batasMenit, 1)))
+            Tulis("lalu", 14, warna = W.Redup, tebal = 400, huruf = Inter); Lencana(lamaTeks(jatahMenit(a.batasMenit, 2)))
+        }
     }
     Kotak("Aplikasi anak") { PilihanAplikasi(semua.filter { it.paket in a.izin }, aplikasi) }
     Kotak("Aturan") {
@@ -396,6 +399,43 @@ fun LayarTerbuka(kunci: () -> Unit, atur: () -> Unit) = Layar(W.Kabut, bawah = {
     Tulis("Naqsya sedang ditutup", 26, Modifier.fillMaxWidth(), tebal = 600, huruf = Inter, rata = TextAlign.Center)
     Tulis("Semua aplikasi bisa dipakai. Kunci lagi sebelum HP diberikan kepada anak.", 16, Modifier.fillMaxWidth(), tebal = 400, huruf = Inter, rata = TextAlign.Center, baris = 1.5)
     Spacer(Modifier.weight(1f))
+}
+
+/** Angka dan satuannya tidak terpisah baris. */
+private fun rapat(t: String) = t.replace(Regex("(?<=\\d) "), "\u00A0")
+
+@Composable
+private fun Lencana(t: String) = Box(Modifier.clip(RoundedCornerShape(12.dp)).background(Color(0xFFEAF1F6)).padding(9.dp, 5.dp)) { Tulis(t, 14, tebal = 600, huruf = Inter, maks = 1) }
+
+/**
+ * Sesudah PIN, sebelum mengaji lagi: orang tua diajak menimbang dulu. Ditanyakan sebelum mengaji, supaya anak
+ * tidak kecewa sudah mengaji tetapi HP-nya tidak jadi diberikan.
+ */
+@Composable
+fun LayarYakin(batas: Int, isiUlang: Int, terpakai: Long, cukup: () -> Unit, tetap: () -> Unit) {
+    val kini = (isiUlang + 1).coerceAtMost(2); val tambah = lamaTeks(jatahMenit(batas, kini))
+    Layar(W.Kabut, 10.dp, bawah = { DuaTombol({ Tombol("Cukup untuk hari ini", it, huruf = Inter, tekan = cukup) }, { Tombol("Tetap berikan $tambah", it, W.BiruMuda, W.Tua, Inter, tetap) }, keduaDiKiri = true) }) {
+        Spacer(Modifier.weight(1f))
+        if (!layarPendek) Ahmad(minOf(124.dp, Jendela.current.height * .18f), Modifier.align(Alignment.CenterHorizontally), W.Langit)
+        Tulis("Yakin memberikan HP lagi?", 25, Modifier.fillMaxWidth().padding(top = 8.dp), tebal = 600, huruf = Inter, rata = TextAlign.Center, baris = 1.25)
+        Column {
+            Tulis("Hari ini anak sudah bermain ${rapat(lamaTeks((terpakai / MENIT.toDouble()).roundToInt().coerceAtLeast(1)))}.", 16, Modifier.fillMaxWidth(), W.Redup, 400, Inter, TextAlign.Center, baris = 1.45)
+            Tulis("Mengaji lagi menambah ${rapat(tambah)}.", 16, Modifier.fillMaxWidth(), W.Redup, 400, Inter, TextAlign.Center, baris = 1.45)
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.spacedBy(8.dp)) {
+            // Tinggi tetap, sehingga ketiganya sejajar walau hurufnya mengecil supaya muat.
+            val (tinggiJudul, tinggiKet) = with(LocalDensity.current) { 25.sp.toDp() to 20.sp.toDp() }
+            for (i in 0..2) Column(
+                Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).background(if (i == kini) Color(0xFFFFE08A) else if (i < kini) Color(0xFFE3EBF1) else W.Putih).padding(6.dp, 13.dp),
+                Arrangement.spacedBy(1.dp), Alignment.CenterHorizontally,
+            ) {
+                TulisKata(lamaTeks(jatahMenit(batas, i)), 18, Modifier.fillMaxWidth().height(tinggiJudul), warna = if (i < kini) W.Redup else W.Tua, huruf = Inter, sebaris = true)
+                TulisKata(if (i < kini) "sudah" else if (i == kini) "sekarang" else "berikutnya", 14, Modifier.fillMaxWidth().height(tinggiKet), warna = if (i == kini) W.Tua else W.Redup, tebal = 500, huruf = Inter, sebaris = true)
+            }
+        }
+        Tulis("Besok kembali ${lamaTeks(batas)}.", 14, Modifier.fillMaxWidth().padding(top = 4.dp), W.Redup, 400, Inter, TextAlign.Center, baris = 1.4)
+        Spacer(Modifier.weight(1f))
+    }
 }
 
 @Composable

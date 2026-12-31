@@ -210,6 +210,9 @@ class PenjagaWaktu : Service() {
         if (lama <= 0) akanMati = false else if (akanMati) h.postDelayed(matikanNanti, lama)
     }
 
+    /** Orang tua memilih cukup untuk hari ini: layarnya ikut beristirahat. */
+    fun istirahat() { akanMati = true; tundaMatikan(2500) }
+
     private fun habis() {
         paksaKembali()
         // Beri waktu membaca pesannya, lalu layar mati. Hanya sekali: setelah dinyalakan lagi, layar istirahat tetap bisa dipakai untuk mengaji.

@@ -26,7 +26,11 @@ class AturanTest {
         val awal = Hari("a").setujui(jam); assertEquals(jam, awal.sisa(jam)); assertEquals(Bacaan.DISETUJUI, awal.bacaan)
         assertEquals("belum habis: tidak menumpuk", 50 * MENIT, Hari("a", terpakai = 10 * MENIT).setujui(jam).sisa(jam))
         var h = awal
-        repeat(3) { h = h.copy(terpakai = h.terpakai + h.sisa(jam) + 400); assertEquals(0, h.sisa(jam)); h = h.setujui(jam); assertEquals(jam, h.sisa(jam)) }
+        for (m in listOf(30, 15, 15, 15)) { h = h.copy(terpakai = h.terpakai + h.sisa(jam) + 400); assertEquals(0, h.sisa(jam)); h = h.setujui(jam); assertEquals(m * MENIT, h.sisa(jam)) }
+        assertEquals("besok mulai penuh lagi", jam, h.untuk("b").setujui(jam).sisa(jam))
+        fun urut(b: Int) = (0..3).map { jatahMenit(b, it) }
+        assertEquals(listOf(60, 30, 15, 15), urut(60)); assertEquals(listOf(120, 60, 30, 30), urut(120)); assertEquals(listOf(5, 5, 5, 5), urut(5)); assertEquals(listOf(10, 5, 5, 5), urut(10))
+        for (b in PILIHAN_WAKTU) urut(b).let { u -> assertEquals("tidak pernah naik: $u", u.sortedDescending(), u); assertTrue(u.all { it >= 5 && it % 5 == 0 }) }
     }
     @Test fun peringatanMunculSekali() {
         assertEquals(10, peringatan(10 * MENIT + 500, 10 * MENIT - 500)); assertNull(peringatan(10 * MENIT - 500, 10 * MENIT - 1500))

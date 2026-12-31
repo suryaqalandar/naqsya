@@ -5,6 +5,7 @@ import java.security.SecureRandom
 import java.time.LocalDate
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
+import kotlin.math.roundToInt
 
 const val MENIT = 60_000L
 
@@ -16,6 +17,8 @@ data class Hari(
     val terpakai: Long = 0,
     val tambahan: Long = 0,
     val bacaan: Bacaan = Bacaan.BELUM,
+    /** Sudah berapa kali hari ini waktunya diisi lagi sesudah habis. */
+    val isiUlang: Int = 0,
 ) {
     /** Hari baru hanya bila tanggal maju; memundurkan jam tidak memberi waktu baru. */
     fun untuk(hariIni: String) = if (hariIni > tanggal) Hari(hariIni) else this
@@ -24,8 +27,8 @@ data class Hari(
 
     fun pakai(lama: Long) = copy(terpakai = terpakai + lama.coerceIn(0, 5 * MENIT))
 
-    /** Mengaji lagi setelah waktu habis memberi satu jatah penuh lagi, sehari boleh berkali-kali. */
-    fun setujui(batas: Long) = (if (sisa(batas) <= 0) tambah(batas, batas) else this).copy(bacaan = Bacaan.DISETUJUI)
+    /** Mengaji lagi setelah waktu habis menambah waktu, tetapi makin lama makin sedikit. */
+    fun setujui(batas: Long) = (if (sisa(batas) <= 0) tambah(jatah(batas, isiUlang + 1), batas).copy(isiUlang = isiUlang + 1) else this).copy(bacaan = Bacaan.DISETUJUI)
 
     /** Tambahan dihitung dari sekarang, juga bila batas sudah terlewat. */
     fun tambah(lama: Long, batas: Long): Hari {
@@ -33,6 +36,10 @@ data class Hari(
         return copy(tambahan = tambahan + lewat + lama)
     }
 }
+
+/** Jatah ke-0 hari ini penuh, tambahan pertama separuhnya, dan seterusnya seperempatnya; dibulatkan ke 5 menit, paling sedikit 5 menit. 1 jam, 30 menit, 15 menit, 15 menit. */
+fun jatahMenit(batas: Int, ke: Int): Int = if (ke <= 0) batas else ((batas / (if (ke == 1) 2.0 else 4.0) / 5).roundToInt() * 5).coerceIn(5, batas.coerceAtLeast(5))
+fun jatah(batas: Long, ke: Int): Long = jatahMenit((batas / MENIT).toInt(), ke) * MENIT
 
 /** Pilihan jatah bermain: tiap 5 menit sampai 1 jam, lalu tiap 15 menit sampai 4 jam. */
 val PILIHAN_WAKTU: List<Int> = (5..60 step 5) + (75..240 step 15)

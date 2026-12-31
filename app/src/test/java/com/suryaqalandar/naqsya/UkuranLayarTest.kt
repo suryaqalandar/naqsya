@@ -29,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], application = Application::class)
 class UkuranLayarTest(private val nama: String, private val ukuran: String, private val huruf: Float) {
     companion object {
-        val UTAMA = setOf("Mulai", "Sudah saya tulis", "Buka sekarang", "Pilih aplikasi", "Kunci untuk anak", "Kembali ke layar anak", "Sudah mengaji", "Sudah belajar", "Mengaji lagi", "Kembali bermain", "Keluar", "Selesai", "Perbarui", "Nanti", "Coba lagi", "0", "Hapus")
+        val UTAMA = setOf("Mulai", "Sudah saya tulis", "Buka sekarang", "Pilih aplikasi", "Kunci untuk anak", "Kembali ke layar anak", "Sudah mengaji", "Sudah belajar", "Mengaji lagi", "Kembali bermain", "Keluar", "Selesai", "Cukup untuk hari ini", "Perbarui", "Nanti", "Coba lagi", "0", "Hapus")
         @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "{0}") fun semua() = listOf(
             arrayOf("hp-320x480-mdpi", "w320dp-h480dp-mdpi", 1f), arrayOf("hp-320x568-besar", "w320dp-h568dp-xhdpi", 1.3f),
             arrayOf("hp-360x640", "w360dp-h640dp-hdpi", 1f), arrayOf("hp-360x800-besar", "w360dp-h800dp-xhdpi", 1.3f), arrayOf("hp-360x800-terbesar", "w360dp-h800dp-xhdpi", 2f),
@@ -49,6 +49,7 @@ class UkuranLayarTest(private val nama: String, private val ukuran: String, priv
         "kode" to { LayarKode("48210937") {} }, "panduan" to { LayarPanduan(1, 7, Langkah.PENGGUNAAN, true, {}, {}, {}) }, "panduan-daftar" to { LayarPanduan(3, 7, Langkah.MUNCUL, false, {}, {}, {}) }, "panduan-tanya" to { LayarPanduan(6, 7, Langkah.COPOT, false, {}, {}, {}) },
         "siap" to { LayarSiap {} }, "terbuka" to { LayarTerbuka({}, {}) }, "atur" to { LayarPengaturan(Pengaturan(), mainan, true, false, false, {}, false, {}, {}, {}, {}, {}, {}) {} },
         "kabar" to { Tengahkan { PemberitahuanPembaruan(StatusPembaruan.Ada(RILIS), RILIS, {}, {}, {}) } }, "kabar-gagal" to { Tengahkan { PemberitahuanPembaruan(StatusPembaruan.Gagal("Unduhan terputus. Coba lagi."), RILIS, {}, {}, {}) } },
+        "yakin" to { LayarYakin(60, 0, 60 * MENIT, {}) {} }, "yakin-lagi" to { LayarYakin(180, 1, 275 * MENIT, {}) {} },
         "atur-kunci" to { LayarPengaturan(Pengaturan(batasMenit = 105, izin = setOf("app0", "app1", "app2", "app3", "app4")), mainan, true, true, true, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("1.6.1", StatusPembaruan.Terbaru, {}, {}) }, 65 * MENIT, 105 * MENIT) {} }, "aplikasi" to { LayarAplikasi(Pengaturan(izin = setOf("app0", "app1")), mainan, {}) {} },
         "menu" to { LayarBelajar(Tempat(), {}, {}, {}, {}) }, "daftar" to { LayarBelajar(Tempat("surat"), {}, {}, {}, {}) }, "jilid" to { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) },
         "surat" to { LayarBelajar(Tempat("surat", 3), {}, {}, {}, {}) }, "asma" to { LayarBelajar(Tempat("asma", 0), {}, {}, {}, {}) }, "tajwid" to { LayarBelajar(Tempat("tajwid", 4), {}, {}, {}, {}) },

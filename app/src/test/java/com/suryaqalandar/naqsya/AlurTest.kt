@@ -68,17 +68,20 @@ class AlurTest {
 
             s.onActivity { it.onBackPressedDispatcher.onBackPressed(); assertFalse("tombol kembali tidak menutup Naqsya", it.isFinishing) }
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
-            // Mengaji lagi mengisi satu jatah penuh, dan bisa diulang.
+            // Mengaji lagi menambah separuh, lalu seperempatnya, sesudah orang tua ditanya.
             repeat(2) { n ->
                 tekan("Mengaji lagi"); ada("PIN untuk mengaji lagi"); pin("0000"); ada("PIN salah"); r.onNodeWithText("Jilid 1-6").assertDoesNotExist(); tekan("Batal"); ada("Waktunya istirahat")
-                tekan("Mengaji lagi"); pin("4821"); ketuk("Kembali"); ada("Waktunya istirahat"); tekan("Mengaji lagi"); ada("PIN untuk mengaji lagi"); pin("4821"); assertFalse(Naqsya.bolehMain)
+                tekan("Mengaji lagi"); pin("4821"); ada("Yakin memberikan HP lagi?"); tekan("Cukup untuk hari ini"); ada("Waktunya istirahat")
+                val t = if (n == 0) 30 else 15
+                tekan("Mengaji lagi"); pin("4821"); r.onNodeWithText("Jilid 1-6").assertDoesNotExist(); tekan("Tetap berikan $t menit"); ketuk("Kembali"); ada("Waktunya istirahat")
+                tekan("Mengaji lagi"); ada("PIN untuk mengaji lagi"); pin("4821"); tekan("Tetap berikan $t menit"); assertFalse(Naqsya.bolehMain)
                 tekan("Jilid 1-6")
                 // Layar redup di tengah bacaan, juga saat papan PIN persetujuan terbuka: halamannya tetap, tanpa PIN lagi.
                 fun redup() { s.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle() }
                 redup(); ada("Sudah mengaji"); tekan("Sudah mengaji"); ada("Persetujuan orang tua"); redup(); ada("Sudah mengaji"); assertEquals(0L, Naqsya.sisa)
                 tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertEquals(0L, Naqsya.sisa)
                 s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); tekan("Sudah mengaji"); pin("4821"); tekan("Alhamdulillah!")
-                ada("menit lagi"); assertEquals(Naqsya.batas, Naqsya.sisa); assertTrue(Naqsya.bolehMain); assertEquals(3 to 19 + n, Naqsya.jilid to Naqsya.halaman)
+                ada("menit lagi"); assertEquals(t * MENIT, Naqsya.sisa); assertTrue(Naqsya.bolehMain); assertEquals(3 to 19 + n, Naqsya.jilid to Naqsya.halaman)
                 Naqsya.simpanHari(Naqsya.hari.pakai(0).copy(terpakai = Naqsya.hari.terpakai + Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
             }
             gerigi(); pin("4821"); ada("1 jam"); ketuk("Kurangi waktu"); ada("55 menit"); ketuk("Tambah waktu"); ada("1 jam"); r.onNodeWithText("Sisa saat ini").assertDoesNotExist()
@@ -101,7 +104,7 @@ class AlurTest {
         }
         // Pengaturan yang tertinggal terbuka tertutup sendiri saat aplikasi ditinggalkan.
         ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use { s ->
-            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("setiap selesai mengaji")
+            tekan("Assalamu'alaikum!"); tekan("Pengaturan"); ada("PIN orang tua"); pin("4821"); ada("setiap hari")
             s.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle(); ada("Naqsya sedang ditutup")
         }
     }
