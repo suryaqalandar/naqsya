@@ -1,31 +1,50 @@
-# Naqsya
+<p align="center"><img src="gambar/sampul.png" alt="Naqsya. Mengaji dulu, baru bermain." width="100%"></p>
 
-Ruang HP untuk anak: **mengaji dulu, baru bermain.** Teman belajarnya bernama Ahmad.
+<p align="center"><a href="https://github.com/suryaqalandar/naqsya/releases/download/v1.5.0/Naqsya-1.5.0.apk"><img src="gambar/unduh.png" alt="Unduh Naqsya, gratis untuk Android 9 ke atas" width="480"></a></p>
+
+<p align="center"><a href="#memasang">Cara memasang</a> · <a href="https://github.com/suryaqalandar/naqsya/releases">Semua versi</a> · <a href="https://github.com/suryaqalandar/naqsya/issues">Laporkan kesalahan</a></p>
 
 *Naqsy* (نَقْش) berarti ukiran: apa yang masuk ke hati anak sejak kecil akan membekas.
 
-**[Unduh APK terbaru](https://github.com/suryaqalandar/naqsya/releases/latest)** (Android 9 ke atas)
+<p align="center">
+<img src="gambar/layar-1.png" alt="Halaman belajar mengaji" width="155">
+<img src="gambar/layar-2.png" alt="Menu pelajaran" width="155">
+<img src="gambar/layar-3.png" alt="Perayaan sesudah mengaji" width="155">
+<img src="gambar/layar-4.png" alt="Layar istirahat" width="155">
+</p>
 
 ## Cara kerjanya
 
-1. Anak belajar satu pelajaran, didampingi orang tua.
-2. Orang tua menyetujui dengan PIN, lalu waktu bermain terbuka (awalnya 1 jam, bisa diatur mulai 5 menit).
-3. Waktu habis, layar mati. Ingin bermain lagi? Mengaji lagi, dibuka dengan PIN orang tua.
+1. **Mengaji.** Anak belajar satu pelajaran, didampingi orang tua.
+2. **Bermain.** Orang tua menyetujui dengan PIN, lalu waktu bermain terbuka. Awalnya 1 jam, bisa diatur mulai 5 menit.
+3. **Istirahat.** Waktu habis, layar mati. Ingin bermain lagi? Mengaji lagi, dibuka dengan PIN orang tua.
 
-Hanya aplikasi pilihan orang tua yang bisa dibuka. Aplikasi lain ditolak, juga bila dibuka oleh iklan; iklan dan situs dewasa disaring, dan tombol Home tetap kembali ke Naqsya. Orang tua bisa keluar kapan saja lewat tombol **Keluar** dan PIN.
+## Yang dijaga
+
+- **Hanya aplikasi pilihan orang tua** yang bisa dibuka. Aplikasi lain ditolak, juga bila dibuka oleh iklan.
+- **Iklan dan situs dewasa** disaring selama anak bermain, walaupun tidak semuanya tertangkap.
+- **Tombol Home** tetap kembali ke Naqsya.
+- **Orang tua bisa keluar kapan saja** lewat tombol **Keluar** dan PIN.
 
 ## Pelajaran
 
-Jilid 1-6 (196 halaman), Juz 'Amma, surat pilihan, tajwid, doa harian, dzikir dan shalawat, wudhu dan shalat, aqidah, hadits pendek, dan Asmaul Husna.
+| Mengaji | Doa dan ibadah | Aqidah dan akhlak |
+|---|---|---|
+| Jilid 1-6 (196 halaman) | Doa harian | Aqidah |
+| Juz 'Amma | Dzikir dan shalawat | Hadits pendek |
+| Surat pilihan | Wudhu dan shalat | Asmaul Husna |
+| Tajwid | | |
 
-Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md) dan [pelajaran lain](PERIKSA_PELAJARAN.md). Bila menemukan kesalahan, silakan laporkan lewat [Issues](https://github.com/suryaqalandar/naqsya/issues).
+Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md) dan [pelajaran lain](PERIKSA_PELAJARAN.md). Bila menemukan kesalahan, silakan [laporkan](https://github.com/suryaqalandar/naqsya/issues).
 
 ## Memasang
 
-1. Unduh APK, ketuk, lalu **Instal**.
+1. Tekan **Unduh Naqsya** di atas, buka berkasnya, lalu ketuk **Instal**.
 2. Buka Naqsya, tekan **Mulai**, dan buat PIN.
 3. Ikuti panduannya: satu izin per layar, lengkap dengan gambar tombol yang harus ditekan.
 4. Pilih aplikasi untuk anak, lalu tekan **Kunci untuk anak**.
+
+Sesudah terpasang:
 
 - **Memperbarui:** Pengaturan, **Cek pembaruan**. PIN dan catatan belajar tetap ada.
 - **Mencopot:** Pengaturan, **Copot Naqsya dari HP ini**.
@@ -43,8 +62,11 @@ PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pela
 - Layar panggilan WhatsApp mungkin tertutup Naqsya.
 - Anak yang tahu kunci layar HP bisa mengganti PIN.
 
-## Untuk pengembang
+<details>
+<summary><b>Untuk pengembang</b></summary>
 
 Kotlin dan Jetpack Compose. Uji dengan `gradle testDebugUnitTest`. Rakit dengan `gradle -PkunciNaqsya=/jalur/kunci.properties assembleRelease`; kuncinya disimpan di luar repo. Materi disusun oleh skrip di `alat/`. Font: `pisah_lam_alif.py`, lalu `geser_harakat.py`. Versi baru diterbitkan lewat cabang `rilis`.
 
 Teks Al-Qur'an: *quran-simple*. Font: Scheherazade New (diubah), Baloo 2, dan Inter, berlisensi OFL (lihat `lisensi/`).
+
+</details>
