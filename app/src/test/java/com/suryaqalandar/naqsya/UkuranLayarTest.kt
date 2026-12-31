@@ -1,5 +1,9 @@
 package com.suryaqalandar.naqsya
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.*
@@ -25,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], application = Application::class)
 class UkuranLayarTest(private val nama: String, private val ukuran: String, private val huruf: Float) {
     companion object {
-        val UTAMA = setOf("Mulai", "Sudah saya tulis", "Buka sekarang", "Pilih aplikasi", "Kunci untuk anak", "Kembali ke layar anak", "Sudah mengaji", "Sudah belajar", "Mengaji lagi", "Kembali bermain", "Keluar", "Selesai", "0", "Hapus")
+        val UTAMA = setOf("Mulai", "Sudah saya tulis", "Buka sekarang", "Pilih aplikasi", "Kunci untuk anak", "Kembali ke layar anak", "Sudah mengaji", "Sudah belajar", "Mengaji lagi", "Kembali bermain", "Keluar", "Selesai", "Perbarui", "Nanti", "Coba lagi", "0", "Hapus")
         @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "{0}") fun semua() = listOf(
             arrayOf("hp-320x480-mdpi", "w320dp-h480dp-mdpi", 1f), arrayOf("hp-320x568-besar", "w320dp-h568dp-xhdpi", 1.3f),
             arrayOf("hp-360x640", "w360dp-h640dp-hdpi", 1f), arrayOf("hp-360x800-besar", "w360dp-h800dp-xhdpi", 1.3f), arrayOf("hp-360x800-terbesar", "w360dp-h800dp-xhdpi", 2f),
@@ -44,7 +48,8 @@ class UkuranLayarTest(private val nama: String, private val ukuran: String, priv
         "pembuka" to { LayarPembuka {} }, "sambutan" to { LayarSambutan {} }, "pin" to { LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN.", lupa = {}, batal = {}) { null } },
         "kode" to { LayarKode("48210937") {} }, "panduan" to { LayarPanduan(1, 7, Langkah.PENGGUNAAN, true, {}, {}, {}) }, "panduan-daftar" to { LayarPanduan(3, 7, Langkah.MUNCUL, false, {}, {}, {}) }, "panduan-tanya" to { LayarPanduan(6, 7, Langkah.COPOT, false, {}, {}, {}) },
         "siap" to { LayarSiap {} }, "terbuka" to { LayarTerbuka({}, {}) }, "atur" to { LayarPengaturan(Pengaturan(), mainan, true, false, false, {}, false, {}, {}, {}, {}, {}, {}) {} },
-        "atur-kunci" to { LayarPengaturan(Pengaturan(batasMenit = 105, izin = setOf("app0", "app1", "app2", "app3", "app4")), mainan, true, true, true, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("1.6.1", StatusPembaruan.Terbaru, {}, {}, {}) }, 65 * MENIT, 105 * MENIT) {} }, "aplikasi" to { LayarAplikasi(Pengaturan(izin = setOf("app0", "app1")), mainan, {}) {} },
+        "kabar" to { Tengahkan { PemberitahuanPembaruan(StatusPembaruan.Ada(RILIS), RILIS, {}, {}, {}) } }, "kabar-gagal" to { Tengahkan { PemberitahuanPembaruan(StatusPembaruan.Gagal("Unduhan terputus. Coba lagi."), RILIS, {}, {}, {}) } },
+        "atur-kunci" to { LayarPengaturan(Pengaturan(batasMenit = 105, izin = setOf("app0", "app1", "app2", "app3", "app4")), mainan, true, true, true, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("1.6.1", StatusPembaruan.Terbaru, {}, {}) }, 65 * MENIT, 105 * MENIT) {} }, "aplikasi" to { LayarAplikasi(Pengaturan(izin = setOf("app0", "app1")), mainan, {}) {} },
         "menu" to { LayarBelajar(Tempat(), {}, {}, {}, {}) }, "daftar" to { LayarBelajar(Tempat("surat"), {}, {}, {}, {}) }, "jilid" to { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) },
         "surat" to { LayarBelajar(Tempat("surat", 3), {}, {}, {}, {}) }, "asma" to { LayarBelajar(Tempat("asma", 0), {}, {}, {}, {}) }, "tajwid" to { LayarBelajar(Tempat("tajwid", 4), {}, {}, {}, {}) },
         "beranda" to { LayarBeranda(42 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }, "selesai" to { LayarSelesai(75) {} }, "habis" to { LayarHabis({}, {}) }, "pintu" to { LayarPintu {} },
@@ -79,3 +84,7 @@ class UkuranLayarTest(private val nama: String, private val ukuran: String, priv
         java.io.File("build/gambar/ukuran/$nama.txt").writeText(salah.distinct().joinToString("\n")); assertTrue("$nama:\n" + salah.distinct().joinToString("\n"), salah.isEmpty())
     }
 }
+
+private val RILIS = Rilis("1.7.0", "Pemberitahuan pembaruan di tengah layar. Pengaturan lebih rapi dan mudah, dan aplikasi anak punya halaman sendiri dengan pencarian. Layar tetap tertutup saat Home atau Recent diusap. Tulisan lebih rapi saat huruf HP dibesarkan.", "", 2_973_742)
+@androidx.compose.runtime.Composable
+private fun Tengahkan(isi: @androidx.compose.runtime.Composable () -> Unit) = androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFF5B6B78)).padding(20.dp), androidx.compose.ui.Alignment.Center) { isi() }

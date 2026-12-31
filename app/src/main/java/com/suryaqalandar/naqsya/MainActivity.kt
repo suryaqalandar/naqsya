@@ -48,6 +48,8 @@ class MainActivity : ComponentActivity() {
     private var laluKunci by mutableStateOf(false)
     /** Orang tua mengetuk pemberitahuan "Kunci lagi untuk anak". */
     private var kunciNanti = false
+    /** Bertambah setiap Naqsya tampil lagi. */
+    private var kembali by mutableIntStateOf(0)
     /** Menunggu orang tua menyalakan izin di Setelan; berhenti begitu Naqsya tampil lagi. */
     private var tungguIzin: Job? = null
     /** Pelajaran yang sedang dibuka, tetap diingat saat orang tua memasukkan PIN. */
@@ -74,7 +76,7 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             BackHandler { if (pembuka) pembuka = false else mundur() }
-            SesuaiLayar { if (pembuka) LayarPembuka { pembuka = false } else Isi() }
+            SesuaiLayar { if (pembuka) LayarPembuka { pembuka = false } else { Isi(); Pemberitahuan() } }
         }
     }
 
@@ -110,7 +112,7 @@ class MainActivity : ComponentActivity() {
     override fun onWindowFocusChanged(ada: Boolean) { super.onWindowFocusChanged(ada); Naqsya.terfokus = ada }
 
     override fun onResume() {
-        super.onResume()
+        super.onResume(); kembali++
         if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime() && tujuan != Tujuan.IZIN) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
         PenjagaWaktu.hidup?.tirai?.let { if (it.tampil) Naqsya.tertahan = false; it.bangun(); it.buka(150) }
@@ -209,7 +211,7 @@ class MainActivity : ComponentActivity() {
                 iklan, { if (it && !iklan) mintaIklan() else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
                 { mulaiPanduan(false) }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
-                { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { r -> lifecycleScope.launch { Pembaruan.unduh(this@MainActivity, r) } }, ::pasangPembaruan) },
+                { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { Pembaruan.tampil = true }) },
                 Naqsya.sisa, Naqsya.batas, a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI, { tujuan = Tujuan.APLIKASI },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.APLIKASI -> LayarAplikasi(a, semua, { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) }, ::mundur)
@@ -231,6 +233,28 @@ class MainActivity : ComponentActivity() {
                 }
                 else -> LayarBeranda(Naqsya.sisa, Naqsya.batas, semua.filter { it.paket in a.izin }, ::main, mengaji, orangTua, mintaKeluar)
             }
+        }
+    }
+
+    /** Hanya di layar yang dilihat orang tua: Pengaturan, atau saat HP belum dikunci. Anak tidak pernah melihatnya. */
+    @Composable
+    private fun Pemberitahuan() {
+        val orangTua = Naqsya.siap && (tujuan == Tujuan.ATUR || tujuan == Tujuan.DASAR && !Naqsya.modeAnak)
+        if (!orangTua) return
+        LaunchedEffect(kembali) { Pembaruan.cekOtomatis(this@MainActivity) }
+        val s = Pembaruan.status
+        if (Pembaruan.tampil && s != StatusPembaruan.Diam && s != StatusPembaruan.Memeriksa && s != StatusPembaruan.Terbaru) {
+            val tutup = { if (s is StatusPembaruan.Mengunduh) Pembaruan.tampil = false else Pembaruan.nanti(this) }
+            Tengah(tutup) { PemberitahuanPembaruan(s, Pembaruan.tawaran, ::unduhPembaruan, ::pasangPembaruan, tutup) }
+        }
+    }
+
+    private fun unduhPembaruan() {
+        val r = Pembaruan.tawaran ?: return
+        lifecycleScope.launch {
+            Pembaruan.unduh(this@MainActivity, r)
+            // Pemasangnya dibuka sendiri hanya bila orang tua masih menunggu di sini.
+            if (Pembaruan.status is StatusPembaruan.Siap && Pembaruan.tampil && Naqsya.diDepan && (tujuan == Tujuan.ATUR || !Naqsya.modeAnak)) pasangPembaruan()
         }
     }
 

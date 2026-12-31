@@ -21,6 +21,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = NaqsyaApp::class, qualifiers = "w360dp-h1600dp-xhdpi")
 class AlurTest {
     @get:Rule val r = createEmptyComposeRule()
+    init { Pembaruan.sumber = "http://127.0.0.1:1/versi.json" }  // tes tidak bergantung pada internet
     private val app = ApplicationProvider.getApplicationContext<Application>()
     private fun tekan(t: String) { val n = r.onNodeWithText(t); try { n.performScrollTo() } catch (e: AssertionError) { }; n.performClick(); r.waitForIdle() }
     private fun ketuk(uraian: String) { r.onNodeWithContentDescription(uraian).performClick(); r.waitForIdle() }

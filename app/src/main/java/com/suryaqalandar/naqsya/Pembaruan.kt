@@ -47,12 +47,43 @@ fun bacaRilis(json: String, sumber: String): Rilis {
 }
 
 /**
- * Pembaruan dari cabang "rilis" di repo ini, yang hanya berisi APK dan versi.json. Tidak pernah memeriksa sendiri; hanya saat orang tua menekan tombolnya.
+ * Pembaruan dari cabang "rilis" di repo ini, yang hanya berisi APK dan versi.json. Diperiksa saat orang tua membuka Naqsya, atau saat ia mengetuk Cek pembaruan; tidak pernah dari layar anak.
  * APK yang diunduh diperiksa dulu: harus Naqsya, lebih baru, dan bertanda tangan sama dengan yang terpasang.
  */
 object Pembaruan {
     var sumber = "https://raw.githubusercontent.com/suryaqalandar/naqsya/rilis/versi.json"
     var status by mutableStateOf<StatusPembaruan>(StatusPembaruan.Diam); private set
+
+    /** Pemberitahuan di tengah layar sedang dibuka. */
+    var tampil by mutableStateOf(false)
+    /** Yang terakhir ditawarkan, untuk mencoba lagi bila unduhannya terputus. */
+    var tawaran: Rilis? = null; private set
+    private const val JEDA_CEK = 30 * 60_000L; private const val JEDA_NANTI = 24 * 60 * 60_000L
+    private fun catatan(c: Context) = c.getSharedPreferences("pembaruan", Context.MODE_PRIVATE)
+    /** Jam HP yang dimundurkan tidak boleh membuat pemeriksaan berhenti. */
+    private fun baruSaja(pada: Long, jeda: Long, kini: Long) = kini - pada in 0 until jeda
+
+    /** Diam-diam: bila tidak ada internet atau tidak ada yang baru, orang tua tidak melihat apa-apa. Paling sering setiap setengah jam. */
+    suspend fun cekOtomatis(c: Context, kini: Long = System.currentTimeMillis()) {
+        val p = catatan(c)
+        if (status != StatusPembaruan.Diam && status != StatusPembaruan.Terbaru && status !is StatusPembaruan.Gagal && status !is StatusPembaruan.Ada) return
+        if (baruSaja(p.getLong("cek", 0), JEDA_CEK, kini)) return
+        val r = try { ambil() } catch (e: CancellationException) { throw e } catch (e: Exception) { return } ?: return
+        p.edit().putLong("cek", kini).apply()
+        if (!lebihBaru(r.versi, versi(c))) return
+        tawaran = r; status = StatusPembaruan.Ada(r)
+        if (p.getString("nantiVersi", null) != r.versi || !baruSaja(p.getLong("nanti", 0), JEDA_NANTI, kini)) tampil = true
+    }
+
+    /** Versi yang sama baru ditawarkan lagi besok; di Pengaturan tetap bisa dipasang kapan saja. */
+    fun nanti(c: Context, kini: Long = System.currentTimeMillis()) {
+        tampil = false; tawaran?.let { catatan(c).edit().putString("nantiVersi", it.versi).putLong("nanti", kini).apply() }
+    }
+
+    private suspend fun ambil(): Rilis? = withContext(Dispatchers.IO) {
+        val k = buka(sumber)
+        try { if (k.responseCode == 404) null else { sukses(k); bacaRilis(k.inputStream.bufferedReader().use { it.readText() }, sumber) } } finally { k.disconnect() }
+    }
 
     private fun berkas(c: Context) = File(c.cacheDir, "pembaruan/naqsya.apk")
     private fun terpasang(c: Context): PackageInfo = c.packageManager.getPackageInfo(c.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
@@ -60,13 +91,10 @@ object Pembaruan {
 
     suspend fun cek(c: Context) = jalankan("Tidak bisa memeriksa. Pastikan internet menyala, lalu coba lagi.") {
         status = StatusPembaruan.Memeriksa
-        val r = withContext(Dispatchers.IO) {
-            val k = buka(sumber)
-            try { if (k.responseCode == 404) null else { sukses(k); bacaRilis(k.inputStream.bufferedReader().use { it.readText() }, sumber) } } finally { k.disconnect() }
-        }
+        val r = ambil()
         status = when {
             r == null -> StatusPembaruan.Gagal("Belum ada pembaruan yang diterbitkan.")
-            lebihBaru(r.versi, versi(c)) -> StatusPembaruan.Ada(r)
+            lebihBaru(r.versi, versi(c)) -> { tawaran = r; tampil = true; StatusPembaruan.Ada(r) }
             else -> StatusPembaruan.Terbaru
         }
     }

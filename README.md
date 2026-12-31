@@ -46,12 +46,12 @@ Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md) dan [pel
 
 Sesudah terpasang:
 
-- **Memperbarui:** Pengaturan, **Cek pembaruan**. PIN dan catatan belajar tetap ada.
+- **Memperbarui:** Naqsya memberi tahu Anda bila ada versi baru, tinggal ketuk **Perbarui**. Bisa juga lewat Pengaturan, **Cek pembaruan**. PIN dan catatan belajar tetap ada.
 - **Mencopot:** Pengaturan, **Copot Naqsya**.
 
 ## Privasi
 
-PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pelacakan. Naqsya memakai internet hanya untuk **Cek pembaruan**. Bila *Tolak iklan* menyala, nama situs yang dibuka aplikasi anak ditanyakan ke AdGuard DNS.
+PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pelacakan. Naqsya memakai internet hanya untuk memeriksa dan mengunduh pembaruan, saat orang tua membukanya. Bila *Tolak iklan* menyala, nama situs yang dibuka aplikasi anak ditanyakan ke AdGuard DNS.
 
 ## Keterbatasan
 

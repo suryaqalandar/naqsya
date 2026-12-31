@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import kotlin.math.ceil
@@ -277,7 +278,7 @@ fun LayarAplikasi(a: Pengaturan, semua: List<Mainan>, ubah: (Pengaturan) -> Unit
         if (semua.isNotEmpty() && cocok.isEmpty()) item("nihil") { Tulis("Tidak ada aplikasi bernama \u201C${cari.trim()}\u201D.", 15, Modifier.fillMaxWidth().padding(top = 24.dp), W.Redup, 400, Inter, TextAlign.Center) }
     }
     Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 10.dp, 20.dp, 14.dp)) { Tombol("Selesai", Modifier.fillMaxWidth(), huruf = Inter, tekan = selesai) }
-    tanya?.let { m -> Dialog({ tanya = null }) { PeringatanAplikasi(m, { tanya = null }) { tanya = null; ubah(a.copy(izin = a.izin + m.paket)) } } }
+    tanya?.let { m -> Tengah({ tanya = null }) { PeringatanAplikasi(m, { tanya = null }) { tanya = null; ubah(a.copy(izin = a.izin + m.paket)) } } }
 }
 
 @Composable
@@ -312,9 +313,9 @@ fun PeringatanAplikasi(m: Mainan, jangan: () -> Unit, izinkan: () -> Unit) = Col
     }
 }
 
-/** Satu baris yang mengikuti keadaannya: ketuk untuk memeriksa, lalu tombol unduh atau pasang muncul di bawahnya. */
+/** Satu baris di Pengaturan: ketuk untuk memeriksa, atau untuk membuka lagi pemberitahuannya bila ada versi baru. */
 @Composable
-fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, unduh: (Rilis) -> Unit, pasang: () -> Unit) = Column {
+fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, buka: () -> Unit) {
     val ket = when (s) {
         StatusPembaruan.Diam -> "Versi $versi"
         StatusPembaruan.Memeriksa -> "Memeriksa…"
@@ -324,18 +325,63 @@ fun KotakPembaruan(versi: String, s: StatusPembaruan, cek: () -> Unit, unduh: (R
         is StatusPembaruan.Siap -> "Versi ${s.versi} siap dipasang"
         is StatusPembaruan.Gagal -> s.pesan
     }
-    val bisa = s == StatusPembaruan.Diam || s == StatusPembaruan.Terbaru || s is StatusPembaruan.Gagal
-    Menu("Cek pembaruan", ket, Gores.UNDUH, panah = bisa) { if (bisa) cek() }
-    val rinci = when (s) { is StatusPembaruan.Ada -> s.rilis.catatan; is StatusPembaruan.Siap -> "PIN dan catatan belajar tetap ada."; else -> "" }
-    if (s is StatusPembaruan.Ada || s is StatusPembaruan.Siap || s is StatusPembaruan.Mengunduh) Column(Modifier.fillMaxWidth().padding(16.dp, 0.dp, 16.dp, 16.dp), Arrangement.spacedBy(12.dp)) {
-        if (rinci.isNotEmpty()) Tulis(rinci, 14, warna = W.Redup, tebal = 400, huruf = Inter, baris = 1.4, maks = 8)
-        when (s) {
-            is StatusPembaruan.Ada -> Tombol("Unduh" + if (s.rilis.ukuran > 0) " (${ukuranTeks(s.rilis.ukuran)})" else "", Modifier.fillMaxWidth(), huruf = Inter) { unduh(s.rilis) }
-            is StatusPembaruan.Siap -> Tombol("Pasang", Modifier.fillMaxWidth(), huruf = Inter, tekan = pasang)
-            is StatusPembaruan.Mengunduh -> Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(W.BiruMuda)) { Box(Modifier.fillMaxWidth(s.persen / 100f).fillMaxHeight().background(W.Hijau)) }
-            else -> Unit
+    val ada = s is StatusPembaruan.Ada || s is StatusPembaruan.Siap || s is StatusPembaruan.Mengunduh
+    Menu(if (ada) "Pembaruan" else "Cek pembaruan", ket, Gores.UNDUH, if (ada) Color(0xFFFFE08A) else Color(0xFFE6EEF4), panah = s != StatusPembaruan.Memeriksa) { if (ada) buka() else if (s != StatusPembaruan.Memeriksa) cek() }
+}
+
+/** Pemberitahuan di tengah layar. Satu ketukan mengunduh lalu langsung membuka pemasangnya. Tombolnya selalu terlihat; hanya catatannya yang digulir. */
+@Composable
+fun PemberitahuanPembaruan(s: StatusPembaruan, tawaran: Rilis?, unduh: () -> Unit, pasang: () -> Unit, nanti: () -> Unit) = Column(
+    Modifier.widthIn(max = 420.dp).fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(W.Putih).padding(20.dp), Arrangement.spacedBy(16.dp),
+) {
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        Ahmad(56.dp, latar = W.Langit)
+        Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+            Tulis(when (s) { is StatusPembaruan.Mengunduh -> "Mengunduh…"; is StatusPembaruan.Siap -> "Siap dipasang"; is StatusPembaruan.Gagal -> "Belum berhasil"; else -> "Ada pembaruan" }, 20, tebal = 600, huruf = Inter, baris = 1.25)
+            if (tawaran != null) Tulis("Naqsya ${tawaran.versi}" + if (tawaran.ukuran > 0) " · ${ukuranTeks(tawaran.ukuran)}" else "", 14, warna = W.Redup, tebal = 400, huruf = Inter, baris = 1.36)
         }
     }
+    val pendek = Jendela.current.height < 480.dp; val gulung = rememberScrollState()
+    val butir = remember(tawaran) { butirCatatan(tawaran?.catatan.orEmpty()) }
+    if (s is StatusPembaruan.Gagal) Tulis(s.pesan, 15, tebal = 400, huruf = Inter, baris = 1.45)
+    else if (butir.isNotEmpty()) Column(Modifier.weight(1f, fill = false).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(W.Kabut).tepiPudar(W.Kabut, { gulung.canScrollBackward }, { gulung.canScrollForward }).verticalScroll(gulung).padding(16.dp, 14.dp), Arrangement.spacedBy(9.dp)) {
+        Tulis("Yang baru", 14, tebal = 600, huruf = Inter)
+        butir.forEach {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.height(with(LocalDensity.current) { 21.sp.toDp() }), Alignment.Center) { Box(Modifier.size(6.dp).clip(CircleShape).background(W.Hijau)) }
+                Tulis(it, 15, Modifier.weight(1f), tebal = 400, huruf = Inter, baris = 1.4)
+            }
+        }
+    }
+    if (s is StatusPembaruan.Mengunduh) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(W.BiruMuda)) { Box(Modifier.fillMaxWidth(s.persen / 100f).fillMaxHeight().clip(CircleShape).background(W.Hijau)) }
+        Tulis("${s.persen}%", 14, Modifier.fillMaxWidth(), W.Redup, 400, Inter, TextAlign.Center)
+    } else if (!pendek) Tulis("PIN dan catatan belajar tetap ada.", 14, Modifier.fillMaxWidth(), W.Redup, 400, Inter, TextAlign.Center, baris = 1.36)
+    val utama: @Composable (Modifier) -> Unit = { m ->
+        when (s) {
+            is StatusPembaruan.Siap -> Tombol("Pasang", m, huruf = Inter, tekan = pasang)
+            is StatusPembaruan.Gagal -> Tombol("Coba lagi", m, huruf = Inter, tekan = unduh)
+            else -> Tombol("Perbarui", m, huruf = Inter, tekan = unduh)
+        }
+    }
+    val kedua: @Composable (Modifier) -> Unit = { m -> Tombol(if (s is StatusPembaruan.Mengunduh) "Sembunyikan" else "Nanti", m, W.BiruMuda, W.Tua, Inter, nanti) }
+    // Di layar pendek tombolnya bersebelahan supaya catatannya tetap terbaca.
+    when {
+        s is StatusPembaruan.Mengunduh -> kedua(Modifier.fillMaxWidth())
+        pendek -> Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) { kedua(Modifier.weight(1f)); utama(Modifier.weight(1f)) }
+        else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { utama(Modifier.fillMaxWidth()); kedua(Modifier.fillMaxWidth()) }
+    }
+}
+
+/** "Kalimat satu. Kalimat dua." menjadi dua butir; titik di dalam angka versi bukan akhir kalimat. */
+fun butirCatatan(t: String) = t.split(Regex("(?<=\\.)\\s+|\\n+")).map { it.trim().removeSuffix(".") }.filter { it.isNotEmpty() }
+
+/** Dialog punya ukuran hurufnya sendiri; disamakan dengan layarnya supaya batas pembesaran huruf tetap berlaku. */
+@Composable
+fun Tengah(tutup: () -> Unit, isi: @Composable () -> Unit) {
+    val d = LocalDensity.current; val tinggi = Jendela.current.height
+    // Lebarnya ditentukan di sini, bukan oleh tema HP yang bisa berbeda-beda.
+    Dialog(tutup, DialogProperties(usePlatformDefaultWidth = false)) { CompositionLocalProvider(LocalDensity provides d) { Box(Modifier.padding(horizontal = 20.dp).widthIn(max = 420.dp).fillMaxWidth().heightIn(max = tinggi * .9f), Alignment.Center) { isi() } } }
 }
 
 @Composable

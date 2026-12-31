@@ -88,7 +88,7 @@ class GambarTest {
         r.onNodeWithContentDescription("Cari aplikasi").performTextInput("zz"); r.waitForIdle(); r.onNodeWithText("Tidak ada aplikasi bernama", substring = true).assertExists()
         r.onNodeWithContentDescription("Hapus pencarian").performClick(); r.waitForIdle(); r.onNodeWithText("Aplikasi 0").assertExists()
     }
-    private val lengkap: @androidx.compose.runtime.Composable () -> Unit = { LayarPengaturan(Pengaturan(izin = mainan.map { it.paket }.toSet()), mainan, true, true, true, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("1.6.1", StatusPembaruan.Diam, {}, {}, {}) }, 42 * MENIT, 60 * MENIT) {} }
+    private val lengkap: @androidx.compose.runtime.Composable () -> Unit = { LayarPengaturan(Pengaturan(izin = mainan.map { it.paket }.toSet()), mainan, true, true, true, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("1.6.1", StatusPembaruan.Diam, {}, {}) }, 42 * MENIT, 60 * MENIT) {} }
     @Test @Config(qualifiers = "w380dp-h845dp-xhdpi") fun aturBaru() = foto("99-atur-baru") { lengkap() }
     @Test @Config(qualifiers = "w380dp-h1250dp-xhdpi") fun aturBaruPenuh() = foto("99-atur-penuh") { lengkap() }
     @Test fun layarTipis() = foto("59-layar-tipis", { Naqsya.pindahBacaan(5, 8) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
@@ -173,9 +173,9 @@ class GambarTest {
     }
     @Test fun habis() = foto("07-habis", ::ngajiPekanIni) { LayarHabis({}, {}) }
     @Test fun pintu() = foto("09-pintu") { LayarPintu {} }
-    @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Ada(Rilis("0.19.0", "Bacaan baru dan perbaikan kecil.", "", 25_199_893)), {}, {}, {}) }) {} }
+    @Test @Config(qualifiers = "w360dp-h2150dp-xhdpi") fun atur() = foto("11-atur") { LayarPengaturan(Pengaturan(izin = setOf("Mewarnai", "Murattal")), mainan, true, false, false, {}, true, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Ada(Rilis("0.19.0", "Bacaan baru dan perbaikan kecil.", "", 25_199_893)), {}, {}) }) {} }
     @Test @Config(qualifiers = "w360dp-h1850dp-xhdpi") fun aturBanyak() = foto("11-atur-banyak") {
-        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, {}, false, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Mengunduh("0.19.0", 62), {}, {}, {}) }) {} }
+        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, {}, false, {}, {}, {}, {}, {}, {}, { KotakPembaruan("0.18.0", StatusPembaruan.Mengunduh("0.19.0", 62), {}, {}) }) {} }
     @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun tablet() = foto("12-tablet") { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
 
     @Test @Config(qualifiers = "w360dp-h2600dp-xhdpi") fun semuaBentuk() = foto("14-bentuk") {
