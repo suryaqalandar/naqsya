@@ -63,7 +63,7 @@ SURAT = {
  1: ("Al-Fatihah", "Pembuka", "Memuji Allah, menyembah hanya kepada-Nya, lalu meminta ditunjukkan jalan yang lurus. Surat ini dibaca di setiap rakaat shalat."),
  114: ("An-Nas", "Manusia", "Berlindung kepada Allah dari bisikan setan, supaya hati tidak terdorong berbuat buruk."),
  113: ("Al-Falaq", "Waktu subuh", "Berlindung kepada Allah dari kejahatan makhluk, gelapnya malam, sihir, dan orang yang dengki."),
- 112: ("Al-Ikhlas", "Memurnikan", "Allah itu satu. Allah tidak beranak dan tidak diperanakkan. Tidak ada yang serupa dengan-Nya."),
+ 112: ("Al-Ikhlas", "Memurnikan", "Allah itu Esa. Allah tidak beranak dan tidak diperanakkan. Tidak ada yang serupa dengan-Nya."),
  111: ("Al-Lahab", "Gejolak api", "Abu Lahab memusuhi Nabi. Harta dan usahanya tidak bisa menolongnya."),
  110: ("An-Nashr", "Pertolongan", "Ketika mendapat pertolongan dan kemenangan, kita memuji Allah dan memohon ampun."),
  109: ("Al-Kafirun", "Orang-orang kafir", "Kita teguh menyembah Allah. Untukmu agamamu, dan untukku agamaku."),
@@ -536,7 +536,7 @@ HADITS = [
  hadits("Allah suka keindahan", "Muslim", "muslim", 265, "إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ", "Sesungguhnya Allah itu indah dan menyukai keindahan.", "Rapikan rambut, baju, dan kamarmu."),
  hadits("Menyebarkan salam", "Muslim", "muslim", 194, "أَفْشُوا السَّلاَمَ بَيْنَكُمْ", "Sebarkanlah salam di antara kalian.", "Ucapkan salam saat bertemu dan saat masuk rumah."),
  hadits("Shalawat", "Muslim", "muslim", 912, "مَنْ صَلَّى عَلَىَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا", "Siapa bershalawat kepadaku sekali, Allah merahmatinya sepuluh kali.", "Perbanyak shalawat kepada Nabi."),
- hadits("Dekat saat sujud", "Muslim", "muslim", 1083, "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ", "Saat paling dekat seorang hamba dengan Tuhannya adalah ketika ia sujud.", "Sujudlah dengan tenang, dan berdoalah."),
+ hadits("Dekat saat sujud", "Muslim", "muslim", 1083, "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ", "Saat paling dekat seorang hamba dengan Tuhannya adalah ketika ia sujud.", "Dekat di sini artinya dekat dengan rahmat dan karunia-Nya, bukan dekat tempat. Sujudlah dengan tenang, dan berdoalah."),
 ]
 
 P = [

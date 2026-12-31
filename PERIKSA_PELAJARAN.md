@@ -59,7 +59,7 @@ Berlindung kepada Allah dari kejahatan makhluk, gelapnya malam, sihir, dan orang
 
 Memurnikan, 4 ayat. Sumber: QS Al-Ikhlas (112)
 
-Allah itu satu. Allah tidak beranak dan tidak diperanakkan. Tidak ada yang serupa dengan-Nya.
+Allah itu Esa. Allah tidak beranak dan tidak diperanakkan. Tidak ada yang serupa dengan-Nya.
 
 - بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
 - قُلْ هُوَ اللّٰهُ أَحَدٌ ﴿١﴾
@@ -2526,7 +2526,7 @@ Perbanyak shalawat kepada Nabi.
 
 HR Muslim. Sumber: HR Muslim (nomor 1083)
 
-Sujudlah dengan tenang, dan berdoalah.
+Dekat di sini artinya dekat dengan rahmat dan karunia-Nya, bukan dekat tempat. Sujudlah dengan tenang, dan berdoalah.
 
 - أَقْرَبُ مَا يَكُوْنُ الْعَبْدُ مِنْ رَبِّهٖ وَهُوَ سَاجِدٌ  
   Saat paling dekat seorang hamba dengan Tuhannya adalah ketika ia sujud.
