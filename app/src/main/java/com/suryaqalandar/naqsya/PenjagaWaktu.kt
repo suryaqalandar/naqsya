@@ -34,15 +34,17 @@ class PenjagaWaktu : Service() {
     private var dicegatPada = -10_000L
     private val detak = object : Runnable {
         // Keluarnya anak harus cepat ketahuan; di dalam Naqsya sendiri tidak perlu.
-        override fun run() { periksa(); h.postDelayed(this, if (Naqsya.diDepan) 500 else 200) }
+        override fun run() { periksa(); h.postDelayed(this, if (Naqsya.diDepan) 500 else if (diumumkan) 200 else 100) }
     }
     val tirai by lazy { Tirai(this, { if (Naqsya.modeAnak && !Naqsya.diDepan) { Naqsya.tertahan = true; Naqsya.dilewati -= setOf("MUNCUL", "TERTAHAN") } }) { kembali() } }
 
+    /** HP ini memang mengumumkan tombol Home. Kalau tidak pernah, layar depannya diperiksa dua kali lebih sering. */
+    private var diumumkan = false
     /** Android mengumumkan tombol Home dan daftar aplikasi terakhir saat ditekan, sebelum layar HP sempat tampil. */
     private val tombolHome = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
             val sebab = i.getStringExtra("reason")?.lowercase() ?: return
-            if ("home" in sebab || "recent" in sebab || "gesture" in sebab) ditinggal()
+            if ("home" in sebab || "recent" in sebab || "gesture" in sebab) { diumumkan = true; ditinggal() }
         }
     }
 
@@ -78,8 +80,8 @@ class PenjagaWaktu : Service() {
         override fun run() {
             if (!Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) { tirai.buka(); return }
             if (percobaan == 0 || !Naqsya.diDepan) kembali()
-            // Baru dianggap sudah kembali setelah sekitar setengah detik: tepat sesudah Home ditekan, Naqsya masih tampak di depan.
-            else if (percobaan >= 2) { tirai.buka(150); return }
+            // Baru dianggap sudah kembali setelah lebih dari setengah detik: tepat sesudah Home ditekan, Naqsya masih tampak di depan.
+            else if (percobaan >= 3) { tirai.buka(150); return }
             if (++percobaan < JEDA_ULANG.size) h.postDelayed(this, JEDA_ULANG[percobaan])
         }
     }
@@ -104,6 +106,7 @@ class PenjagaWaktu : Service() {
         val n = pembuat("waktu", "Naqsya menjaga waktu bermain").addAction(Notification.Action.Builder(null, "Keluar (orang tua)", keluar).build()).build()
         if (Build.VERSION.SDK_INT >= 34) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         else startForeground(1, n)
+        if (Naqsya.modeAnak) tirai.siapkan()
         terakhir = SystemClock.elapsedRealtime()
         h.removeCallbacks(detak); h.post(detak)
         return START_STICKY
@@ -174,7 +177,7 @@ class PenjagaWaktu : Service() {
 
     /** Mengembalikan anak ke Naqsya bila ia keluar atau membuka aplikasi yang tidak diizinkan. */
     private fun cegat(kini: Long, menelepon: Boolean) {
-        if (Naqsya.diDepan || kini < Naqsya.jedaSampai || kini - dicegatPada < (if (tirai.tampil) 600 else 1500)) return
+        if (Naqsya.diDepan || kini < Naqsya.jedaSampai || kini - dicegatPada < 600) return
         val telepon = if (menelepon) kunci.paketTelepon else emptySet()
         if (!harusDicegat(depan, packageName, Naqsya.atur.izin, Naqsya.bolehMain, telepon)) return
         dicegatPada = kini
@@ -217,12 +220,12 @@ class PenjagaWaktu : Service() {
     override fun onTaskRemoved(i: Intent?) { super.onTaskRemoved(i); if (Naqsya.modeAnak) ditinggal() }
 
     override fun onDestroy() {
-        hidup = null; h.removeCallbacksAndMessages(null); tirai.buka(); unregisterReceiver(tombolHome); unregisterReceiver(layarHp); super.onDestroy()
+        hidup = null; h.removeCallbacksAndMessages(null); tirai.buang(); unregisterReceiver(tombolHome); unregisterReceiver(layarHp); super.onDestroy()
     }
 
     companion object {
         const val HABIS = 2
-        private val JEDA_ULANG = longArrayOf(0, 150, 300, 500, 900, 1500)
+        private val JEDA_ULANG = longArrayOf(0, 100, 200, 300, 500, 900, 1500)
         /** Penjaga yang sedang berjalan, atau null. */
         var hidup: PenjagaWaktu? = null; private set
         const val DIBUKA = 3

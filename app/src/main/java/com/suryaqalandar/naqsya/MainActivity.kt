@@ -111,7 +111,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         if (Naqsya.siap && Naqsya.jedaSampai in 1 until SystemClock.elapsedRealtime() && tujuan != Tujuan.IZIN) tujuan = Tujuan.DASAR
         Naqsya.sedangMain = false; Naqsya.diDepan = true; Naqsya.jedaSampai = 0
-        PenjagaWaktu.hidup?.tirai?.let { if (it.tampil) Naqsya.tertahan = false; it.buka(150) }
+        PenjagaWaktu.hidup?.tirai?.let { if (it.tampil) Naqsya.tertahan = false; it.bangun(); it.buka(150) }
         lihat = kunci.terkunci; layar = kunci.matikanLayarBoleh; iklan = SaringIklan.siap(this)
         tungguIzin?.cancel(); tungguIzin = null
         Naqsya.segarkanHari()

@@ -28,8 +28,11 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
     /** Naqsya tidak kunjung tampil: tirai menyerah dan beristirahat, supaya HP tidak pernah tertutup terus. */
     private val menyerah = Runnable { copot(); istirahatSampai = SystemClock.elapsedRealtime() + ISTIRAHAT; gagal() }
     private var istirahatSampai = 0L
+    /** Jendelanya sudah dititipkan ke Android, tetapi belum tentu terlihat. */
     private var terpasang = false
-    val tampil get() = terpasang
+    /** Naqsya sudah tampil sejak tirai ini ditutup; tinggal menunggu dibuka. */
+    private var sudahKembali = false
+    var tampil = false; private set
 
     private val isi: View by lazy {
         FrameLayout(c).apply {
@@ -39,24 +42,49 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
         }
     }
 
-    fun tutup() {
-        h.removeCallbacks(lepas)
-        if (terpasang || SystemClock.elapsedRealtime() < istirahatSampai || !Settings.canDrawOverlays(c)) return
+    /** Dipasang lebih dulu tanpa terlihat, supaya saat dibutuhkan tinggal ditampilkan. Selama tersembunyi tidak menghalangi apa pun. */
+    fun siapkan() {
+        if (terpasang || !Settings.canDrawOverlays(c)) return
         val p = LayoutParams(MATCH_PARENT, MATCH_PARENT, LayoutParams.TYPE_APPLICATION_OVERLAY,
             LayoutParams.FLAG_NOT_FOCUSABLE or LayoutParams.FLAG_LAYOUT_IN_SCREEN or LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.OPAQUE)
         p.windowAnimations = 0
         p.layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30) LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-        try { wm.addView(isi, p); terpasang = true; h.postDelayed(menyerah, PALING_LAMA) } catch (e: RuntimeException) { Log.w("Naqsya", "Tirai tidak bisa dipasang", e) }
+        isi.visibility = View.GONE
+        try { wm.addView(isi, p); terpasang = true } catch (e: RuntimeException) { Log.w("Naqsya", "Tirai tidak bisa dipasang", e) }
+    }
+
+    fun tutup() {
+        h.removeCallbacks(lepas)
+        if (tampil) {
+            // Home ditekan berulang-ulang: Naqsya sempat kembali, jadi hitungan menyerahnya mulai lagi dan tidak ada celah.
+            if (sudahKembali) { sudahKembali = false; h.removeCallbacks(menyerah); h.postDelayed(menyerah, PALING_LAMA) }
+            return
+        }
+        if (SystemClock.elapsedRealtime() < istirahatSampai || !Settings.canDrawOverlays(c)) return
+        siapkan(); if (!terpasang) return
+        isi.visibility = View.VISIBLE; tampil = true; sudahKembali = false
+        h.postDelayed(menyerah, PALING_LAMA)
     }
 
     /** [nanti] memberi waktu layar di baliknya selesai digambar, supaya tidak berkedip. */
-    fun buka(nanti: Long = 0) { if (terpasang) { h.removeCallbacks(lepas); if (nanti > 0) h.postDelayed(lepas, nanti) else copot() } }
+    fun buka(nanti: Long = 0) {
+        if (!tampil) return
+        h.removeCallbacks(lepas); sudahKembali = nanti > 0
+        if (nanti > 0) h.postDelayed(lepas, nanti) else copot()
+    }
 
-    /** Layar baru dinyalakan: mulai dari awal, tidak menunggu istirahatnya selesai. */
+    /** Mulai dari awal, tidak menunggu istirahatnya selesai: layar baru dinyalakan, atau Naqsya sudah tampil lagi. */
     fun segar() { copot(); istirahatSampai = 0 }
+    fun bangun() { istirahatSampai = 0 }
 
     private fun copot() {
-        h.removeCallbacks(lepas); h.removeCallbacks(menyerah); if (!terpasang) return
+        h.removeCallbacks(lepas); h.removeCallbacks(menyerah); tampil = false; sudahKembali = false
+        if (terpasang) isi.visibility = View.GONE
+    }
+
+    /** Penjaga berhenti: jendelanya diambil kembali. */
+    fun buang() {
+        copot(); if (!terpasang) return
         terpasang = false
         try { wm.removeViewImmediate(isi) } catch (e: RuntimeException) { Log.w("Naqsya", "Tirai sudah terlepas", e) }
     }

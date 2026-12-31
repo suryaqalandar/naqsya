@@ -90,6 +90,17 @@ class KembaliTest {
         Naqsya.diDepan = true; lewat(3000); p.tirai.buka()
         umumkan("homekey"); lewat(1); assertTrue(p.tirai.tampil); Naqsya.ubahModeAnak(false); lewat(600); assertFalse("orang tua keluar", p.tirai.tampil)
     }
+    /** Anak menekan Home terus-menerus: tirai tidak boleh menyerah lalu beristirahat selama Naqsya tetap berhasil kembali. */
+    @Test fun homeDitekanBerulangTidakMembukaCelah() {
+        val p = penjaga(); lewat(50)
+        repeat(60) { Naqsya.diDepan = false; umumkan("homekey"); lewat(1); assertTrue("tekanan ke-${it + 1}", p.tirai.tampil); lewat(120); Naqsya.diDepan = true; p.tirai.bangun(); p.tirai.buka(150); lewat(if (it % 3 == 0) 200 else 60) }
+        lewat(2000); assertFalse(p.tirai.tampil)
+    }
+    /** Sudah menyerah sekali, lalu Naqsya kembali: tekanan berikutnya langsung ditutup lagi, tanpa menunggu. */
+    @Test fun sesudahKembaliTiraiLangsungSiap() {
+        val p = penjaga(); umumkan("homekey"); lewat(Tirai.PALING_LAMA + 100); assertFalse(p.tirai.tampil)
+        Naqsya.diDepan = true; p.tirai.bangun(); lewat(100); umumkan("homekey"); lewat(1); assertTrue(p.tirai.tampil)
+    }
     @Test fun tidakMenggangguSaatTidakDikunciTeleponAtauSetelan() {
         val p = penjaga(); lewat(50); habiskan()
         umumkan("globalactions"); lewat(1); assertFalse(p.tirai.tampil)
