@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, SIAP, SELESAI, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR, APLIKASI, YAKIN }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, SIAP, SELESAI, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR, APLIKASI, YAKIN, RAGAM }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -134,7 +134,7 @@ class MainActivity : ComponentActivity() {
         super.onStop()
         // Pengaturan tidak boleh tertinggal terbuka saat layar mati atau berpindah aplikasi.
         // Mengaji yang sudah dibuka orang tua tetap terbuka: isinya hanya bacaan, dan persetujuannya tetap meminta PIN.
-        if (Naqsya.siap && Naqsya.jedaSampai == 0L) tujuan = when (tujuan) { Tujuan.MENGAJI -> Tujuan.MENGAJI; Tujuan.SETUJU -> dariSetuju(); else -> Tujuan.DASAR }
+        if (Naqsya.siap && Naqsya.jedaSampai == 0L) tujuan = when (tujuan) { Tujuan.MENGAJI, Tujuan.RAGAM -> tujuan; Tujuan.SETUJU -> dariSetuju(); else -> Tujuan.DASAR }
     }
 
     private fun mundur() {
@@ -217,6 +217,8 @@ class MainActivity : ComponentActivity() {
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
             Tujuan.APLIKASI -> LayarAplikasi(a, semua, { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) }, ::mundur)
             Tujuan.MENGAJI -> { TetapMenyala(); LayarBelajar(tempat, { tempat = it }, if (Naqsya.perluDisetujui) ({ tujuan = Tujuan.SETUJU }) else null, dasar, orangTua, mintaKeluar, bisaKembali = true) }
+            // Hanya selama anak boleh bermain: begitu hari berganti, mengaji dulu lagi.
+            Tujuan.RAGAM -> if (Naqsya.bolehMain) { TetapMenyala(); LayarRagam(dasar, orangTua, mintaKeluar) } else LaunchedEffect(Unit) { dasar() }
             Tujuan.PINTU -> LayarPintu(mintaKeluar) {
                 dasar()
                 // Dalam waktu dekat dibawa keluar lagi: halaman iklannya masih menumpuk di atas permainan, jadi dibersihkan dulu.
@@ -232,7 +234,7 @@ class MainActivity : ComponentActivity() {
                     fun lewatPin(t: Tujuan) { PenjagaWaktu.hidup?.tundaMatikan(MENIT); tujuan = t }
                     LayarHabis({ lewatPin(Tujuan.BUKA_NGAJI) }, { lewatPin(Tujuan.PIN) }, { lewatPin(Tujuan.KELUAR) })
                 }
-                else -> LayarBeranda(Naqsya.sisa, Naqsya.jatahKini, semua.filter { it.paket in a.izin }, ::main, mengaji, orangTua, mintaKeluar)
+                else -> LayarBeranda(Naqsya.sisa, Naqsya.jatahKini, semua.filter { it.paket in a.izin }, ::main, mengaji, orangTua, mintaKeluar) { tujuan = Tujuan.RAGAM }
             }
         }
     }

@@ -35,7 +35,9 @@
 | Surat pilihan | Wudhu dan shalat | Asmaul Husna |
 | Tajwid | | |
 
-Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md) dan [pelajaran lain](PERIKSA_PELAJARAN.md). Bila menemukan kesalahan, silakan [laporkan](https://github.com/suryaqalandar/naqsya/issues).
+Sesudah mengaji, anak juga bisa belajar **angka, huruf, dan mengenal sekitar** sambil bermain. Pelajaran ini tidak menambah dan tidak mengurangi waktu bermain.
+
+Materi masih menunggu pemeriksaan guru ngaji: [jilid](PERIKSA_JILID.md), [pelajaran agama](PERIKSA_PELAJARAN.md), dan [angka dan huruf](PERIKSA_RAGAM.md). Bila menemukan kesalahan, silakan [laporkan](https://github.com/suryaqalandar/naqsya/issues).
 
 ## Memasang
 

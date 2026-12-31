@@ -40,6 +40,10 @@
         android:supportsRtl="false"
         android:theme="@style/Tema">
 
+        <!-- Pelajaran umum memakai halaman bawaan di dalam aplikasi; tidak ada yang dilaporkan ke luar. -->
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|keyboardHidden"

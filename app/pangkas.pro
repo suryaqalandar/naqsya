@@ -3,3 +3,4 @@
 -dontobfuscate
 -keep class com.suryaqalandar.naqsya.** { *; }
 -keepattributes SourceFile,LineNumberTable
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
