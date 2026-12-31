@@ -24,7 +24,17 @@ import androidx.compose.ui.graphics.toArgb
 class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private val ketuk: () -> Unit) {
     private val h = Handler(Looper.getMainLooper())
     private val wm = c.getSystemService(WindowManager::class.java)
-    private val lepas = Runnable { copot() }
+    /**
+     * Saat jari mulai mengusap, Naqsya masih dianggap di depan dan sempat dilanjutkan lagi, padahal layar HP baru akan tampil.
+     * Karena itu tirai baru dibuka bila Naqsya benar-benar sudah tampil dan memegang layarnya.
+     */
+    private val lepas = object : Runnable {
+        override fun run() {
+            if (!Naqsya.diDepan) { sudahKembali = false; return }
+            if (!Naqsya.terfokus && SystemClock.elapsedRealtime() - ditutupPada < PALING_RAGU) h.postDelayed(this, 100) else copot()
+        }
+    }
+    private var ditutupPada = 0L
     /** Naqsya tidak kunjung tampil: tirai menyerah dan beristirahat, supaya HP tidak pernah tertutup terus. */
     private val menyerah = Runnable { copot(); istirahatSampai = SystemClock.elapsedRealtime() + ISTIRAHAT; gagal() }
     private var istirahatSampai = 0L
@@ -48,13 +58,15 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
         val p = LayoutParams(MATCH_PARENT, MATCH_PARENT, LayoutParams.TYPE_APPLICATION_OVERLAY,
             LayoutParams.FLAG_NOT_FOCUSABLE or LayoutParams.FLAG_LAYOUT_IN_SCREEN or LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.OPAQUE)
         p.windowAnimations = 0
+        // Sampai ke tepi paling bawah, termasuk di balik tombol navigasi.
+        if (Build.VERSION.SDK_INT >= 30) p.fitInsetsTypes = 0
         p.layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30) LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         isi.visibility = View.GONE
         try { wm.addView(isi, p); terpasang = true } catch (e: RuntimeException) { Log.w("Naqsya", "Tirai tidak bisa dipasang", e) }
     }
 
     fun tutup() {
-        h.removeCallbacks(lepas)
+        h.removeCallbacks(lepas); ditutupPada = SystemClock.elapsedRealtime()
         if (tampil) {
             // Home ditekan berulang-ulang: Naqsya sempat kembali, jadi hitungan menyerahnya mulai lagi dan tidak ada celah.
             if (sudahKembali) { sudahKembali = false; h.removeCallbacks(menyerah); h.postDelayed(menyerah, PALING_LAMA) }
@@ -70,7 +82,7 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
     fun buka(nanti: Long = 0) {
         if (!tampil) return
         h.removeCallbacks(lepas); sudahKembali = nanti > 0
-        if (nanti > 0) h.postDelayed(lepas, nanti) else copot()
+        if (nanti > 0) h.postDelayed(lepas, maxOf(nanti, ditutupPada + PALING_CEPAT - SystemClock.elapsedRealtime())) else copot()
     }
 
     /** Mulai dari awal, tidak menunggu istirahatnya selesai: layar baru dinyalakan, atau Naqsya sudah tampil lagi. */
@@ -89,5 +101,5 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
         try { wm.removeViewImmediate(isi) } catch (e: RuntimeException) { Log.w("Naqsya", "Tirai sudah terlepas", e) }
     }
 
-    companion object { const val PALING_LAMA = 6000L; const val ISTIRAHAT = 5000L }
+    companion object { const val PALING_LAMA = 6000L; const val PALING_CEPAT = 750L; const val PALING_RAGU = 2500L; const val ISTIRAHAT = 5000L }
 }

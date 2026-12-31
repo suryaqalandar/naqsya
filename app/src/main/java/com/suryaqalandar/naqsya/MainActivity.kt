@@ -105,7 +105,9 @@ class MainActivity : ComponentActivity() {
         DisposableEffect(v) { onDispose { v.keepScreenOn = false } }
     }
 
-    override fun onPause() { super.onPause(); Naqsya.diDepan = false }
+    override fun onPause() { super.onPause(); Naqsya.diDepan = false; if (!isChangingConfigurations) PenjagaWaktu.hidup?.mungkinDitinggal() }
+
+    override fun onWindowFocusChanged(ada: Boolean) { super.onWindowFocusChanged(ada); Naqsya.terfokus = ada }
 
     override fun onResume() {
         super.onResume()

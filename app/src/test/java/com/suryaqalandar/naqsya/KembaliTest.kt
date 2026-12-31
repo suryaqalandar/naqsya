@@ -113,4 +113,25 @@ class KembaliTest {
     @Test fun usapanHomeYangBatalTidakMeninggalkanTirai() {
         val p = penjaga(); Naqsya.diDepan = true; lewat(50); umumkan("homekey"); lewat(1); assertTrue(p.tirai.tampil); lewat(900); assertFalse(p.tirai.tampil)
     }
+    /** Rekaman HP: di awal usapan Naqsya sempat dilanjutkan lagi, lalu layar HP tampil 0,4-0,7 detik. Tirai harus tetap menutup sampai Naqsya kembali. */
+    @Test fun usapanTidakMembukaTiraiSebelumNaqsyaBenarKembali() {
+        val p = penjaga(); Naqsya.diDepan = true; lewat(50); umumkan("fs_gesture"); lewat(5)
+        p.tirai.buka(150) // onResume karena Naqsya dimunculkan saat masih di depan
+        repeat(12) { lewat(50); assertTrue("masih diusap, ${it * 50} ms", p.tirai.tampil) }
+        Naqsya.diDepan = false; p.mungkinDitinggal(); habiskan(); lewat(130)
+        assertTrue(p.tirai.tampil); assertTrue("langsung dimunculkan lagi", habiskan() >= 1)
+        repeat(20) { lewat(50); assertTrue(p.tirai.tampil) }
+        Naqsya.diDepan = true; p.tirai.buka(150); lewat(1000); assertFalse(p.tirai.tampil)
+    }
+    /** Jari ditahan lama di tengah usapan: layar sudah tidak dipegang Naqsya, jadi tirai menunggu, tetapi tidak selamanya. */
+    @Test fun usapanDitahanTetapTertutup() {
+        val p = penjaga(); Naqsya.diDepan = true; lewat(50); Naqsya.terfokus = false
+        try { umumkan("recentapps"); lewat(1500); assertTrue(p.tirai.tampil); lewat(1500); assertFalse(p.tirai.tampil) } finally { Naqsya.terfokus = true }
+    }
+    /** Pergi tanpa pengumuman apa pun dari Android: tetap langsung ditutup. Membuka permainan atau setelan tidak. */
+    @Test fun pergiTanpaPengumumanLangsungDitutup() {
+        val p = penjaga(); lewat(50); Naqsya.diDepan = false; Naqsya.jedaSampai = 0
+        Naqsya.sedangMain = true; p.mungkinDitinggal(); lewat(130); assertFalse(p.tirai.tampil); Naqsya.sedangMain = false
+        p.mungkinDitinggal(); lewat(130); assertTrue(p.tirai.tampil)
+    }
 }

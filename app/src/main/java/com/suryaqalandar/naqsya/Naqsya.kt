@@ -48,6 +48,8 @@ object Naqsya {
     @Volatile var sedangMain = false
     /** Benar selama layar Naqsya sendiri yang tampil. */
     @Volatile var diDepan = false
+    /** Salah bila di depan Naqsya ada layar lain, misalnya daftar aplikasi terakhir yang sedang diusap. */
+    @Volatile var terfokus = true
     /** Sampai kapan (elapsedRealtime) penjaga berhenti mencegat, saat orang tua membuka setelan dari Naqsya. */
     @Volatile var jedaSampai = 0L
 

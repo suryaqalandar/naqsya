@@ -51,6 +51,12 @@ class PenjagaWaktu : Service() {
     /** Anak meninggalkan Naqsya atau permainannya: tirai dulu, lalu Naqsya dimunculkan, diulang sampai benar-benar tampil. */
     fun ditinggal() = paksaKembali()
 
+    /** Naqsya baru saja tidak di depan. Bila sesaat kemudian belum kembali, anak memang pergi: langsung dimunculkan lagi, tanpa menunggu pemeriksaan berkala. */
+    fun mungkinDitinggal() { h.removeCallbacks(pastikan); h.postDelayed(pastikan, 120) }
+    private val pastikan = Runnable {
+        if (Naqsya.modeAnak && !Naqsya.diDepan && !Naqsya.sedangMain && Naqsya.jedaSampai == 0L && getSystemService(PowerManager::class.java).isInteractive) ditinggal()
+    }
+
     /** Tirainya hanya muncul bila izinnya ada; memunculkan Naqsya tetap dicoba berulang. */
     private fun paksaKembali() {
         if (!Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) return
