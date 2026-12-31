@@ -88,6 +88,17 @@ fun Tulis(
     ))
 }
 
+/** Seperti [Tulis], tetapi mengecil bila ada kata yang lebih lebar dari tempatnya, supaya tidak pernah terbelah di layar sempit atau saat huruf HP dibesarkan. */
+@Composable
+fun TulisKata(isi: String, ukuran: Int, modifier: Modifier = Modifier, warna: Color = W.Tua, tebal: Int = 600, huruf: FontFamily = Baloo, baris: Double = 1.2, maks: Int = Int.MAX_VALUE, sebaris: Boolean = false, tengah: Boolean = true) = BoxWithConstraints(modifier, if (tengah) Alignment.Center else Alignment.CenterStart) {
+    val ukur = androidx.compose.ui.text.rememberTextMeasurer(); val d = LocalDensity.current; val lebar = constraints.maxWidth
+    val pas = remember(isi, ukuran, lebar, d) {
+        val kata = if (sebaris) listOf(isi) else isi.split(' ', '\n')
+        (ukuran downTo 9).firstOrNull { u -> kata.all { ukur.measure(it, TextStyle(fontFamily = huruf, fontSize = u.sp, fontWeight = FontWeight(tebal)), softWrap = false, maxLines = 1).size.width + 2 <= lebar } } ?: 8
+    }
+    Tulis(isi, pas, warna = warna, tebal = tebal, huruf = huruf, rata = if (tengah) TextAlign.Center else null, baris = baris, maks = maks)
+}
+
 /** Panah digambar, bukan huruf, supaya tepat di tengah tombolnya. */
 @Composable
 fun Panah(kanan: Boolean, warna: Color = W.Tua) = Canvas(Modifier.size(20.dp)) {
@@ -140,16 +151,45 @@ fun TombolKeluar(modifier: Modifier = Modifier, latar: Color = W.Putih, warna: C
     modifier.height(48.dp).clip(CircleShape).background(latar).clickable(role = Role.Button, onClick = tekan).padding(horizontal = 20.dp), Alignment.Center,
 ) { Tulis("Keluar", 17, warna = warna, tebal = 600, baris = 1.0) }
 
+/** Lebar dan tinggi jendela Naqsya, untuk gambar yang harus mengalah di layar pendek. */
+val Jendela = androidx.compose.runtime.staticCompositionLocalOf { androidx.compose.ui.unit.DpSize(360.dp, 760.dp) }
+/** HP yang dimiringkan, layar luar HP lipat, atau jendela terbagi. */
+val layarPendek: Boolean @Composable get() = Jendela.current.height < 480.dp
+
+/**
+ * Di tablet semuanya diperbesar bersama, sehingga susunannya sama dengan di HP dan layarnya terisi. Huruf sistem yang diperbesar
+ * diikuti sampai satu setengah kali; tulisan Naqsya sudah besar, dan lebih dari itu bacaannya justru tidak muat.
+ */
+@Composable
+fun SesuaiLayar(isi: @Composable () -> Unit) {
+    val c = androidx.compose.ui.platform.LocalConfiguration.current; val d = LocalDensity.current
+    val kali = minOf(c.screenWidthDp / 560f, c.screenHeightDp / 760f).coerceIn(1f, 1.5f)
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalDensity provides androidx.compose.ui.unit.Density(d.density * kali, d.fontScale.coerceAtMost(1.5f)),
+        Jendela provides androidx.compose.ui.unit.DpSize((c.screenWidthDp / kali).dp, (c.screenHeightDp / kali).dp), content = isi,
+    )
+}
+
+/** Dua tombol bertumpuk; di layar pendek berdampingan supaya isinya tetap terlihat. */
+@Composable
+fun DuaTombol(pertama: @Composable (Modifier) -> Unit, kedua: @Composable (Modifier) -> Unit, keduaDiKiri: Boolean = false) =
+    if (layarPendek && Jendela.current.width >= 480.dp) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { if (keduaDiKiri) kedua(Modifier.weight(1f)); pertama(Modifier.weight(1f)); if (!keduaDiKiri) kedua(Modifier.weight(1f)) }
+    else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { pertama(Modifier.fillMaxWidth()); kedua(Modifier.fillMaxWidth()) }
+
 /** Kerangka layar: lebar dibatasi agar rapi di tablet, dan bisa digulir bila layar pendek. */
 @Composable
-fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, isi: @Composable ColumnScope.() -> Unit) {
-    IkonBilah(latar)
-    BoxWithConstraints(Modifier.fillMaxSize().background(latar).systemBarsPadding().imePadding(), Alignment.TopCenter) {
+fun Layar(latar: Color, jarak: Dp = 20.dp, atas: Dp = 24.dp, bawah: (@Composable () -> Unit)? = null, isi: @Composable ColumnScope.() -> Unit) = Column(Modifier.fillMaxSize().background(latar).systemBarsPadding().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+    IkonBilah(latar); val gulung = rememberScrollState()
+    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), Alignment.TopCenter) {
         Column(
-            Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+            Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(gulung)
                 .heightIn(min = maxHeight).padding(20.dp, atas, 20.dp, 14.dp),
             verticalArrangement = Arrangement.spacedBy(jarak), content = isi,
         )
+    }
+    if (bawah != null) {
+        // Garisnya hanya tampil bila masih ada isi di bawah tombol.
+        Box(Modifier.fillMaxWidth().height(1.dp).background(if (gulung.canScrollForward) W.Redup.copy(alpha = .3f) else Color.Transparent)); Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 10.dp, 20.dp, 14.dp)) { bawah() }
     }
 }
 

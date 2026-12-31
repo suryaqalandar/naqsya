@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Layar tambahan di atas layar anak. DASAR berarti layar ditentukan oleh keadaan. */
-enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, SIAP, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR }
+enum class Tujuan { DASAR, PIN, PULIH, SETUJU, ATUR, PIN_BARU, KODE, IZIN, SIAP, SELESAI, MENGAJI, BUKA_NGAJI, PINTU, COPOT, KELUAR }
 
 class MainActivity : ComponentActivity() {
     private val kunci by lazy { Kunci(this) }
@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             BackHandler { if (pembuka) pembuka = false else mundur() }
-            if (pembuka) LayarPembuka { pembuka = false } else Isi()
+            SesuaiLayar { if (pembuka) LayarPembuka { pembuka = false } else Isi() }
         }
     }
 
@@ -179,7 +179,11 @@ class MainActivity : ComponentActivity() {
                 if (Naqsya.periksaPin(it)) { copot(); null } else "PIN salah"
             }
             Tujuan.SETUJU -> LayarPin("Persetujuan orang tua", ket = "Ayah atau Ibu mendampingi belajarnya, lalu memasukkan PIN." + if (Naqsya.sisa <= 0) " Waktu bermain terisi lagi ${lamaTeks(a.batasMenit)}." else "", batal = ::mundur) {
-                if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(tempat.id == Materi.JILID); tempat = Tempat(); dasar(); null } else "PIN salah"
+                if (Naqsya.periksaPin(it)) { Naqsya.setujuiBacaan(tempat.id == Materi.JILID); tempat = Tempat(); tujuan = Tujuan.SELESAI; null } else "PIN salah"
+            }
+            Tujuan.SELESAI -> {
+                LaunchedEffect(Unit) { delay(3000); if (tujuan == Tujuan.SELESAI) dasar() }
+                LayarSelesai(a.batasMenit, dasar)
             }
             Tujuan.BUKA_NGAJI -> LayarPin("PIN untuk mengaji lagi", ket = "Ayah atau Ibu yang membuka, lalu mendampingi belajarnya.", lupa = ::lupaPin, batal = dasar) {
                 if (Naqsya.periksaPin(it)) { PenjagaWaktu.hidup?.tundaMatikan(0); mengaji(); null } else "PIN salah"

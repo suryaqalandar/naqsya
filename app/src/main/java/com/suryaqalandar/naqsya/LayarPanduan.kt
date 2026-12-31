@@ -18,6 +18,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalDensity
 
 /** Yang akan dilihat orang tua di HP: daftar aplikasi bersakelar, daftar izin, atau pertanyaan dengan dua tombol. */
 sealed interface Contoh {
@@ -42,7 +44,9 @@ enum class Langkah(val judul: String, val alasan: String, val contoh: Contoh, va
 
 /** Satu izin per layar. Setelah izinnya menyala, layar ini maju sendiri ke langkah berikutnya. */
 @Composable
-fun LayarPanduan(ke: Int, dari: Int, l: Langkah, dicoba: Boolean, buka: () -> Unit, info: () -> Unit, lewati: () -> Unit) = Layar(W.Kabut, 16.dp) {
+fun LayarPanduan(ke: Int, dari: Int, l: Langkah, dicoba: Boolean, buka: () -> Unit, info: () -> Unit, lewati: () -> Unit) = Layar(W.Kabut, 16.dp, bawah = {
+    DuaTombol({ Tombol("Buka sekarang", it, huruf = Inter, tekan = buka) }, { Tombol(if (l.wajib) "Nanti saja" else "Lewati", it, Color.Transparent, W.Redup, Inter, lewati) }, keduaDiKiri = true)
+}) {
     Row(Modifier.semantics { contentDescription = "Langkah $ke dari $dari" }, Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
         repeat(dari) { Box(Modifier.weight(1f).height(6.dp).clip(CircleShape).background(if (it < ke) W.Hijau else W.BiruMuda)) }
     }
@@ -63,9 +67,6 @@ fun LayarPanduan(ke: Int, dari: Int, l: Langkah, dicoba: Boolean, buka: () -> Un
         Tulis("Buka Info aplikasi, ketuk titik tiga di kanan atas, lalu pilih Izinkan setelan terbatas. Sesudah itu coba lagi.", 15, tebal = 400, huruf = Inter, baris = 1.45)
         Tombol("Buka Info aplikasi", Modifier.fillMaxWidth(), W.Putih, W.Tua, Inter, info)
     }
-    Spacer(Modifier.weight(1f))
-    Tombol("Buka sekarang", Modifier.fillMaxWidth(), huruf = Inter, tekan = buka)
-    Tombol(if (l.wajib) "Nanti saja" else "Lewati", Modifier.fillMaxWidth(), Color.Transparent, W.Redup, Inter, lewati)
 }
 
 @Composable
@@ -86,12 +87,12 @@ private fun GambarHp(c: Contoh) = Column(Modifier.fillMaxWidth().clip(RoundedCor
         is Contoh.Sakelar -> {
             Tulis(c.halaman, 15, Modifier.padding(horizontal = 10.dp), W.Redup, 600, Inter)
             Samar()
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFFFF6DC)).border(2.dp, W.Matahari, RoundedCornerShape(16.dp)).padding(10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                Image(painterResource(R.drawable.ikon), null, Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(W.Langit))
+            BoxWithConstraints { val sempit = maxWidth < 206.dp + with(LocalDensity.current) { 60.sp.toDp() }; Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFFFF6DC)).border(2.dp, W.Matahari, RoundedCornerShape(16.dp)).padding(10.dp), Arrangement.spacedBy(if (sempit) 6.dp else 10.dp), Alignment.CenterVertically) {
+                if (!sempit) Image(painterResource(R.drawable.ikon), null, Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(W.Langit))
                 Tulis("Naqsya", 16, tebal = 600, huruf = Inter); Nomor(1)
                 Spacer(Modifier.weight(1f)); Nomor(2)
                 Box(Modifier.size(46.dp, 27.dp).clip(CircleShape).background(W.Hijau).padding(3.dp), Alignment.CenterEnd) { Box(Modifier.size(21.dp).clip(CircleShape).background(W.Putih)) }
-            }
+            } }
             Samar()
         }
         is Contoh.Daftar -> {
@@ -118,13 +119,12 @@ private fun GambarHp(c: Contoh) = Column(Modifier.fillMaxWidth().clip(RoundedCor
 
 /** Semua sudah menyala, atau yang disarankan dilewati. */
 @Composable
-fun LayarSiap(lanjut: () -> Unit) = Layar(W.Kabut, 16.dp) {
+fun LayarSiap(lanjut: () -> Unit) = Layar(W.Kabut, 16.dp, bawah = { Tombol("Pilih aplikasi", Modifier.fillMaxWidth(), huruf = Inter, tekan = lanjut) }) {
     Spacer(Modifier.weight(1f))
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
-        Ahmad(150.dp)
+        Ahmad(minOf(150.dp, Jendela.current.height * .25f))
         Tulis("Naqsya sudah siap", 26, tebal = 600, huruf = Inter, rata = TextAlign.Center)
         Tulis("Langkah tadi tidak perlu diulang. Sekarang pilih aplikasi yang boleh dibuka anak.", 16, tebal = 400, huruf = Inter, baris = 1.5, rata = TextAlign.Center)
     }
     Spacer(Modifier.weight(1f))
-    Tombol("Pilih aplikasi", Modifier.fillMaxWidth(), huruf = Inter, tekan = lanjut)
 }

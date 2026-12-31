@@ -92,10 +92,12 @@ isi("M122 80 L278 80 L279 146 C264 121 236 109 200 109 C164 109 136 121 121 146 
 for m in (lambda d: d, cermin): isi(m("M121 110 L138 110 C133 122 131 138 129 156 C123 150 120 134 121 110 Z"), "#3B2A22")  # rambut di sisi peci
 for m in (lambda d: d, cermin):
     garis(m("M150 138 C157 130 170 129 180 134"), "#3B2A22", 5)
+    bagian = "mata"
     isi(bulat(166, 161, 14.5, 12) if m("M0 0")=="M0 0" else bulat(234, 161, 14.5, 12), PUTIH)
     x = 167 if m("M0 0") == "M0 0" else 233
     isi(bulat(x, 161, 9.5, 11), "#2A1B16"); isi(bulat(x + 3.2, 156.5, 3.2), PUTIH); isi(bulat(x - 3, 166, 1.6), "#8C6A58")
     garis(m("M150 158 C154 146 176 144 183 157"), "#2A1B16", 3.6)
+    bagian = "pejam"; garis(m("M150 160 C155 171 177 171 182 160"), "#2A1B16", 4.2); bagian = "tubuh"
     isi(m("M136 190 C136 182 158 182 158 190 C158 198 136 198 136 190 Z"), "#F0A78F")
 garis("M192 186 C194 192 206 192 208 186", KULIT2, 3.6)
 garis("M184 207 C190 215 210 215 216 207", "#B25A4C", 4); garis("M196 222 C199 224 202 224 205 222", KULIT2, 2.4)
@@ -108,7 +110,7 @@ garis("M122 129 C136 106 164 93 200 93 C236 93 264 106 278 129", PECI2, 2.4)
 
 with open(sys.argv[1], "w") as f:
     f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {T}">')
-    for d, i, g, t, b in sorted((x for x in bentuk if x[4] != "turun"), key=lambda x: x[4] != "lambai"): f.write(f'<path d="{d}" fill="{i or "none"}"' + (f' stroke="{g}" stroke-width="{t}" stroke-linecap="round" stroke-linejoin="round"' if g else "") + "/>")
+    for d, i, g, t, b in sorted((x for x in bentuk if x[4] not in ("turun", "pejam")), key=lambda x: x[4] != "lambai"): f.write(f'<path d="{d}" fill="{i or "none"}"' + (f' stroke="{g}" stroke-width="{t}" stroke-linecap="round" stroke-linejoin="round"' if g else "") + "/>")
     f.write("</svg>")
 def tulis(berkas, lebar, tinggi, pakai, geser=None, batas=None):
     with open(berkas, "w") as f:
@@ -120,6 +122,7 @@ def tulis(berkas, lebar, tinggi, pakai, geser=None, batas=None):
             f.write(f'    <path android:pathData="{d}"' + (f' android:fillColor="{i}"' if i else "") + (f' android:strokeColor="{g}" android:strokeWidth="{t}" android:strokeLineCap="round" android:strokeLineJoin="round"' if g else "") + "/>\n")
         f.write("  </group>\n" if geser else ""); f.write("</vector>\n")
 folder = sys.argv[2]
-tulis(f"{folder}/ahmad_badan.xml", L, T, ("tubuh", "atas"))
+tulis(f"{folder}/ahmad_badan.xml", L, T, ("tubuh", "mata", "atas"))
 tulis(f"{folder}/ahmad_lambai.xml", L, T, ("lambai",))
-tulis(f"{folder}/ahmad_wajah.xml", 320, 320, ("tubuh", "turun"), (-40, 14), 335)  # kepala dan bahu
+tulis(f"{folder}/ahmad_wajah.xml", 320, 320, ("tubuh", "mata", "turun"), (-40, 14), 335)  # kepala dan bahu
+tulis(f"{folder}/ahmad_tidur.xml", 320, 320, ("tubuh", "pejam", "turun"), (-40, 14), 335)

@@ -56,14 +56,14 @@ class AlurTest {
             tekan("Assalamu'alaikum!"); ada("Ayo belajar bersama Ahmad!"); r.onNodeWithText("Sudah belajar").assertDoesNotExist()
             tekan("Doa harian"); tekan("Sebelum tidur"); ada("Sudah belajar"); ketuk("Berikutnya"); ada("Bangun tidur")
             s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Sebelum makan")
-            s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Terakhir: Bangun tidur")
+            s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); ada("Doa harian: Bangun tidur")
             tekan("Jilid 1-6")
             ketuk("Pilih halaman"); ketuk("Jilid 3"); ada("Jilid 3, halaman 1")
             ketuk("Buka halaman 17"); ada("Jilid 3, halaman 17")
-            ketuk("Perbesar tulisan"); ketuk("Perbesar tulisan"); ketuk("Perkecil tulisan"); assertEquals(UKURAN_AWAL + 1, Naqsya.ukuran(Materi.JILID)); Naqsya.muat(app); assertEquals(UKURAN_AWAL + 1, Naqsya.ukuran(Materi.JILID)); repeat(9) { ketuk("Perbesar tulisan") }; assertEquals(UKURAN.lastIndex, Naqsya.ukuran(Materi.JILID))
+            ketuk("Ukuran tulisan"); ketuk("Perbesar tulisan"); ketuk("Perbesar tulisan"); ketuk("Perkecil tulisan"); assertEquals(UKURAN_AWAL + 1, Naqsya.ukuran(Materi.JILID)); Naqsya.muat(app); assertEquals(UKURAN_AWAL + 1, Naqsya.ukuran(Materi.JILID)); repeat(9) { ketuk("Perbesar tulisan") }; assertEquals(UKURAN.lastIndex, Naqsya.ukuran(Materi.JILID))
             tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertFalse(Naqsya.bolehMain)
-            pin("4821"); ada("menit lagi"); assertTrue(Naqsya.bolehMain); assertEquals(3 to 18, Naqsya.jilid to Naqsya.halaman)
-            tekan("Belajar lagi"); tekan("Juz 'Amma"); tekan("Al-Ikhlas"); ketuk("Perbesar tulisan"); assertEquals(UKURAN_AWAL + 1, Naqsya.ukuran("surat")); assertEquals(UKURAN.lastIndex, Naqsya.ukuran(Materi.JILID)); ketuk("Kembali"); ketuk("Kembali"); ketuk("Kembali"); ada("menit lagi")
+            pin("4821"); ada("Alhamdulillah!"); tekan("Alhamdulillah!"); ada("menit lagi"); assertTrue(Naqsya.bolehMain); assertEquals(3 to 18, Naqsya.jilid to Naqsya.halaman)
+            tekan("Belajar lagi"); tekan("Juz 'Amma"); tekan("Al-Ikhlas"); ketuk("Ukuran tulisan"); ketuk("Perbesar tulisan"); assertEquals(UKURAN_AWAL + 1, Naqsya.ukuran("surat")); assertEquals(UKURAN.lastIndex, Naqsya.ukuran(Materi.JILID)); ketuk("Kembali"); ketuk("Kembali"); ketuk("Kembali"); ada("menit lagi")
 
             s.onActivity { it.onBackPressedDispatcher.onBackPressed(); assertFalse("tombol kembali tidak menutup Naqsya", it.isFinishing) }
             Naqsya.simpanHari(Naqsya.hari.copy(terpakai = Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
@@ -76,7 +76,7 @@ class AlurTest {
                 fun redup() { s.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); s.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); r.waitForIdle() }
                 redup(); ada("Sudah mengaji"); tekan("Sudah mengaji"); ada("Persetujuan orang tua"); redup(); ada("Sudah mengaji"); assertEquals(0L, Naqsya.sisa)
                 tekan("Sudah mengaji"); pin("0000"); ada("PIN salah"); assertEquals(0L, Naqsya.sisa)
-                s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); tekan("Sudah mengaji"); pin("4821")
+                s.onActivity { it.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle(); tekan("Sudah mengaji"); pin("4821"); tekan("Alhamdulillah!")
                 ada("menit lagi"); assertEquals(Naqsya.batas, Naqsya.sisa); assertTrue(Naqsya.bolehMain); assertEquals(3 to 19 + n, Naqsya.jilid to Naqsya.halaman)
                 Naqsya.simpanHari(Naqsya.hari.pakai(0).copy(terpakai = Naqsya.hari.terpakai + Naqsya.batas)); r.waitForIdle(); ada("Waktunya istirahat")
             }

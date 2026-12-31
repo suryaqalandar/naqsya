@@ -43,17 +43,24 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
     when {
         p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", if (bisaKembali) kembali else null, orangTua, keluar, null, sambut = true) {
             KartuLanjutkan(pindah)
-            Materi.pelajaran.forEachIndexed { i, x ->
-                val akhir = Naqsya.terakhir[x.id] ?: -1
-                val ket = if (x.id == Materi.JILID) "Jilid ${Naqsya.jilid}, halaman ${Naqsya.halaman}" else x.isi.getOrNull(akhir)?.let { "Terakhir: ${it.judul}" } ?: x.ket
-                Kartu(x.judul, ket, { Lambang(WARNA[i], 56) { HurufTengah("جسيتدذصعحا"[i].toString(), 27, Modifier.fillMaxSize()) } }) { pindah(Tempat(x.id)) }
+            KELOMPOK.forEach { (nama, isi) ->
+                Tulis(nama, 17, Modifier.padding(top = 6.dp), tebal = 600, baris = 1.2)
+                if (Materi.JILID in isi) Kartu(Materi.pelajaran[0].judul, "Jilid ${Naqsya.jilid}, halaman ${Naqsya.halaman}", { LambangPelajaran(0, 56) }) { pindah(Tempat(Materi.JILID)) }
+                BoxWithConstraints { val dua = maxWidth < 420.dp; Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+                    isi.filter { it != Materi.JILID }.forEach { id -> val i = Materi.pelajaran.indexOfFirst { it.id == id }; Petak(i, dua, Modifier.weight(1f)) { pindah(Tempat(id)) } }
+                } }
             }
             UntukPendamping(Materi.pelajaran[0].ulama)
         }
-        p.id == Materi.JILID -> Kerangka(t to Naqsya.bacaan, p.judul, if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih halaman sesukamu.", naik, orangTua, keluar,
-            if (minta != null) ({ Tombol("Sudah mengaji", Modifier.fillMaxWidth(), W.Matahari, W.Tua, tekan = minta) }) else null) {
-            PilihBacaan(Naqsya.bacaan, W.Putih, Naqsya::pindahBacaan)
-            KartuHalaman(Naqsya.bacaan)
+        p.id == Materi.JILID -> {
+            var pilih by remember { mutableStateOf(false) }
+            val h = Naqsya.bacaan; val jumlah = Materi.jilid[h.jilid - 1].size
+            Kerangka(t to h, p.judul, "", naik, orangTua, keluar, {
+                BarisBawah({ TombolPanah("Halaman sebelumnya", false, h.nomor > 1) { Naqsya.pindahBacaan(h.jilid, h.nomor - 1) } }, { TombolPanah("Halaman berikutnya", true, h.nomor < jumlah) { Naqsya.pindahBacaan(h.jilid, h.nomor + 1) } }, "Sudah mengaji", minta, "${h.nomor} dari $jumlah")
+            }, kepala = { KepalaBacaan(p.id) { PilihBacaan(h, W.Putih, pilih) { pilih = !pilih } } }) {
+                if (pilih) DaftarHalaman(h, Naqsya::pindahBacaan) { pilih = false }
+                KartuHalaman(h)
+            }
         }
         t.butir == null -> Kerangka(t, p.judul, p.ket, naik, orangTua, keluar, null) {
             p.isi.forEachIndexed { i, x ->
@@ -65,16 +72,9 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
             val n = t.butir.coerceIn(p.isi.indices); val b = p.isi[n]
             val daftar = { pindah(Tempat(p.id)) }
             fun ke(x: Int) { if (x in p.isi.indices) { Naqsya.ingatButir(p.id, x); pindah(Tempat(p.id, x)) } }
-            Kerangka(t, b.judul, b.sub, daftar, orangTua, keluar,
-                {
-                    // Tempatnya tetap, sepanjang apa pun bacaannya.
-                    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                        TombolPanah("Sebelumnya", false, n > 0) { ke(n - 1) }
-                        if (minta != null) Tombol("Sudah belajar", Modifier.weight(1f), W.Matahari, W.Tua, tekan = minta)
-                        else Tulis("${n + 1} dari ${p.isi.size}", 17, Modifier.weight(1f), tebal = 600, rata = TextAlign.Center, baris = 1.0)
-                        TombolPanah("Berikutnya", true, n < p.isi.lastIndex) { ke(n + 1) }
-                    }
-                }) {
+            Kerangka(t, b.judul, b.sub, daftar, orangTua, keluar, {
+                BarisBawah({ TombolPanah("Sebelumnya", false, n > 0) { ke(n - 1) } }, { TombolPanah("Berikutnya", true, n < p.isi.lastIndex) { ke(n + 1) } }, "Sudah belajar", minta, "${n + 1} dari ${p.isi.size}")
+            }, kepala = { KepalaBacaan(p.id) { Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis(b.judul, 23, tebal = 600, baris = 1.12); Tulis(b.sub, 15, baris = 1.25) } } }) {
                 CompositionLocalProvider(PelajaranKini provides p.id) { KartuButir(b) }
             }
         }
@@ -99,7 +99,7 @@ private fun KartuLanjutkan(pindah: (Tempat) -> Unit) {
 
 @Composable
 private fun TombolPanah(uraian: String, kanan: Boolean, bisa: Boolean, tekan: () -> Unit) = Box(
-    Modifier.size(58.dp).clip(RoundedCornerShape(20.dp)).background(W.Putih.copy(alpha = if (bisa) 1f else .45f))
+    Modifier.size(if (Jendela.current.width < 340.dp) 50.dp else 58.dp, 58.dp).clip(RoundedCornerShape(20.dp)).background(W.Putih.copy(alpha = if (bisa) 1f else .45f))
         .clickable(bisa, role = Role.Button, onClick = tekan).semantics { contentDescription = uraian }, Alignment.Center,
 ) { Panah(kanan, if (bisa) W.Tua else W.Pudar) }
 
@@ -108,14 +108,22 @@ private val WARNA = listOf(W.Matahari, Color(0xFFA9DDB5), Color(0xFF9FD8D8), Col
 /** Judul di atas, isi yang bisa digulir, dan [bawah] yang tetap terlihat. Gulungan kembali ke atas tiap [kunci] berganti. */
 @Composable
 private fun Kerangka(
-    kunci: Any, judul: String, ket: String, naik: (() -> Unit)?, orangTua: () -> Unit, keluar: () -> Unit, bawah: (@Composable () -> Unit)?, sambut: Boolean = false, isi: @Composable ColumnScope.() -> Unit,
+    kunci: Any, judul: String, ket: String, naik: (() -> Unit)?, orangTua: () -> Unit, keluar: () -> Unit, bawah: (@Composable () -> Unit)?, sambut: Boolean = false, kepala: (@Composable () -> Unit)? = null, isi: @Composable ColumnScope.() -> Unit,
 ) = Column(Modifier.fillMaxSize().background(W.Langit).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
     IkonBilah(W.Langit)
     val gulung = key(kunci) { rememberScrollState() }
+    // Di HP yang dimiringkan judulnya naik ke baris tombol, supaya bacaannya tetap mendapat tempat.
+    val naikkan = layarPendek && Jendela.current.width >= 520.dp
+    @Composable fun Judul() {
+        if (kepala != null) kepala() else Row(Modifier.padding(bottom = 4.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+            if (sambut) Ahmad(if (naikkan) 48.dp else 68.dp)
+            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis(judul, 23, tebal = 600, baris = 1.12); Tulis(ket, 15, baris = 1.25) }
+        }
+    }
     // Baris ini tidak ikut tergulir, sehingga orang tua selalu bisa keluar.
-    Row(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 14.dp, 20.dp, 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+    Row(Modifier.widthIn(max = if (naikkan) 760.dp else 560.dp).fillMaxWidth().padding(20.dp, if (naikkan) 8.dp else 14.dp, 20.dp, 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
         if (naik != null) Box(Modifier.size(48.dp).clip(CircleShape).background(W.Putih).clickable(role = Role.Button, onClick = naik).semantics { contentDescription = "Kembali" }, Alignment.Center) { Panah(false) }
-        Spacer(Modifier.weight(1f))
+        Box(Modifier.weight(1f)) { if (naikkan) Judul() }
         TombolKeluar(tekan = keluar)
         TombolAtur(tekan = orangTua)
     }
@@ -127,17 +135,29 @@ private fun Kerangka(
         }.verticalScroll(gulung).padding(20.dp, 4.dp, 20.dp, 14.dp),
         Arrangement.spacedBy(12.dp),
     ) {
-        Row(Modifier.padding(bottom = 4.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-            if (sambut) Ahmad(68.dp)
-            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis(judul, 23, tebal = 600, baris = 1.12); Tulis(ket, 15, baris = 1.25) }
-        }
+        if (!naikkan) Judul()
         isi()
     }
-    if (bawah != null) Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 6.dp, 20.dp, 14.dp)) { bawah() }
+    if (bawah != null) Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp, 6.dp, 20.dp, if (naikkan) 8.dp else 14.dp)) { bawah() }
 }
 
 @Composable
 private fun Lambang(latar: Color, ukuran: Int, isi: @Composable () -> Unit) = Box(Modifier.size(ukuran.dp).clip(CircleShape).background(latar), Alignment.Center) { isi() }
+
+@Composable
+private fun LambangPelajaran(i: Int, ukuran: Int) = Lambang(WARNA[i], ukuran) { HurufTengah("جسيتدذصعحا"[i].toString(), 27, Modifier.fillMaxSize()) }
+
+/** Susunan menu; tiap pelajaran muncul sekali. */
+private val KELOMPOK = listOf("Mengaji" to listOf(Materi.JILID, "surat", "pilihan", "tajwid"), "Doa dan ibadah" to listOf("doa", "dzikir", "shalat"), "Aqidah dan akhlak" to listOf("aqidah", "hadits", "asma"))
+
+@Composable
+private fun Petak(i: Int, dua: Boolean, m: Modifier, tekan: () -> Unit) = Column(
+    m.clip(RoundedCornerShape(24.dp)).background(W.Putih).clickable(role = Role.Button, onClick = tekan).padding(6.dp, 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
+) {
+    LambangPelajaran(i, 56)
+    // Di HP ruang judul selalu dua baris, sehingga petak yang berdampingan sama tinggi.
+    Box(Modifier.heightIn(min = if (dua) with(LocalDensity.current) { 38.4.sp.toDp() } else 0.dp), Alignment.Center) { TulisKata(Materi.pelajaran[i].judul, 16) }
+}
 
 @Composable
 private fun Angka(t: String, latar: Color = W.BiruMuda) = Lambang(latar, 40) { Tulis(t, 17, tebal = 600, baris = 1.0) }
@@ -151,7 +171,7 @@ private fun Kartu(judul: String, ket: String, depan: @Composable () -> Unit, tek
     Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
 ) {
     depan()
-    Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis(judul, 20, tebal = 600, baris = 1.2, maks = 2); Tulis(ket, 15, warna = W.Redup, baris = 1.25, maks = 1) }
+    Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { TulisKata(judul, 20, tengah = false); Tulis(ket, 15, warna = W.Redup, baris = 1.25) }
     Panah(true, W.Redup)
 }
 
@@ -168,6 +188,27 @@ private fun UntukPendamping(u: Ulama) = Column(
 
 /** Pelajaran yang sedang dibuka, supaya ukuran tulisannya tidak terbawa ke pelajaran lain. */
 val PelajaranKini = compositionLocalOf { Materi.JILID }
+
+/** Tombol di bawah: tempatnya tetap dan sama di semua pelajaran, sepanjang apa pun bacaannya. */
+@Composable
+private fun BarisBawah(kiri: @Composable () -> Unit, kanan: @Composable () -> Unit, teks: String, minta: (() -> Unit)?, tempat: String) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+    kiri()
+    if (minta != null) Box(Modifier.weight(1f).heightIn(min = 58.dp).clip(RoundedCornerShape(20.dp)).background(W.Matahari).clickable(role = Role.Button, onClick = minta).padding(10.dp, if (Jendela.current.width < 300.dp) 4.dp else 12.dp), Alignment.Center) { TulisKata(teks, if (Jendela.current.width < 300.dp) 18 else 20, baris = if (Jendela.current.width < 300.dp) 1.15 else 1.3, sebaris = Jendela.current.width >= 300.dp) } else Tulis(tempat, 17, Modifier.weight(1f), tebal = 600, rata = TextAlign.Center, baris = 1.0)
+    kanan()
+}
+
+/** Judul atau pemilih halaman, lalu satu tombol Aa. Pengatur ukuran baru terbuka bila diketuk, supaya bacaan cepat terlihat. */
+@Composable
+private fun KepalaBacaan(id: String, isi: @Composable RowScope.() -> Unit) = Column(Modifier.padding(bottom = 2.dp), Arrangement.spacedBy(12.dp)) {
+    var ukuran by remember { mutableStateOf(false) }
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        isi()
+        Box(Modifier.size(48.dp).clip(CircleShape).background(if (ukuran) W.Tua else W.Putih).clickable(role = Role.Button) { ukuran = !ukuran }.semantics { contentDescription = "Ukuran tulisan" }, Alignment.Center) {
+            Row(verticalAlignment = Alignment.Bottom) { val w = if (ukuran) W.Putih else W.Tua; Tulis("A", 21, warna = w, tebal = 600, huruf = Inter, baris = 1.0); Tulis("a", 16, warna = w, tebal = 600, huruf = Inter, baris = 1.0) }
+        }
+    }
+    if (ukuran) Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(8.dp)) { CompositionLocalProvider(PelajaranKini provides id) { UbahUkuran { Tulis("Ukuran tulisan", 16, tebal = 600, baris = 1.0) } } }
+}
 
 /** Mengecilkan dan membesarkan tulisan Arab. [tengah] mengisi ruang di antara kedua tombolnya. */
 @Composable
@@ -215,12 +256,11 @@ private fun muat(teks: List<String>, mau: Int, lebar: Dp): Int {
 fun KartuButir(b: Butir) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(14.dp),
 ) {
-    UbahUkuran { Tulis("Ukuran tulisan", 15, warna = W.Redup, baris = 1.0) }
     if (b.isi.isNotEmpty()) Tulis(b.isi, 16, Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(W.BiruMuda).padding(14.dp, 12.dp), baris = 1.4)
     b.baris.forEachIndexed { i, x ->
         // Ayat dibaca bersambung, jadi tanpa garis; doa dan rukun dipisah garis tipis.
         if (i > 0 && x.arti.isNotEmpty()) Garis()
-        if (x.label.toIntOrNull() != null) BarisBernomor(x, ringkas = b.baris.none { ' ' in it.arab } && Naqsya.ukuran(PelajaranKini.current) <= UKURAN_AWAL)
+        if (x.label.toIntOrNull() != null) BarisBernomor(x)
         else Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
             if (x.label.isNotEmpty()) Tulis(x.label, 15, Modifier.clip(CircleShape).background(W.BiruMuda).padding(14.dp, 4.dp), tebal = 600)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -231,14 +271,11 @@ fun KartuButir(b: Butir) = Column(
     }
 }
 
-/** Rukun, sifat, atau nama. Yang pendek berdampingan; yang lebih dari satu kata ditulis di atas artinya supaya tidak terpotong-potong. */
+/** Rukun, sifat, atau nama: Arab di atas, artinya di bawah, sama di semua pelajaran. */
 @Composable
-private fun BarisBernomor(x: Baris, ringkas: Boolean) = Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+private fun BarisBernomor(x: Baris) = Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
     Angka(x.label)
-    if (ringkas) {
-        Tulis(x.arti, 16, Modifier.weight(1f), baris = 1.3)
-        BoxWithConstraints(Modifier.weight(1f)) { Tulis(x.arab, muat(listOf(x.arab), (23.2f * skala).roundToInt(), maxWidth), Modifier.fillMaxWidth(), huruf = Naskh, rata = TextAlign.End, baris = 1.7) }
-    } else Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             BoxWithConstraints(Modifier.fillMaxWidth()) { Tulis(x.arab, muat(listOf(x.arab), (25 * skala).toInt(), maxWidth), Modifier.fillMaxWidth(), huruf = Naskh, rata = TextAlign.Start, baris = 1.7) }
         }
@@ -252,7 +289,7 @@ fun KartuHalaman(hal: Halaman) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).padding(16.dp), Arrangement.spacedBy(12.dp),
 ) {
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp)) {
-        UbahUkuran { Tulis(hal.judul, 18, tebal = 600, rata = TextAlign.Center, baris = 1.2) }
+        Tulis(hal.judul, 18, Modifier.fillMaxWidth(), tebal = 600, rata = TextAlign.Center, baris = 1.2)
         if (hal.petunjuk.isNotEmpty()) Tulis(hal.petunjuk, 14, Modifier.fillMaxWidth(), W.Redup, rata = TextAlign.Center, baris = 1.35)
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -306,32 +343,25 @@ private fun DaftarKata(kata: List<String>, kolom: Int, berpasangan: Boolean) = B
     }
 }
 
-/** Satu baris saja supaya hurufnya cepat terlihat; ketuk tulisannya untuk memilih jilid dan halaman. */
+/** Ketuk untuk memilih jilid dan halaman. */
 @Composable
-fun PilihBacaan(kini: Halaman, redup: Color, pindah: (Int, Int) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-    var buka by remember { mutableStateOf(false) }
-    val jumlah = Materi.jilid[kini.jilid - 1].size
-    @Composable fun Kotak(uraian: String, dipilih: Boolean, m: Modifier, tekan: () -> Unit, isi: @Composable () -> Unit) = Box(
-        m.height(48.dp).clip(RoundedCornerShape(16.dp)).background(if (dipilih) W.Tua else redup)
-            .clickable(role = Role.Button, onClick = tekan).semantics { contentDescription = uraian }, Alignment.Center,
-    ) { isi() }
+fun RowScope.PilihBacaan(kini: Halaman, latar: Color, buka: Boolean, tekan: () -> Unit) = Row(
+    Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(16.dp)).background(latar).clickable(role = Role.Button) { tekan() }.semantics { contentDescription = "Pilih halaman" },
+    Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
+) { Tulis("Jilid ${kini.jilid}, halaman ${kini.nomor}", 19, tebal = 600, baris = 1.0); PanahBawah(buka) }
+
+@Composable
+private fun DaftarHalaman(kini: Halaman, pindah: (Int, Int) -> Unit, tutup: () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     @Composable fun Deret(isi: List<Int>, kata: String, dipilih: Int, pilih: (Int) -> Unit) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-        isi.forEach { x -> Kotak("$kata $x", x == dipilih, Modifier.weight(1f), { pilih(x) }) { Tulis("$x", 19, tebal = 600, baris = 1.0, warna = if (x == dipilih) W.Putih else W.Tua) } }
-        repeat(6 - isi.size) { Spacer(Modifier.weight(1f)) }
-    }
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-        Kotak("Halaman sebelumnya", false, Modifier.width(48.dp), { if (kini.nomor > 1) pindah(kini.jilid, kini.nomor - 1) }) { Panah(false, if (kini.nomor > 1) W.Tua else W.Pudar) }
-        Kotak("Pilih halaman", false, Modifier.weight(1f), { buka = !buka }) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Tulis("Jilid ${kini.jilid}, halaman ${kini.nomor}", 17, tebal = 600, baris = 1.0); PanahBawah(buka)
+        isi.forEach { x ->
+            Box(Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(16.dp)).background(if (x == dipilih) W.Tua else W.Putih).clickable(role = Role.Button) { pilih(x) }.semantics { contentDescription = "$kata $x" }, Alignment.Center) {
+                Tulis("$x", 19, tebal = 600, baris = 1.0, warna = if (x == dipilih) W.Putih else W.Tua)
             }
         }
-        Kotak("Halaman berikutnya", false, Modifier.width(48.dp), { if (kini.nomor < jumlah) pindah(kini.jilid, kini.nomor + 1) }) { Panah(true, if (kini.nomor < jumlah) W.Tua else W.Pudar) }
+        repeat(6 - isi.size) { Spacer(Modifier.weight(1f)) }
     }
-    if (buka) {
-        Tulis("Jilid", 15, Modifier.padding(top = 4.dp), tebal = 600)
-        Deret(Materi.jilid.indices.map { it + 1 }, "Jilid", kini.jilid) { if (it != kini.jilid) pindah(it, 1) }
-        Tulis("Halaman", 15, Modifier.padding(top = 4.dp), tebal = 600)
-        (1..jumlah).chunked(6).forEach { b -> Deret(b, "Buka halaman", kini.nomor) { pindah(kini.jilid, it); buka = false } }
-    }
+    Tulis("Jilid", 15, tebal = 600)
+    Deret(Materi.jilid.indices.map { it + 1 }, "Jilid", kini.jilid) { if (it != kini.jilid) pindah(it, 1) }
+    Tulis("Halaman", 15, Modifier.padding(top = 4.dp), tebal = 600)
+    (1..Materi.jilid[kini.jilid - 1].size).chunked(6).forEach { b -> Deret(b, "Buka halaman", kini.nomor) { pindah(kini.jilid, it); tutup() } }
 }

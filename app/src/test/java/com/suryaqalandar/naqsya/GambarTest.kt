@@ -101,6 +101,15 @@ class GambarTest {
     @Test fun panduan4() = foto("80-panduan-4") { LayarPanduan(3, 6, Langkah.TERTAHAN, true, {}, {}, {}) }
     @Test fun panduan5() = foto("80-panduan-5") { LayarPanduan(6, 7, Langkah.COPOT, false, {}, {}, {}) }
     @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun panduanKecil() = foto("80-panduan-8") { LayarPanduan(5, 7, Langkah.MULAI, false, {}, {}, {}) }
+    @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun usulTablet() = foto("94-tablet") { SesuaiLayar { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) } }
+    @Test @Config(qualifiers = "w800dp-h1200dp-hdpi") fun usulTabletMenu() = foto("95-tablet-menu") { SesuaiLayar { LayarBelajar(Tempat(), {}, {}, {}, {}) } }
+    @Test @Config(qualifiers = "w1200dp-h800dp-hdpi") fun usulTabletMiring() = foto("96-tablet-miring") { SesuaiLayar { LayarBeranda(20 * MENIT, 60 * MENIT, mainan, {}, {}, {}) } }
+    @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun usulMenuKecil() = foto("97-menu-kecil", { Naqsya.ingatButir("surat", 2) }) { LayarBelajar(Tempat(), {}, {}, {}, {}) }
+    @Test fun usulAtur() = foto("90-atur") {
+        LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, {}, false, {}, {}, {}, {}, {}, {}) {} }
+    @Test fun usulSelesai() = foto("91-selesai", ::ngajiPekanIni) { LayarSelesai(60) {} }
+    @Test fun usulAsma() = foto("92-asma") { LayarBelajar(Tempat("asma", 0), {}, {}, {}, {}) }
+    @Test fun usulUkuran() { Naqsya.pindahBacaan(1, 2); r.setContent { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }; r.onNodeWithContentDescription("Ukuran tulisan").performClick(); r.waitForIdle(); r.onRoot().captureRoboImage("build/gambar/93-ukuran.png") }
     @Test fun panduanSiap() = foto("80-panduan-6") { LayarSiap {} }
     @Test @Config(qualifiers = "w360dp-h900dp-xhdpi") fun panduanBantuan() = foto("80-panduan-7") { LayarPanduan(1, 5, Langkah.PENGGUNAAN, true, {}, {}, {}) }
     @Test fun layarFatihah() = foto("56-layar-fatihah", { Naqsya.pindahBacaan(6, 21) }) { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }
