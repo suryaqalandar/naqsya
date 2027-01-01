@@ -75,7 +75,7 @@ function banding() {
     }
     const u = kocok([...Array(10).keys()].map(x => x + 1)).slice(0, 3).sort((x, y) => x - y); let d = kocok(u); if (d.join() === u.join()) d.reverse(); let i = 0;
     a.pasang(`<div class="kartu isi"><p class="tanya">Urutkan dari yang paling kecil.</p><div class="soal">${'<u></u>'.repeat(3)}</div></div>${kata('Ketuk angka yang paling kecil dulu.')}${pilihan(d)}`);
-    $$('.pilih button').forEach(e => e.onclick = () => { if (+e.dataset.x === u[i]) { const k = $$('.soal u')[i++]; k.textContent = e.dataset.x; k.className = 'ok'; e.classList.add('pakai'); e.disabled = true; getar(12); i === 3 ? a.beres(`Betul! ${u.join(', ')}.`) : bilang('Lalu yang mana?') } else a.keliru(e, 'Cari yang lebih kecil lagi.') });
+    $$('.pilih button').forEach(e => e.onclick = () => { if (+e.dataset.x === u[i]) { const k = $$('.soal u')[i++]; k.textContent = e.dataset.x; k.className = 'ok'; e.classList.add('pakai'); e.disabled = true; getar(12); nada(i * 2); i === 3 ? a.beres(`Betul! ${u.join(', ')}.`) : bilang('Lalu yang mana?') } else a.keliru(e, 'Cari yang lebih kecil lagi.') });
   });
 }
 const sedikit = (q, n, u) => { u = u || (n <= 2 ? 84 : n <= 4 ? 62 : 54); return `<div class="benda" style="--l:${u === 44 ? n * (u + 6) : (n <= 3 ? 1 : 2) * (u + 6) - 5}px">${Array.from({ length: n }, () => `<span class="b masuk" style="--b:${u}px">${G$(q)}</span>`).join('')}</div>` };

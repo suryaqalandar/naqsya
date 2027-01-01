@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 H = Path(__file__).parent.parent.parent / 'app/src/main/assets/ragam.html'; HARI = 'Senin Selasa Rabu Kamis Jumat Sabtu Ahad'.split()
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome')); g = b.new_page(viewport={'width': 393, 'height': 800}); err = []; g.on('pageerror', lambda e: err.append(str(e)))
-    g.add_init_script("self.CTT=[];self.HP={baca:()=>self.SIMPANAN||'',simpan:s=>{self.SIMPANAN=s},getar(){},tutup(){CTT.push('tutup')},keluar(){CTT.push('keluar')},atur(){CTT.push('atur')}}"); g.goto(H.as_uri()); e = g.evaluate; e("naqsyaBuka('angka')")
+    g.add_init_script("self.CTT=[];self.HP={baca:()=>self.SIMPANAN||'',simpan:s=>{self.SIMPANAN=s},getar(){},bunyi(n){(self.BNY=self.BNY||{})[n]=(BNY[n]||0)+1},tutup(){CTT.push('tutup')},keluar(){CTT.push('keluar')},atur(){CTT.push('atur')}}"); g.goto(H.as_uri()); e = g.evaluate; e("naqsyaBuka('angka')")
     kata = lambda: e("(document.querySelector('#kata')||{}).textContent||''"); D = lambda s: e("s=>[...document.querySelectorAll(s)].map(x=>x.dataset.x)", s)
     klik = lambda s, x: e("([s,x])=>[...document.querySelectorAll(s)].find(q=>q.dataset.x==x&&!q.disabled).click()", [s, str(x)])
     def coba(s, ok, salah=True):
@@ -103,4 +103,4 @@ with sync_playwright() as pw:
     e("UJI.lewat15();UJI.layar.huruf()"); g.click('button:has-text("Istirahat dulu")'); assert e("CTT") == ['tutup']; e("CTT=[]")
     for id in e("Object.keys(UJI.PELAJARAN)"): e(f"naqsyaBuka('{id}')"); assert g.inner_text('header h1'); e("naqsyaMundur()"); assert e("CTT") == ['tutup'], id; e("CTT=[]")
     e("UJI.layar.kenalHuruf()"); e("naqsyaMundur()"); assert 'Kenali huruf' in g.inner_text('main') and e("CTT") == []; assert e("naqsyaBuka('tidakada')") is False
-    assert '"tk"' in e("SIMPANAN"); print(jml, 'galat', err); assert not err; b.close()
+    assert '"tk"' in e("SIMPANAN"); print(jml, 'galat', err); assert not err; n = e('self.BNY'); print('bunyi', n); assert {'ketuk', 'hitung0', 'benar', 'belum', 'kertas', 'gores'} <= set(n); b.close()

@@ -47,7 +47,7 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
     val naik = { pindah(Tempat()) }
     when {
         umum != null -> LayarRagam(umum.removePrefix(RAGAM), naik)
-        p == null -> Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", if (bisaKembali) kembali else null, orangTua, keluar, null, sambut = true, gulungan = gulungMenu) {
+        p == null -> CompositionLocalProvider(Berbunyi provides true) { Kerangka(t, "Ayo belajar bersama Ahmad!", if (minta != null) "Didampingi Ayah atau Ibu, ya." else "Pilih pelajaran yang kamu suka.", if (bisaKembali) kembali else null, orangTua, keluar, null, sambut = true, gulungan = gulungMenu) {
             KartuLanjutkan(pindah)
             KELOMPOK.forEach { (nama, isi) ->
                 Tulis(nama, 17, Modifier.padding(top = 6.dp), tebal = 600, baris = 1.2)
@@ -65,7 +65,7 @@ fun LayarBelajar(t: Tempat, pindah: (Tempat) -> Unit, minta: (() -> Unit)?, kemb
             }
             UntukPendamping(Materi.pelajaran[0].ulama)
             Kartu("Mendampingi belajar", "Nasihat ulama untuk Ayah dan Ibu", { Ahmad(56.dp) }) { pindah(Tempat(RAGAM + "pendamping")) }
-        }
+        } }
         p.id == Materi.JILID -> {
             var pilih by remember { mutableStateOf(false) }
             val h = Naqsya.bacaan; val jumlah = Materi.jilid[h.jilid - 1].size
@@ -103,7 +103,7 @@ private fun KartuLanjutkan(pindah: (Tempat) -> Unit) {
     val (tempat, ket) = if (p.id == Materi.JILID) Tempat(p.id) to "Jilid ${Naqsya.jilid}, halaman ${Naqsya.halaman}"
     else p.isi.getOrNull(n)?.let { Tempat(p.id, n) to "${p.judul}: ${it.judul}" } ?: return
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Tua).clickable(role = Role.Button) { pindah(tempat) }.padding(20.dp, 14.dp, 14.dp, 14.dp),
+        Modifier.fillMaxWidth().tekan(RoundedCornerShape(24.dp)) { pindah(tempat) }.background(W.Tua).padding(20.dp, 14.dp, 14.dp, 14.dp),
         Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Tulis("Lanjutkan", 20, warna = W.Putih, tebal = 600, baris = 1.2); Tulis(ket, 15, warna = W.Putih.copy(alpha = .85f), baris = 1.25, maks = 1) }
@@ -181,7 +181,7 @@ private fun Petak(i: Int, dua: Boolean, m: Modifier, tekan: () -> Unit) = PetakM
 
 @Composable
 private fun PetakMenu(judul: String, dua: Boolean, m: Modifier, lambang: @Composable () -> Unit, tekan: () -> Unit) = Column(
-    m.clip(RoundedCornerShape(24.dp)).background(W.Putih).clickable(role = Role.Button, onClick = tekan).padding(6.dp, 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
+    m.tekan(RoundedCornerShape(24.dp), tekan = tekan).background(W.Putih).padding(6.dp, 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
 ) {
     lambang()
     // Di HP ruang judul selalu dua baris, sehingga petak yang berdampingan sama tinggi.
@@ -196,7 +196,7 @@ private fun Garis() = Box(Modifier.fillMaxWidth().height(1.dp).background(W.Biru
 
 @Composable
 private fun Kartu(judul: String, ket: String, depan: @Composable () -> Unit, tekan: () -> Unit) = Row(
-    Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(W.Putih).clickable(role = Role.Button, onClick = tekan).padding(14.dp, 12.dp),
+    Modifier.fillMaxWidth().tekan(RoundedCornerShape(24.dp), tekan = tekan).background(W.Putih).padding(14.dp, 12.dp),
     Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
 ) {
     depan()

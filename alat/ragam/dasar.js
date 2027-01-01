@@ -6,7 +6,15 @@ const kocok = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const 
 const lain = (a, b, n) => kocok(a.filter(x => x !== b)).slice(0, n);
 const tunggu = ms => new Promise(r => setTimeout(r, ms));
 const getar = m => { try { HP ? HP.getar() : navigator.vibrate && navigator.vibrate(m) } catch (e) { } };
-const benarSuara = () => getar([15, 40, 15]);
+/* Bunyi dimainkan oleh aplikasi; tombol yang tidak punya bunyi sendiri berbunyi ketukan. Nama: ketuk, hitung0-9, benar, belum, kertas, gores. */
+let sudahBunyi = false;
+const bunyi = n => { sudahBunyi = true; try { HP && HP.bunyi && HP.bunyi(n) } catch (e) { } };
+const nada = i => bunyi('hitung' + i % 10);       // naik satu per satu; sesudah sepuluh mulai lagi dari bawah
+document.addEventListener('click', () => { sudahBunyi = false }, true);
+document.addEventListener('click', e => { if (!sudahBunyi && e.target.closest('button')) bunyi('ketuk') });
+const ahmadGerak = c => { const w = $('.kata .wj'); if (w) { w.classList.remove('angguk', 'miring'); void w.offsetWidth; w.classList.add(c) } };
+const benarSuara = () => { getar([15, 40, 15]); bunyi('benar'); ahmadGerak('angguk') };
+const belumSuara = () => { bunyi('belum'); ahmadGerak('miring') };
 const SATU = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
 const nama = n => n < 12 ? SATU[n] : n < 20 ? SATU[n - 10] + ' belas' : n === 100 ? 'seratus' : SATU[Math.floor(n / 10)] + ' puluh' + (n % 10 ? ' ' + SATU[n % 10] : '');
 
@@ -65,7 +73,7 @@ function pas() {
   k.classList.remove('ukur');
 }
 addEventListener('resize', () => requestAnimationFrame(pas));
-const kata = t => `<div class="kata" role="status"><img src="${WAJAH}" alt=""><span id="kata">${t}</span></div>`;
+const kata = t => `<div class="kata" role="status"><i class="wj"><img src="${WAJAH}" alt=""><img class="kedip" src="${TIDUR}" alt=""></i><span id="kata">${t}</span></div>`;
 const bilang = t => { const k = $('#kata'); if (k) k.textContent = t };
 /* Tombol Kembali di HP. Dari halaman pertama sebuah pelajaran, anak kembali ke menu belajar Naqsya. */
 self.naqsyaMundur = () => balik ? balik() : tutup();
@@ -92,7 +100,7 @@ function lembar(id, judul, data, gambar, kembali, main, ahmad) {
   const i = POS[id] = Math.max(0, Math.min(data.length - 1, POS[id] || 0)), d = data[i], k = d.kata || ahmad; simpan();
   layar(judul, `${i + 1} dari ${data.length}`, `<div class="kartu isi">${gambar(d, i)}</div>${k ? kata(k) : ''}`,
     `<button class="kecil" data-a ${i ? '' : 'disabled'} aria-label="Sebelumnya">${PK}</button>${main ? `<button class="t" data-t>${main[0]}</button>` : `<div class="sela">${data.length < 13 ? `<div class="titik">${data.map((_, x) => `<i class="${x === i ? 'kini' : ''}"></i>`).join('')}</div>` : ''}</div>`}<button class="kecil" data-z ${i < data.length - 1 ? '' : 'disabled'} aria-label="Berikutnya">${PN}</button>`, kembali);
-  const pg = x => { POS[id] = i + x; lembar(id, judul, data, gambar, kembali, main, ahmad) };
+  const pg = x => { bunyi('kertas'); POS[id] = i + x; lembar(id, judul, data, gambar, kembali, main, ahmad) };
   $('[data-a]').onclick = () => pg(-1); $('[data-z]').onclick = () => pg(1); if (main) $('[data-t]').onclick = () => main[1](d, i);
   const p = $('.gbr'); if (p) p.onclick = () => { p.classList.remove('masuk', 'hit'); void p.offsetWidth; p.classList.add('hit'); getar(12) };
 }
@@ -106,7 +114,7 @@ function ronde(id, judul, ket, buat, kembali) {
     const api = {
       g, t,
       pasang(isi, kaki = '') { layar(judul, ket[t - 1], isi, kaki, kembali, `<div class="titik" aria-label="Soal ${no + 1} dari 5">${[0, 1, 2, 3, 4].map(i => `<i class="${i < no ? 'ok' : i === no ? 'kini' : ''}"></i>`).join('')}</div>`) },
-      keliru(e, s, ringan) { if (!ringan) salah++; getar(8); if (e) { e.classList.remove('geleng'); void e.offsetWidth; e.classList.add('geleng') } bilang(s) },
+      keliru(e, s, ringan) { if (!ringan) salah++; getar(8); belumSuara(); if (e) { e.classList.remove('geleng'); void e.offsetWidth; e.classList.add('geleng') } bilang(s) },
       beres(s) {
         api.beres = () => { }; giliran++; benarSuara();
         const S = CATAT.sulit[id] = CATAT.sulit[id] || {};
@@ -154,12 +162,12 @@ const lajur = n => n === 4 ? 2 : n <= 6 ? 3 : 5;
 const ukur = (n, tinggi = 1) => { const [w, h] = ruang(), l = Math.min(n, lajur(n)), b = Math.ceil(n / lajur(n)); return Math.floor(Math.max(26, Math.min(n === 1 ? 170 : 96, w / l - 10, h * tinggi / b - 8))) };
 const lebar = (n, u) => Math.min(n, lajur(n)) * (u + 6) - 5;
 const kumpul = (j, n, tinggi) => { const u = ukur(n, tinggi); return `<div class="benda" style="--l:${lebar(n, u)}px">${benda(j, n, u)}</div>` };
-function bisaHitung(e, f) { let n = 0; $$('.b', e).forEach(b => b.onclick = () => { if (b.classList.contains('hit')) return; b.classList.remove('masuk'); b.classList.add('hit'); $('em', b).textContent = ++n; getar(12); f && f(n) }) }
+function bisaHitung(e, f) { let n = 0; $$('.b', e).forEach(b => b.onclick = () => { if (b.classList.contains('hit')) return; b.classList.remove('masuk'); b.classList.add('hit'); $('em', b).textContent = ++n; getar(12); nada(n - 1); f && f(n) }) }
 let hitungKe = 0;
 async function hitungkan(e, g) {
   const saya = ++hitungKe, terus = () => masih(g) && saya === hitungKe, s = $$('.b:not(.pergi)', e);
   s.forEach(b => { b.classList.remove('hit', 'masuk'); $('em', b).textContent = '' });
-  for (let i = 0; i < s.length; i++) { await tunggu(420); if (!terus()) return; $('em', s[i]).textContent = i + 1; s[i].classList.add('hit'); bilang(nama(i + 1) + (i === s.length - 1 ? '!' : ' ...')) }
+  for (let i = 0; i < s.length; i++) { await tunggu(420); if (!terus()) return; $('em', s[i]).textContent = i + 1; s[i].classList.add('hit'); nada(i); bilang(nama(i + 1) + (i === s.length - 1 ? '!' : ' ...')) }
 }
 
 /*
@@ -188,7 +196,7 @@ function goresan(judul, garis, bagus, lagi, usai, kembali, bantu) {
     if (s.n - di <= 5) di = s.n;                  // sepuluh satuan terakhir dianggap sampai
     if (di <= s.t && s.n > 5) return;
     s.t = di; isiWarna(s);
-    if (di === s.n) { getar(18); kini++; if (kini === W.length) { W.forEach(q => q.e.style.stroke = '#80C08F'); bilang(bagus) } else bilang('Lanjut ke goresan berikutnya.') }
+    if (di === s.n) { getar(18); bunyi('gores'); kini++; if (kini === W.length) { W.forEach(q => q.e.style.stroke = '#80C08F'); bilang(bagus) } else bilang('Lanjut ke goresan berikutnya.') }
   };
   const gerak = v => {
     if (!tekan) return; const semua = v.getCoalescedEvents ? v.getCoalescedEvents() : []; if (!semua.length) semua.push(v);
@@ -217,6 +225,6 @@ function pasangan(judul, ket, D, mula, ucap, lagi, kembali, kelas = '') {
       $('.pas svg').innerHTML += `<path d="M${x1} ${y1}C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2}" stroke="#23704F" stroke-width="6" fill="none" stroke-linecap="round"/>`;
       benarSuara(); bilang(ucap(D.find(q => String(q[0]) === x))); pil = null;
       if (++ada === D.length) { $('footer').innerHTML = '<button class="t">Selesai</button>'; $('footer .t').onclick = () => tamat(lagi, kembali, 'Semua pasangan sudah ketemu.') }
-    } else { b.classList.remove('geleng'); void b.offsetWidth; b.classList.add('geleng'); bilang('Belum sama. Coba yang lain.') }
+    } else { b.classList.remove('geleng'); void b.offsetWidth; b.classList.add('geleng'); belumSuara(); bilang('Belum sama. Coba yang lain.') }
   });
 }

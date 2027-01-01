@@ -17,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import kotlinx.coroutines.delay
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.scale
@@ -144,7 +145,7 @@ fun Tombol(
     teks: String, modifier: Modifier = Modifier, latar: Color = W.Tua, warna: Color = W.Putih,
     huruf: FontFamily = Baloo, tekan: () -> Unit,
 ) = Box(
-    modifier.clip(RoundedCornerShape(20.dp)).background(latar).clickable(role = Role.Button, onClick = tekan)
+    modifier.tekan(RoundedCornerShape(20.dp), tekan = tekan).background(latar)
         .heightIn(min = 58.dp).padding(horizontal = 16.dp, vertical = 12.dp),
     contentAlignment = Alignment.Center,
 ) { Tulis(teks, if (huruf == Baloo) 20 else 17, warna = warna, tebal = 600, huruf = huruf, rata = TextAlign.Center) }
@@ -198,6 +199,7 @@ object Gores {
     const val UNDUH = "M12 4.5V15M7.5 10.5L12 15L16.5 10.5M5 19.5H19"
     const val SAMPAH = "M5 7H19M9.5 7V4.5H14.5V7M7 7L7.8 19.5H16.2L17 7"
     const val KELUAR = "M10 4.5H6.5A2 2 0 0 0 4.5 6.5V17.5A2 2 0 0 0 6.5 19.5H10M14.5 8L18.5 12L14.5 16M18 12H9.5"
+    const val SUARA = "M4.5 9.5H7.5L12 5.5V18.5L7.5 14.5H4.5ZM15.5 9.2A4 4 0 0 1 15.5 14.8M17.8 6.6A7.6 7.6 0 0 1 17.8 17.4"
     const val CARI = "M4.5 11A6.5 6.5 0 1 0 17.5 11A6.5 6.5 0 1 0 4.5 11M16 16L20 20"
     const val SILANG = "M6 6L18 18M18 6L6 18"
     const val KOTAK = "M4.5 4.5H10V10H4.5ZM14 4.5H19.5V10H14ZM4.5 14H10V19.5H4.5ZM16.8 14V19.5M14 16.8H19.5"
@@ -241,9 +243,12 @@ fun TombolAtur(modifier: Modifier = Modifier, warna: Color = W.Tua, tekan: () ->
 
 /** Wajah Ahmad dalam lingkaran; gambarnya sama dengan yang di layar pembuka. */
 @Composable
-fun Ahmad(ukuran: Dp, modifier: Modifier = Modifier, latar: Color = W.BiruMuda) = Image(
-    painterResource(R.drawable.ahmad_wajah), "Ahmad", modifier.size(ukuran).clip(CircleShape).background(latar),
-)
+fun Ahmad(ukuran: Dp, modifier: Modifier = Modifier, latar: Color = W.BiruMuda) = Box(modifier.size(ukuran).clip(CircleShape).background(latar)) {
+    // Sesekali berkedip. Menunggu dengan jeda, bukan animasi terus-menerus, supaya hemat baterai.
+    var pejam by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { while (true) { delay(6500); pejam = true; delay(140); pejam = false } }
+    Image(painterResource(if (pejam) R.drawable.ahmad_tidur else R.drawable.ahmad_wajah), "Ahmad", Modifier.fillMaxSize())
+}
 
 /** Warna jam, sinyal, dan baterai mengikuti latar layar, supaya tetap terbaca walaupun HP memakai mode gelap. */
 @Composable

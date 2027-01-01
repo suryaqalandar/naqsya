@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(b: Bundle?) {
-        super.onCreate(b); enableEdgeToEdge()
+        super.onCreate(b); enableEdgeToEdge(); Suara.siapkan(this); volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         if (b == null) {
             bacaNiat(intent)
             pembuka = Naqsya.siap && tujuan == Tujuan.DASAR && !kunciNanti && !intent.hasExtra(PINTU)

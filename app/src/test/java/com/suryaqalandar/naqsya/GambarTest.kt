@@ -123,6 +123,13 @@ class GambarTest {
     @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun usulMenuKecil() = foto("97-menu-kecil", { Naqsya.ingatButir("surat", 2) }) { LayarBelajar(Tempat(), {}, {}, {}, {}) }
     @Test fun usulAtur() = foto("90-atur") {
         LayarPengaturan(Pengaturan(izin = setOf("app30")), List(40) { mainan[it % 4].copy(paket = "app$it", nama = "Aplikasi $it") }, false, true, false, {}, false, {}, {}, {}, {}, {}, {}) {} }
+    @Test fun senja() = foto("97-senja", ::ngajiPekanIni) { LayarBeranda(5 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
+    @Test fun senjaAkhir() = foto("97-senja-akhir", ::ngajiPekanIni) { LayarBeranda(1 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
+    @Test fun sore() = foto("98-sore", ::ngajiPekanIni) { LayarBeranda(12 * MENIT, 60 * MENIT, mainan, {}, {}, {}) }
+    @Test fun bintangTerbang() {
+        Naqsya.setujuiBacaan(); r.mainClock.autoAdvance = false; r.setContent { LayarSelesai(60) {} }
+        listOf(450, 250, 200, 200, 500).forEachIndexed { i, ms -> r.mainClock.advanceTimeBy(ms.toLong()); r.onRoot().captureRoboImage("build/gambar/99-bintang-$i.png") }
+    }
     @Test fun usulSelesai() = foto("91-selesai", ::ngajiPekanIni) { LayarSelesai(60) {} }
     @Test fun usulAsma() = foto("92-asma") { LayarBelajar(Tempat("asma", 0), {}, {}, {}, {}) }
     @Test fun usulUkuran() { Naqsya.pindahBacaan(1, 2); r.setContent { LayarBelajar(Tempat("jilid"), {}, {}, {}, {}) }; r.onNodeWithContentDescription("Ukuran tulisan").performClick(); r.waitForIdle(); r.onRoot().captureRoboImage("build/gambar/93-ukuran.png") }

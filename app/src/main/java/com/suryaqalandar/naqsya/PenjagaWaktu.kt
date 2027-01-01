@@ -95,7 +95,7 @@ class PenjagaWaktu : Service() {
     private fun sedangMenelepon() = getSystemService(AudioManager::class.java).mode.let { it == AudioManager.MODE_IN_CALL || it == AudioManager.MODE_RINGTONE }
 
     override fun onCreate() {
-        super.onCreate(); hidup = this
+        super.onCreate(); hidup = this; Suara.siapkan(this)
         val saring = IntentFilter(@Suppress("DEPRECATION") Intent.ACTION_CLOSE_SYSTEM_DIALOGS)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(tombolHome, saring, RECEIVER_EXPORTED) else registerReceiver(tombolHome, saring)
         val layar = IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_USER_PRESENT) }
@@ -165,6 +165,7 @@ class PenjagaWaktu : Service() {
         Naqsya.simpanHari(Naqsya.hari.pakai(lama))
         val sesudah = Naqsya.sisa
         if (Naqsya.atur.ingatkan) peringatan(sebelum, sesudah)?.let {
+            if (it == 5) Suara.main("waktu")  // sekali saja, supaya tidak terasa seperti alarm
             Toast.makeText(this, "Tinggal $it menit lagi, ya", Toast.LENGTH_LONG).show()
         }
         if (!Naqsya.bolehMain) habis()

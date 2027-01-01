@@ -31,6 +31,7 @@ class JembatanRagam(private val simpanan: Context, private val tutup: () -> Unit
     @JavascriptInterface fun baca(): String = p.getString("catatan", "")!!
     @JavascriptInterface fun simpan(isi: String) { if (isi.length < 50_000) p.edit().putString("catatan", isi).apply() }
     @JavascriptInterface fun tutup() { utama.post(tutup) }
+    @JavascriptInterface fun bunyi(nama: String) = Suara.main(nama)
     @JavascriptInterface fun getar() { utama.post(getar) }
 }
 

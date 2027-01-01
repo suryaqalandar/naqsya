@@ -17,6 +17,7 @@ data class Pengaturan(
     val ingatkan: Boolean = true,
     val izin: Set<String> = emptySet(),
     val tolakIklan: Boolean = true,
+    val suara: Boolean = true,
 )
 
 val UKURAN = listOf(1f, 1.25f, 1.55f, 1.9f, 2.3f, 2.8f, 3.4f)
@@ -75,7 +76,7 @@ object Naqsya {
         terakhir = Materi.pelajaran.associate { it.id to p.getInt("terakhir-${it.id}", -1) }
         atur = Pengaturan(
             p.getInt("batas", 60), p.getBoolean("wajib", true), p.getBoolean("ingat", true),
-            p.getStringSet("izin", emptySet())!!.toSet(), p.getBoolean("tolakIklan", true),
+            p.getStringSet("izin", emptySet())!!.toSet(), p.getBoolean("tolakIklan", true), p.getBoolean("suara", true),
         )
         hari = Hari(
             p.getString("tanggal", "")!!, p.getLong("terpakai", 0), p.getLong("tambahan", 0),
@@ -101,7 +102,7 @@ object Naqsya {
         atur = a
         p.edit().putInt("batas", a.batasMenit).putBoolean("wajib", a.wajibMengaji).putBoolean("ingat", a.ingatkan)
             .putStringSet("izin", a.izin)
-            .putBoolean("tolakIklan", a.tolakIklan)
+            .putBoolean("tolakIklan", a.tolakIklan).putBoolean("suara", a.suara)
             .remove("internet").remove("tanda").remove("ulang").remove("matikanLayar").apply()
     }
 

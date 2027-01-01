@@ -70,7 +70,7 @@ def susun():
     js = '\n'.join(baca(n) for n in ('dasar.js', 'angka.js', 'huruf.js', 'sekitar.js', 'menu.js'))
     dipakai = G
     css = berskala(baca('ragam.css')).replace('%%BALOO%%', huruf('baloo_600.ttf', latin, .304, 1.3)).replace('%%NASKH%%', huruf('syahrazad.ttf', arab, .218, 2.04))
-    kepala = f"const WAJAH='{data('ahmad_wajah.svg')}',BADAN='{data('ahmad_badan.svg')}',LAMBAI='{data('ahmad_lambai.svg')}',GBR={json.dumps(dipakai, ensure_ascii=False, separators=(',', ':'))};\nconst G$=n=>`<svg viewBox=\"${{GBR[n][0]}}\" aria-hidden=\"true\">${{GBR[n][1]}}</svg>`;"
+    kepala = f"const WAJAH='{data('ahmad_wajah.svg')}',BADAN='{data('ahmad_badan.svg')}',LAMBAI='{data('ahmad_lambai.svg')}',TIDUR='{data('ahmad_tidur.svg')}',GBR={json.dumps(dipakai, ensure_ascii=False, separators=(',', ':'))};\nconst G$=n=>`<svg viewBox=\"${{GBR[n][0]}}\" aria-hidden=\"true\">${{GBR[n][1]}}</svg>`;"
     h = f'<!DOCTYPE html>\n<html lang="id"><head><meta charset="utf-8"><title>Belajar bersama Ahmad</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body><div id="app"></div><script>{{\n{kepala}\n{js}\n}}</script></body></html>\n'
     k = AKAR / 'app/src/main/assets/ragam.html'; k.write_text(h); print(k, len(h) // 1024, 'KB', len(dipakai), 'gambar')
 LAMBANG = 'angka hitung banding tambah kurang arab huruf eja membaca warna sekitar waktu'.split()
