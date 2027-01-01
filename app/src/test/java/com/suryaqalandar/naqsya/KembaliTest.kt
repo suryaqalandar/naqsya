@@ -18,6 +18,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowSettings
 import org.robolectric.shadows.ShadowUsageStatsManager.EventBuilder
 import java.time.Duration
@@ -80,6 +81,18 @@ class KembaliTest {
         umumkan("homekey"); lewat(1); assertTrue("tirai menutup seketika", p.tirai.tampil); assertEquals(1, habiskan())
         Naqsya.diDepan = false; lewat(700); assertTrue(habiskan() >= 2)
         Naqsya.diDepan = true; p.tirai.buka(150); assertTrue(p.tirai.tampil); lewat(200); assertFalse(p.tirai.tampil); lewat(3000); assertEquals("berhenti setelah kembali", 0, habiskan())
+    }
+    /** Anak menekan Home terus-menerus dari layar Naqsya: yang terlihat tetap layar itu, Ahmad tidak pernah muncul. */
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE) fun homeBeruntunTetapPotretLayar() {
+        val p = penjaga()
+        ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java)).use {
+            lewat(1000); org.junit.Assert.assertNotNull("potret disiapkan saat layar diam", Potret.siap)
+            repeat(14) { n ->
+                umumkan("homekey"); lewat(20); assertTrue("tertutup $n", p.tirai.tampil); assertFalse("Ahmad muncul di tekanan $n", p.tirai.ahmadTampak)
+                Naqsya.diDepan = false; lewat(200); Naqsya.diDepan = true; p.tirai.buka(150); lewat(380); assertFalse("Ahmad muncul sesudah $n", p.tirai.ahmadTampak)
+            }
+            lewat(3000); assertFalse("terbuka lagi setelah berhenti", p.tirai.tampil)
+        }
     }
     @Test fun tiraiTidakPernahTertinggal() {
         val p = penjaga(); Naqsya.jedaSampai = 0; umumkan("recentapps"); lewat(1); assertTrue(p.tirai.tampil)

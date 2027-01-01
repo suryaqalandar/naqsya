@@ -22,7 +22,7 @@ import androidx.compose.ui.graphics.toArgb
  * Menutup layar HP seketika begitu anak menekan Home, sampai Naqsya tampil lagi,
  * sehingga tidak ada celah untuk mengetuk apa pun di antaranya.
  * Dari layar Naqsya sendiri yang ditampilkan adalah potret layar itu, sehingga Home seolah tidak berbuat apa-apa.
- * Wajah Ahmad hanya tampil bila anak keluar dari permainan, atau bila Naqsya lama tidak kembali.
+ * Wajah Ahmad hanya tampil bila anak keluar dari permainan, atau bila layarnya tidak bisa dipotret.
  */
 class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private val ketuk: () -> Unit) {
     private val h = Handler(Looper.getMainLooper())
@@ -61,13 +61,18 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
             addView(potret); addView(ahmad, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         }
     }
-    private val tampilkanAhmad = Runnable { ahmad.visibility = View.VISIBLE }
+    private val tampilkanAhmad = Runnable { terakhir?.let { pasang(it) } ?: run { ahmad.visibility = View.VISIBLE } }
+    val ahmadTampak get() = tampil && ahmad.visibility == View.VISIBLE
+    /** Potret yang baru saja dipakai, disimpan sebentar: Home yang ditekan beruntun tidak sempat dipotret ulang. */
+    private var terakhir: Bitmap? = null
+    private val lupakan = Runnable { terakhir = null }
     /** Bertambah setiap tirai ditutup, supaya potret yang terlambat selesai tidak dipakai. */
     private var giliran = 0
 
     /** Menampilkan layar Naqsya sendiri di tirai. Bila potretnya belum siap, diambil saat itu juga; ketukan sudah tertahan sejak sebelum jadi. */
     private fun potret() {
         h.removeCallbacks(tampilkanAhmad)
+        h.removeCallbacks(lupakan); if (Naqsya.sedangMain) terakhir = null
         if (Naqsya.sedangMain) { tampilkanAhmad.run(); return }
         val siap = Potret.siap; if (siap != null) { pasang(siap); return }
         ahmad.visibility = View.GONE; h.postDelayed(tampilkanAhmad, TUNGGU_POTRET)
@@ -75,11 +80,9 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
         Potret.ambil { if (n == giliran && tampil) { if (it != null) pasang(it) else tampilkanAhmad.run() } }
     }
     private fun pasang(b: Bitmap) {
-        h.removeCallbacks(tampilkanAhmad); ahmad.visibility = View.GONE
+        h.removeCallbacks(tampilkanAhmad); ahmad.visibility = View.GONE; terakhir = b
         potret.layoutParams = FrameLayout.LayoutParams(b.width, b.height, Gravity.TOP or Gravity.LEFT).apply { leftMargin = Potret.letak[0]; topMargin = Potret.letak[1] }
-        potret.setImageBitmap(b)
-        // Layar yang diam terlalu lama terasa macet: bila Naqsya belum kembali juga, Ahmad yang menemani.
-        h.postDelayed(tampilkanAhmad, PALING_DIAM)
+        potret.setImageBitmap(b)  // tetap dipakai sampai tirai dibuka, berapa kali pun Home ditekan
     }
 
     /** Dipasang lebih dulu tanpa terlihat, supaya saat dibutuhkan tinggal ditampilkan. Selama tersembunyi tidak menghalangi apa pun. */
@@ -123,6 +126,7 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
     private fun copot() {
         h.removeCallbacks(lepas); h.removeCallbacks(menyerah); h.removeCallbacks(tampilkanAhmad); tampil = false; sudahKembali = false; giliran++
         if (terpasang) { isi.visibility = View.GONE; potret.setImageDrawable(null) }
+        h.removeCallbacks(lupakan); h.postDelayed(lupakan, INGAT)
     }
 
     /** Penjaga berhenti: jendelanya diambil kembali. */
@@ -133,5 +137,5 @@ class Tirai(private val c: Context, private val gagal: () -> Unit = {}, private 
     }
 
     companion object { const val PALING_LAMA = 6000L; const val PALING_CEPAT = 750L; const val PALING_RAGU = 2500L; const val ISTIRAHAT = 5000L
-        const val TUNGGU_POTRET = 250L; const val PALING_DIAM = 2500L }
+        const val TUNGGU_POTRET = 250L; const val INGAT = 3000L }
 }
