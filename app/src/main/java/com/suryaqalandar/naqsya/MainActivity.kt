@@ -212,14 +212,14 @@ class MainActivity : ComponentActivity() {
             }
             Tujuan.ATUR -> LayarPengaturan(
                 a, semua, Naqsya.modeAnak, lihat, layar,
-                { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) },
+                { Naqsya.simpanAtur(it) },
                 iklan, { if (it && !iklan) mintaIklan() else { SaringIklan.atur(this, false); Naqsya.simpanAtur(a.copy(tolakIklan = it)) } },
                 { mulaiPanduan(false) }, { tujuan = Tujuan.PIN_BARU }, ::keluar, { tujuan = Tujuan.COPOT },
                 { if (it) setelan(kunci.niatMatikanLayar()) else { kunci.lepasMatikanLayar(); layar = false } },
                 { KotakPembaruan(remember { Pembaruan.versi(this) }, Pembaruan.status, { lifecycleScope.launch { Pembaruan.cek(this@MainActivity) } }, { Pembaruan.tampil = true }) },
                 Naqsya.sisa, Naqsya.jatahKini, a.wajibMengaji && Naqsya.hari.bacaan != Bacaan.DISETUJUI, { tujuan = Tujuan.APLIKASI },
             ) { if (Naqsya.modeAnak) dasar() else kunciUntukAnak() }
-            Tujuan.APLIKASI -> LayarAplikasi(a, semua, { if (it.izin != a.izin) SaringIklan.atur(this, false); Naqsya.simpanAtur(it) }, ::mundur)
+            Tujuan.APLIKASI -> LayarAplikasi(a, semua, { Naqsya.simpanAtur(it) }, ::mundur)
             Tujuan.MENGAJI -> { TetapMenyala(); LayarBelajar(tempat, { tempat = it }, if (Naqsya.perluDisetujui) ({ tujuan = Tujuan.SETUJU }) else null, dasar, orangTua, mintaKeluar, bisaKembali = true) }
             Tujuan.PINTU -> LayarPintu(mintaKeluar) {
                 dasar()

@@ -196,7 +196,7 @@ fun LayarPengaturan(
         val nol = androidx.compose.ui.platform.LocalContext.current.let { c -> remember(a.suara) { Suara.volumeNol(c) } }
         Saklar("Suara", if (a.suara && nol) "Volume media HP masih nol" else "Hening saat mengaji", a.suara, kiri = { Bulatan(Gores.SUARA, Color(0xFFF6C9DC)) }) { ubah(a.copy(suara = it)) }
         Pemisah()
-        Saklar("Tolak iklan", "Juga situs dewasa", a.tolakIklan && iklan, kiri = { Bulatan(Gores.PERISAI, Color(0xFFA5DAD9)) }, ganti = ubahIklan)
+        Saklar("Tolak iklan", if (a.tolakIklan && iklan && SaringIklan.terhalang) "Terhalang jaringan ini" else "Juga situs dewasa", a.tolakIklan && iklan, kiri = { Bulatan(Gores.PERISAI, Color(0xFFA5DAD9)) }, ganti = ubahIklan)
         Pemisah()
         Saklar("Copot dengan PIN", "Juga agar layar bisa mati", admin, kiri = { Bulatan(Gores.GEMBOK, Color(0xFFC3CDF7)) }, ganti = kunciCopot)
     }

@@ -53,14 +53,14 @@ Sesudah terpasang:
 
 ## Privasi
 
-PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pelacakan. Naqsya memakai internet hanya untuk memeriksa dan mengunduh pembaruan, saat orang tua membukanya. Bila *Tolak iklan* menyala, nama situs yang dibuka aplikasi anak ditanyakan ke AdGuard DNS.
+PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pelacakan. Naqsya memakai internet hanya untuk memeriksa dan mengunduh pembaruan, saat orang tua membukanya. Bila *Tolak iklan* menyala, nama situs yang dibuka HP selama dikunci untuk anak ditanyakan ke AdGuard DNS lewat sambungan terenkripsi.
 
 ## Keterbatasan
 
 - Layar utama bawaan HP tidak diganti. Saat Home ditekan, tirai bergambar Ahmad menutup layar sampai Naqsya kembali. Setelah HP dinyalakan ulang, Naqsya baru kembali beberapa saat kemudian.
 - Bilah notifikasi masih bisa ditarik, dan mode aman HP mematikan penjagaan.
 - Ucapan, tulisan, dan komentar di dalam aplikasi seperti TikTok tidak bisa disaring; Naqsya memperingatkan orang tua sebelum mengizinkannya.
-- Iklan di dalam video YouTube dan sebagian game tidak bisa disaring.
+- Iklan di dalam video YouTube, TikTok, dan iklan buatan game itu sendiri tidak bisa disaring.
 - Layar panggilan WhatsApp mungkin tertutup Naqsya.
 - Anak yang tahu kunci layar HP bisa mengganti PIN.
 
