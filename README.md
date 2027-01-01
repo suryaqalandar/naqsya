@@ -57,7 +57,7 @@ PIN dan catatan belajar hanya disimpan di HP. Tidak ada akun, rekaman, atau pela
 
 ## Keterbatasan
 
-- Layar utama bawaan HP tidak diganti. Saat Home ditekan, tirai bergambar Ahmad menutup layar sampai Naqsya kembali. Setelah HP dinyalakan ulang, Naqsya baru kembali beberapa saat kemudian.
+- Layar utama bawaan HP tidak diganti. Saat Home ditekan, layar ditahan sebentar sampai Naqsya kembali. Setelah HP dinyalakan ulang, Naqsya baru kembali beberapa saat kemudian.
 - Bilah notifikasi masih bisa ditarik, dan mode aman HP mematikan penjagaan.
 - Ucapan, tulisan, dan komentar di dalam aplikasi seperti TikTok tidak bisa disaring; Naqsya memperingatkan orang tua sebelum mengizinkannya.
 - Iklan di dalam video YouTube, TikTok, dan iklan buatan game itu sendiri tidak bisa disaring.
