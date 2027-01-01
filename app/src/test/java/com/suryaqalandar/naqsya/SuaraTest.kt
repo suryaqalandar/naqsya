@@ -28,9 +28,11 @@ class SuaraTest {
         Suara.siapkan(c); Suara.terakhir = null; audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
     }
 
-    @Test fun ikutSenyapDanBisaDimatikan() {
-        Suara.main("benar"); assertEquals("benar", Suara.terakhir); Suara.terakhir = null
-        listOf(AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE).forEach { audio.ringerMode = it; Suara.main("benar"); assertNull(Suara.terakhir) }
+    @Test fun mengikutiVolumeMediaDanBisaDimatikan() {
+        // Mode senyap dan getar tidak menghalangi; kerasnya diatur volume media.
+        listOf(AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE).forEach { audio.ringerMode = it; Suara.terakhir = null; Suara.main("benar"); assertEquals("benar", Suara.terakhir) }; Suara.terakhir = null
+        audio.mode = AudioManager.MODE_IN_CALL; Suara.main("benar"); assertNull("sedang menelepon", Suara.terakhir); audio.mode = AudioManager.MODE_NORMAL
+        audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0); assertTrue(Suara.volumeNol(c)); audio.setStreamVolume(AudioManager.STREAM_MUSIC, 5, 0); assertFalse(Suara.volumeNol(c))
         audio.ringerMode = AudioManager.RINGER_MODE_NORMAL; Naqsya.simpanAtur(Naqsya.atur.copy(suara = false)); Naqsya.muat(c); assertFalse(Naqsya.atur.suara)
         Suara.main("benar"); assertNull("dimatikan orang tua", Suara.terakhir); Suara.main("tidak ada"); assertNull(Suara.terakhir)
     }

@@ -46,12 +46,13 @@ object Suara {
         kolam = k; nomor = BERKAS.mapValues { k.load(a, it.value, 1) }
     }
 
-    /** HP yang disenyapkan atau hanya bergetar: Naqsya ikut senyap. */
-    fun senyap(c: Context) = c.getSystemService(AudioManager::class.java).let { it.ringerMode != AudioManager.RINGER_MODE_NORMAL || it.mode != AudioManager.MODE_NORMAL }
+    /** Seperti game, kerasnya mengikuti volume media, juga saat HP dalam mode senyap. */
+    fun volumeNol(c: Context) = c.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_MUSIC) == 0
+    private fun menelepon(c: Context) = c.getSystemService(AudioManager::class.java).mode != AudioManager.MODE_NORMAL
 
     fun main(nama: String) {
         val a = app ?: return; val n = nomor[nama] ?: return
-        if (!Naqsya.atur.suara || senyap(a)) return
+        if (!Naqsya.atur.suara || menelepon(a)) return
         terakhir = nama; kolam?.play(n, 1f, 1f, 1, 0, 1f)
     }
 }
