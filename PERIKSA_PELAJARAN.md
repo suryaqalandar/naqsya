@@ -10,7 +10,7 @@ Disusun otomatis oleh `alat/susun_pelajaran.py`. Tandai bila ada tulisan atau ar
 
 ## Juz 'Amma
 
-> وَأَمَّا تَعْلِيمُ الصِّبْيَانِ مِنْ اٰخِرِ الْمُصْحَفِ إِلٰۤى أَوَّلِهِ فَحَسَنٌ
+> وَأَمَّا تَعْلِيمُ الصِّبْيَانِ مِنْ اٰخِرِ الْمُصْحَفِ إِلٰى أَوَّلِهِ فَحَسَنٌ
 >
 > Mengajari anak-anak dari akhir mushaf ke awalnya itu baik. (Imam an-Nawawi, at-Tibyan fi Adab Hamalat al-Qur'an)
 
@@ -890,7 +890,7 @@ Hari Kiamat pasti datang. Bumi, gunung, tidur, siang, dan malam adalah nikmat da
 
 ## Surat pilihan
 
-> وَيَنْبَغِي أَنْ يُحَافِظَ عَلٰى قِرَاۤءَةِ يس وَالْوَاقِعَةِ وَتَبَارَكَ الْمُلْكُ
+> وَيَنْبَغِي أَنْ يُحَافِظَ عَلٰى قِرَاءَةِ يس وَالْوَاقِعَةِ وَتَبَارَكَ الْمُلْكُ
 >
 > Hendaklah menjaga bacaan surat Yasin, Al-Waqi'ah, dan Tabarak (Al-Mulk). (Imam an-Nawawi, at-Tibyan fi Adab Hamalat al-Qur'an)
 
@@ -1438,7 +1438,7 @@ Baca bismillah, lalu doa ini. Sumber: al-Adzkar Imam an-Nawawi
 
 Bersyukur setelah kenyang. Sumber: Maslakul Akhyar Sayid Utsman bin Yahya
 
-- الْحَمْدُ لِلّٰهِ الَّذِيْۤ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ  
+- الْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ  
   Segala puji bagi Allah yang memberi kami makan dan minum, dan menjadikan kami termasuk orang muslim.
 
 ### Sebelum tidur
@@ -1452,28 +1452,28 @@ Berwudhu dulu, lalu berbaring. Sumber: Bacaan masyhur
 
 Begitu mata terbuka. Sumber: HR al-Bukhari
 
-- الْحَمْدُ لِلّٰهِ الَّذِيْۤ أَحْيَانَا بَعْدَ مَاۤ أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ  
+- الْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ  
   Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami. Kepada-Nya kami dibangkitkan.
 
 ### Masuk kamar mandi
 
 Dibaca di luar, masuk dengan kaki kiri. Sumber: HR al-Bukhari dan Muslim
 
-- بِسْمِ اللّٰهِ، اللّٰهُمَّ إِنِّيْۤ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَاۤئِثِ  
+- بِسْمِ اللّٰهِ، اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ  
   Dengan nama Allah. Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.
 
 ### Keluar kamar mandi
 
 Keluar dengan kaki kanan. Sumber: HR at-Tirmidzi dan Ibnu Majah
 
-- غُفْرَانَكَ، الْحَمْدُ لِلّٰهِ الَّذِيْۤ أَذْهَبَ عَنِّي الْأَذٰى وَعَافَانِيْ  
+- غُفْرَانَكَ، الْحَمْدُ لِلّٰهِ الَّذِيْ أَذْهَبَ عَنِّي الْأَذٰى وَعَافَانِيْ  
   Aku memohon ampunan-Mu. Segala puji bagi Allah yang menghilangkan kotoran dariku dan menyehatkanku.
 
 ### Masuk rumah
 
 Lalu ucapkan salam. Sumber: al-Adzkar Imam an-Nawawi
 
-- اللّٰهُمَّ إِنِّيْۤ أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللّٰهِ وَلَجْنَا وَبِسْمِ اللّٰهِ خَرَجْنَا وَعَلَى اللّٰهِ رَبِّنَا تَوَكَّلْنَا  
+- اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللّٰهِ وَلَجْنَا وَبِسْمِ اللّٰهِ خَرَجْنَا وَعَلَى اللّٰهِ رَبِّنَا تَوَكَّلْنَا  
   Ya Allah, aku meminta kepada-Mu tempat masuk yang baik dan tempat keluar yang baik. Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah, Tuhan kami, kami berserah diri.
 
 ### Keluar rumah
@@ -1487,21 +1487,21 @@ Sebelum sekolah atau bermain. Sumber: Bacaan masyhur
 
 Masuk dengan kaki kanan. Sumber: HR Muslim
 
-- اللّٰهُمَّ افْتَحْ لِيْۤ أَبْوَابَ رَحْمَتِكَ  
+- اللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ  
   Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.
 
 ### Keluar masjid
 
 Keluar dengan kaki kiri. Sumber: HR Muslim
 
-- اللّٰهُمَّ إِنِّيْۤ أَسْأَلُكَ مِنْ فَضْلِكَ  
+- اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ  
   Ya Allah, aku meminta kepada-Mu sebagian karunia-Mu.
 
 ### Sebelum belajar
 
 Meminta paham dan hafal. Sumber: Ijazah KH Ma'shum Lasem dan KH Abdullah Faqih Langitan
 
-- اللّٰهُمَّ ارْزُقْنَا فَهْمَ النَّبِيِّيْنَ وَحِفْظَ الْمُرْسَلِيْنَ، وَإِلْهَامَ الْمَلَاۤئِكَةِ الْمُقَرَّبِيْنَ بِرَحْمَتِكَ يَاۤ أَرْحَمَ الرَّاحِمِيْنَ  
+- اللّٰهُمَّ ارْزُقْنَا فَهْمَ النَّبِيِّيْنَ وَحِفْظَ الْمُرْسَلِيْنَ، وَإِلْهَامَ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ  
   Ya Allah, berilah kami pemahaman seperti para nabi, hafalan seperti para rasul, dan ilham seperti para malaikat yang dekat dengan-Mu, dengan rahmat-Mu, wahai Yang Maha Penyayang.
 
 ### Untuk Ayah dan Ibu
@@ -1529,7 +1529,7 @@ Baca bismillah, lalu doa ini. Sumber: QS Az-Zukhruf (43): 13-14
 
 Mulai dari tangan kanan. Sumber: al-Adzkar Imam an-Nawawi
 
-- اللّٰهُمَّ إِنِّيْۤ أَسْأَلُكَ مِنْ خَيْرِهٖ وَخَيْرِ مَا هُوَ لَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّهٖ وَشَرِّ مَا هُوَ لَهُ  
+- اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ خَيْرِهٖ وَخَيْرِ مَا هُوَ لَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّهٖ وَشَرِّ مَا هُوَ لَهُ  
   Ya Allah, aku meminta kepada-Mu kebaikan baju ini dan kebaikan kegunaannya. Aku berlindung kepada-Mu dari keburukan baju ini dan keburukan kegunaannya.
 
 ### Bercermin
@@ -1561,35 +1561,35 @@ Hujan adalah rahmat. Sumber: HR al-Bukhari
 
 Mendoakan kesembuhan. Sumber: HR at-Tirmidzi
 
-- اللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ وَاشْفِ أَنْتَ الشَّافِيْ، لَا شِفَاۤءَ إِلَّا شِفَاۤؤُكَ شِفَاۤءً لَا يُغَادِرُ سَقَمًا  
+- اللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ وَاشْفِ أَنْتَ الشَّافِيْ، لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا  
   Ya Allah, Tuhan manusia, hilangkanlah penyakit ini dan sembuhkanlah. Engkaulah Yang Maha Menyembuhkan. Tidak ada kesembuhan kecuali dari-Mu, kesembuhan yang tidak menyisakan sakit.
 
 ### Sesudah adzan
 
 Dibaca setelah bershalawat. Sumber: Bacaan masyhur
 
-- اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّآمَّةِ وَالصَّلَاةِ الْقَاۤئِمَةِ، اٰتِ سَيِّدَنَا مُحَمَّدًا اࣙلْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالشَّرَفَ وَالدَّرَجَةَ الْعَالِيَةَ الرَّفِيْعَةَ، وَابْعَثْهُ مَقَامًا مَحْمُوْدًا اࣙلَّذِيْ وَعَدْتَهٗۤ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ  
+- اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، اٰتِ سَيِّدَنَا مُحَمَّدًا اࣙلْوَسِيْلَةَ وَالْفَضِيْلَةَ وَالشَّرَفَ وَالدَّرَجَةَ الْعَالِيَةَ الرَّفِيْعَةَ، وَابْعَثْهُ مَقَامًا مَحْمُوْدًا اࣙلَّذِيْ وَعَدْتَهٗ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ  
   Ya Allah, Tuhan pemilik seruan yang sempurna ini dan shalat yang didirikan, berilah junjungan kami Nabi Muhammad wasilah, keutamaan, kemuliaan, dan derajat yang tinggi lagi luhur, dan tempatkanlah beliau di tempat terpuji yang Engkau janjikan. Sungguh, Engkau tidak mengingkari janji.
 
 ### Berbuka puasa
 
 Dibaca sesudah berbuka. Sumber: HR Abu Dawud, dengan tambahan yang masyhur
 
-- اللّٰهُمَّ لَكَ صُمْتُ وَبِكَ اٰمَنْتُ وَعَلٰى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَاۤ أَرْحَمَ الرَّاحِمِيْنَ  
+- اللّٰهُمَّ لَكَ صُمْتُ وَبِكَ اٰمَنْتُ وَعَلٰى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ  
   Ya Allah, untuk-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka, dengan rahmat-Mu, wahai Yang Maha Penyayang di antara semua penyayang.
 
 ### Pagi dan sore
 
 Meminta perlindungan, dibaca 3 kali. Sumber: HR Abu Dawud dan at-Tirmidzi
 
-- بِسْمِ اللّٰهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهٖ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاۤءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ  
+- بِسْمِ اللّٰهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهٖ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ  
   Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang membahayakan. Dialah Yang Maha Mendengar, Maha Mengetahui.
 
 ### Penutup majelis
 
 Selesai belajar atau berkumpul. Sumber: HR at-Tirmidzi
 
-- سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَاۤ إِلٰهَ إِلَّاۤ أَنْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ  
+- سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ  
   Mahasuci Engkau, ya Allah, dan segala puji bagi-Mu. Aku bersaksi tidak ada tuhan selain Engkau. Aku memohon ampun dan bertobat kepada-Mu.
 
 ### Minta tambahan ilmu
@@ -1659,7 +1659,7 @@ Juga saat mendengar orang meninggal. Sumber: QS Al-Baqarah (2): 156
 
 Berlindung dari sifat lemah. Sumber: HR al-Bukhari
 
-- اللّٰهُمَّ إِنِّيْۤ أَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ  
+- اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ  
   Ya Allah, aku berlindung kepada-Mu dari sifat lemah dan malas.
 
 ### Saat marah
@@ -1679,7 +1679,7 @@ Lalu diam dan duduk. Sumber: HR al-Bukhari dan Muslim
 
 Sesudah shalat, 3 kali. Sumber: HR at-Tirmidzi
 
-- أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ الَّذِيْ لَاۤ إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ  
+- أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ  
   Aku memohon ampun kepada Allah Yang Mahaagung, yang tidak ada tuhan selain Dia, Yang Mahahidup lagi Maha Berdiri Sendiri, dan aku bertobat kepada-Nya.
 
 ### Memohon keselamatan
@@ -1704,7 +1704,7 @@ Masing-masing 33 kali. Sumber: HR Muslim
 
 Menggenapkan seratus. Sumber: HR Muslim, dengan tambahan dari riwayat at-Tirmidzi
 
-- لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ  
+- لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ  
   Tidak ada tuhan selain Allah Yang Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji. Dia menghidupkan dan mematikan, dan Dia Mahakuasa atas segala sesuatu.
 
 ### Supaya pandai berdzikir
@@ -1728,7 +1728,7 @@ Diucapkan sehari-hari. Sumber: Amalan sehari-hari
   Inilah kehendak Allah. Tidak ada kekuatan kecuali dengan pertolongan Allah.
 - Berbuat salah. أَسْتَغْفِرُ اللّٰهَ  
   Aku memohon ampun kepada Allah.
-- Berjanji. إِنْ شَاۤءَ اللّٰهُ  
+- Berjanji. إِنْ شَاءَ اللّٰهُ  
   Jika Allah menghendaki.
 
 ### Dua kalimat ringan
@@ -1742,7 +1742,7 @@ Ringan di lisan, berat di timbangan. Sumber: HR al-Bukhari dan Muslim
 
 Dibaca sebanyak-banyaknya. Sumber: Amalan sehari-hari
 
-- اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰۤى اٰلِ سَيِّدِنَا مُحَمَّدٍ  
+- اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ  
   Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad dan keluarganya.
 
 ### Dzikir pagi
@@ -1756,7 +1756,7 @@ Dibaca sesudah Subuh. Sumber: HR at-Tirmidzi
 
 Istighfar paling utama. Sumber: HR al-Bukhari
 
-- اللّٰهُمَّ أَنْتَ رَبِّيْ لَاۤ إِلٰهَ إِلَّاۤ أَنْتَ خَلَقْتَنِيْ وَأَنَا۠ عَبْدُكَ، وَأَنَا۠ عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْۤءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوْۤءُ بِذَنْبِيْ، فَاغْفِرْ لِيْ فَإِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ إِلَّاۤ أَنْتَ  
+- اللّٰهُمَّ أَنْتَ رَبِّيْ لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِيْ وَأَنَا۠ عَبْدُكَ، وَأَنَا۠ عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوْءُ بِذَنْبِيْ، فَاغْفِرْ لِيْ فَإِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ إِلَّا أَنْتَ  
   Ya Allah, Engkau Tuhanku. Tidak ada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku memegang janji kepada-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu kepadaku, dan aku mengakui dosaku. Maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau.
 
 ## Wudhu dan shalat
@@ -1769,7 +1769,7 @@ Istighfar paling utama. Sumber: HR al-Bukhari
 
 Diniatkan saat membasuh muka. Sumber: Amalan madzhab Syafi'i
 
-- نَوَيْتُ الْوُضُوْۤءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالٰى  
+- نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالٰى  
   Aku niat berwudhu untuk menghilangkan hadas kecil, fardhu karena Allah Ta'ala.
 
 ### Rukun wudhu
@@ -1793,7 +1793,7 @@ Enam, harus berurutan. Sumber: Safinatun Najah, Syekh Salim bin Sumair al-Hadhra
 
 Menghadap kiblat, tangan diangkat. Sumber: HR at-Tirmidzi
 
-- أَشْهَدُ أَنْ لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهُ، اللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ وَاجْعَلْنِيْ مِنْ عِبَادِكَ الصَّالِحِيْنَ  
+- أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهُ، اللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ وَاجْعَلْنِيْ مِنْ عِبَادِكَ الصَّالِحِيْنَ  
   Aku bersaksi tidak ada tuhan selain Allah, Yang Esa, tidak ada sekutu bagi-Nya. Aku bersaksi Nabi Muhammad hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang yang bertobat, orang yang bersuci, dan hamba-hamba-Mu yang saleh.
 
 ### Rukun shalat
@@ -1806,7 +1806,7 @@ Tujuh belas. Sumber: Safinatun Najah, Syekh Salim bin Sumair al-Hadhrami
   Takbiratul ihram
 - 3. الْقِيَامُ عَلَى الْقَادِرِ فِي الْفَرْضِ  
   Berdiri bagi yang mampu, dalam shalat fardhu
-- 4. قِرَاۤءَةُ الْفَاتِحَةِ  
+- 4. قِرَاءَةُ الْفَاتِحَةِ  
   Membaca Al-Fatihah
 - 5. الرُّكُوْعُ  
   Rukuk
@@ -1839,15 +1839,15 @@ Tujuh belas. Sumber: Safinatun Najah, Syekh Salim bin Sumair al-Hadhrami
 
 Niat dalam hati saat takbir. Sumber: Amalan madzhab Syafi'i
 
-- Subuh. أُصَلِّيْ فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاۤءً لِلّٰهِ تَعَالٰى  
+- Subuh. أُصَلِّيْ فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالٰى  
   Aku niat shalat fardhu Subuh dua rakaat, menghadap kiblat, pada waktunya, karena Allah Ta'ala.
-- Zhuhur. أُصَلِّيْ فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاۤءً لِلّٰهِ تَعَالٰى  
+- Zhuhur. أُصَلِّيْ فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالٰى  
   Aku niat shalat fardhu Zhuhur empat rakaat, menghadap kiblat, pada waktunya, karena Allah Ta'ala.
-- Ashar. أُصَلِّيْ فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاۤءً لِلّٰهِ تَعَالٰى  
+- Ashar. أُصَلِّيْ فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالٰى  
   Aku niat shalat fardhu Ashar empat rakaat, menghadap kiblat, pada waktunya, karena Allah Ta'ala.
-- Maghrib. أُصَلِّيْ فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاۤءً لِلّٰهِ تَعَالٰى  
+- Maghrib. أُصَلِّيْ فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالٰى  
   Aku niat shalat fardhu Maghrib tiga rakaat, menghadap kiblat, pada waktunya, karena Allah Ta'ala.
-- Isya. أُصَلِّيْ فَرْضَ الْعِشَاۤءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاۤءً لِلّٰهِ تَعَالٰى  
+- Isya. أُصَلِّيْ فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالٰى  
   Aku niat shalat fardhu Isya empat rakaat, menghadap kiblat, pada waktunya, karena Allah Ta'ala.
 
 ### Takbir dan iftitah
@@ -1856,7 +1856,7 @@ Rakaat pertama, sebelum Al-Fatihah. Sumber: HR Muslim
 
 Sesudah iftitah, baca ta'awudz, Al-Fatihah, lalu surat pendek.
 
-- اللّٰهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا، إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمٰوَاتِ وَالْأَرْضَ حَنِيْفًا مُسْلِمًا وَمَاۤ أَنَا۠ مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهٗ وَبِذٰلِكَ أُمِرْتُ وَأَنَا۠ مِنَ الْمُسْلِمِيْنَ  
+- اللّٰهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا، إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمٰوَاتِ وَالْأَرْضَ حَنِيْفًا مُسْلِمًا وَمَا أَنَا۠ مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهٗ وَبِذٰلِكَ أُمِرْتُ وَأَنَا۠ مِنَ الْمُسْلِمِيْنَ  
   Allah Mahabesar dengan segala kebesaran, segala puji yang banyak bagi Allah, Mahasuci Allah pagi dan petang. Sungguh, kuhadapkan wajahku kepada Allah yang menciptakan langit dan bumi, dengan lurus, sebagai muslim, dan aku bukan orang yang menyekutukan Allah. Sungguh shalatku, ibadahku, hidupku, dan matiku hanya untuk Allah, Tuhan semesta alam. Tidak ada sekutu bagi-Nya. Untuk itulah aku diperintah, dan aku termasuk orang muslim.
 
 ### Rukuk
@@ -1893,21 +1893,21 @@ Duduk iftirasy. Sumber: Bersumber dari HR at-Tirmidzi; bacaan lengkap yang masyh
 
 Rakaat kedua. Sumber: HR Muslim dari Ibnu Abbas
 
-- التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، أَشْهَدُ أَنْ لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ، اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ  
+- التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ، اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ  
   Segala penghormatan yang diberkahi, segala shalawat yang baik, adalah milik Allah. Semoga keselamatan, rahmat Allah, dan berkah-Nya tercurah kepadamu, wahai Nabi. Semoga keselamatan tercurah kepada kami dan hamba-hamba Allah yang saleh. Aku bersaksi tidak ada tuhan selain Allah, dan aku bersaksi Nabi Muhammad utusan Allah. Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad.
 
 ### Tasyahud akhir
 
 Rakaat terakhir. Sumber: HR Muslim dari Ibnu Abbas; shalawat Ibrahimiyah yang masyhur
 
-- التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، أَشْهَدُ أَنْ لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ، اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰۤى اٰلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى سَيِّدِنَاۤ إِبْرَاهِيْمَ وَعَلٰۤى اٰلِ سَيِّدِنَاۤ إِبْرَاهِيْمَ، وَبَارِكْ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰۤى اٰلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى سَيِّدِنَاۤ إِبْرَاهِيْمَ وَعَلٰۤى اٰلِ سَيِّدِنَاۤ إِبْرَاهِيْمَ، فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ  
+- التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ، اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلٰى اٰلِ سَيِّدِنَا إِبْرَاهِيْمَ، وَبَارِكْ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلٰى اٰلِ سَيِّدِنَا إِبْرَاهِيْمَ، فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ  
   Segala penghormatan yang diberkahi, segala shalawat yang baik, adalah milik Allah. Semoga keselamatan, rahmat Allah, dan berkah-Nya tercurah kepadamu, wahai Nabi. Semoga keselamatan tercurah kepada kami dan hamba-hamba Allah yang saleh. Aku bersaksi tidak ada tuhan selain Allah, dan aku bersaksi Nabi Muhammad utusan Allah. Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad dan keluarganya, sebagaimana Engkau merahmati junjungan kami Nabi Ibrahim dan keluarganya. Limpahkanlah berkah kepada junjungan kami Nabi Muhammad dan keluarganya, sebagaimana Engkau memberkahi junjungan kami Nabi Ibrahim dan keluarganya. Di seluruh alam, sungguh Engkau Maha Terpuji lagi Mahamulia.
 
 ### Doa qunut
 
 I'tidal rakaat kedua shalat Subuh. Sumber: HR Abu Dawud dan at-Tirmidzi; bacaan lengkap yang masyhur
 
-- اللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ وَبَارِكْ لِيْ فِيْمَاۤ أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ فَإِنَّكَ تَقْضِيْ وَلَا يُقْضٰى عَلَيْكَ، وَإِنَّهٗ لَا يَذِلُّ مَنْ وَالَيْتَ وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلٰى مَا قَضَيْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا مُحَمَّدٍ اࣙلنَّبِيِّ الْأُمِّيِّ وَعَلٰۤى اٰلِهٖ وَصَحْبِهٖ وَبَارَكَ وَسَلَّمَ  
+- اللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ وَبَارِكْ لِيْ فِيْمَا أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ فَإِنَّكَ تَقْضِيْ وَلَا يُقْضٰى عَلَيْكَ، وَإِنَّهٗ لَا يَذِلُّ مَنْ وَالَيْتَ وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلٰى مَا قَضَيْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا مُحَمَّدٍ اࣙلنَّبِيِّ الْأُمِّيِّ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ وَبَارَكَ وَسَلَّمَ  
   Ya Allah, tunjukilah aku bersama orang yang Engkau tunjuki, sehatkanlah aku bersama orang yang Engkau sehatkan, lindungilah aku bersama orang yang Engkau lindungi, berkahilah apa yang Engkau berikan kepadaku, jagalah aku dari buruknya ketetapan-Mu. Engkaulah yang menetapkan, dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau tolong, dan tidak akan mulia orang yang Engkau musuhi. Mahaberkah Engkau, ya Tuhan kami, dan Mahatinggi. Segala puji bagi-Mu atas apa yang Engkau tetapkan. Aku memohon ampun dan bertobat kepada-Mu. Semoga Allah melimpahkan rahmat, berkah, dan keselamatan kepada junjungan kami Nabi Muhammad, Nabi yang ummi, keluarga, dan sahabatnya.
 
 ### Salam
@@ -1927,11 +1927,11 @@ Menoleh ke kanan, lalu ke kiri. Sumber: HR Abu Dawud
 
 Lima. Sumber: Safinatun Najah
 
-- 1. شَهَادَةُ أَنْ لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَأَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ  
+- 1. شَهَادَةُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ  
   Mengucapkan dua kalimat syahadat
 - 2. إِقَامُ الصَّلَاةِ  
   Mendirikan shalat
-- 3. إِيْتَاۤءُ الزَّكَاةِ  
+- 3. إِيْتَاءُ الزَّكَاةِ  
   Menunaikan zakat
 - 4. صَوْمُ رَمَضَانَ  
   Berpuasa Ramadhan
@@ -1944,7 +1944,7 @@ Enam. Sumber: Safinatun Najah; HR Muslim
 
 - 1. الْإِيْمَانُ بِاللّٰهِ  
   Beriman kepada Allah
-- 2. وَمَلَاۤئِكَتِهِ  
+- 2. وَمَلَائِكَتِهِ  
   Beriman kepada malaikat-Nya
 - 3. وَكُتُبِهِ  
   Beriman kepada kitab-kitab-Nya
@@ -1961,7 +1961,7 @@ Pintu masuk Islam. Sumber: Safinatun Najah
 
 Arti la ilaha illallah: tidak ada yang berhak disembah kecuali Allah.
 
-- أَشْهَدُ أَنْ لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ  
+- أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ  
   Aku bersaksi tidak ada tuhan selain Allah, dan aku bersaksi Nabi Muhammad utusan Allah.
 
 ### Imam aqidah kita
@@ -2022,7 +2022,7 @@ Nomor 1 sampai 6. Sumber: Matan Sanusiyyah
   Ada, tanpa tempat dan tanpa arah
 - 2. الْقِدَمُ  
   Tidak ada permulaannya
-- 3. الْبَقَاۤءُ  
+- 3. الْبَقَاءُ  
   Kekal, tidak akan berakhir
 - 4. الْمُخَالَفَةُ لِلْحَوَادِثِ  
   Tidak serupa dengan makhluk
@@ -2079,7 +2079,7 @@ Sifat-sifat ini tidak mungkin ada pada Allah.
   Tidak ada
 - 2. الْحُدُوْثُ  
   Ada permulaannya
-- 3. الْفَنَاۤءُ  
+- 3. الْفَنَاءُ  
   Binasa
 - 4. الْمُمَاثَلَةُ لِلْحَوَادِثِ  
   Serupa dengan makhluk
@@ -2123,11 +2123,11 @@ Sifat-sifat ini tidak mungkin ada pada Allah.
   Keadaan tidak tahu
 - 17. كَوْنُهٗ مَيِّتًا  
   Keadaan mati
-- 18. كَوْنُهٗۤ أَصَمَّ  
+- 18. كَوْنُهٗ أَصَمَّ  
   Keadaan tuli
-- 19. كَوْنُهٗۤ أَعْمٰى  
+- 19. كَوْنُهٗ أَعْمٰى  
   Keadaan buta
-- 20. كَوْنُهٗۤ أَبْكَمَ  
+- 20. كَوْنُهٗ أَبْكَمَ  
   Keadaan bisu
 
 ### Sifat jaiz Allah
@@ -2189,11 +2189,11 @@ Nama dan tugasnya. Sumber: Pelajaran aqidah
 
 - 1. جِبْرِيْلُ  
   Menyampaikan wahyu
-- 2. مِيْكَاۤئِيْلُ  
+- 2. مِيْكَائِيْلُ  
   Mengatur hujan dan rezeki
 - 3. إِسْرَافِيْلُ  
   Meniup sangkakala
-- 4. عِزْرَاۤئِيْلُ  
+- 4. عِزْرَائِيْلُ  
   Mencabut nyawa
 - 5. مُنْكَرٌ  
   Bertanya di alam kubur
@@ -2492,7 +2492,7 @@ HR al-Bukhari dan Muslim. Sumber: HR al-Bukhari dan Muslim (nomor 24)
 
 Malulah berbuat buruk, karena Allah melihat.
 
-- الْحَيَاۤءَ مِنَ الْإِيْمَانِ  
+- الْحَيَاءَ مِنَ الْإِيْمَانِ  
   Malu itu sebagian dari iman.
 
 ### Allah suka keindahan
@@ -2533,7 +2533,7 @@ Dekat di sini artinya dekat dengan rahmat dan karunia-Nya, bukan dekat tempat. S
 
 ## Asmaul Husna
 
-> وَمَعْنٰۤى أَحْصَاهَا حَفِظَهَا هَكَذَا فَسَّرَهُ الْبُخَارِيُّ وَالْأَكْثَرُونَ
+> وَمَعْنٰى أَحْصَاهَا حَفِظَهَا هَكَذَا فَسَّرَهُ الْبُخَارِيُّ وَالْأَكْثَرُونَ
 >
 > Arti "menghitungnya" adalah menghafalnya. Begitulah al-Bukhari dan kebanyakan ulama menafsirkannya. (Imam an-Nawawi, al-Adzkar)
 
@@ -2771,7 +2771,7 @@ Dekat di sini artinya dekat dengan rahmat dan karunia-Nya, bukan dekat tempat. S
 
 9 nama Allah. Sumber: HR at-Tirmidzi
 
-- 91. الضَّآرُّ  
+- 91. الضَّارُّ  
   Yang memberi mudarat
 - 92. النَّافِعُ  
   Yang memberi manfaat

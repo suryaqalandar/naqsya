@@ -109,6 +109,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() { super.onPause(); Naqsya.diDepan = false; if (!isChangingConfigurations) PenjagaWaktu.hidup?.mungkinDitinggal() }
 
+    override fun onStart() { super.onStart(); Potret.pantau(window) }
+
     override fun onDestroy() { super.onDestroy(); Ragam.lepas(this) }
 
     override fun onWindowFocusChanged(ada: Boolean) { super.onWindowFocusChanged(ada); Naqsya.terfokus = ada }
@@ -133,7 +135,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        super.onStop()
+        super.onStop(); Potret.lepas()
         // Pengaturan tidak boleh tertinggal terbuka saat layar mati atau berpindah aplikasi.
         // Mengaji yang sudah dibuka orang tua tetap terbuka: isinya hanya bacaan, dan persetujuannya tetap meminta PIN.
         if (Naqsya.siap && Naqsya.jedaSampai == 0L) tujuan = when (tujuan) { Tujuan.MENGAJI -> Tujuan.MENGAJI; Tujuan.SETUJU -> dariSetuju(); else -> Tujuan.DASAR }

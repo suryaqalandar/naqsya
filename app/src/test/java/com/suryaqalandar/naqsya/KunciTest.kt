@@ -102,6 +102,16 @@ class KunciTest {
         // Tanda baru muncul di jilid setelah diajarkan.
         val awal = Materi.jilid.take(4).flatten().flatMap { it.latihan }; assertTrue(awal.none { '\u06E4' in it || '\u0653' in it })
     }
+    /** Tanda layar adalah tanda tajwid: hanya di bacaan Al-Qur'an, tidak di doa, dzikir, niat, hadits, dan kutipan kitab. */
+    @Test fun tandaLayarHanyaUntukAlQuran() {
+        val layar = Regex("[\u06E4\u0653]")
+        Materi.pelajaran.forEach { p ->
+            assertFalse(p.id, layar.containsMatchIn(p.ulama.arab))
+            if (p.id !in listOf("surat", "pilihan", "tajwid")) p.isi.filter { !it.sumber.startsWith("QS ") }.flatMap { it.baris }
+                .forEach { if (it.label != "Melihat yang indah") assertFalse(it.arab, layar.containsMatchIn(it.arab)) }
+        }
+        assertEquals(7, Materi.pelajaran.first { it.id == "doa" }.isi.count { b -> b.sumber.startsWith("QS ") && b.baris.any { layar.containsMatchIn(it.arab) } })
+    }
     /** Alif pada "ana" dibaca pendek saat disambung, jadi selalu berbulatan kecil. */
     @Test fun anaBertandaPendek() {
         val semua = Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }

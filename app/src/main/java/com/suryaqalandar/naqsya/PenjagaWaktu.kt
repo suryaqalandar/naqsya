@@ -87,7 +87,7 @@ class PenjagaWaktu : Service() {
             if (!Naqsya.modeAnak || SystemClock.elapsedRealtime() < Naqsya.jedaSampai || sedangMenelepon()) { tirai.buka(); return }
             if (percobaan == 0 || !Naqsya.diDepan) kembali()
             // Baru dianggap sudah kembali setelah lebih dari setengah detik: tepat sesudah Home ditekan, Naqsya masih tampak di depan.
-            else if (percobaan >= 3) { tirai.buka(150); return }
+            else if (percobaan >= 4) { tirai.buka(150); return }
             if (++percobaan < JEDA_ULANG.size) h.postDelayed(this, JEDA_ULANG[percobaan])
         }
     }
@@ -234,7 +234,7 @@ class PenjagaWaktu : Service() {
 
     companion object {
         const val HABIS = 2
-        private val JEDA_ULANG = longArrayOf(0, 100, 200, 300, 500, 900, 1500)
+        private val JEDA_ULANG = longArrayOf(0, 100, 150, 150, 200, 200, 200, 300, 500, 900, 800)  // rapat di awal, supaya jedanya sesingkat mungkin
         /** Penjaga yang sedang berjalan, atau null. */
         var hidup: PenjagaWaktu? = null; private set
         const val DIBUKA = 3

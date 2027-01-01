@@ -33,6 +33,10 @@ def lafaz(s, tipis=True):
     s = alif_maqshurah(s.replace(F + KA, KA))
     return ana_pendek(waqaf(layar(nun_kecil(s) if tipis else s, tipis)))
 
+def tanpa_layar(s):
+    """Tanda layar adalah tanda tajwid mushaf. Doa, dzikir, niat, hadits, dan kutipan kitab cukup berharakat biasa."""
+    return s.replace(TEBAL, "").replace(TIPIS, "")
+
 def ana_pendek(s):
     """Alif pada "ana" tidak dibaca saat disambung, jadi diberi bulatan lonjong kecil seperti di mushaf."""
     return re.sub(f"(?<![ء-\u0652\u0670])([وف]{F})?أ{F}ن{F}ا(?=[ \u00A0])", "\\g<0>\u06E0", s)
