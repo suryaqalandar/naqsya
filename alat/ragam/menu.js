@@ -17,7 +17,7 @@ function menu() {
   $$('[data-m]').forEach(b => b.onclick = f[b.dataset.m][3]); $('[data-t]').onclick = tutup; $('[data-u]').onclick = pendamping;
 }
 function pendamping() {
-  baru(); layar('Untuk Ayah dan Ibu', 'Dari kitab para ulama', `${ULAMA.map(u => `<div class="kartu ulm"><h2>${u[0]}</h2><p class="arab" lang="ar" dir="rtl">${u[1]}</p><p>“${u[2]}”</p><small>${u[3]}</small></div>`).join('')}<div class="kartu ulm"><h2>Cara mendampingi</h2><p>Sebutkan dulu, lalu biarkan anak meniru. Pelajaran di sini tidak menambah dan tidak mengurangi waktu bermain.</p></div>`, null, menu);
+  baru(); layar('Untuk Ayah dan Ibu', 'Dari kitab para ulama', `${ULAMA.map(u => `<div class="kartu ulm"><h2>${u[0]}</h2><p class="arab" lang="ar" dir="rtl">${u[1]}</p><p>“${u[2]}”</p><small>${u[3]}</small></div>`).join('')}<div class="kartu ulm"><h2>Cara mendampingi</h2><p>Sebutkan dulu, lalu biarkan anak meniru. Pelajaran di sini tidak menambah dan tidak mengurangi waktu bermain.</p></div>`, null, menu, lup('pendamping'));
 }
 /* Dari aplikasi: di tablet halaman dianggap lebih sempit, sehingga semuanya tampil lebih besar. 0 berarti lebar HP apa adanya. */
 self.naqsyaLebar = w => { const m = $('meta[name=viewport]'), isi = w ? `width=${w}` : 'width=device-width,initial-scale=1'; if (m.content !== isi) m.content = isi };

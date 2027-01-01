@@ -14,7 +14,7 @@ const nama = n => n < 12 ? SATU[n] : n < 20 ? SATU[n - 10] + ' belas' : n === 10
 (() => { const d = document.createElement('div'); d.style.cssText = 'display:flex;flex-direction:column;gap:1px;position:absolute'; d.innerHTML = '<i></i><i></i>'; document.body.append(d); if (d.scrollHeight !== 1) document.documentElement.classList.add('lama'); d.remove() })();
 
 /* Catatan anak: tingkat tiap permainan, halaman terakhir, dan soal yang pernah sulit. */
-let CATAT = { tk: {}, pos: {}, sulit: {}, kartu: 3, seret: 0 };
+let CATAT = { tk: {}, pos: {}, sulit: {}, besar: {}, kartu: 3, seret: 0 };
 try { const x = JSON.parse(HP ? HP.baca() : self.SIMPANAN || ''); if (x && x.tk) CATAT = { ...CATAT, ...x } } catch (e) { }
 const simpan = () => { try { HP && HP.simpan(JSON.stringify(CATAT)) } catch (e) { } };
 const TK = CATAT.tk, POS = CATAT.pos;
@@ -26,16 +26,26 @@ const baru = () => ++giliran, masih = g => g === giliran;
 function layar(judul, ket, isi, kaki, kembali, titik = '') {
   balik = kembali || menu;
   app.innerHTML = `<header><button class="bulat" data-ke aria-label="Kembali">${PK}</button><div class="jdl"><h1>${judul}</h1><p>${ket}</p></div>${titik}</header><main>${isi}</main>${kaki === null ? '' : `<footer>${kaki}</footer>`}`;
-  $('[data-ke]').onclick = () => balik(); pas();
+  $('[data-ke]').onclick = () => balik(); gede(); pas();
 }
 /*
  * Isi kartu dibesarkan sampai mengisi ruangnya, atau dikecilkan sampai muat, sehingga selalu sebesar mungkin tanpa ada yang terpotong.
  * Ukuran di dalam kartu dikalikan --z; perkaliannya ditambahkan ke ragam.css oleh susun.py.
  */
+/* Tombol kaca pembesar untuk layar yang isinya padat. Pilihannya diingat per layar; isi yang besar digeser ke bawah. */
+const lup = id => `<button class="bulat lup" data-besar="${id}"></button>`;
+function gede() {
+  const b = $('[data-besar]'), m = $('main'); if (!b) return;
+  const atur = () => {
+    const ya = !!CATAT.besar[b.dataset.besar]; m.classList.toggle('gede', ya); b.classList.toggle('on', ya); b.setAttribute('aria-label', ya ? 'Kecilkan lagi' : 'Perbesar');
+    b.innerHTML = `<svg class="pnh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="7"/><path d="M15.800 15.800L21 21M7.500 10.500h6${ya ? '' : 'M10.500 7.500v6'}"/></svg>`;
+  };
+  atur(); b.onclick = () => { CATAT.besar[b.dataset.besar] = CATAT.besar[b.dataset.besar] ? 0 : 1; simpan(); getar(8); atur(); pas(); const a = $('.aktif', m); m.scrollTop = 0; if (a) m.scrollTop = a.getBoundingClientRect().top - m.getBoundingClientRect().top - m.clientHeight / 2 };
+}
 const luber = e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2;
 function pas() {
-  const h = $('header h1'), m = $('main'), k = $('main>.isi');
-  if (h) { h.style.fontSize = ''; for (let u = 25; h.scrollWidth > h.clientWidth && u > 13; u--) h.style.fontSize = u + 'px' }
+  const h = $('header h1'), m = $('main'), k = $('main>.isi'), G = m.classList.contains('gede');
+  if (h) { h.style.fontSize = ''; const lb = () => { const r = document.createRange(); r.selectNodeContents(h); return r.getBoundingClientRect().width }; for (let u = 25; lb() > h.getBoundingClientRect().width - .5 && u > 11; u--) h.style.fontSize = u + 'px' }
   $$('.pilih,.kotak2,.deret,.menu,.saklar').forEach(g => { g.style.setProperty('--z', 1); for (let z = .95; z > .5 && $$('button,b', g).some(e => e.tagName === 'B' ? e.scrollWidth > e.clientWidth + 1 : luber(e)); z -= .05) g.style.setProperty('--z', z) });
   if (!k || k.matches('.tiru')) return;
   const penuh = () => {
@@ -45,11 +55,13 @@ function pas() {
       if (e.closest('svg') && e.tagName !== 'svg' || e.tagName === 'EM') return false;
       const q = e.getBoundingClientRect(); if (!q.width) return false;
       if (e.matches('.benda') && parseFloat(getComputedStyle(e).maxWidth) > e.parentNode.clientWidth - (e.parentNode === k ? 2 * t : 0) + 1) return true;
-      return q.left < r.left + t || q.right > r.right - t || q.top < r.top + 6 || q.bottom > r.bottom - 6 || (e.matches('button,.kel,.kos,u,.lawan div') && !e.matches('.b') && luber(e));
+      return q.left < r.left + t || q.right > r.right - t || q.top < r.top + 6 || q.bottom > r.bottom - 6 || (e.matches('button,.kel,.kos,u,.lawan div') && !e.matches('.b') && (e.querySelector('.arab') ? e.scrollWidth > e.clientWidth + 1 : luber(e)));
     });
   };
+  if (G && k.querySelector('.tabel')) { k.style.setProperty('--z', 1); return }
   k.classList.add('ukur'); let z = k.querySelector('.kalimat,.petunjuk,.cerita button') || k.matches('.cerita') ? 1.4 : 1.8;
   for (k.style.setProperty('--z', z); z > .45 && penuh();) { z -= .05; k.style.setProperty('--z', z.toFixed(2)) }
+  if (G) for (z = Math.max(z * 1.4, 1.5); z > .6 && (k.style.setProperty('--z', z.toFixed(2)), $$('button', k).some(e => e.scrollWidth > e.clientWidth + 1)); z -= .05);
   k.classList.remove('ukur');
 }
 addEventListener('resize', () => requestAnimationFrame(pas));
