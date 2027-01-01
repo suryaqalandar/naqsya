@@ -416,11 +416,11 @@ def ulama(kunci, arab, arti, sumber):
 
 # ---------- Dzikir dan shalawat ----------
 DZIKIR = [
- doa("Istighfar", "Sesudah shalat, 3 kali", "HR at-Tirmidzi", ("أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَىَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ", "", "Aku memohon ampun kepada Allah Yang Mahaagung, yang tidak ada tuhan selain Dia, Yang Mahahidup lagi Maha Berdiri Sendiri, dan aku bertobat kepada-Nya."), cek=[("tirmidhi", 3397)]),
+ doa("Istighfar", "Sesudah shalat, 3 kali", "HR at-Tirmidzi", ("أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ", "", "Aku memohon ampun kepada Allah Yang Mahaagung, yang tidak ada tuhan selain Dia, Yang Mahahidup lagi Maha Berdiri Sendiri, dan aku bertobat kepada-Nya."), cek=[("tirmidhi", 3397)]),
  doa("Memohon keselamatan", "Sesudah istighfar", "HR Muslim, dengan tambahan yang masyhur (sebagiannya di Ihya' Ulumiddin)", ("اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ وَإِلَيْكَ يَعُودُ السَّلَامُ فَحَيِّنَا رَبَّنَا بِالسَّلَامِ وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", "", "Ya Allah, Engkau Mahasejahtera, dari-Mu kesejahteraan, dan kepada-Mu kesejahteraan kembali. Hidupkanlah kami, ya Tuhan kami, dengan kesejahteraan, dan masukkanlah kami ke surga, negeri kesejahteraan. Mahasuci dan Mahatinggi Engkau, ya Tuhan kami, wahai Pemilik keagungan dan kemuliaan.")),
  doa("Tasbih, tahmid, takbir", "Masing-masing 33 kali", "HR Muslim",
   ("سُبْحَانَ اللَّهِ", "", "Mahasuci Allah.", "33 kali"), ("الْحَمْدُ لِلَّهِ", "", "Segala puji bagi Allah.", "33 kali"), ("اللَّهُ أَكْبَرُ", "", "Allah Mahabesar.", "33 kali")),
- doa("Penutup tasbih", "Menggenapkan seratus", "HR Muslim", ("لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ", "", "Tidak ada tuhan selain Allah Yang Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji. Dia Mahakuasa atas segala sesuatu."), cek=[("muslim", 1352)]),
+ doa("Penutup tasbih", "Menggenapkan seratus", "HR Muslim, dengan tambahan dari riwayat at-Tirmidzi", ("لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ", "", "Tidak ada tuhan selain Allah Yang Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji. Dia menghidupkan dan mematikan, dan Dia Mahakuasa atas segala sesuatu."), cek=[("tirmidhi", 3474)]),
  doa("Supaya pandai berdzikir", "Sesudah shalat", "HR Abu Dawud", ("اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", "", "Ya Allah, tolonglah aku untuk mengingat-Mu, bersyukur kepada-Mu, dan beribadah dengan baik kepada-Mu."), cek=[("abudawud", 1522)]),
  doa("Kalimat thayyibah", "Diucapkan sehari-hari", "Amalan sehari-hari",
   ("بِسْمِ اللَّهِ", "", "Dengan nama Allah.", "Memulai pekerjaan"), ("الْحَمْدُ لِلَّهِ", "", "Segala puji bagi Allah.", "Mendapat nikmat"),
@@ -433,9 +433,11 @@ DZIKIR = [
   ("اللَّهُمَّ أَنْتَ رَبِّي لاَ إِلَهَ إِلاَّ أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ", "", "Ya Allah, Engkau Tuhanku. Tidak ada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu."),
   ("وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ", "", "Aku memegang janji kepada-Mu semampuku."),
   ("أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ", "", "Aku berlindung kepada-Mu dari keburukan perbuatanku."),
-  ("أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي", "", "Aku mengakui nikmat-Mu kepadaku, dan aku mengakui dosaku."),
-  ("فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ", "", "Maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau."), cek=[("bukhari", 6306)] * 5),
+  ("أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ بِذَنْبِي", "", "Aku mengakui nikmat-Mu kepadaku, dan aku mengakui dosaku."),
+  ("فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ", "", "Maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau."), cek=[("bukhari", 6306)] * 3 + [None, ("bukhari", 6306)]),
 ]
+# "Wa abuu-u bidzanbii" tanpa "laka": al-Adzkar an-Nawawi (naskah yang disyarah Ibnu 'Allan, al-Futuhat ar-Rabbaniyyah 3/81) dan HR Abu Dawud 5070.
+# Sebagian cetakan al-Adzkar dan HR al-Bukhari 6306 memakai "laka"; keduanya sah.
 
 # ---------- Tajwid: contoh diambil dari Al-Qur'an ----------
 SEMUA_AYAT = " | ".join(rapi(re.sub(" +", " ", re.sub("[\u06D6-\u06ED]", "", t))) for t in ayat.values())

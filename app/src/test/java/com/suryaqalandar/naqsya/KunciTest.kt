@@ -102,6 +102,13 @@ class KunciTest {
         // Tanda baru muncul di jilid setelah diajarkan.
         val awal = Materi.jilid.take(4).flatten().flatMap { it.latihan }; assertTrue(awal.none { '\u06E4' in it || '\u0653' in it })
     }
+    /** Alif pada "ana" dibaca pendek saat disambung, jadi selalu berbulatan kecil. */
+    @Test fun anaBertandaPendek() {
+        val semua = Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }
+        assertTrue("ya berharakat harus bertitik", semua.none { Regex("\u0649[\u064B-\u0652]").containsMatchIn(it) })
+        assertEquals(7, semua.sumOf { Regex("\u06E0").findAll(it).count() })
+        semua.forEach { assertFalse(it, Regex("(^|[ \u00A0])([\u0648\u0641]\u064E)?\u0623\u064E\u0646\u064E\u0627[ \u00A0]").containsMatchIn(it)) }
+    }
     /** Satu bunyi satu tanda: sebelum ya tanpa titik cukup fathah tegak, kecuali dibaca pendek karena bertemu hamzah wasal. */
     @Test fun alifMaqshurahSatuTanda() {
         val semua = Materi.jilid.flatten().flatMap { it.latihan + it.baru.map { b -> b.first } } + Materi.pelajaran.flatMap { it.isi }.flatMap { it.baris }.map { it.arab }

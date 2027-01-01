@@ -101,7 +101,7 @@ Kita teguh menyembah Allah. Untukmu agamamu, dan untukku agamaku.
 - قُلْ يَاۤ أَيُّهَا الْكَافِرُوْنَ ﴿١﴾
 - لَاۤ أَعْبُدُ مَا تَعْبُدُوْنَ ﴿٢﴾
 - وَلَاۤ أَنْتُمْ عَابِدُوْنَ مَاۤ أَعْبُدُ ﴿٣﴾
-- وَلَاۤ أَنَا عَابِدٌ مَا عَبَدْتُمْ ﴿٤﴾
+- وَلَاۤ أَنَا۠ عَابِدٌ مَا عَبَدْتُمْ ﴿٤﴾
 - وَلَاۤ أَنْتُمْ عَابِدُوْنَ مَاۤ أَعْبُدُ ﴿٥﴾
 - لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ ﴿٦﴾
 
@@ -816,7 +816,7 @@ Kisah Nabi Musa menghadapi Fir'aun. Orang yang menahan hawa nafsu tempatnya di s
 - فَكَذَّبَ وَعَصٰى ﴿٢١﴾
 - ثُمَّ أَدْبَرَ يَسْعٰى ﴿٢٢﴾
 - فَحَشَرَ فَنَادٰى ﴿٢٣﴾
-- فَقَالَ أَنَا رَبُّكُمُ الْأَعْلٰى ﴿٢٤﴾
+- فَقَالَ أَنَا۠ رَبُّكُمُ الْأَعْلٰى ﴿٢٤﴾
 - فَأَخَذَهُ اللّٰهُ نَكَالَ الْاٰخِرَةِ وَالْأُوْلٰى ﴿٢٥﴾
 - إِنَّ فِيْ ذٰلِكَ لَعِبْرَةً لِمَنْ يَخْشٰى ﴿٢٦﴾
 - أَأَنْتُمْ أَشَدُّ خَلْقًا أَمِ السَّمَاۤءُ ۚ بَنَاهَا ﴿٢٧﴾
@@ -1034,7 +1034,7 @@ Allah menciptakan langit tanpa cacat. Dianjurkan dibaca setiap malam.
 - قُلْ هُوَ الَّذِيْۤ أَنْشَأَكُمْ وَجَعَلَ لَكُمُ السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ ۖ قَلِيْلًا مَا تَشْكُرُوْنَ ﴿٢٣﴾
 - قُلْ هُوَ الَّذِيْ ذَرَأَكُمْ فِي الْأَرْضِ وَإِلَيْهِ تُحْشَرُوْنَ ﴿٢٤﴾
 - وَيَقُوْلُوْنَ مَتٰى هٰذَا الْوَعْدُ إِنْ كُنْتُمْ صَادِقِيْنَ ﴿٢٥﴾
-- قُلْ إِنَّمَا الْعِلْمُ عِنْدَ اللّٰهِ وَإِنَّمَاۤ أَنَا نَذِيْرٌ مُبِيْنٌ ﴿٢٦﴾
+- قُلْ إِنَّمَا الْعِلْمُ عِنْدَ اللّٰهِ وَإِنَّمَاۤ أَنَا۠ نَذِيْرٌ مُبِيْنٌ ﴿٢٦﴾
 - فَلَمَّا رَأَوْهُ زُلْفَةً سِيْۤئَتْ وُجُوْهُ الَّذِيْنَ كَفَرُوْا وَقِيْلَ هٰذَا الَّذِيْ كُنْتُمْ بِهٖ تَدَّعُوْنَ ﴿٢٧﴾
 - قُلْ أَرَأَيْتُمْ إِنْ أَهْلَكَنِيَ اللّٰهُ وَمَنْ مَعِيَ أَوْ رَحِمَنَا فَمَنْ يُجِيْرُ الْكَافِرِيْنَ مِنْ عَذَابٍ أَلِيْمٍ ﴿٢٨﴾
 - قُلْ هُوَ الرَّحْمٰنُ اٰمَنَّا بِهٖ وَعَلَيْهِ تَوَكَّلْنَا ۖ فَسَتَعْلَمُوْنَ مَنْ هُوَ فِيْ ضَلَالٍ مُبِيْنٍ ﴿٢٩﴾
@@ -1679,7 +1679,7 @@ Lalu diam dan duduk. Sumber: HR al-Bukhari dan Muslim
 
 Sesudah shalat, 3 kali. Sumber: HR at-Tirmidzi
 
-- أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ الَّذِيْ لَاۤ إِلٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّوْمَ وَأَتُوْبُ إِلَيْهِ  
+- أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ الَّذِيْ لَاۤ إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ  
   Aku memohon ampun kepada Allah Yang Mahaagung, yang tidak ada tuhan selain Dia, Yang Mahahidup lagi Maha Berdiri Sendiri, dan aku bertobat kepada-Nya.
 
 ### Memohon keselamatan
@@ -1702,10 +1702,10 @@ Masing-masing 33 kali. Sumber: HR Muslim
 
 ### Penutup tasbih
 
-Menggenapkan seratus. Sumber: HR Muslim
+Menggenapkan seratus. Sumber: HR Muslim, dengan tambahan dari riwayat at-Tirmidzi
 
-- لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ  
-  Tidak ada tuhan selain Allah Yang Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji. Dia Mahakuasa atas segala sesuatu.
+- لَاۤ إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ  
+  Tidak ada tuhan selain Allah Yang Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji. Dia menghidupkan dan mematikan, dan Dia Mahakuasa atas segala sesuatu.
 
 ### Supaya pandai berdzikir
 
@@ -1756,7 +1756,7 @@ Dibaca sesudah Subuh. Sumber: HR at-Tirmidzi
 
 Istighfar paling utama. Sumber: HR al-Bukhari
 
-- اللّٰهُمَّ أَنْتَ رَبِّيْ لَاۤ إِلٰهَ إِلَّاۤ أَنْتَ خَلَقْتَنِيْ وَأَنَا عَبْدُكَ، وَأَنَا عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْۤءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوْۤءُ لَكَ بِذَنْبِيْ، فَاغْفِرْ لِيْ فَإِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ إِلَّاۤ أَنْتَ  
+- اللّٰهُمَّ أَنْتَ رَبِّيْ لَاۤ إِلٰهَ إِلَّاۤ أَنْتَ خَلَقْتَنِيْ وَأَنَا۠ عَبْدُكَ، وَأَنَا۠ عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْۤءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوْۤءُ بِذَنْبِيْ، فَاغْفِرْ لِيْ فَإِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ إِلَّاۤ أَنْتَ  
   Ya Allah, Engkau Tuhanku. Tidak ada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku memegang janji kepada-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu kepadaku, dan aku mengakui dosaku. Maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau.
 
 ## Wudhu dan shalat
@@ -1856,7 +1856,7 @@ Rakaat pertama, sebelum Al-Fatihah. Sumber: HR Muslim
 
 Sesudah iftitah, baca ta'awudz, Al-Fatihah, lalu surat pendek.
 
-- اللّٰهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا، إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمٰوَاتِ وَالْأَرْضَ حَنِيْفًا مُسْلِمًا وَمَاۤ أَنَا مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهٗ وَبِذٰلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِيْنَ  
+- اللّٰهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا، إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمٰوَاتِ وَالْأَرْضَ حَنِيْفًا مُسْلِمًا وَمَاۤ أَنَا۠ مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهٗ وَبِذٰلِكَ أُمِرْتُ وَأَنَا۠ مِنَ الْمُسْلِمِيْنَ  
   Allah Mahabesar dengan segala kebesaran, segala puji yang banyak bagi Allah, Mahasuci Allah pagi dan petang. Sungguh, kuhadapkan wajahku kepada Allah yang menciptakan langit dan bumi, dengan lurus, sebagai muslim, dan aku bukan orang yang menyekutukan Allah. Sungguh shalatku, ibadahku, hidupku, dan matiku hanya untuk Allah, Tuhan semesta alam. Tidak ada sekutu bagi-Nya. Untuk itulah aku diperintah, dan aku termasuk orang muslim.
 
 ### Rukuk

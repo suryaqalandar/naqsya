@@ -31,7 +31,11 @@ def lafaz(s, tipis=True):
     s = re.sub(f"(ل[{K}]?ل{SY}){F}(ه[{F}{K}{D}{SU}])(?![ء-ي]|{SY})|(ل[{K}]?ل{SY}){F}(ه{D}م{SY})", lambda m: (m[1] or m[3]) + KA + (m[2] or m[4]), s)
     # Fathah tegak menggantikan fathah, tidak ditulis bersama: satu tanda untuk satu bunyi, seperti mushaf Indonesia.
     s = alif_maqshurah(s.replace(F + KA, KA))
-    return waqaf(layar(nun_kecil(s) if tipis else s, tipis))
+    return ana_pendek(waqaf(layar(nun_kecil(s) if tipis else s, tipis)))
+
+def ana_pendek(s):
+    """Alif pada "ana" tidak dibaca saat disambung, jadi diberi bulatan lonjong kecil seperti di mushaf."""
+    return re.sub(f"(?<![ء-\u0652\u0670])([وف]{F})?أ{F}ن{F}ا(?=[ \u00A0])", "\\g<0>\u06E0", s)
 
 def alif_maqshurah(s):
     """Aghnaa, 'alaa, muusaa: cukup satu tanda, fathah tegak di atas hurufnya, dan ya tanpa titiknya polos.

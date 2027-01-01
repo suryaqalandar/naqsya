@@ -153,6 +153,7 @@ class GambarTest {
     }
     @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun suratPanjang() = panjang("22-surat-panjang", "surat", listOf(17, 0, 20))
     @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun shalatPanjang() = panjang("23-shalat-panjang", "shalat", listOf(11, 12))
+    @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun dzikirPanjang() = panjang("25-dzikir-panjang", "dzikir", listOf(0, 3, 9))
     @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun shalatLain() = panjang("24-shalat-lain", "shalat", listOf(3, 4, 5))
     @Test @Config(qualifiers = "w360dp-h2900dp-xhdpi") fun asmaPanjang() = panjang("25-asma-panjang", "asma", listOf(8, 9, 10))
     @Test fun pilihHalaman() {
